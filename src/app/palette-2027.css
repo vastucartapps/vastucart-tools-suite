@@ -270,8 +270,12 @@
 /* No pure-white surfaces: cards, panels and inputs sit on warm cream; white stays for text on dark and translucent glass. */
 :root { --vc-surface: #faf6ee; --vc-surface-rgb: 250 246 238; }
 html .bg-white { background-color: var(--vc-surface); }
-html .bg-white\/95 { background-color: rgb(var(--vc-surface-rgb) / 0.95); }
-html .bg-white\/80 { background-color: rgb(var(--vc-surface-rgb) / 0.92); }
+/* A card never shows the page behind it: every translucent white used as a card or panel surface is solid. */
+html .bg-white\/95,
+html .bg-white\/90,
+html .bg-white\/80,
+html .bg-white\/70,
+html .bg-white\/60 { background-color: var(--vc-surface); }
 html .from-white { --tw-gradient-from: var(--vc-surface); }
 html .to-white { --tw-gradient-to: var(--vc-surface); }
 html .border-white { border-color: var(--vc-surface); }

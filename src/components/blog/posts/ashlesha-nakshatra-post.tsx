@@ -1,5 +1,7 @@
 'use client';
 
+import { AlertTriangle, BookOpen, Brain, Calculator, Crown, Eye, Lock, MessageCircle, Search, ShieldCheck, Sparkles, Star } from 'lucide-react';
+
 import React from 'react';
 import { Link } from '@/i18n/navigation';
 import {
@@ -95,9 +97,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* What Is Ashlesha Nakshatra? */}
       <section id="what-is-ashlesha">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><BookOpen className="w-5 h-5" aria-hidden="true" /></span>
           What Is Ashlesha Nakshatra?
         </h2>
 
@@ -175,9 +175,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* How to Check Your Nakshatra */}
       <section id="how-to-check">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><Search className="w-5 h-5" aria-hidden="true" /></span>
           How to Check Your Ashlesha Status
         </h2>
 
@@ -275,9 +273,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* Ashlesha Characteristics */}
       <section id="characteristics">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><Star className="w-5 h-5" aria-hidden="true" /></span>
           Ashlesha Characteristics Explained
         </h2>
 
@@ -290,9 +286,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
           {/* Intellect & Strategy */}
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md"><Brain className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-deepteal-800 text-lg mb-2">Intellect & Strategy</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-100">
@@ -312,9 +306,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
           {/* Observation & Psychology */}
           <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md"><Eye className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-amber-800 text-lg mb-2">Observation & Psychology</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
@@ -334,9 +326,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
           {/* Secrecy & Mystery */}
           <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md"><Lock className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Secrecy & Mystery</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
@@ -356,9 +346,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
           {/* Communication & Persuasion */}
           <div className="bg-gradient-to-br from-deepteal-50 to-amber-50 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-600 to-amber-500 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-600 to-amber-500 text-white flex-shrink-0 shadow-md"><MessageCircle className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-deepteal-800 text-lg mb-2">Communication & Persuasion</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-100">
@@ -378,9 +366,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
           {/* Transformation & Healing */}
           <div className="bg-gradient-to-br from-amber-50 to-warmaccent-50 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-600 to-warmaccent-500 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-600 to-warmaccent-500 text-white flex-shrink-0 shadow-md"><Sparkles className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-amber-800 text-lg mb-2">Transformation & Healing</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
@@ -404,9 +390,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* Hidden Powers */}
       <section id="powers">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><Eye className="w-5 h-5" aria-hidden="true" /></span>
           Hidden Powers & Abilities
         </h2>
 
@@ -483,9 +467,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* The Dark Side */}
       <section id="dark-side">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-amber-100 text-amber-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-amber-100 text-amber-600"><AlertTriangle className="w-5 h-5" aria-hidden="true" /></span>
           The Dark Side: Manipulation Tendency
         </h2>
 
@@ -565,9 +547,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* Ethical Use */}
       <section id="ethics">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><ShieldCheck className="w-5 h-5" aria-hidden="true" /></span>
           Ethical Use of Ashlesha Power
         </h2>
 
@@ -675,9 +655,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* Calculator Guide */}
       <section id="calculator-guide">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><Calculator className="w-5 h-5" aria-hidden="true" /></span>
           Using Our Ashlesha Calculator
         </h2>
 
@@ -751,9 +729,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
       {/* Conclusion */}
       <section id="conclusion">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            
-          </span>
+          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600"><Crown className="w-5 h-5" aria-hidden="true" /></span>
           Master Your Serpent Power
         </h2>
 

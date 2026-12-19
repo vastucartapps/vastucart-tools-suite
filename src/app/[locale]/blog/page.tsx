@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
-import { Clock, ArrowRight, Search, Filter } from 'lucide-react';
+import { Clock, ArrowRight, Search, Filter, Star, BookOpen } from 'lucide-react';
 import { getAllPosts, getPostsByCategory, BLOG_CATEGORIES, type BlogPost } from '@/content/blog/posts';
 import { buildSocialMetadata, pickTitle, clampDescription } from '@/lib/seo/social-metadata';
 import { BlogIndexEntityGraph } from '@/components/seo/entity-graph';
@@ -214,7 +214,7 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
           <div className="mb-16">
             <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
               <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-                
+                <Star className="w-5 h-5" aria-hidden="true" />
               </span>
               Featured Articles
             </h2>
@@ -230,7 +230,7 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
         <div>
           <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
             <span className="w-10 h-10 flex items-center justify-center rounded-full bg-deepteal-100 text-deepteal-600">
-              
+              <BookOpen className="w-5 h-5" aria-hidden="true" />
             </span>
             {category ? BLOG_CATEGORIES[category as keyof typeof BLOG_CATEGORIES]?.label : 'All'} Articles
           </h2>

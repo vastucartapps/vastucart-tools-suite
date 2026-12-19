@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import { Calculator, RefreshCw, Loader2 } from 'lucide-react';
+import { Calculator, CheckCircle2, Loader2, Play, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
 
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
@@ -384,9 +384,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                 <SectionCard title={t('results.nextSadeSati')} >
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-4 text-center border border-deepteal-200">
-                      <div className="w-10 h-10 bg-deepteal-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg">
-                        
-                      </div>
+                      <div className="w-10 h-10 bg-deepteal-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg"><Play className="w-5 h-5" aria-hidden="true" /></div>
                       <div className="text-xs font-semibold text-deepteal-700 uppercase tracking-wide mb-1">
                         {locale === 'en' ? 'Starts' : 'शुरू'}
                       </div>
@@ -395,9 +393,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-4 text-center border border-warmaccent-200">
-                      <div className="w-10 h-10 bg-warmaccent-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg">
-                        
-                      </div>
+                      <div className="w-10 h-10 bg-warmaccent-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg"><TrendingUp className="w-5 h-5" aria-hidden="true" /></div>
                       <div className="text-xs font-semibold text-warmaccent-700 uppercase tracking-wide mb-1">
                         {locale === 'en' ? 'Peak Begins' : 'शिखर शुरू'}
                       </div>
@@ -406,9 +402,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4 text-center border border-orange-200">
-                      <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg">
-                        
-                      </div>
+                      <div className="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg"><TrendingDown className="w-5 h-5" aria-hidden="true" /></div>
                       <div className="text-xs font-semibold text-orange-700 uppercase tracking-wide mb-1">
                         {locale === 'en' ? 'Peak Ends' : 'शिखर समाप्त'}
                       </div>
@@ -417,9 +411,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 text-center border border-green-200">
-                      <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg">
-                        
-                      </div>
+                      <div className="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 text-lg"><CheckCircle2 className="w-5 h-5" aria-hidden="true" /></div>
                       <div className="text-xs font-semibold text-green-700 uppercase tracking-wide mb-1">
                         {locale === 'en' ? 'Ends' : 'समाप्त'}
                       </div>

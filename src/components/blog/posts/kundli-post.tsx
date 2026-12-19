@@ -1,7 +1,7 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { Calculator, Star, Clock, Shield, Heart, Gem, Moon, Sun, Sparkles, TrendingUp, Users, Target } from 'lucide-react';
+import { Calculator, Clock, Flame, Gem, Heart, Hourglass, Moon, Shield, Sparkles, Star, Sun, Target, TrendingUp, Users, Zap } from 'lucide-react';
 import {
   InfoCard,
   HighlightBox,
@@ -385,9 +385,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
           {/* Manglik Dosha */}
           <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-orange-500 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-orange-500 text-white flex-shrink-0 shadow-md"><Flame className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-warmaccent-800 text-lg mb-2">
                   <Link href="/tools/manglik" className="hover:text-deepteal-600 transition-colors">
@@ -409,9 +407,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
           {/* Sade Sati */}
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md"><Hourglass className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-deepteal-800 text-lg mb-2">
                   <Link href="/tools/sade-sati" className="hover:text-warmaccent-600 transition-colors">
@@ -433,9 +429,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
           {/* Kalsarp Dosha */}
           <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-warmaccent-500 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-warmaccent-500 text-white flex-shrink-0 shadow-md"><Zap className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h3 className="font-bold text-amber-800 text-lg mb-2">
                   <Link href="/tools/kalsarp-dosha" className="hover:text-warmaccent-600 transition-colors">

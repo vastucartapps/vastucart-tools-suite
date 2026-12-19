@@ -1,5 +1,7 @@
 'use client';
 
+import { PenLine } from 'lucide-react';
+
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -768,9 +770,7 @@ function LetterPairsSection({
   return (
     <div className="bg-gradient-to-br from-deepteal-50 to-warmaccent-50 rounded-2xl p-6 border border-deepteal-100">
       <div className="flex items-start gap-3 mb-4">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center flex-shrink-0">
-          
-        </div>
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center flex-shrink-0"><PenLine className="w-6 h-6" aria-hidden="true" /></div>
         <div>
           <h3 className="text-lg font-bold text-gray-800 mb-1">
             {locale === 'en' ? 'Build Your Own Name' : 'अपना खुद का नाम बनाएं'}

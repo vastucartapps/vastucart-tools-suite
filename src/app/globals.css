@@ -278,7 +278,7 @@
 
   /* Glass effect - simplified for better performance */
   .glass {
-    @apply bg-white/95;
+    background-color: var(--vc-surface, #faf6ee);
   }
 
   /* Pattern overlays */

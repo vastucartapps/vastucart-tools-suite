@@ -1,7 +1,7 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { Calculator, Moon, Sun, Heart, Star, Shield, Sparkles, Users, Target, TrendingUp, Compass, Gem } from 'lucide-react';
+import { Calculator, Check, Compass, Droplets, Gem, Gift, Heart, Lightbulb, Moon, Search, Shield, Sparkles, Star, Sun, Target, TrendingUp, Users } from 'lucide-react';
 import {
   InfoCard,
   HighlightBox,
@@ -82,15 +82,15 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
         <div className="bg-gradient-to-br from-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm mb-6">
           <ul className="space-y-3">
             <li className="flex items-start gap-3">
-              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"></span>
+              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" aria-hidden="true" /></span>
               <span className="text-gray-700">The <strong className="text-warmaccent-700">Moon</strong> represents mind, emotions, comfort, mother, habits, and mental health</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"></span>
+              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" aria-hidden="true" /></span>
               <span className="text-gray-700">It changes sign roughly every <strong className="text-warmaccent-700">2.25 days</strong>, making it more personal than the Sun (30 days)</span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"></span>
+              <span className="w-6 h-6 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0 mt-0.5"><Check className="w-3.5 h-3.5" aria-hidden="true" /></span>
               <span className="text-gray-700">This is why Vedic astrologers often ask, <em>"Aapka Rashi kya hai?"</em> instead of <em>"Zodiac kya hai?"</em></span>
             </li>
           </ul>
@@ -678,9 +678,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
         <div className="space-y-4 my-6">
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md"><Moon className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-deepteal-800 text-lg mb-2">Moon Fasting (Somvar Vrat)</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
@@ -693,9 +691,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
 
           <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md"><Gift className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-warmaccent-800 text-lg mb-2">Donate White Items</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
@@ -708,9 +704,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
 
           <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md"><Droplets className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-amber-800 text-lg mb-2">Water & Moonlight Therapy</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
@@ -723,9 +717,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
 
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md"><Heart className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-deepteal-800 text-lg mb-2">Strengthen Motherly Connection</h4>
                 <ul className="text-sm text-gray-700 space-y-1">
@@ -848,30 +840,22 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
         <div className="bg-gradient-to-r from-deepteal-50 via-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-deepteal-200 shadow-sm my-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center text-white text-xl shadow-md"><Search className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-deepteal-700 text-sm mb-1">Discover</h5>
               <p className="text-xs text-gray-600">Your Moon sign</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 flex items-center justify-center text-white text-xl shadow-md"><Lightbulb className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-warmaccent-700 text-sm mb-1">Understand</h5>
               <p className="text-xs text-gray-600">Your emotions</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white text-xl shadow-md"><Compass className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-amber-700 text-sm mb-1">Align</h5>
               <p className="text-xs text-gray-600">Your choices</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-warmaccent-500 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-warmaccent-500 flex items-center justify-center text-white text-xl shadow-md"><Sparkles className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-deepteal-700 text-sm mb-1">Transform</h5>
               <p className="text-xs text-gray-600">Your life</p>
             </div>

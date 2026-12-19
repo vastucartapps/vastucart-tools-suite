@@ -1,5 +1,7 @@
 'use client';
 
+import { Sparkles } from 'lucide-react';
+
 import { useState, useMemo, useCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CustomSelect } from '@/components/ui/custom-select';
@@ -746,9 +748,7 @@ export default function NameCorrectionCalculator() {
 
                 {/* Planet Info */}
                 <div className="flex-shrink-0 text-center">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-warmaccent-400 to-warmaccent-500 flex items-center justify-center mb-2 mx-auto shadow-lg">
-                    
-                  </div>
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-warmaccent-400 to-warmaccent-500 flex items-center justify-center mb-2 mx-auto shadow-lg"><Sparkles className="w-10 h-10" aria-hidden="true" /></div>
                   <p className="text-xs text-gray-400">{labels.rulingPlanet}</p>
                   <p className="font-semibold">{result.currentAnalysis.planet[locale]}</p>
                 </div>

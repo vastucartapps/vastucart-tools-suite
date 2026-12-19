@@ -1,7 +1,7 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { Calculator, Star, Moon, Sun, Sparkles, Heart, Gem, Users, Target, Book, Clock, Shield, TrendingUp, Compass } from 'lucide-react';
+import { Book, BookOpen, Calculator, Clock, Compass, Gem, Heart, Hourglass, Moon, Search, Shield, Sparkles, Star, Sun, Target, TrendingUp, Users } from 'lucide-react';
 import {
   InfoCard,
   HighlightBox,
@@ -721,9 +721,7 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
         <div className="space-y-4">
           <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md"><Heart className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-warmaccent-800 text-lg mb-2">Venus-ruled Nakshatras</h4>
                 <p className="text-gray-700 text-sm mb-2">(Bharani, Purva Phalguni, Purvashadha)</p>
@@ -734,9 +732,7 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
 
           <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md"><Star className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-amber-800 text-lg mb-2">Jupiter-ruled Nakshatras</h4>
                 <p className="text-gray-700 text-sm mb-2">(Punarvasu, Vishakha, Purva Bhadrapada)</p>
@@ -747,9 +743,7 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
 
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
-                
-              </div>
+              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md"><Hourglass className="w-7 h-7" aria-hidden="true" /></div>
               <div className="flex-1">
                 <h4 className="font-bold text-deepteal-800 text-lg mb-2">Saturn-ruled Nakshatras</h4>
                 <p className="text-gray-700 text-sm mb-2">(Pushya, Anuradha, Uttara Bhadrapada)</p>
@@ -1008,30 +1002,22 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
         <div className="bg-gradient-to-r from-deepteal-50 via-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-deepteal-200 shadow-sm my-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center text-white text-xl shadow-md"><Search className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-deepteal-700 text-sm mb-1">Discovery</h5>
               <p className="text-xs text-gray-600">Calculate</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 flex items-center justify-center text-white text-xl shadow-md"><BookOpen className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-warmaccent-700 text-sm mb-1">Understanding</h5>
               <p className="text-xs text-gray-600">Learn traits</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center text-white text-xl shadow-md"><Compass className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-amber-700 text-sm mb-1">Alignment</h5>
               <p className="text-xs text-gray-600">Apply wisdom</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-warmaccent-500 flex items-center justify-center text-white text-xl shadow-md">
-                
-              </div>
+              <div className="w-12 h-12 mx-auto mb-2 rounded-full bg-gradient-to-br from-deepteal-500 to-warmaccent-500 flex items-center justify-center text-white text-xl shadow-md"><Sparkles className="w-6 h-6" aria-hidden="true" /></div>
               <h5 className="font-bold text-deepteal-700 text-sm mb-1">Transform</h5>
               <p className="text-xs text-gray-600">Live truth</p>
             </div>
