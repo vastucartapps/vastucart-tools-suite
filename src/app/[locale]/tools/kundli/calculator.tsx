@@ -479,84 +479,84 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                     <div className="max-w-lg mx-auto">
                       <svg viewBox="0 0 400 400" className="w-full aspect-square">
                         {/* Background */}
-                        <rect x="10" y="10" width="380" height="380" fill="#fffbf5" stroke="#2a7a75" strokeWidth="2" />
+                        <rect x="10" y="10" width="380" height="380" fill="#f5f0e7" stroke="#65363a" strokeWidth="2" />
 
                         {/* Inner diamond connecting midpoints */}
-                        <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#2a7a75" strokeWidth="1.5" />
+                        <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#65363a" strokeWidth="1.5" />
 
                         {/* Diagonal lines from corners to center */}
-                        <line x1="10" y1="10" x2="200" y2="200" stroke="#2a7a75" strokeWidth="1" />
-                        <line x1="390" y1="10" x2="200" y2="200" stroke="#2a7a75" strokeWidth="1" />
-                        <line x1="10" y1="390" x2="200" y2="200" stroke="#2a7a75" strokeWidth="1" />
-                        <line x1="390" y1="390" x2="200" y2="200" stroke="#2a7a75" strokeWidth="1" />
+                        <line x1="10" y1="10" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
+                        <line x1="390" y1="10" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
+                        <line x1="10" y1="390" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
+                        <line x1="390" y1="390" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
 
                         {/* ===== HOUSE 1 - Top Diamond (Ascendant) ===== */}
                         {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <polygon points="200,10 295,105 200,200 105,105" fill="#112b2c" stroke="#2a7a75" strokeWidth="1.5" />
-                        <text x="200" y="70" textAnchor="middle" fontSize="14" fill="#4a9e94" fontWeight="bold">{getRashiForHouse(1)}</text>
+                        <polygon points="200,10 295,105 200,200 105,105" fill="#432326" stroke="#65363a" strokeWidth="1.5" />
+                        <text x="200" y="70" textAnchor="middle" fontSize="14" fill="#b37f74" fontWeight="bold">{getRashiForHouse(1)}</text>
                         <text x="200" y="110" textAnchor="middle" fontSize="11" fontWeight="bold">{renderPlanetsHorizontal(1)}</text>
 
                         {/* ===== HOUSE 2 - Top-Left Corner  ===== */}
                         {/* Reverse triangle - base at TOP, planets near TOP BORDER */}
-                        <text x="105" y="60" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(2)}</text>
+                        <text x="105" y="60" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(2)}</text>
                         <text x="55" y="25" textAnchor="start" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(2)}</text>
 
                         {/* ===== HOUSE 3 - Left Upper Side  ===== */}
                         {/* Base at LEFT edge - planets STACKED VERTICALLY at left */}
-                        <text x="57" y="105" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(3)}</text>
+                        <text x="57" y="105" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(3)}</text>
                         {renderPlanetsVertical(3, 18, 60, 'start')}
 
                         {/* ===== HOUSE 4 - Left Diamond ===== */}
                         {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="70" y="200" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(4)}</text>
+                        <text x="70" y="200" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(4)}</text>
                         <text x="105" y="200" textAnchor="middle" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(4)}</text>
 
                         {/* ===== HOUSE 5 - Left Lower Side  ===== */}
                         {/* Base at LEFT edge - planets STACKED VERTICALLY at left */}
-                        <text x="57" y="300" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(5)}</text>
+                        <text x="57" y="300" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(5)}</text>
                         {renderPlanetsVertical(5, 18, 255, 'start')}
 
                         {/* ===== HOUSE 6 - Bottom-Left Corner  ===== */}
                         {/* Normal triangle - base at BOTTOM, planets near BOTTOM BORDER */}
-                        <text x="105" y="345" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(6)}</text>
+                        <text x="105" y="345" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(6)}</text>
                         <text x="55" y="380" textAnchor="start" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(6)}</text>
 
                         {/* ===== HOUSE 7 - Bottom Diamond ===== */}
                         {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="200" y="335" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(7)}</text>
+                        <text x="200" y="335" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(7)}</text>
                         <text x="200" y="295" textAnchor="middle" fontSize="11" fontWeight="bold">{renderPlanetsHorizontal(7)}</text>
 
                         {/* ===== HOUSE 8 - Bottom-Right Corner  ===== */}
                         {/* Normal triangle - base at BOTTOM, planets near BOTTOM BORDER */}
-                        <text x="295" y="345" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(8)}</text>
+                        <text x="295" y="345" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(8)}</text>
                         <text x="345" y="380" textAnchor="end" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(8)}</text>
 
                         {/* ===== HOUSE 9 - Right Lower Side  ===== */}
                         {/* Base at RIGHT edge - planets STACKED VERTICALLY at right */}
-                        <text x="343" y="300" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(9)}</text>
+                        <text x="343" y="300" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(9)}</text>
                         {renderPlanetsVertical(9, 382, 255, 'end')}
 
                         {/* ===== HOUSE 10 - Right Diamond ===== */}
                         {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="330" y="200" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(10)}</text>
+                        <text x="330" y="200" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(10)}</text>
                         <text x="295" y="200" textAnchor="middle" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(10)}</text>
 
                         {/* ===== HOUSE 11 - Right Upper Side  ===== */}
                         {/* Base at RIGHT edge - planets STACKED VERTICALLY at right */}
-                        <text x="343" y="105" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(11)}</text>
+                        <text x="343" y="105" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(11)}</text>
                         {renderPlanetsVertical(11, 382, 60, 'end')}
 
                         {/* ===== HOUSE 12 - Top-Right Corner  ===== */}
                         {/* Reverse triangle - base at TOP, planets near TOP BORDER */}
-                        <text x="295" y="60" textAnchor="middle" fontSize="13" fill="#64748b">{getRashiForHouse(12)}</text>
+                        <text x="295" y="60" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(12)}</text>
                         <text x="345" y="25" textAnchor="end" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(12)}</text>
 
                         {/* Center - Lagna info */}
-                        <circle cx="200" cy="200" r="35" fill="#112b2c" stroke="#2a7a75" strokeWidth="1.5" />
-                        <text x="200" y="195" textAnchor="middle" fontSize="18" fill="#4a9e94">
+                        <circle cx="200" cy="200" r="35" fill="#432326" stroke="#65363a" strokeWidth="1.5" />
+                        <text x="200" y="195" textAnchor="middle" fontSize="18" fill="#b37f74">
                           {RASHI_NAMES[chart.lagna.sign.index].symbol}
                         </text>
-                        <text x="200" y="215" textAnchor="middle" fontSize="10" fill="#64748b" fontWeight="500">
+                        <text x="200" y="215" textAnchor="middle" fontSize="10" fill="#b37f74" fontWeight="500">
                           {locale === 'en' ? 'Lagna' : 'लग्न'}
                         </text>
                       </svg>

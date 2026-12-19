@@ -31,7 +31,7 @@ export default function NotFound() {
       {/* Logo */}
       <div className="mb-6 animate-fade-in">
         <Image
-          src="/images/vastucart logo 404.png"
+          src="/images/vastucart-logo-404-heritage.png"
           alt="VastuCart"
           width={200}
           height={60}

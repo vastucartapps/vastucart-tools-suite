@@ -1,4 +1,6 @@
 import type { Config } from 'tailwindcss';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const palette = require('./palette-2027.tailwind.cjs');
 
 const config: Config = {
   content: [
@@ -9,52 +11,54 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Default families (gray, amber, emerald, blue ...) are re-hued to the Heritage palette; brand ramps below override.
+        ...palette,
         // Warm cream background
         cream: {
-          50: '#fffbf5',
-          100: '#f5dfbb',
-          200: '#f6be9a',
-          300: '#ffc187',
+          50: '#faf6ee',
+          100: '#f5f0e7',
+          200: '#ece4d6',
+          300: '#ddd2c2',
         },
         // Deep teal primary (rich dark tones - premium feel)
         deepteal: {
-          50: '#e8f5f3',
-          100: '#c5e8e2',
-          200: '#71c1ae',
-          300: '#4a9a8d',
-          400: '#2a7a72',
-          500: '#104f55',
-          600: '#013F47',
-          700: '#013740',
-          800: '#012F37',
-          900: '#011F24',
+          50: '#f5ece9',
+          100: '#e6d3d0',
+          200: '#cfa8a0',
+          300: '#b37f74',
+          400: '#65363a',
+          500: '#432326',
+          600: '#3a1f21',
+          700: '#2c2522',
+          800: '#201817',
+          900: '#140f0e',
         },
         // Warm accent (terracotta/orange tones - premium feel)
         warmaccent: {
-          50: '#fff5ed',
-          100: '#ffc187',
-          200: '#f6be9a',
-          300: '#fd8630',
-          400: '#d04f28',
-          500: '#bc4749',
-          600: '#9a3535',
-          700: '#7c2d2d',
-          800: '#562c2c',
-          900: '#3d1f1f',
+          50: '#f5f0e7',
+          100: '#e6d3ad',
+          200: '#d7bd91',
+          300: '#b08d57',
+          400: '#7a5d2f',
+          500: '#664d27',
+          600: '#523d1f',
+          700: '#46330f',
+          800: '#2a1c10',
+          900: '#201817',
         },
         // Earthy neutrals
         earth: {
-          300: '#a39585',
-          400: '#75615a',
-          500: '#71685b',
-          600: '#5a4f47',
-          700: '#433b35',
+          300: '#75675e',
+          400: '#65584f',
+          500: '#5f5249',
+          600: '#4a403a',
+          700: '#3d3430',
         },
         // Semantic colors
         success: {
-          light: '#D1FAE5',
-          DEFAULT: '#10B981',
-          dark: '#059669',
+          light: '#f1e4e1',
+          DEFAULT: '#85534a',
+          dark: '#65363a',
         },
         warning: {
           light: '#FEF3C7',
@@ -128,14 +132,14 @@ const config: Config = {
         'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
         'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
         'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
-        'glow-deepteal': '0 0 10px rgba(16, 79, 85, 0.25)',
-        'glow-warmaccent': '0 0 10px rgba(208, 79, 40, 0.25)',
+        'glow-deepteal': '0 0 10px rgba(67, 35, 38, 0.25)',
+        'glow-warmaccent': '0 0 10px rgba(122, 93, 47, 0.25)',
         'elevation-1': '0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06)',
         'elevation-2': '0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -1px rgba(0,0,0,0.04)',
         'elevation-3': '0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04)',
         'elevation-4': '0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04)',
-        'glow-deepteal-lg': '0 0 25px rgba(16, 79, 85, 0.3)',
-        'glow-warmaccent-lg': '0 0 25px rgba(208, 79, 40, 0.3)',
+        'glow-deepteal-lg': '0 0 25px rgba(67, 35, 38, 0.3)',
+        'glow-warmaccent-lg': '0 0 25px rgba(122, 93, 47, 0.3)',
         'inner-soft': 'inset 0 2px 4px 0 rgba(0,0,0,0.04)',
       },
       borderRadius: {

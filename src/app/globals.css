@@ -1,3 +1,5 @@
+/* 2027 Heritage palette: colour only. */
+@import "./palette-2027.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,21 +10,21 @@
   --font-noto-sans-devanagari: 'Noto Sans Devanagari', system-ui, sans-serif;
 
   /* Theme colors as CSS variables */
-  --color-cream-50: #fffbf5;
-  --color-cream-100: #f5dfbb;
-  --color-cream-200: #f6be9a;
-  --color-deepteal-200: #71c1ae;
-  --color-deepteal-300: #4a9a8d;
-  --color-deepteal-400: #2a7a72;
-  --color-deepteal-500: #104f55;
-  --color-deepteal-600: #013F47;
-  --color-deepteal-700: #013740;
-  --color-deepteal-800: #012F37;
-  --color-deepteal-900: #011F24;
-  --color-warmaccent-300: #fd8630;
-  --color-warmaccent-400: #d04f28;
-  --color-warmaccent-500: #bc4749;
-  --color-warmaccent-800: #562c2c;
+  --color-cream-50: #f6efe0;
+  --color-cream-100: #f6efe0;
+  --color-cream-200: #ece4d6;
+  --color-deepteal-200: #cfa8a0;
+  --color-deepteal-300: #b37f74;
+  --color-deepteal-400: #65363a;
+  --color-deepteal-500: #432326;
+  --color-deepteal-600: #3a1f21;
+  --color-deepteal-700: #2c2522;
+  --color-deepteal-800: #201817;
+  --color-deepteal-900: #140f0e;
+  --color-warmaccent-300: #b08d57;
+  --color-warmaccent-400: #7a5d2f;
+  --color-warmaccent-500: #664d27;
+  --color-warmaccent-800: #46330f;
 }
 
 /* Base styles */
@@ -192,7 +194,7 @@
     left: 0;
     right: 0;
     height: 60px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23104f55' fill-opacity='0.08' d='M0,30 C360,60 720,0 1080,30 C1260,45 1350,45 1440,30 L1440,60 L0,60 Z'/%3E%3Cpath fill='%23104f55' fill-opacity='0.05' d='M0,40 C480,10 960,50 1440,20 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat center;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%2352292e' fill-opacity='0.08' d='M0,30 C360,60 720,0 1080,30 C1260,45 1350,45 1440,30 L1440,60 L0,60 Z'/%3E%3Cpath fill='%2352292e' fill-opacity='0.05' d='M0,40 C480,10 960,50 1440,20 L1440,60 L0,60 Z'/%3E%3C/svg%3E") no-repeat center;
     background-size: 100% 100%;
   }
 
@@ -205,12 +207,12 @@
   .section-separator-lotus::after {
     content: '';
     @apply flex-1 h-px;
-    background: linear-gradient(90deg, transparent, rgba(16, 79, 85, 0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(82, 41, 46, 0.3), transparent);
   }
 
   .section-separator-lotus .lotus-icon {
     @apply mx-4 w-12 h-12 flex items-center justify-center;
-    background: linear-gradient(135deg, #104f55 0%, #2a7a72 50%, #d04f28 100%);
+    background: linear-gradient(135deg, #52292e 0%, #65363a 50%, #d04f28 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -281,30 +283,30 @@
 
   /* Pattern overlays */
   .pattern-zodiac {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23104f55' fill-opacity='0.03'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%2352292e' fill-opacity='0.03'/%3E%3C/svg%3E");
   }
 
   /* Subtle pattern for homepage - visible but not overwhelming */
   .pattern-zodiac-subtle {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23104f55' fill-opacity='0.04'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%2352292e' fill-opacity='0.04'/%3E%3C/svg%3E");
   }
 
   /* Medium visibility pattern */
   .pattern-zodiac-medium {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23104f55' fill-opacity='0.04'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%2352292e' fill-opacity='0.04'/%3E%3C/svg%3E");
   }
 
   /* Dot pattern */
   .pattern-dots {
-    background-image: radial-gradient(circle, rgba(16, 79, 85, 0.05) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(82, 41, 46, 0.05) 1px, transparent 1px);
     background-size: 20px 20px;
   }
 
   /* Grid pattern */
   .pattern-grid {
     background-image:
-      linear-gradient(rgba(16, 79, 85, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(16, 79, 85, 0.03) 1px, transparent 1px);
+      linear-gradient(rgba(82, 41, 46, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(82, 41, 46, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
   }
 
@@ -318,7 +320,7 @@
 
   /* Light watermark for section cards (deepteal on white) */
   .watermark-mandala-light {
-    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23104f55' stroke-width='0.5' opacity='0.03'%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='40'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Cpath d='M100 20 L100 180 M20 100 L180 100'/%3E%3Cpath d='M100 20 L180 100 L100 180 L20 100 Z'/%3E%3Cpath d='M43.43 43.43 L156.57 156.57 M156.57 43.43 L43.43 156.57'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2352292e' stroke-width='0.5' opacity='0.03'%3E%3Ccircle cx='100' cy='100' r='80'/%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Ccircle cx='100' cy='100' r='40'/%3E%3Ccircle cx='100' cy='100' r='20'/%3E%3Cpath d='M100 20 L100 180 M20 100 L180 100'/%3E%3Cpath d='M100 20 L180 100 L100 180 L20 100 Z'/%3E%3Cpath d='M43.43 43.43 L156.57 156.57 M156.57 43.43 L43.43 156.57'/%3E%3C/g%3E%3C/svg%3E");
     background-position: center;
     background-repeat: no-repeat;
     background-size: 400px 400px;
@@ -335,7 +337,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #104f55, #71c1ae, #d04f28);
+    background: linear-gradient(90deg, #52292e, #cfa8a0, #d04f28);
     border-radius: 16px 16px 0 0;
   }
 
@@ -349,7 +351,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #084b49, #104f55, #71c1ae);
+    background: linear-gradient(90deg, #432326, #52292e, #cfa8a0);
     border-radius: 16px 16px 0 0;
   }
 
@@ -363,7 +365,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, #bc4749, #d04f28, #fd8630);
+    background: linear-gradient(90deg, #bc4749, #d04f28, #b08d57);
     border-radius: 16px 16px 0 0;
   }
 

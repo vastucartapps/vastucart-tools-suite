@@ -12,7 +12,7 @@ export const BRAND_CONFIG = {
   description:
     'VastuCart is an Indian Vedic intelligence platform offering free astrology, numerology and Vastu tools, a premium kundali SaaS, a Hindu stotra library, daily panchang, horoscope, muhurta finder, wedding matching, tarot readings, a long-form Jyotish blog, and a store of authentic spiritual products.',
   url: 'https://www.vastucart.in',
-  logo: 'https://www.vastucart.in/logo.png',
+  logo: 'https://www.vastucart.in/logo-heritage.png',
   foundingDate: '2022',
 
   // Canonical emails (shared contract §1). Only these three exist.

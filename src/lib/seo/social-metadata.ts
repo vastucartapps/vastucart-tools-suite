@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://www.vastucart.in';
 export const SITE_NAME = 'VastuCart';
 export const TWITTER_HANDLE = '@vastucart';
-export const OG_IMAGE_DEFAULT = 'https://www.vastucart.in/og-default.png';
+export const OG_IMAGE_DEFAULT = 'https://www.vastucart.in/og-default-heritage.png';
 
 export type SocialLocale = 'en' | 'hi';
 

@@ -16,7 +16,7 @@ import {
 } from '@/lib/astrology/mahadasha';
 import { PLANET_DISPLAY_ORDER } from '@/lib/astrology/mahadasha';
 
-const HERO_IMAGE = 'https://www.vastucart.in/og-default.png';
+const HERO_IMAGE = 'https://www.vastucart.in/og-default-heritage.png';
 
 type Props = {
   params: Promise<{ locale: string; planet: string }>;

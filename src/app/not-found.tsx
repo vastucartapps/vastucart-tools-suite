@@ -62,7 +62,7 @@ export default function GlobalNotFound() {
           {/* Logo */}
           <div className="mb-6">
             <Image
-              src="/images/vastucart logo 404.png"
+              src="/images/vastucart-logo-404-heritage.png"
               alt="VastuCart"
               width={200}
               height={60}

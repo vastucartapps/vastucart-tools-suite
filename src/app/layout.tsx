@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   description:
     'Free, transparent calculators for Numerology, Vedic Astrology, Vastu Shastra, and Muhurat, grounded in classical texts and practitioner review.',
   icons: {
-    icon: '/favicon.png',
-    shortcut: '/favicon.png',
-    apple: '/favicon.png',
+    icon: '/favicon-heritage.png',
+    shortcut: '/favicon-heritage.png',
+    apple: '/favicon-heritage.png',
   },
 };
 

@@ -77,11 +77,11 @@ export function Footer() {
   ];
 
   const socialLinks = [
-    { name: 'Facebook', href: 'https://www.facebook.com/vastucartindia/', icon: Facebook, color: 'hover:text-[#1877F2]' },
-    { name: 'Instagram', href: 'https://www.instagram.com/vastucart/', icon: Instagram, color: 'hover:text-[#E4405F]' },
+    { name: 'Facebook', href: 'https://www.facebook.com/vastucartindia/', icon: Facebook, color: 'hover:text-[#b37f74]' },
+    { name: 'Instagram', href: 'https://www.instagram.com/vastucart/', icon: Instagram, color: 'hover:text-[#e4405f]' },
     { name: 'Threads', href: 'https://www.threads.com/@vastucart', icon: ThreadsIcon, color: 'hover:text-white' },
-    { name: 'Pinterest', href: 'https://in.pinterest.com/vastucart/', icon: PinterestIcon, color: 'hover:text-[#E60023]' },
-    { name: 'Amazon', href: 'https://www.amazon.in/s?k=vastucart', icon: AmazonIcon, color: 'hover:text-[#FF9900]' },
+    { name: 'Pinterest', href: 'https://in.pinterest.com/vastucart/', icon: PinterestIcon, color: 'hover:text-[#e60023]' },
+    { name: 'Amazon', href: 'https://www.amazon.in/s?k=vastucart', icon: AmazonIcon, color: 'hover:text-[#b08d57]' },
   ];
 
   return (
@@ -94,7 +94,7 @@ export function Footer() {
             <div className="flex items-center gap-2 mb-4">
               <Link href="/">
                 <img
-                  src="/logo.png"
+                  src="/logo-heritage.png"
                   alt="VastuCart"
                   className="w-10 h-10 rounded-xl"
                 />
@@ -292,7 +292,7 @@ export function Footer() {
                   <div className={`text-white font-semibold text-sm transition-colors ${site.hover.split(' ').filter((c) => c.startsWith('group-hover')).join(' ')}`}>
                     {locale === 'en' ? site.nameEn : site.nameHi}
                     {site.premium && (
-                      <span className="ml-2 px-1.5 py-0.5 bg-warmaccent-500/20 text-[#FFB885] text-[10px] rounded uppercase tracking-wide">
+                      <span className="ml-2 px-1.5 py-0.5 bg-warmaccent-500/20 text-[#d7bd91] text-[10px] rounded uppercase tracking-wide">
                         Premium
                       </span>
                     )}

@@ -1123,7 +1123,7 @@ export function HomePageEntityGraph(props: {
   faqs?: Array<{ question: string; answer: string }>;
 }) {
   const pageUrl = localeUrl(props.locale);
-  const primaryImageId = `${BRAND_CONFIG.url}/logo.png#home-primary`;
+  const primaryImageId = `${BRAND_CONFIG.url}/logo-heritage.png#home-primary`;
   const speakableId = `${pageUrl}#speakable`;
   const itemListId = `${pageUrl}#tools-itemlist`;
 
