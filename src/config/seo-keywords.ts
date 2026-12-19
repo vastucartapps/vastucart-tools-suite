@@ -126,18 +126,18 @@ export const PHASE_1_KEYWORDS: Record<string, KeywordCluster> = {
 
   'category-muhurat': {
     primary: 'shubh muhurat finder',
-    secondary: ['auspicious time 2026', 'muhurat calculator', 'vivah muhurat', 'griha pravesh muhurat'],
+    secondary: ['auspicious time 2027', 'muhurat calculator', 'vivah muhurat', 'griha pravesh muhurat'],
     longTail: [
-      'shubh muhurat for marriage 2026',
-      'griha pravesh muhurat 2026',
-      'vehicle purchase muhurat 2026',
-      'business start muhurat 2026',
+      'shubh muhurat for marriage 2027',
+      'griha pravesh muhurat 2027',
+      'vehicle purchase muhurat 2027',
+      'business start muhurat 2027',
       'vivah muhurat calculator',
       'auspicious date for house warming',
     ],
-    hindi: ['शुभ मुहूर्त', 'विवाह मुहूर्त', 'गृह प्रवेश मुहूर्त', 'शुभ समय 2026'],
+    hindi: ['शुभ मुहूर्त', 'विवाह मुहूर्त', 'गृह प्रवेश मुहूर्त', 'शुभ समय 2027'],
     rationale:
-      '2026 year-modifier is critical for muhurat queries — people search "vivah muhurat 2026", not evergreen "vivah muhurat". Year kept in title.',
+      '2027 year-modifier is critical for muhurat queries — people search "vivah muhurat 2027", not evergreen "vivah muhurat". Year kept in title.',
   },
 
   // ============ PRIORITY TOOL PAGES (14) ============
@@ -572,13 +572,13 @@ export const PHASE_1_KEYWORDS: Record<string, KeywordCluster> = {
   },
 
   'muhurat-finder': {
-    primary: 'shubh muhurat 2026',
+    primary: 'shubh muhurat 2027',
     secondary: ['muhurat finder', 'auspicious time calculator', 'panchang muhurat'],
     longTail: [
-      'shubh muhurat for marriage 2026',
-      'griha pravesh muhurat 2026',
-      'vehicle purchase muhurat 2026',
-      'business start muhurat 2026',
+      'shubh muhurat for marriage 2027',
+      'griha pravesh muhurat 2027',
+      'vehicle purchase muhurat 2027',
+      'business start muhurat 2027',
       'vivah muhurat calculator',
     ],
     hindi: ['शुभ मुहूर्त', 'विवाह मुहूर्त', 'गृह प्रवेश मुहूर्त', 'वाहन मुहूर्त'],
@@ -756,12 +756,12 @@ export const PHASE_1_SEO: Record<string, PageSeo> = {
   },
   'category-muhurat': {
     title: {
-      en: 'Shubh Muhurat Finder 2026 — Free Auspicious Time | VastuCart',
-      hi: 'शुभ मुहूर्त खोजक 2026 — मुफ्त शुभ समय | VastuCart',
+      en: 'Shubh Muhurat Finder 2027 — Free Auspicious Time | VastuCart',
+      hi: 'शुभ मुहूर्त खोजक 2027 — मुफ्त शुभ समय | VastuCart',
     },
     description: {
-      en: 'Find shubh muhurat for marriage, griha pravesh, vehicle purchase and business start — classical panchang-based. Free auspicious time calculator for 2026.',
-      hi: 'विवाह, गृह प्रवेश, वाहन क्रय और व्यवसाय आरंभ के लिए शुभ मुहूर्त खोजें — शास्त्रीय पंचांग आधारित। 2026 के लिए मुफ्त शुभ समय कैलकुलेटर।',
+      en: 'Find shubh muhurat for marriage, griha pravesh, vehicle purchase and business start — classical panchang-based. Free auspicious time calculator for 2027.',
+      hi: 'विवाह, गृह प्रवेश, वाहन क्रय और व्यवसाय आरंभ के लिए शुभ मुहूर्त खोजें — शास्त्रीय पंचांग आधारित। 2027 के लिए मुफ्त शुभ समय कैलकुलेटर।',
     },
   },
   kundli: {

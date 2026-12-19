@@ -1,0 +1,19 @@
+services:
+  tools-suite:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vastucart-tools-suite
+    # Loopback only: nginx proxies from 127.0.0.1. Keeps the app off the
+    # public interface / around the host firewall, matching the other apps.
+    ports:
+      - "127.0.0.1:3010:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      # Canonical domain is hardcoded to www.vastucart.in in the app; this
+      # only affects robots.ts, which already defaults to the same value.
+      - NEXT_PUBLIC_SITE_URL=https://www.vastucart.in
+      # Server-side only: the key for the ads catalog (related products and consultations). Empty = nothing shows.
+      - ECOSYSTEM_API_KEY=${ECOSYSTEM_API_KEY:-}
+    restart: unless-stopped

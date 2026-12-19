@@ -114,7 +114,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 1,
     slug: 'kundli-birth-chart-guide',
-    title: 'Free Kundli Online: Generate Your Janam Kundali Calculator [2026 Guide]',
+    title: 'Free Kundli Online: Generate Your Janam Kundali Calculator',
     description: 'Create your free Kundli instantly. Enter birth date & time to generate detailed Janam Kundali with planetary positions, houses, Dasha predictions & remedies.',
     category: 'astrology',
     toolSlug: 'kundli',
@@ -165,7 +165,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['nakshatra-birth-star-guide', 'moon-sign-rashi-guide', 'mahadasha-planetary-periods-guide', 'kalsarp-dosha-calculator-serpent-affliction'],
     relatedTools: ['nakshatra', 'moon-sign', 'lagna', 'mahadasha', 'marriage-matching'],
     seo: {
-      metaTitle: 'Free Kundli Online: Generate Your Janam Kundali Calculator [2026]',
+      metaTitle: 'Free Kundli Online: Generate Your Janam Kundali Calculator',
       metaDescription: 'Create your free Kundli instantly. Enter birth date & time to generate detailed Janam Kundali with planetary positions, houses, Dasha predictions & remedies.',
       keywords: ['kundli', 'janam kundali', 'free birth chart', 'vedic astrology', 'planetary positions', 'kundli calculator', 'birth chart online'],
     },
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 2,
     slug: 'nakshatra-birth-star-guide',
-    title: 'Nakshatra Calculator: Discover Your Birth Star Meaning & Characteristics [2026]',
+    title: 'Nakshatra Calculator: Discover Your Birth Star Meaning & Characteristics',
     description: 'Calculate your Nakshatra (birth star) instantly. Understand your 27 birth star meanings, personality traits, compatibility, and Vedic astrology predictions.',
     category: 'astrology',
     toolSlug: 'nakshatra',
@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'moon-sign-rashi-guide', 'lagna-ascendant-guide', 'mahadasha-planetary-periods-guide'],
     relatedTools: ['kundli', 'moon-sign', 'lagna', 'marriage-matching', 'gemstone-recommender'],
     seo: {
-      metaTitle: 'Nakshatra Calculator: Discover Your Birth Star Meaning & Characteristics [2026]',
+      metaTitle: 'Nakshatra Calculator: Discover Your Birth Star Meaning & Characteristics',
       metaDescription: 'Calculate your Nakshatra (birth star) instantly. Understand your 27 birth star meanings, personality traits, compatibility, and Vedic astrology predictions.',
       keywords: ['nakshatra', 'birth star', '27 nakshatras', 'vedic astrology', 'nakshatra calculator', 'personality traits', 'nakshatra compatibility'],
     },
@@ -238,7 +238,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 3,
     slug: 'moon-sign-rashi-guide',
-    title: 'Moon Sign Calculator: Decode Your Emotional & Inner Self [2026]',
+    title: 'Moon Sign Calculator: Decode Your Emotional & Inner Self',
     description: 'Use our free Moon Sign Calculator to discover your true Rashi. Understand how your Moon sign shapes emotions, relationships, and decisions in Vedic astrology.',
     category: 'astrology',
     toolSlug: 'moon-sign',
@@ -293,7 +293,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'nakshatra-birth-star-guide', 'lagna-ascendant-guide', 'mahadasha-planetary-periods-guide', 'sade-sati-calculator-saturn-cycle'],
     relatedTools: ['kundli', 'nakshatra', 'lagna', 'sade-sati', 'marriage-matching'],
     seo: {
-      metaTitle: 'Moon Sign Calculator: Decode Your Emotional & Inner Self [2026]',
+      metaTitle: 'Moon Sign Calculator: Decode Your Emotional & Inner Self',
       metaDescription: 'Use our free Moon Sign Calculator to discover your true Rashi. Understand how your Moon sign shapes emotions, relationships, and decisions in Vedic astrology.',
       keywords: ['moon sign', 'rashi calculator', 'emotional self', 'vedic astrology', 'chandra rashi', 'moon sign meaning', 'inner self astrology'],
     },
@@ -303,7 +303,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 4,
     slug: 'lagna-ascendant-guide',
-    title: 'Lagna Calculator: Discover How the World Sees You [2026]',
+    title: 'Lagna Calculator: Discover How the World Sees You',
     description: 'Use our free Lagna (Ascendant) Calculator to understand your rising sign. Learn how Lagna shapes your personality, first impression, and life approach in Vedic astrology.',
     category: 'astrology',
     toolSlug: 'lagna',
@@ -355,7 +355,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'moon-sign-rashi-guide', 'nakshatra-birth-star-guide', 'manglik-dosha-calculator-mars-affliction'],
     relatedTools: ['kundli', 'moon-sign', 'nakshatra', 'mahadasha', 'gemstone-recommender'],
     seo: {
-      metaTitle: 'Lagna Calculator: Discover How the World Sees You [2026]',
+      metaTitle: 'Lagna Calculator: Discover How the World Sees You',
       metaDescription: 'Use our free Lagna (Ascendant) Calculator to understand your rising sign. Learn how Lagna shapes your personality, first impression, and life approach in Vedic astrology.',
       keywords: ['lagna calculator', 'ascendant sign', 'rising sign', 'vedic astrology', 'first impression', 'lagna lord', 'personality astrology'],
     },
@@ -365,7 +365,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 5,
     slug: 'mahadasha-planetary-periods-guide',
-    title: 'Mahadasha Calculator: Unlock Your Cosmic Life Timeline [2026]',
+    title: 'Mahadasha Calculator: Unlock Your Cosmic Life Timeline',
     description: 'Use our free Mahadasha Calculator to discover which planetary period you\'re in. Understand how Mahadasha periods shape your life events, opportunities, and challenges.',
     category: 'astrology',
     toolSlug: 'mahadasha',
@@ -417,7 +417,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'nakshatra-birth-star-guide', 'kalsarp-dosha-calculator-serpent-affliction', 'sade-sati-calculator-saturn-cycle'],
     relatedTools: ['kundli', 'nakshatra', 'sade-sati', 'lagna', 'marriage-timing-predictor'],
     seo: {
-      metaTitle: 'Mahadasha Calculator: Unlock Your Cosmic Life Timeline [2026]',
+      metaTitle: 'Mahadasha Calculator: Unlock Your Cosmic Life Timeline',
       metaDescription: 'Use our free Mahadasha Calculator to discover which planetary period you\'re in. Understand how Mahadasha periods shape your life events, opportunities, and challenges.',
       keywords: ['mahadasha calculator', 'dasha periods', 'planetary timeline', 'life phases', 'vedic astrology', 'cosmic timing', 'vimsottari dasha'],
     },
@@ -427,7 +427,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 6,
     slug: 'manglik-dosha-calculator-mars-affliction',
-    title: 'Manglik Dosha Calculator: Understand Mars Affliction & Solutions [2026]',
+    title: 'Manglik Dosha Calculator: Understand Mars Affliction & Solutions',
     description: 'Use our free Manglik Dosha Calculator to check if Mars causes marital challenges. Understand Manglik Dosha myths vs reality and effective remedies for marriage.',
     category: 'astrology',
     toolSlug: 'manglik',
@@ -479,7 +479,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'lagna-ascendant-guide', 'mahadasha-planetary-periods-guide'],
     relatedTools: ['kundli', 'manglik', 'marriage-matching', 'lagna', 'mahadasha'],
     seo: {
-      metaTitle: 'Manglik Dosha Calculator: Understand Mars Affliction & Solutions [2026]',
+      metaTitle: 'Manglik Dosha Calculator: Understand Mars Affliction & Solutions',
       metaDescription: 'Use our free Manglik Dosha Calculator to check if Mars causes marital challenges. Understand Manglik Dosha myths vs reality and effective remedies for marriage.',
       keywords: ['manglik dosha', 'mangal dosha', 'mars affliction', 'manglik calculator', 'marriage dosha', 'manglik marriage', 'vedic astrology'],
     },
@@ -489,7 +489,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 7,
     slug: 'sade-sati-calculator-saturn-cycle',
-    title: 'Sade Sati Calculator: Navigate Saturn\'s 7.5-Year Cycle [2026]',
+    title: 'Sade Sati Calculator: Navigate Saturn\'s 7.5-Year Cycle',
     description: 'Use our free Sade Sati Calculator to check if you\'re in Saturn\'s 7.5-year cycle. Understand Sade Sati challenges, timeline, and survival strategies for this tough period.',
     category: 'astrology',
     toolSlug: 'sade-sati',
@@ -541,7 +541,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'moon-sign-rashi-guide', 'mahadasha-planetary-periods-guide', 'kalsarp-dosha-calculator-serpent-affliction'],
     relatedTools: ['kundli', 'moon-sign', 'sade-sati', 'mahadasha', 'lagna'],
     seo: {
-      metaTitle: 'Sade Sati Calculator: Navigate Saturn\'s 7.5-Year Cycle [2026]',
+      metaTitle: 'Sade Sati Calculator: Navigate Saturn\'s 7.5-Year Cycle',
       metaDescription: 'Use our free Sade Sati Calculator to check if you\'re in Saturn\'s 7.5-year cycle. Understand Sade Sati challenges, timeline, and survival strategies for this tough period.',
       keywords: ['sade sati calculator', 'saturn cycle', 'sade sati period', 'saturn transit', 'life challenges', 'vedic astrology', '7.5 years'],
     },
@@ -551,7 +551,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 8,
     slug: 'pitra-dosha-calculator-ancestral-karma',
-    title: 'Pitra Dosha Calculator: Resolve Ancestral Karma [2026]',
+    title: 'Pitra Dosha Calculator: Resolve Ancestral Karma',
     description: 'Use our free Pitra Dosha Calculator to check ancestral debt. Understand family patterns, inherited challenges, and remedies to resolve ancestral karma.',
     category: 'astrology',
     toolSlug: 'pitra-dosha',
@@ -603,7 +603,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'sade-sati-calculator-saturn-cycle', 'mahadasha-planetary-periods-guide', 'lagna-ascendant-guide'],
     relatedTools: ['kundli', 'pitra-dosha', 'sade-sati', 'lagna', 'mahadasha'],
     seo: {
-      metaTitle: 'Pitra Dosha Calculator: Resolve Ancestral Karma [2026]',
+      metaTitle: 'Pitra Dosha Calculator: Resolve Ancestral Karma',
       metaDescription: 'Use our free Pitra Dosha Calculator to check ancestral debt. Understand family patterns, inherited challenges, and remedies to resolve ancestral karma.',
       keywords: ['pitra dosha calculator', 'ancestral karma', 'family patterns', 'pitra debt', 'generational healing', 'vedic astrology'],
     },
@@ -613,7 +613,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 9,
     slug: 'kalsarp-dosha-calculator-serpent-affliction',
-    title: 'Kalsarp Dosha Calculator: Understand Serpent Affliction [2026]',
+    title: 'Kalsarp Dosha Calculator: Understand Serpent Affliction',
     description: 'Use our free Kalsarp Dosha Calculator to check serpent affliction. Understand Rahu-Ketu axis effects, 12 types, life impact, and powerful remedies for this dosha.',
     category: 'astrology',
     toolSlug: 'kalsarp-dosha',
@@ -665,7 +665,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'sade-sati-calculator-saturn-cycle', 'lagna-ascendant-guide'],
     relatedTools: ['kundli', 'kalsarp-dosha', 'mahadasha', 'sade-sati', 'lagna'],
     seo: {
-      metaTitle: 'Kalsarp Dosha Calculator: Understand Serpent Affliction [2026]',
+      metaTitle: 'Kalsarp Dosha Calculator: Understand Serpent Affliction',
       metaDescription: 'Use our free Kalsarp Dosha Calculator to check serpent affliction. Understand Rahu-Ketu axis effects, 12 types, life impact, and powerful remedies for this dosha.',
       keywords: ['kalsarp dosha calculator', 'serpent affliction', 'rahu ketu', 'dosha calculator', 'planetary affliction', 'vedic astrology', '12 types'],
     },
@@ -675,7 +675,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 10,
     slug: 'life-path-number-calculator-soul-purpose',
-    title: 'Life Path Number Calculator: Discover Your Soul\'s Purpose [2026]',
+    title: 'Life Path Number Calculator: Discover Your Soul\'s Purpose',
     description: 'Use our free Life Path Number Calculator to find your destiny number. Understand your life purpose, personality traits, and soul mission from numerology.',
     category: 'numerology',
     toolSlug: 'life-path-number',
@@ -725,7 +725,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['destiny-number-calculator-name-power', 'lucky-number-calculator-personal-power', 'bhagyodaya-year-calculator-personal-cycle'],
     relatedTools: ['life-path-number', 'destiny-number', 'lucky-number', 'bhagyodaya-year', 'love-compatibility-numerology'],
     seo: {
-      metaTitle: 'Life Path Number Calculator: Discover Your Soul\'s Purpose [2026]',
+      metaTitle: 'Life Path Number Calculator: Discover Your Soul\'s Purpose',
       metaDescription: 'Use our free Life Path Number Calculator to find your destiny number. Understand your life purpose, personality traits, and soul mission from numerology.',
       keywords: ['life path number', 'destiny calculator', 'numerology', 'soul purpose', 'life purpose', 'personal numerology'],
     },
@@ -735,7 +735,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 11,
     slug: 'destiny-number-calculator-name-power',
-    title: 'Destiny Number Calculator: Unlock Your Name\'s Hidden Power [2026]',
+    title: 'Destiny Number Calculator: Unlock Your Name\'s Hidden Power',
     description: 'Use our free Destiny Number Calculator to decode your name\'s numerology. Understand your Expression Number, life purpose, and why your name shapes your reality.',
     category: 'numerology',
     toolSlug: 'destiny-number',
@@ -785,7 +785,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'lucky-number-calculator-personal-power', 'name-correction-numerology-guide'],
     relatedTools: ['destiny-number', 'life-path-number', 'name-correction', 'lucky-number', 'business-name'],
     seo: {
-      metaTitle: 'Destiny Number Calculator: Unlock Your Name\'s Hidden Power [2026]',
+      metaTitle: 'Destiny Number Calculator: Unlock Your Name\'s Hidden Power',
       metaDescription: 'Use our free Destiny Number Calculator to decode your name\'s numerology. Understand your Expression Number, life purpose, and why your name shapes your reality.',
       keywords: ['destiny number', 'expression number', 'name numerology', 'destiny calculator', 'numerology name', 'name power', 'number meaning'],
     },
@@ -795,7 +795,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 12,
     slug: 'lucky-number-calculator-personal-power',
-    title: 'Lucky Number Calculator: Find Your Personal Power Numbers [2026]',
+    title: 'Lucky Number Calculator: Find Your Personal Power Numbers',
     description: 'Use our free Lucky Number Calculator to find your personal power numbers. Discover best days, lucky dates, and how to use your numbers for success.',
     category: 'numerology',
     toolSlug: 'lucky-number',
@@ -846,7 +846,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'destiny-number-calculator-name-power', 'bhagyodaya-year-calculator-personal-cycle'],
     relatedTools: ['lucky-number', 'life-path-number', 'destiny-number', 'bhagyodaya-year', 'lucky-color'],
     seo: {
-      metaTitle: 'Lucky Number Calculator: Find Your Personal Power Numbers [2026]',
+      metaTitle: 'Lucky Number Calculator: Find Your Personal Power Numbers',
       metaDescription: 'Use our free Lucky Number Calculator to find your personal power numbers. Discover best days, lucky dates, and how to use your numbers for success.',
       keywords: ['lucky number', 'lucky dates', 'personal power numbers', 'numerology luck', 'lucky calculator', 'success numerology', 'power numbers'],
     },
@@ -856,7 +856,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 13,
     slug: 'chaldean-vs-pythagorean-numerology-comparison',
-    title: 'Chaldean vs Pythagorean Numerology: Which System Really Works? [2026]',
+    title: 'Chaldean vs Pythagorean Numerology: Which System Really Works?',
     description: 'Compare Chaldean vs Pythagorean numerology systems. Discover which is more accurate, their differences, and which to use for your readings.',
     category: 'numerology',
     toolSlug: 'destiny-number',
@@ -908,7 +908,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose', 'name-correction-numerology-guide'],
     relatedTools: ['destiny-number', 'life-path-number', 'name-correction', 'lucky-number', 'business-name'],
     seo: {
-      metaTitle: 'Chaldean vs Pythagorean Numerology: Which System Really Works? [2026]',
+      metaTitle: 'Chaldean vs Pythagorean Numerology: Which System Really Works?',
       metaDescription: 'Compare Chaldean vs Pythagorean numerology systems. Discover which is more accurate, their differences, and which to use for your readings.',
       keywords: ['chaldean numerology', 'pythagorean numerology', 'numerology systems', 'numerology comparison', 'ancient numerology', 'which numerology', 'accurate numerology'],
     },
@@ -918,7 +918,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 14,
     slug: 'lo-shu-grid-calculator-magic-square',
-    title: 'Lo Shu Grid Calculator: Unlock the Magic Square for Life Success [2026]',
+    title: 'Lo Shu Grid Calculator: Unlock the Magic Square for Life Success',
     description: 'Use our free Lo Shu Grid Calculator to analyze your 9 life areas. Discover missing numbers, strength arrows, and feng shui remedies for life balance.',
     category: 'numerology',
     toolSlug: 'lo-shu-grid',
@@ -969,7 +969,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'lucky-number-calculator-personal-power', 'destiny-number-calculator-name-power'],
     relatedTools: ['lo-shu-grid', 'life-path-number', 'lucky-number', 'destiny-number', 'room-advisor'],
     seo: {
-      metaTitle: 'Lo Shu Grid Calculator: Unlock the Magic Square for Life Success [2026]',
+      metaTitle: 'Lo Shu Grid Calculator: Unlock the Magic Square for Life Success',
       metaDescription: 'Use our free Lo Shu Grid Calculator to analyze your 9 life areas. Discover missing numbers, strength arrows, and feng shui remedies for life balance.',
       keywords: ['lo shu grid', 'magic square', 'numerology grid', 'life areas', 'missing numbers', 'strength arrows', 'feng shui remedies'],
     },
@@ -979,7 +979,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 15,
     slug: 'bhagyodaya-year-calculator-personal-cycle',
-    title: 'Bhagyodaya Year Calculator: Your Luckiest Year Ahead [2026]',
+    title: 'Bhagyodaya Year Calculator: Your Luckiest Year Ahead',
     description: 'Use our free Bhagyodaya Year Calculator to find your lucky year. Discover your personal year number and when prosperity peaks in your life.',
     category: 'numerology',
     toolSlug: 'bhagyodaya-year',
@@ -1030,7 +1030,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'lucky-number-calculator-personal-power', 'lo-shu-grid-calculator-magic-square'],
     relatedTools: ['bhagyodaya-year', 'life-path-number', 'lucky-number', 'career-predictor', 'destiny-number'],
     seo: {
-      metaTitle: 'Bhagyodaya Year Calculator: Your Luckiest Year Ahead [2026]',
+      metaTitle: 'Bhagyodaya Year Calculator: Your Luckiest Year Ahead',
       metaDescription: 'Use our free Bhagyodaya Year Calculator to find your lucky year. Discover your personal year number and when prosperity peaks in your life.',
       keywords: ['bhagyodaya year', 'personal year', 'lucky year', 'annual numerology', 'prosperity timing', '9 year cycle', 'year forecast'],
     },
@@ -1040,7 +1040,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 16,
     slug: 'lucky-color-numerology-chromotherapy',
-    title: 'Lucky Color for You: Chromotherapy & Numerology Guide [2026]',
+    title: 'Lucky Color for You: Chromotherapy & Numerology Guide',
     description: 'Discover your lucky color based on numerology and birth number. Learn how to wear and use lucky colors for success and prosperity.',
     category: 'numerology',
     toolSlug: 'lucky-color',
@@ -1091,7 +1091,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'lucky-number-calculator-personal-power', 'bhagyodaya-year-calculator-personal-cycle'],
     relatedTools: ['lucky-color', 'life-path-number', 'lucky-number', 'destiny-number', 'bhagyodaya-year'],
     seo: {
-      metaTitle: 'Lucky Color for You: Chromotherapy & Numerology Guide [2026]',
+      metaTitle: 'Lucky Color for You: Chromotherapy & Numerology Guide',
       metaDescription: 'Discover your lucky color based on numerology and birth number. Learn how to wear and use lucky colors for success and prosperity.',
       keywords: ['lucky color', 'chromotherapy', 'numerology color', 'personal color', 'color vibration', 'birth number color', 'chakra colors'],
     },
@@ -1101,7 +1101,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 17,
     slug: 'lucky-mobile-number-calculator-phone',
-    title: 'Lucky Mobile Number Calculator: Choose Your Perfect Phone Number [2026]',
+    title: 'Lucky Mobile Number Calculator: Choose Your Perfect Phone Number',
     description: 'Find your lucky mobile number using numerology. Calculate phone number luck and discover the best number for business or personal use.',
     category: 'numerology',
     toolSlug: 'lucky-mobile-number',
@@ -1152,7 +1152,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['lucky-number-calculator-personal-power', 'lucky-color-numerology-chromotherapy', 'life-path-number-calculator-soul-purpose'],
     relatedTools: ['lucky-mobile-number', 'lucky-number', 'business-name', 'lucky-vehicle-number', 'career-predictor'],
     seo: {
-      metaTitle: 'Lucky Mobile Number Calculator: Choose Your Perfect Phone Number [2026]',
+      metaTitle: 'Lucky Mobile Number Calculator: Choose Your Perfect Phone Number',
       metaDescription: 'Find your lucky mobile number using numerology. Calculate phone number luck and discover the best number for business or personal use.',
       keywords: ['lucky mobile number', 'phone number numerology', 'mobile numerology', 'phone luck', 'business phone number', 'lucky phone number'],
     },
@@ -1162,7 +1162,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 18,
     slug: 'lucky-vehicle-number-calculator-car',
-    title: 'Lucky Vehicle Number Calculator: Safe Travels Numerology [2026]',
+    title: 'Lucky Vehicle Number Calculator: Safe Travels Numerology',
     description: 'Find your lucky vehicle number using numerology. Discover safe car number, accident-prone numbers, and remedies for vehicle safety.',
     category: 'numerology',
     toolSlug: 'lucky-vehicle-number',
@@ -1213,7 +1213,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['lucky-mobile-number-calculator-phone', 'lucky-number-calculator-personal-power', 'lucky-color-numerology-chromotherapy'],
     relatedTools: ['lucky-vehicle-number', 'lucky-number', 'lucky-mobile-number', 'house-number', 'lucky-color'],
     seo: {
-      metaTitle: 'Lucky Vehicle Number Calculator: Safe Travels Numerology [2026]',
+      metaTitle: 'Lucky Vehicle Number Calculator: Safe Travels Numerology',
       metaDescription: 'Find your lucky vehicle number using numerology. Discover safe car number, accident-prone numbers, and remedies for vehicle safety.',
       keywords: ['lucky vehicle number', 'car number numerology', 'vehicle luck', 'safe travels', 'license plate numerology', 'accident-prone numbers'],
     },
@@ -1223,7 +1223,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 19,
     slug: 'lucky-bank-account-number-wealth',
-    title: 'Lucky Bank Account Number: Attract Wealth Through Numerology [2026 Guide]',
+    title: 'Lucky Bank Account Number: Attract Wealth Through Numerology',
     description: 'Discover how to choose a bank account number that attracts wealth and financial prosperity using Vedic numerology. Learn which numbers bring money luck and which to avoid.',
     category: 'numerology',
     toolSlug: 'lucky-bank-account-number',
@@ -1281,7 +1281,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['lucky-mobile-number-calculator-phone', 'lucky-vehicle-number-calculator-car', 'lucky-number-calculator-personal-power'],
     relatedTools: ['lucky-bank-account-number', 'lucky-number', 'lucky-mobile-number', 'business-name-numerology', 'destiny-number'],
     seo: {
-      metaTitle: 'Lucky Bank Account Number Calculator: Wealth Numerology [2026]',
+      metaTitle: 'Lucky Bank Account Number Calculator: Wealth Numerology',
       metaDescription: 'Find your lucky bank account number using numerology. Discover which numbers attract wealth, financial prosperity, and money luck.',
       keywords: ['lucky bank account number', 'wealth numerology', 'financial luck', 'money attraction', 'bank account numerology', 'prosperity numbers'],
     },
@@ -1291,7 +1291,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 20,
     slug: 'business-name-analyzer-numerology',
-    title: 'Business Name Analyzer: Numerology for Company Success [2026 Guide]',
+    title: 'Business Name Analyzer: Numerology for Company Success',
     description: 'Analyze your business name using numerology. Discover if your company name attracts success and how to optimize brand vibration for growth.',
     category: 'numerology',
     toolSlug: 'business-name-numerology',
@@ -1344,7 +1344,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['lucky-bank-account-number-wealth', 'destiny-number-calculator-name-power', 'lucky-number-calculator-personal-power'],
     relatedTools: ['business-name-numerology', 'destiny-number', 'lucky-number', 'name-correction', 'lucky-mobile-number'],
     seo: {
-      metaTitle: 'Business Name Analyzer: Numerology for Company Success [2026]',
+      metaTitle: 'Business Name Analyzer: Numerology for Company Success',
       metaDescription: 'Analyze your business name using numerology. Discover if your company name attracts success and how to optimize brand vibration.',
       keywords: ['business name numerology', 'company name analysis', 'brand numerology', 'business success', 'name vibration', 'lucky business name'],
     },
@@ -1354,7 +1354,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 21,
     slug: 'name-correction-numerology-change-luck',
-    title: 'Name Correction: Change Your Name For Better Luck & Success [2026 Guide]',
+    title: 'Name Correction: Change Your Name For Better Luck & Success',
     description: 'Learn if you need name correction. Discover how to change your name numerologically for better luck, success, and life alignment.',
     category: 'numerology',
     toolSlug: 'name-correction',
@@ -1407,7 +1407,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['business-name-analyzer-numerology', 'destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose'],
     relatedTools: ['name-correction', 'child-name-suggester', 'destiny-number', 'life-path-number', 'business-name-numerology'],
     seo: {
-      metaTitle: 'Name Correction: Change Your Name For Better Luck [2026]',
+      metaTitle: 'Name Correction: Change Your Name For Better Luck',
       metaDescription: 'Learn if you need name correction. Discover how to change your name numerologically for better luck, success, and life alignment.',
       keywords: ['name correction', 'name change numerology', 'luck improvement', 'personal transformation', 'numerology correction', 'lucky name'],
     },
@@ -1417,7 +1417,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 22,
     slug: 'child-name-suggester-lucky-baby-names',
-    title: 'Child Name Suggester: Choose Lucky Names For Your Baby [2026 Guide]',
+    title: 'Child Name Suggester: Choose Lucky Names For Your Baby',
     description: 'Find lucky baby names using numerology. Discover best names for boys and girls with detailed meaning and future impact analysis.',
     category: 'numerology',
     toolSlug: 'child-name',
@@ -1470,7 +1470,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['name-correction-numerology-change-luck', 'destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose'],
     relatedTools: ['child-name-suggester', 'name-correction', 'destiny-number', 'life-path-number', 'nakshatra'],
     seo: {
-      metaTitle: 'Child Name Suggester: Lucky Baby Names Numerology [2026]',
+      metaTitle: 'Child Name Suggester: Lucky Baby Names Numerology',
       metaDescription: 'Find lucky baby names using numerology. Discover best names for boys and girls with detailed meaning and future impact analysis.',
       keywords: ['baby names', 'child numerology', 'lucky names', 'baby name suggestions', 'name meaning', 'numerology baby names'],
     },
@@ -1480,7 +1480,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 23,
     slug: 'love-compatibility-numerology-soulmate',
-    title: 'Love Compatibility Numerology: Find Your Soulmate Match [2026 Guide]',
+    title: 'Love Compatibility Numerology: Find Your Soulmate Match',
     description: 'Discover if you and your partner are numerologically compatible. Learn which Life Path numbers create perfect matches and how to strengthen any relationship.',
     category: 'numerology',
     toolSlug: 'love-compatibility',
@@ -1533,7 +1533,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'destiny-number-calculator-name-power', 'lucky-number-calculator-personal-power'],
     relatedTools: ['love-compatibility', 'life-path-number', 'destiny-number', 'lucky-number', 'nakshatra'],
     seo: {
-      metaTitle: 'Love Compatibility Numerology: Find Your Soulmate [2026]',
+      metaTitle: 'Love Compatibility Numerology: Find Your Soulmate',
       metaDescription: 'Discover if you and your partner are numerologically compatible. Learn which Life Path numbers create perfect matches and how to strengthen relationships.',
       keywords: ['love compatibility', 'numerology compatibility', 'soulmate calculator', 'relationship numerology', 'life path compatibility', 'partner matching'],
     },
@@ -1543,7 +1543,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 24,
     slug: 'house-number-meaning-home-numerology',
-    title: 'House Number Meaning: Numerology Guide for Your Home [2026 Guide]',
+    title: 'House Number Meaning: Numerology Guide for Your Home',
     description: 'Discover what your house number means in numerology. Understand home energy, family harmony, and how to enhance your home vibration.',
     category: 'numerology',
     toolSlug: 'house-number',
@@ -1596,7 +1596,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['lo-shu-grid-calculator-magic-square', 'lucky-color-numerology-chromotherapy', 'life-path-number-calculator-soul-purpose'],
     relatedTools: ['house-number', 'room-advisor', 'lucky-color', 'life-path-number', 'lo-shu-grid'],
     seo: {
-      metaTitle: 'House Number Meaning: Home Numerology Guide [2026]',
+      metaTitle: 'House Number Meaning: Home Numerology Guide',
       metaDescription: 'Discover what your house number means in numerology. Understand home energy, family harmony, and how to enhance your home vibration.',
       keywords: ['house number', 'home numerology', 'house vibration', 'residential numerology', 'family harmony', 'house energy'],
     },
@@ -1606,7 +1606,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 25,
     slug: 'room-advisor-vastu-furniture-placement',
-    title: 'Room Advisor: Vastu Guide For Perfect Room Layout [2026 Guide]',
+    title: 'Room Advisor: Vastu Guide For Perfect Room Layout',
     description: 'Optimize your room layout using Vastu principles. Discover best furniture placement, color schemes, and room energy enhancement.',
     category: 'vastu',
     toolSlug: 'room-advisor',
@@ -1659,7 +1659,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['house-number-meaning-home-numerology', 'lucky-color-numerology-chromotherapy', 'lo-shu-grid-calculator-magic-square'],
     relatedTools: ['room-advisor', 'house-number', 'lucky-color', 'life-path-number', 'lo-shu-grid'],
     seo: {
-      metaTitle: 'Room Advisor: Vastu Guide for Room Layout [2026]',
+      metaTitle: 'Room Advisor: Vastu Guide for Room Layout',
       metaDescription: 'Optimize your room layout using Vastu principles. Discover best furniture placement, color schemes, and room energy enhancement.',
       keywords: ['vastu shastra', 'room layout', 'furniture placement', 'vastu room', 'interior optimization', 'bedroom vastu', 'office vastu'],
     },
@@ -1669,7 +1669,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 26,
     slug: 'raj-yoga-calculator-success-luck',
-    title: 'Raj Yoga Calculator: Unlock Your Royal Success & Luck [2026 Guide]',
+    title: 'Raj Yoga Calculator: Unlock Your Royal Success & Luck',
     description: 'Use our free Raj Yoga Calculator to check if you have royal yogas. Understand lucky planetary combinations and how to maximize your success potential.',
     category: 'astrology',
     toolSlug: 'raj-yoga',
@@ -1722,7 +1722,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'lagna-ascendant-guide'],
     relatedTools: ['raj-yoga', 'kundli', 'mahadasha', 'lagna', 'nakshatra'],
     seo: {
-      metaTitle: 'Raj Yoga Calculator: Unlock Royal Success [2026]',
+      metaTitle: 'Raj Yoga Calculator: Unlock Royal Success',
       metaDescription: 'Use our free Raj Yoga Calculator to check if you have royal yogas. Understand lucky planetary combinations and maximize your success potential.',
       keywords: ['raj yoga calculator', 'royal yoga', 'success combinations', 'planetary yoga', 'good luck', 'vedic astrology', 'raj yoga types'],
     },
@@ -1732,7 +1732,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 27,
     slug: 'wealth-money-predictor-financial-destiny',
-    title: 'Wealth Money Predictor: Your Financial Destiny Calculator [2026 Guide]',
+    title: 'Wealth Money Predictor: Your Financial Destiny Calculator',
     description: 'Use our free Wealth Predictor to check your financial destiny. Understand money houses, Dhana yogas, and when wealth peaks in your astrology chart.',
     category: 'astrology',
     toolSlug: 'wealth-money-predictor',
@@ -1785,7 +1785,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['raj-yoga-calculator-success-luck', 'mahadasha-planetary-periods-guide', 'kundli-birth-chart-guide'],
     relatedTools: ['wealth-money-predictor', 'kundli', 'mahadasha', 'raj-yoga', 'lucky-number'],
     seo: {
-      metaTitle: 'Wealth Money Predictor: Financial Destiny [2026]',
+      metaTitle: 'Wealth Money Predictor: Financial Destiny',
       metaDescription: 'Use our free Wealth Predictor to check your financial destiny. Understand money houses, Dhana yogas, and when wealth peaks in your chart.',
       keywords: ['wealth predictor', 'money astrology', 'financial destiny', 'dhana yoga', 'prosperity timing', 'vedic astrology', 'wealth houses'],
     },
@@ -1795,7 +1795,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 28,
     slug: 'guru-chandal-yoga-calculator-jupiter-rahu',
-    title: 'Guru Chandal Yoga Calculator: Understand Jupiter-Rahu Conflict [2026 Guide]',
+    title: 'Guru Chandal Yoga Calculator: Understand Jupiter-Rahu Conflict',
     description: 'Use our free Guru Chandal Yoga Calculator to check Jupiter-Rahu conflict. Understand false beliefs, wasted potential, and remedies for this challenging yoga.',
     category: 'astrology',
     toolSlug: 'guru-chandal-yoga',
@@ -1847,7 +1847,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'raj-yoga-calculator-success-luck'],
     relatedTools: ['guru-chandal-yoga', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
     seo: {
-      metaTitle: 'Guru Chandal Yoga Calculator: Jupiter-Rahu Conflict [2026]',
+      metaTitle: 'Guru Chandal Yoga Calculator: Jupiter-Rahu Conflict',
       metaDescription: 'Use our free Guru Chandal Yoga Calculator to check Jupiter-Rahu conflict. Understand false beliefs, wasted potential, and remedies for clarity.',
       keywords: ['guru chandal yoga', 'jupiter rahu', 'false beliefs', 'spiritual confusion', 'vedic astrology', 'yoga calculator', 'discernment'],
     },
@@ -1857,7 +1857,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 29,
     slug: 'neecha-bhanga-yoga-calculator-debilitation-cancel',
-    title: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation [2026 Guide]',
+    title: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation',
     description: 'Use our free Neecha Bhanga Yoga Calculator to check if debilitated planets are canceled. Understand planetary recovery and unleash hidden potential.',
     category: 'astrology',
     toolSlug: 'neecha-bhanga-yoga',
@@ -1909,7 +1909,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'raj-yoga-calculator-success-luck'],
     relatedTools: ['neecha-bhanga-yoga', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
     seo: {
-      metaTitle: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation [2026]',
+      metaTitle: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation',
       metaDescription: 'Use our free Neecha Bhanga Yoga Calculator to check if debilitated planets are canceled. Discover hidden strength in weak planets.',
       keywords: ['neecha bhanga yoga', 'debilitation cancellation', 'planetary recovery', 'hidden strength', 'vedic astrology', 'yoga calculator'],
     },
@@ -1919,7 +1919,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 30,
     slug: 'angarak-yoga-calculator-mars-saturn',
-    title: 'Angarak Yoga Calculator: Understand Mars-Saturn Conflict [2026 Guide]',
+    title: 'Angarak Yoga Calculator: Understand Mars-Saturn Conflict',
     description: 'Use our free Angarak Yoga Calculator to check Mars-Saturn conjunction effects. Understand aggression conflicts and remedies for this challenging yoga.',
     category: 'astrology',
     toolSlug: 'angarak-yoga',
@@ -1971,7 +1971,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'lagna-ascendant-guide'],
     relatedTools: ['angarak-yoga', 'kundli', 'mahadasha', 'lagna', 'raj-yoga'],
     seo: {
-      metaTitle: 'Angarak Yoga Calculator: Mars-Saturn Conflict [2026]',
+      metaTitle: 'Angarak Yoga Calculator: Mars-Saturn Conflict',
       metaDescription: 'Use our free Angarak Yoga Calculator to check Mars-Saturn conjunction effects. Understand aggression conflicts and channel your power.',
       keywords: ['angarak yoga', 'mars saturn', 'aggression discipline', 'conflict yoga', 'vedic astrology', 'yoga calculator'],
     },
@@ -1980,7 +1980,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 31,
     slug: 'parivartan-yoga-calculator-planetary-exchange',
-    title: 'Parivartan Yoga Calculator: Planetary Exchange Combinations [2026 Guide]',
+    title: 'Parivartan Yoga Calculator: Planetary Exchange Combinations',
     description: 'Use our free Parivartan Yoga Calculator to discover planetary exchange yogas in your birth chart. Learn how house lords swapping positions create powerful life-changing combinations.',
     category: 'astrology',
     toolSlug: 'parivartan-yoga',
@@ -2035,7 +2035,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['kundli-birth-chart-guide', 'raj-yoga-calculator-success-luck', 'neecha-bhanga-yoga-calculator-debilitation-cancel'],
     relatedTools: ['parivartan-yoga', 'kundli', 'raj-yoga', 'neecha-bhanga-yoga', 'mahadasha'],
     seo: {
-      metaTitle: 'Parivartan Yoga Calculator: Planetary Exchange [2026]',
+      metaTitle: 'Parivartan Yoga Calculator: Planetary Exchange',
       metaDescription: 'Use our free Parivartan Yoga Calculator to discover planetary exchange combinations. Learn how house lords swapping positions create powerful yogas in your chart.',
       keywords: ['parivartan yoga', 'planetary exchange', 'mutual exchange yoga', 'maha parivartan', 'vedic astrology', 'yoga calculator'],
     },
@@ -2044,7 +2044,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: 32,
     slug: 'ashlesha-nakshatra-calculator-serpent-power',
-    title: 'Ashlesha Nakshatra Calculator: Understand Serpent Power [2026 Guide]',
+    title: 'Ashlesha Nakshatra Calculator: Understand Serpent Power',
     description: 'Use our free Ashlesha Nakshatra Calculator to check serpent nakshatra influence. Understand hidden powers, psychological abilities, and ethical channeling of this powerful nakshatra.',
     category: 'astrology',
     toolSlug: 'ashlesha-yoga',
@@ -2097,7 +2097,7 @@ export const blogPosts: BlogPost[] = [
     relatedPosts: ['nakshatra-birth-star-guide', 'kundli-birth-chart-guide', 'moon-sign-rashi-guide'],
     relatedTools: ['ashlesha-yoga', 'nakshatra', 'kundli', 'moon-sign', 'lagna'],
     seo: {
-      metaTitle: 'Ashlesha Nakshatra Calculator: Serpent Power [2026]',
+      metaTitle: 'Ashlesha Nakshatra Calculator: Serpent Power',
       metaDescription: 'Use our free Ashlesha Nakshatra Calculator to check serpent nakshatra influence. Understand hidden powers, psychology abilities, and ethical use of this nakshatra.',
       keywords: ['ashlesha nakshatra', 'serpent nakshatra', 'hidden powers', 'psychological insight', 'vedic astrology', 'nakshatra calculator'],
     },

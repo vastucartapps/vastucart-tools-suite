@@ -665,12 +665,12 @@ export const CATEGORY_SEO: Record<
   },
   muhurat: {
     title: {
-      en: 'Shubh Muhurat Finder 2026 — Free Auspicious Time | VastuCart',
-      hi: 'शुभ मुहूर्त खोजक 2026 — मुफ्त शुभ समय | VastuCart',
+      en: 'Shubh Muhurat Finder 2027 — Free Auspicious Time | VastuCart',
+      hi: 'शुभ मुहूर्त खोजक 2027 — मुफ्त शुभ समय | VastuCart',
     },
     description: {
-      en: 'Find shubh muhurat for marriage, griha pravesh, vehicle purchase and business start — classical panchang-based. Free auspicious time calculator for 2026.',
-      hi: 'विवाह, गृह प्रवेश, वाहन क्रय और व्यवसाय आरंभ के लिए शुभ मुहूर्त खोजें — शास्त्रीय पंचांग आधारित। 2026 के लिए मुफ्त शुभ समय कैलकुलेटर।',
+      en: 'Find shubh muhurat for marriage, griha pravesh, vehicle purchase and business start — classical panchang-based. Free auspicious time calculator for 2027.',
+      hi: 'विवाह, गृह प्रवेश, वाहन क्रय और व्यवसाय आरंभ के लिए शुभ मुहूर्त खोजें — शास्त्रीय पंचांग आधारित। 2027 के लिए मुफ्त शुभ समय कैलकुलेटर।',
     },
     heading: {
       en: 'Muhūrta & Pañcāṅga Tools',

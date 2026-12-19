@@ -7,6 +7,7 @@ import { ChevronRight, Home } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { LegalDisclaimer } from './legal-disclaimer';
 import { ToolIcon } from '@/components/ui/tool-icon';
+import { NetworkRelated } from './network-related';
 
 interface ToolLayoutProps {
   title: string;
@@ -134,6 +135,7 @@ export function ToolLayout({
       {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 pb-16">
         {children}
+        <NetworkRelated placement="tool-result-related" topic={category} context={`${title} ${categoryLabel}`} />
 
         {/* Legal Disclaimer */}
         <LegalDisclaimer locale={locale as 'en' | 'hi'} />
