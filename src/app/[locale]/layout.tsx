@@ -13,7 +13,6 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { NavigationProgress } from '@/components/layout/navigation-progress';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
-import { GoogleAdSense } from '@/components/analytics/google-adsense';
 import { SameAsLinks } from '@/components/seo/json-ld';
 import { cn } from '@/lib/utils/cn';
 
@@ -61,9 +60,6 @@ export async function generateMetadata({
   const meta = messages.metadata;
 
   return {
-    // Verifies site ownership for AdSense. Auto Ads will not serve reliably
-    // until the publisher account is confirmed for this domain.
-    other: { 'google-adsense-account': 'ca-pub-1411902986257886' },
     title: {
       default: meta.title,
       template: '%s | VastuCart',
@@ -154,7 +150,6 @@ export default async function LocaleLayout({
         suppressHydrationWarning
       >
         <GoogleAnalytics />
-        <GoogleAdSense />
         <NextIntlClientProvider messages={messages}>
           {/* Navigation progress indicator */}
           <Suspense fallback={null}>
