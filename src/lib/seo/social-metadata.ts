@@ -100,7 +100,7 @@ export function pageUrl(locale: SocialLocale | string, path: string): string {
  * Length counts visible characters (Devanagari / CJK count as 1 each via
  * String.prototype.length on the decoded string, NOT byte length).
  */
-export function pickTitle(candidates: Array<string | null | undefined>, maxLen = 70): string {
+export function pickTitle(candidates: Array<string | null | undefined>, maxLen = 65): string {
   for (const c of candidates) {
     if (typeof c === 'string' && c.length > 0 && c.length <= maxLen) return c;
   }

@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // Enable React strict mode for better development experience
   reactStrictMode: true,
 
+  // Do not advertise the framework in a response header.
+  poweredByHeader: false,
+
   // Disable Next.js 15's streaming-metadata optimisation.
   //
   // Next.js 15 streams <title>, <meta>, and <link rel="canonical"> tags

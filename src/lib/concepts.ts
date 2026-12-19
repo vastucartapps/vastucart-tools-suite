@@ -135,7 +135,12 @@ export function loadConcept(slug: string): Concept | null {
   for (const [k, v] of Object.entries(fm)) {
     if (!universalKeys.has(k)) extra[k] = v;
   }
-  const bodyHtml = marked.parse(body, { async: false }) as string;
+  // The page template renders the one H1 (the concept name). A body that opens with its own
+  // "# Name" would give the page two H1s, so drop that repeat and demote any other body H1 to H2.
+  const bodyHtml = (marked.parse(body, { async: false }) as string)
+    .replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '')
+    .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
+    .replace(/<\/h1>/gi, '</h2>');
   return {
     slug: fm.slug ?? slug,
     name: fm.name ?? slug,
