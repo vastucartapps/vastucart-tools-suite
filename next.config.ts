@@ -55,10 +55,8 @@ const nextConfig: NextConfig = {
 
   // Headers for security and caching (Enterprise-grade)
   async headers() {
-    // CSP kept in report-only for now — the site injects inline JSON-LD and
-    // inline GA bootstrap scripts, so enforcing strict CSP without a nonce
-    // middleware would break them. Report-only lets us collect violations in
-    // the browser console / reporting endpoint without blocking anything.
+    // Enforced. Inline scripts (JSON-LD and the analytics bootstrap) are allowed through 'unsafe-inline',
+    // so this blocks other origins, framing and form hijacking without needing a nonce middleware.
     //
     // The allow-list must include every domain that gtag.js dynamically
     // loads scripts from or sends measurements to — otherwise Googlebot's
@@ -82,7 +80,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net",
+      "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -121,7 +119,7 @@ const nextConfig: NextConfig = {
             value: '1; mode=block',
           },
           {
-            key: 'Content-Security-Policy-Report-Only',
+            key: 'Content-Security-Policy',
             value: csp,
           },
         ],
