@@ -136,7 +136,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">{t('quickLinks')}</h3>
+            <h2 className="text-white font-semibold mb-4">{t('quickLinks')}</h2>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.href}>
@@ -153,9 +153,9 @@ export function Footer() {
 
           {/* Popular Tools */}
           <div>
-            <h3 className="text-white font-semibold mb-4">
+            <h2 className="text-white font-semibold mb-4">
               {locale === 'en' ? 'Popular Tools' : 'लोकप्रिय टूल्स'}
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {popularTools.map((link) => (
                 <li key={link.href}>
@@ -172,7 +172,7 @@ export function Footer() {
 
           {/* Legal */}
           <div>
-            <h3 className="text-white font-semibold mb-4">{t('legal')}</h3>
+            <h2 className="text-white font-semibold mb-4">{t('legal')}</h2>
             <ul className="space-y-2">
               {legalLinks.map((link) => (
                 <li key={link.href}>
@@ -191,9 +191,9 @@ export function Footer() {
         {/* VastuCart Ecosystem — all 9 sister subdomains that roll up to the
             root Organization via subOrganization. Shared contract §2.3–§2.4. */}
         <div className="mt-10 pt-8 border-t border-white/10">
-          <h3 className="text-white font-semibold mb-4 text-center md:text-left">
+          <h2 className="text-white font-semibold mb-4 text-center md:text-left">
             {locale === 'en' ? 'Explore the VastuCart Ecosystem' : 'वास्तुकार्ट ईकोसिस्टम'}
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
               {
