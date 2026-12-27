@@ -222,7 +222,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </li>
           <li className="flex items-center gap-2">
             <a
-              href={locale === 'en' ? '/blog' : '/hi/blog'}
+              href="/blog"
               className="hover:text-deepteal-600 transition-colors"
             >
               {locale === 'hi' ? 'ब्लॉग' : 'Blog'}
@@ -239,7 +239,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </nav>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-8">
         <BlogContent post={post} locale={locale} relatedPosts={relatedPosts}>
           {PostContent ? (
             <PostContent locale={locale} />
@@ -249,7 +249,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           )}
         </BlogContent>
-      </main>
+      </div>
     </div>
   );
 }

@@ -180,7 +180,7 @@ export default async function BhagyodayaPage({ params }: Props) {
           {/* Blog Link */}
           <div className="mt-6 pt-6 border-t border-gray-200">
             <Link
-              href="/blog/bhagyodaya-year-luck-finder"
+              href="/blog/bhagyodaya-year-calculator-personal-cycle"
               className="inline-flex items-center gap-2 text-deepteal-600 hover:text-deepteal-700 font-medium transition-colors"
             >
               <span>{locale === 'en' ? 'Read Complete Guide' : 'पूरी गाइड पढ़ें'}</span>

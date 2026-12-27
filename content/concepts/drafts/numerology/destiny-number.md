@@ -80,7 +80,7 @@ and decisions are the reader's.
 - [Soul Urge Number](/concepts/soul-urge-number) — Western vowel-derived register
 - [Master Numbers](/concepts/master-numbers) — Western 11/22/33 retention rule (not applied in Indian Vedic bhāgyāṅka)
 - [Sūrya](/concepts/surya), [Chandra](/concepts/chandra), [Brihaspati](/concepts/brihaspati), [Rahu](/concepts/rahu), [Budha](/concepts/budha), [Shukra](/concepts/shukra), [Ketu](/concepts/ketu), [Shani](/concepts/shani), [Mangala](/concepts/mangala) — graha correspondences
-- [9th Bhāva](/concepts/bhava-9) — classical *bhāgya-bhāva* (fortune-house) in the Jyotish register, thematically adjacent to bhāgyāṅka
+- [9th Bhāva](/concepts/dharma-bhava) — classical *bhāgya-bhāva* (fortune-house) in the Jyotish register, thematically adjacent to bhāgyāṅka
 
 ## Tradition-reported practices
 

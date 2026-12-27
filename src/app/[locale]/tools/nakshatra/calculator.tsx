@@ -13,7 +13,6 @@ import { PlacePicker } from '@/components/ui/place-picker';
 import { ResultCard, TraitList, CelebrityList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -112,7 +111,6 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
 
   const nakshatraMeaning = result ? getNakshatraMeaning(result.nakshatraIndex) : null;
 
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -362,12 +360,6 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
             locale={locale as 'en' | 'hi'}
           />
         )}
-
-        {/* FAQ Section */}
-        <FAQSection
-          title={tCommon('faq')}
-          faqs={faqs}
-        />
       </div>
     </ToolLayout>
   );

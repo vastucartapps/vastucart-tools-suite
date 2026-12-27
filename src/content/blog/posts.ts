@@ -1279,7 +1279,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['lucky-mobile-number-calculator-phone', 'lucky-vehicle-number-calculator-car', 'lucky-number-calculator-personal-power'],
-    relatedTools: ['lucky-bank-account-number', 'lucky-number', 'lucky-mobile-number', 'business-name-numerology', 'destiny-number'],
+    relatedTools: ['lucky-bank-account-number', 'lucky-number', 'lucky-mobile-number', 'business-name', 'destiny-number'],
     seo: {
       metaTitle: 'Lucky Bank Account Number Calculator: Wealth Numerology',
       metaDescription: 'Find your lucky bank account number using numerology. Discover which numbers attract wealth, financial prosperity, and money luck.',
@@ -1294,7 +1294,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Business Name Analyzer: Numerology for Company Success',
     description: 'Analyze your business name using numerology. Discover if your company name attracts success and how to optimize brand vibration for growth.',
     category: 'numerology',
-    toolSlug: 'business-name-numerology',
+    toolSlug: 'business-name',
     publishedAt: '2025-03-30',
     updatedAt: '2025-03-30',
     readingTime: 12,
@@ -1322,11 +1322,11 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Should I rebrand if my name is unlucky?',
-        answer: 'Not immediately. Test optimization strategies first. If business struggles despite good product, rebranding becomes ROI-positive.',
+        answer: 'Not immediately. Test optimization strategies first. If business struggles despite good product, rebranding becomes ROI-positive. Many businesses succeed by using brand aliases or taglines to shift the energy.',
       },
       {
         question: 'Does the name matter more than product quality?',
-        answer: 'Both matter: Product (60%), Name vibration (40%). Great product + lucky name = Explosive growth. Great product + unlucky name = Slow growth.',
+        answer: 'Both matter: Product (60%) must be quality, name vibration (40%) amplifies or limits growth. Great product + lucky name = Explosive growth. Great product + unlucky name = Slow growth.',
       },
       {
         question: 'Can I change just the spelling to change luck?',
@@ -1334,7 +1334,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What if my name is 5 or 9?',
-        answer: 'Not disastrous. Just requires more work. #5: Accept variability, use flexibility as advantage. #9: Embrace transformation, don\'t resist change.',
+        answer: 'Not disastrous. Just requires more work. #5: Accept variability, use flexibility as competitive advantage. #9: Embrace transformation, don\'t resist change, and pivot when needed.',
       },
       {
         question: 'Do successful companies always have lucky names?',
@@ -1342,7 +1342,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['lucky-bank-account-number-wealth', 'destiny-number-calculator-name-power', 'lucky-number-calculator-personal-power'],
-    relatedTools: ['business-name-numerology', 'destiny-number', 'lucky-number', 'name-correction', 'lucky-mobile-number'],
+    relatedTools: ['business-name', 'destiny-number', 'lucky-number', 'name-correction', 'lucky-mobile-number'],
     seo: {
       metaTitle: 'Business Name Analyzer: Numerology for Company Success',
       metaDescription: 'Analyze your business name using numerology. Discover if your company name attracts success and how to optimize brand vibration.',
@@ -1385,7 +1385,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Is changing my name superficial?',
-        answer: 'Not at all. Your name is energy. You\'re aligning with better frequency, like tuning a radio to a clearer station. Not denying who you are—amplifying your best self.',
+        answer: 'Not at all. Your name is energy. You\'re aligning with better frequency, like tuning a radio to a clearer station. Not denying who you are—amplifying your best self. Names matter.',
       },
       {
         question: 'Will my new name feel strange?',
@@ -1393,19 +1393,19 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What if I can\'t legally change my name?',
-        answer: 'Use a professional name: Use lucky name professionally (legally possible), keep legal name officially, go by new name socially. Still benefits from vibration.',
+        answer: 'Use a professional name: Use lucky name professionally (legally possible), keep legal name officially, go by new name socially. Still benefits from vibration. Example: legal name "John", but go by "Robert" professionally.',
       },
       {
         question: 'Can I change my child\'s name if it\'s unlucky?',
-        answer: 'Yes. Before age 14: Legal change is easier, child hasn\'t established identity, new name integrates smoothly. After 14, change becomes more complex but still beneficial.',
+        answer: 'Yes. Before age 14: Legal change is easier, child hasn\'t established identity, new name integrates smoothly, life pattern shifts significantly. After 14, change becomes more complex legally but still beneficial.',
       },
       {
         question: 'How do I know the new name will work?',
-        answer: 'Test it first: Use socially for 1-2 weeks, have people call you by it, calculate its numerology, meditate on it, trust your intuition.',
+        answer: 'Test it first: Use socially for 1-2 weeks, have people call you by it, calculate its numerology, meditate on it, trust your intuition. Your intuition knows what\'s right.',
       },
     ],
     relatedPosts: ['business-name-analyzer-numerology', 'destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose'],
-    relatedTools: ['name-correction', 'child-name-suggester', 'destiny-number', 'life-path-number', 'business-name-numerology'],
+    relatedTools: ['name-correction', 'child-name', 'destiny-number', 'life-path-number', 'business-name'],
     seo: {
       metaTitle: 'Name Correction: Change Your Name For Better Luck',
       metaDescription: 'Learn if you need name correction. Discover how to change your name numerologically for better luck, success, and life alignment.',
@@ -1448,7 +1448,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Can I use middle names or nicknames?',
-        answer: 'Both affect numerology: Full name (legal) determines core vibration, nickname used frequently matters too, middle name adds secondary influence. Ensure all reduce to supportive numbers.',
+        answer: 'Both affect numerology: Full name (legal) determines core vibration, nickname used frequently matters too, middle name adds secondary influence. For maximum luck, ensure all reduce to supportive numbers.',
       },
       {
         question: 'What if I want to name after a family member?',
@@ -1464,11 +1464,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What about unique/modern names?',
-        answer: 'Calculate modern names through same system. If it reduces to lucky number (1, 3, 4, 6, 8), it works beautifully.',
+        answer: 'Calculate modern names through the same system. For example, AVANI: A(1) + V(4) + A(1) + N(5) + I(9) = 20 = 2. If it reduces to a lucky number (1, 3, 4, 6, 8), it works beautifully.',
       },
     ],
     relatedPosts: ['name-correction-numerology-change-luck', 'destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose'],
-    relatedTools: ['child-name-suggester', 'name-correction', 'destiny-number', 'life-path-number', 'nakshatra'],
+    relatedTools: ['child-name', 'name-correction', 'destiny-number', 'life-path-number', 'nakshatra'],
     seo: {
       metaTitle: 'Child Name Suggester: Lucky Baby Names Numerology',
       metaDescription: 'Find lucky baby names using numerology. Discover best names for boys and girls with detailed meaning and future impact analysis.',
@@ -1483,7 +1483,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Love Compatibility Numerology: Find Your Soulmate Match',
     description: 'Discover if you and your partner are numerologically compatible. Learn which Life Path numbers create perfect matches and how to strengthen any relationship.',
     category: 'numerology',
-    toolSlug: 'love-compatibility',
+    toolSlug: 'love-compatibility-numerology',
     publishedAt: '2025-04-04',
     updatedAt: '2025-04-04',
     readingTime: 14,
@@ -1515,7 +1515,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Should I break up if our numbers don\'t match?',
-        answer: 'Never base major decisions solely on numerology. It\'s a tool for understanding, not dictating choices. If relationship is healthy and happy, numbers are just one perspective.',
+        answer: 'Never base major decisions solely on numerology. It\'s a tool for understanding, not dictating choices. If relationship is healthy and happy, numbers are just one perspective. Low compatibility just means you need to work harder: understand differences, respect unique qualities and build bridges. True love transcends numbers.',
       },
       {
         question: 'What if we have the same Life Path number?',
@@ -1529,9 +1529,25 @@ export const blogPosts: BlogPost[] = [
         question: 'Can numerology predict divorce or breakup?',
         answer: 'No tool can predict relationship outcomes with certainty. Numerology shows compatibility patterns and potential challenges. Free will and commitment matter more than any calculation.',
       },
+      {
+        question: 'Does destiny matter or is it just choice?',
+        answer: 'Both. Numerology shows natural compatibility (destiny), and your choices determine the outcome (free will). High compatibility makes it easier, low compatibility needs more effort. Both can succeed with intention.',
+      },
+      {
+        question: 'If I\'m incompatible, can I change my name?',
+        answer: 'Technically yes, but it\'s about changing yourself, not forcing compatibility. Better approach: work on understanding differences, strengthen communication, deepen love.',
+      },
+      {
+        question: 'Are soulmates real according to numerology?',
+        answer: 'Yes and no. Perfect matches exist (high compatibility), but you can build a soulmate connection with anyone. Numerology shows potential. Love creates destiny.',
+      },
+      {
+        question: 'What if our numbers change with name changes?',
+        answer: 'Your Life Path number comes from your birth date and never changes. This is your core. Your Expression number comes from your name and can change with it, which affects compatibility slightly.',
+      },
     ],
     relatedPosts: ['life-path-number-calculator-soul-purpose', 'destiny-number-calculator-name-power', 'lucky-number-calculator-personal-power'],
-    relatedTools: ['love-compatibility', 'life-path-number', 'destiny-number', 'lucky-number', 'nakshatra'],
+    relatedTools: ['love-compatibility-numerology', 'life-path-number', 'destiny-number', 'lucky-number', 'nakshatra'],
     seo: {
       metaTitle: 'Love Compatibility Numerology: Find Your Soulmate',
       metaDescription: 'Discover if you and your partner are numerologically compatible. Learn which Life Path numbers create perfect matches and how to strengthen relationships.',
@@ -1798,7 +1814,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Guru Chandal Yoga Calculator: Understand Jupiter-Rahu Conflict',
     description: 'Use our free Guru Chandal Yoga Calculator to check Jupiter-Rahu conflict. Understand false beliefs, wasted potential, and remedies for this challenging yoga.',
     category: 'astrology',
-    toolSlug: 'guru-chandal-yoga',
+    toolSlug: 'yoga-calculator',
     publishedAt: '2025-04-09',
     updatedAt: '2025-04-09',
     readingTime: 15,
@@ -1845,7 +1861,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'raj-yoga-calculator-success-luck'],
-    relatedTools: ['guru-chandal-yoga', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
+    relatedTools: ['yoga-calculator', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
     seo: {
       metaTitle: 'Guru Chandal Yoga Calculator: Jupiter-Rahu Conflict',
       metaDescription: 'Use our free Guru Chandal Yoga Calculator to check Jupiter-Rahu conflict. Understand false beliefs, wasted potential, and remedies for clarity.',
@@ -1860,7 +1876,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation',
     description: 'Use our free Neecha Bhanga Yoga Calculator to check if debilitated planets are canceled. Understand planetary recovery and unleash hidden potential.',
     category: 'astrology',
-    toolSlug: 'neecha-bhanga-yoga',
+    toolSlug: 'yoga-calculator',
     publishedAt: '2025-04-10',
     updatedAt: '2025-04-10',
     readingTime: 14,
@@ -1907,7 +1923,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'raj-yoga-calculator-success-luck'],
-    relatedTools: ['neecha-bhanga-yoga', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
+    relatedTools: ['yoga-calculator', 'kundli', 'mahadasha', 'raj-yoga', 'lagna'],
     seo: {
       metaTitle: 'Neecha Bhanga Yoga Calculator: Cancel Debilitation',
       metaDescription: 'Use our free Neecha Bhanga Yoga Calculator to check if debilitated planets are canceled. Discover hidden strength in weak planets.',
@@ -1922,7 +1938,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Angarak Yoga Calculator: Understand Mars-Saturn Conflict',
     description: 'Use our free Angarak Yoga Calculator to check Mars-Saturn conjunction effects. Understand aggression conflicts and remedies for this challenging yoga.',
     category: 'astrology',
-    toolSlug: 'angarak-yoga',
+    toolSlug: 'yoga-calculator',
     publishedAt: '2025-04-11',
     updatedAt: '2025-04-11',
     readingTime: 13,
@@ -1969,7 +1985,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'lagna-ascendant-guide'],
-    relatedTools: ['angarak-yoga', 'kundli', 'mahadasha', 'lagna', 'raj-yoga'],
+    relatedTools: ['yoga-calculator', 'kundli', 'mahadasha', 'lagna', 'raj-yoga'],
     seo: {
       metaTitle: 'Angarak Yoga Calculator: Mars-Saturn Conflict',
       metaDescription: 'Use our free Angarak Yoga Calculator to check Mars-Saturn conjunction effects. Understand aggression conflicts and channel your power.',
@@ -1983,7 +1999,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Parivartan Yoga Calculator: Planetary Exchange Combinations',
     description: 'Use our free Parivartan Yoga Calculator to discover planetary exchange yogas in your birth chart. Learn how house lords swapping positions create powerful life-changing combinations.',
     category: 'astrology',
-    toolSlug: 'parivartan-yoga',
+    toolSlug: 'yoga-calculator',
     publishedAt: '2025-04-12',
     updatedAt: '2025-04-12',
     readingTime: 14,
@@ -2033,7 +2049,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'raj-yoga-calculator-success-luck', 'neecha-bhanga-yoga-calculator-debilitation-cancel'],
-    relatedTools: ['parivartan-yoga', 'kundli', 'raj-yoga', 'neecha-bhanga-yoga', 'mahadasha'],
+    relatedTools: ['yoga-calculator', 'kundli', 'raj-yoga', 'mahadasha'],
     seo: {
       metaTitle: 'Parivartan Yoga Calculator: Planetary Exchange',
       metaDescription: 'Use our free Parivartan Yoga Calculator to discover planetary exchange combinations. Learn how house lords swapping positions create powerful yogas in your chart.',
@@ -2047,7 +2063,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Ashlesha Nakshatra Calculator: Understand Serpent Power',
     description: 'Use our free Ashlesha Nakshatra Calculator to check serpent nakshatra influence. Understand hidden powers, psychological abilities, and ethical channeling of this powerful nakshatra.',
     category: 'astrology',
-    toolSlug: 'ashlesha-yoga',
+    toolSlug: 'nakshatra',
     publishedAt: '2025-04-13',
     updatedAt: '2025-04-13',
     readingTime: 15,
@@ -2095,7 +2111,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     relatedPosts: ['nakshatra-birth-star-guide', 'kundli-birth-chart-guide', 'moon-sign-rashi-guide'],
-    relatedTools: ['ashlesha-yoga', 'nakshatra', 'kundli', 'moon-sign', 'lagna'],
+    relatedTools: ['nakshatra', 'kundli', 'moon-sign', 'lagna'],
     seo: {
       metaTitle: 'Ashlesha Nakshatra Calculator: Serpent Power',
       metaDescription: 'Use our free Ashlesha Nakshatra Calculator to check serpent nakshatra influence. Understand hidden powers, psychology abilities, and ethical use of this nakshatra.',

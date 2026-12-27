@@ -176,7 +176,7 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
         </ol>
       </nav>
 
-      <main className="container mx-auto px-4 pb-16 max-w-4xl">
+      <div className="container mx-auto px-4 pb-16 max-w-4xl">
         {/* Hero */}
         <header className="mb-10 text-center">
           {isMasterNumber(n) && (
@@ -466,7 +466,7 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

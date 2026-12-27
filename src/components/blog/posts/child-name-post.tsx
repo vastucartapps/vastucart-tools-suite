@@ -11,7 +11,6 @@ import {
   Calculator,
   Users,
   Lightbulb,
-  HelpCircle,
   CheckCircle2,
   XCircle,
   ArrowRight,
@@ -736,68 +735,6 @@ export default function ChildNamePost({ locale }: ChildNamePostProps) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <SectionDivider />
-
-      {/* FAQ Section */}
-      <section id="faqs" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            <HelpCircle className="w-5 h-5" />
-          </span>
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          <InfoCard title="Can I use middle names or nicknames?" variant="deepteal">
-            <p className="text-gray-700 mb-3">Both affect numerology:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li><strong>Full name (legal):</strong> Determines core vibration</li>
-              <li><strong>Nickname:</strong> Used frequently matters too</li>
-              <li><strong>Middle name:</strong> Adds secondary influence</li>
-            </ul>
-            <p className="text-deepteal-700 mt-3 font-medium">For maximum luck, ensure all reduce to supportive numbers.</p>
-          </InfoCard>
-
-          <InfoCard title="What if I want to name after a family member?" variant="amber">
-            <p className="text-gray-700 mb-3">Honor tradition AND luck:</p>
-            <ol className="text-sm text-gray-700 space-y-1 list-decimal list-inside">
-              <li>Calculate family member&apos;s name number</li>
-              <li>If lucky (1, 3, 4, 6, 8), use it</li>
-              <li>If not lucky, use as middle name</li>
-              <li>Give child lucky first name</li>
-            </ol>
-          </InfoCard>
-
-          <InfoCard title="Can I change an unlucky name later?" variant="highlight">
-            <p className="text-gray-700 mb-3">Partially. After age 12-14:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li>• Core personality is formed</li>
-              <li>• Changing to lucky name helps future path</li>
-              <li>• Legally possible in most places</li>
-            </ul>
-            <p className="text-deepteal-700 mt-3 font-medium">Best to choose lucky name from start.</p>
-          </InfoCard>
-
-          <InfoCard title="Does birth time/date affect name choice?" variant="deepteal">
-            <p className="text-gray-700 mb-3">Somewhat. Some parents consider:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li><strong>Astrological chart:</strong> Suggests compatible names</li>
-              <li><strong>Numerology:</strong> Adds reinforcement</li>
-              <li><strong>Your intuition:</strong> Most important</li>
-            </ul>
-            <p className="text-deepteal-700 mt-3 font-medium">Use astrology + numerology together for best results.</p>
-          </InfoCard>
-
-          <InfoCard title="What about unique/modern names?" variant="amber">
-            <p className="text-gray-700 mb-3">Calculate modern names through the same system:</p>
-            <div className="bg-white/80 rounded-lg p-3 font-mono text-sm">
-              <p className="text-gray-700">AVANI: A(1) + V(4) + A(1) + N(5) + I(9) = 20 = 2</p>
-            </div>
-            <p className="text-deepteal-700 mt-3 font-medium">If it reduces to a lucky number (1, 3, 4, 6, 8), it works beautifully.</p>
-          </InfoCard>
         </div>
       </section>
 

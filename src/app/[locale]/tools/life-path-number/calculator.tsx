@@ -16,7 +16,6 @@ import {
   CelebrityList,
 } from '@/components/tools/result-display';
 import { CalculationSteps } from '@/components/tools/calculation-steps';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -106,8 +105,7 @@ export function LifePathCalculator({ locale }: LifePathCalculatorProps) {
     ];
   };
 
-  // Get FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -372,9 +370,6 @@ export function LifePathCalculator({ locale }: LifePathCalculatorProps) {
           </div>
         </div>
       </section>
-
-      {/* FAQ Section */}
-      <FAQSection faqs={faqs} title={tCommon('faq')} />
     </ToolLayout>
   );
 }

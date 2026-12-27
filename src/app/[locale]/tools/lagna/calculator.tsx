@@ -13,7 +13,6 @@ import { PlacePicker } from '@/components/ui/place-picker';
 import { ResultCard, TraitList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -109,7 +108,6 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
   const lagnaMeaning = result ? getLagnaMeaning(result.signIndex) : null;
 
   // FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
   const educational = t.raw('educational') as {
     title: string;
     content: string[];
@@ -355,9 +353,6 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
             locale={locale as 'en' | 'hi'}
           />
         )}
-
-        {/* FAQ Section */}
-        <FAQSection title={tCommon('faq')} faqs={faqs} />
       </div>
     </ToolLayout>
   );

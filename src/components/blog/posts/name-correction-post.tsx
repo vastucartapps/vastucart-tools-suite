@@ -9,7 +9,6 @@ import {
   Search,
   FileText,
   Clock,
-  HelpCircle,
   Target,
   CheckCircle2,
   XCircle,
@@ -863,78 +862,6 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
       <SectionDivider />
 
-      {/* FAQ Section */}
-      <section id="faqs" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            <HelpCircle className="w-5 h-5" />
-          </span>
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          <InfoCard title="Is changing my name 'superficial'?" variant="deepteal">
-            <p className="text-gray-700">Not at all. Your name is energy. You&apos;re aligning with better frequency, like tuning a radio to a clearer station. Not denying who you are—amplifying your best self. Names matter. Numerology is science, not superstition.</p>
-          </InfoCard>
-
-          <InfoCard title="Will my new name feel strange?" variant="amber">
-            <p className="text-gray-700 mb-3">Initially yes (1-2 weeks). Then:</p>
-            <FeatureList
-              items={[
-                'People call you by new name',
-                'You see it written everywhere',
-                'Your brain adapts quickly',
-                'Feels normal after a month'
-              ]}
-              variant="check"
-            />
-            <p className="text-deepteal-700 mt-3 font-medium">Choose a name you genuinely like.</p>
-          </InfoCard>
-
-          <InfoCard title="What if I can't legally change my name?" variant="highlight">
-            <p className="text-gray-700 mb-3">Use a professional name:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li>• Use lucky name professionally (legally possible)</li>
-              <li>• Keep legal name officially</li>
-              <li>• Go by new name socially</li>
-              <li>• Still benefits from vibration</li>
-            </ul>
-            <p className="text-gray-600 mt-3 text-sm italic">Example: Legal name &quot;John&quot; but go by &quot;Robert&quot; professionally.</p>
-          </InfoCard>
-
-          <InfoCard title="Can I change my child's name if it's unlucky?" variant="deepteal">
-            <p className="text-gray-700 mb-3">Yes. Before age 14:</p>
-            <FeatureList
-              items={[
-                'Legal change is easier',
-                'Child hasn\'t established identity',
-                'New name integrates smoothly',
-                'Life pattern shifts significantly'
-              ]}
-              variant="check"
-            />
-            <p className="text-gray-600 mt-3 text-sm italic">After 14, change becomes more complex legally but still beneficial.</p>
-          </InfoCard>
-
-          <InfoCard title="How do I know the new name will work?" variant="amber">
-            <p className="text-gray-700 mb-3">Test it first:</p>
-            <FeatureList
-              items={[
-                'Use socially for 1-2 weeks',
-                'Have people call you by it',
-                'Calculate its numerology',
-                'Meditate on it',
-                'Trust your intuition'
-              ]}
-              variant="check"
-            />
-            <p className="text-deepteal-700 mt-3 font-medium">Your intuition knows what&apos;s right.</p>
-          </InfoCard>
-        </div>
-      </section>
-
-      <SectionDivider />
-
       {/* Conclusion */}
       <section id="conclusion" className="mb-16 scroll-mt-24">
         <div className="bg-gradient-to-br from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-white">
@@ -1019,7 +946,7 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
             <h4 className="font-bold text-amber-800 mb-1">Destiny Number</h4>
             <p className="text-sm text-gray-600">Calculate your life destiny from your name</p>
           </Link>
-          <Link href="/tools/business-name-numerology" className="block bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200 hover:shadow-md transition-shadow">
+          <Link href="/tools/business-name" className="block bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200 hover:shadow-md transition-shadow">
             <h4 className="font-bold text-green-800 mb-1">Business Name Analyzer</h4>
             <p className="text-sm text-gray-600">Optimize your brand name for success</p>
           </Link>

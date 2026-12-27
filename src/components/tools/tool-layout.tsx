@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { useLocale } from 'next-intl';
 import { ChevronRight, Home } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { toolCategoryPath } from '@/config/routes';
 import { LegalDisclaimer } from './legal-disclaimer';
 import { ToolIcon } from '@/components/ui/tool-icon';
 import { NetworkRelated } from './network-related';
@@ -65,7 +66,7 @@ export function ToolLayout({
           <ChevronRight className="w-4 h-4" />
           <li>
             <Link
-              href={`/tools?category=${category}`}
+              href={toolCategoryPath(category)}
               className="hover:text-deepteal-600 transition-colors"
             >
               {categoryLabel}
@@ -133,13 +134,13 @@ export function ToolLayout({
       </header>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 pb-16">
+      <div className="max-w-4xl mx-auto px-4 pb-16">
         {children}
         <NetworkRelated placement="tool-result-related" topic={category} context={`${title} ${categoryLabel}`} />
 
         {/* Legal Disclaimer */}
         <LegalDisclaimer locale={locale as 'en' | 'hi'} />
-      </main>
+      </div>
     </div>
   );
 }

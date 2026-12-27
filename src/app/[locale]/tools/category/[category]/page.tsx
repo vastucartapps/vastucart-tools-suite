@@ -269,7 +269,7 @@ export default async function ToolsCategoryPage({ params }: Props) {
       </section>
 
       {/* Tools Grid — category-filtered */}
-      <main className="max-w-7xl mx-auto px-4 pb-16">
+      <div className="max-w-7xl mx-auto px-4 pb-16">
         <h2 className="sr-only">{locale === 'hi' ? 'सभी टूल' : 'All tools in this category'}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {categoryDef.tools.map((tool) => {
@@ -332,7 +332,7 @@ export default async function ToolsCategoryPage({ params }: Props) {
             );
           })}
         </div>
-      </main>
+      </div>
 
       {/* Related Concepts — anchors the category inside the 138-entry
           concept corpus. Skipped silently when no slugs resolve. */}

@@ -5,6 +5,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import { Menu, X, ChevronDown, Globe } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { toolCategoryPath } from '@/config/routes';
 
 interface NavItem {
   label: string;
@@ -26,10 +27,10 @@ export function Header() {
       label: t('tools'),
       href: '/tools',
       children: [
-        { label: 'Numerology', href: '/tools?category=numerology' },
-        { label: 'Astrology', href: '/tools?category=astrology' },
-        { label: 'Vastu', href: '/tools?category=vastu' },
-        { label: 'Muhurat', href: '/tools?category=muhurat' },
+        { label: 'Numerology', href: toolCategoryPath('numerology') },
+        { label: 'Astrology', href: toolCategoryPath('astrology') },
+        { label: 'Vastu', href: toolCategoryPath('vastu') },
+        { label: 'Muhurat', href: toolCategoryPath('muhurat') },
       ],
     },
     { label: t('blog'), href: '/blog' },

@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { Card } from '@/components/ui/card';
 import { ResultCard } from '@/components/tools/result-display';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -221,8 +220,7 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
     setError(null);
   };
 
-  // Get FAQ data and educational content
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as {
     title: string;
     content: string[];
@@ -735,9 +733,6 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
             />
           </div>
         )}
-
-      {/* FAQ Section */}
-      <FAQSection faqs={faqs} title={tCommon('faq')} />
     </ToolLayout>
   );
 }

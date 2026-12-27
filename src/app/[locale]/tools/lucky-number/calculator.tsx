@@ -10,7 +10,6 @@ import { Button } from '@/components/ui/button';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { Card } from '@/components/ui/card';
 import { NumberDisplay, ResultCard, CelebrityList } from '@/components/tools/result-display';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -111,8 +110,7 @@ export function LuckyNumberCalculator({ locale }: LuckyNumberCalculatorProps) {
     setCompatResult(compatibility);
   };
 
-  // Get FAQ data and educational content
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -577,9 +575,6 @@ export function LuckyNumberCalculator({ locale }: LuckyNumberCalculatorProps) {
             </SectionCard>
         </div>
       )}
-
-      {/* FAQ Section */}
-      <FAQSection faqs={faqs} title={tCommon('faq')} />
     </ToolLayout>
   );
 }

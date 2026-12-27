@@ -12,7 +12,8 @@
     "lint": "next lint",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
-    "validate:schema": "tsx scripts/validate-schema.ts"
+    "validate:schema": "tsx scripts/validate-schema.ts",
+    "check:site": "node scripts/crawl-check.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.6",

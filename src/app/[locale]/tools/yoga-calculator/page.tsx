@@ -5,10 +5,34 @@ import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
 
-// Yoga calculator keeps its FAQ list co-located with the page so the JSON-LD
-// graph has something to emit. Content matches what the client `<FAQSection/>`
-// inside ./calculator.tsx renders.
+// Yoga calculator keeps its FAQ list co-located with the page. The JSON-LD graph
+// and the visible list below both read it; ./calculator.tsx shows none.
 const YOGA_FAQS_EN: Array<{ question: string; answer: string }> = [
+  {
+    question: 'What yogas does this calculator check?',
+    answer:
+      'This calculator checks Raj Yogas (Gaja Kesari, Panch Mahapurusha, Budhaditya, Lakshmi, Dhana, Viparita, Neech Bhang), Challenging Yogas (Guru Chandal, Angarak), and Exchange Yogas (Maha Parivartan, Khala Parivartan, Dainya Parivartan).',
+  },
+  {
+    question: 'What is Guru Chandal Yoga?',
+    answer:
+      'Guru Chandal Yoga forms when Jupiter is conjunct with Rahu or Ketu. It can cause confusion in beliefs and challenges with teachers, but can also give unique spiritual insights when channeled properly.',
+  },
+  {
+    question: 'What is Angarak Yoga?',
+    answer:
+      'Angarak Yoga forms when Mars is conjunct with Rahu or Ketu. It can cause aggression, accidents, and impulsive decisions, but also gives courage and ability to overcome enemies.',
+  },
+  {
+    question: 'What is Parivartan Yoga?',
+    answer:
+      'Parivartan Yoga occurs when two planets exchange signs (each planet is in the other\'s sign). Maha Parivartan between Kendra/Trikona lords is highly auspicious, while Dainya Parivartan involving dusthana houses is challenging.',
+  },
+  {
+    question: 'Can challenging yogas be remedied?',
+    answer:
+      'Yes, challenging yogas like Guru Chandal and Angarak can be mitigated through specific remedies like worship, mantras, donations, and lifestyle adjustments. The calculator provides specific remedies for each yoga found.',
+  },
   {
     question: 'What is a Yoga in Vedic astrology?',
     answer:
@@ -32,6 +56,31 @@ const YOGA_FAQS_EN: Array<{ question: string; answer: string }> = [
 ];
 
 const YOGA_FAQS_HI: Array<{ question: string; answer: string }> = [
+  {
+    question: 'यह कैलकुलेटर कौन से योग जांचता है?',
+    answer:
+      'यह कैलकुलेटर राजयोग (गजकेसरी, पंच महापुरुष, बुधादित्य, लक्ष्मी, धन, विपरीत, नीच भंग), चुनौतीपूर्ण योग (गुरु चांडाल, अंगारक), और परिवर्तन योग (महा परिवर्तन, खल परिवर्तन, दैन्य परिवर्तन) जांचता है।',
+  },
+  {
+    question: 'गुरु चांडाल योग क्या है?',
+    answer:
+      'गुरु चांडाल योग तब बनता है जब गुरु राहु या केतु के साथ युति में होता है। यह विश्वासों में भ्रम और गुरुओं से चुनौतियां दे सकता है, लेकिन सही दिशा में अद्वितीय आध्यात्मिक अंतर्दृष्टि भी दे सकता है।',
+  },
+  {
+    question: 'अंगारक योग क्या है?',
+    answer:
+      'अंगारक योग तब बनता है जब मंगल राहु या केतु के साथ युति में होता है। यह आक्रामकता, दुर्घटनाएं और आवेगी निर्णय दे सकता है, लेकिन साहस और शत्रुओं पर विजय की क्षमता भी देता है।',
+  },
+  {
+    question: 'परिवर्तन योग क्या है?',
+    answer:
+      'परिवर्तन योग तब होता है जब दो ग्रह राशियों का आदान-प्रदान करते हैं। केंद्र/त्रिकोण स्वामियों के बीच महा परिवर्तन अत्यंत शुभ है, जबकि दुस्थान भावों का दैन्य परिवर्तन चुनौतीपूर्ण है।',
+  },
+  {
+    question: 'क्या चुनौतीपूर्ण योगों का उपाय हो सकता है?',
+    answer:
+      'हां, गुरु चांडाल और अंगारक जैसे चुनौतीपूर्ण योगों को पूजा, मंत्र, दान और जीवनशैली समायोजन जैसे विशिष्ट उपायों से कम किया जा सकता है। कैलकुलेटर प्रत्येक योग के लिए विशिष्ट उपाय प्रदान करता है।',
+  },
   {
     question: 'वैदिक ज्योतिष में योग क्या है?',
     answer:

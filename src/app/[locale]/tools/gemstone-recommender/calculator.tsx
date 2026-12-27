@@ -12,7 +12,6 @@ import { TimePicker } from '@/components/ui/time-picker';
 import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -85,8 +84,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
     setError(null);
   };
 
-  // Get FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as {
     title: string;
     content: string[];
@@ -421,9 +419,6 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
             locale={locale as 'en' | 'hi'}
           />
         )}
-
-        {/* FAQ Section */}
-        <FAQSection title={tCommon('faq')} faqs={faqs} />
       </div>
     </ToolLayout>
   );

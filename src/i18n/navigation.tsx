@@ -4,20 +4,14 @@ import NextLink from 'next/link';
 import { usePathname as useNextPathname, useRouter as useNextRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import type { ComponentProps, ReactNode } from 'react';
+import { localizePath } from '@/config/routes';
 import { defaultLocale } from './request';
 
 type Href = string | { pathname: string; query?: Record<string, string> };
 
 function localize(href: Href, locale: string): Href {
-  const path = typeof href === 'string' ? href : href.pathname;
-  // Pass external links (http://, mailto:, #, tel:) through untouched.
-  if (!path.startsWith('/')) return href;
-  // Default locale renders the canonical bare path — no prefix, no redirect hop.
-  if (locale === defaultLocale) return href;
-  // Don't double-prefix if the path already starts with the locale.
-  if (path === `/${locale}` || path.startsWith(`/${locale}/`)) return href;
-  const prefixed = `/${locale}${path === '/' ? '' : path}`;
-  return typeof href === 'string' ? prefixed : { ...href, pathname: prefixed };
+  if (typeof href === 'string') return localizePath(href, locale);
+  return { ...href, pathname: localizePath(href.pathname, locale) };
 }
 
 type LinkProps = Omit<ComponentProps<typeof NextLink>, 'href'> & {

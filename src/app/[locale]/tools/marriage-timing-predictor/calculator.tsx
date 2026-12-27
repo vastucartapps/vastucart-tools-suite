@@ -13,7 +13,6 @@ import { PlacePicker } from '@/components/ui/place-picker';
 import { CompatibilityBar } from '@/components/tools/progress-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -88,8 +87,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
     setError(null);
   };
 
-  // Get FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -426,9 +424,6 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
             locale={locale as 'en' | 'hi'}
           />
         )}
-
-        {/* FAQ Section */}
-        <FAQSection title={tCommon('faq')} faqs={faqs} />
       </div>
     </ToolLayout>
   );

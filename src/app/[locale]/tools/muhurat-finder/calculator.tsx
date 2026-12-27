@@ -8,7 +8,6 @@ import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
-import { FAQSection } from '@/components/tools/faq-section';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
@@ -45,7 +44,6 @@ interface TodayMuhuratResult {
 
 export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps) {
   const t = useTranslations('tools.muhurat.muhuratFinder');
-  const tCommon = useTranslations('common');
 
   const [searchMode, setSearchMode] = useState<'specific' | 'today'>('specific');
   const [muhuratType, setMuhuratType] = useState<MuhuratType>('business-start');
@@ -136,8 +134,7 @@ export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps
     return muhuratTypes.find(m => m.id === muhuratType);
   };
 
-  // Get FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -731,9 +728,6 @@ export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps
           locale={locale as 'en' | 'hi'}
         />
       )}
-
-      {/* FAQ Section */}
-      <FAQSection faqs={faqs} title={tCommon('faq')} />
     </ToolLayout>
   );
 }

@@ -11,7 +11,6 @@ import { TimePicker } from '@/components/ui/time-picker';
 import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -140,39 +139,6 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
   const subtitle = locale === 'en'
     ? 'Check Raj Yogas, Challenging Yogas & Exchange Yogas in your birth chart'
     : 'अपनी कुंडली में राजयोग, चुनौतीपूर्ण योग और परिवर्तन योग जांचें';
-
-  const faqItems = [
-    {
-      question: locale === 'en' ? 'What yogas does this calculator check?' : 'यह कैलकुलेटर कौन से योग जांचता है?',
-      answer: locale === 'en'
-        ? 'This calculator checks Raj Yogas (Gaja Kesari, Panch Mahapurusha, Budhaditya, Lakshmi, Dhana, Viparita, Neech Bhang), Challenging Yogas (Guru Chandal, Angarak), and Exchange Yogas (Maha Parivartan, Khala Parivartan, Dainya Parivartan).'
-        : 'यह कैलकुलेटर राजयोग (गजकेसरी, पंच महापुरुष, बुधादित्य, लक्ष्मी, धन, विपरीत, नीच भंग), चुनौतीपूर्ण योग (गुरु चांडाल, अंगारक), और परिवर्तन योग (महा परिवर्तन, खल परिवर्तन, दैन्य परिवर्तन) जांचता है।'
-    },
-    {
-      question: locale === 'en' ? 'What is Guru Chandal Yoga?' : 'गुरु चांडाल योग क्या है?',
-      answer: locale === 'en'
-        ? 'Guru Chandal Yoga forms when Jupiter is conjunct with Rahu or Ketu. It can cause confusion in beliefs and challenges with teachers, but can also give unique spiritual insights when channeled properly.'
-        : 'गुरु चांडाल योग तब बनता है जब गुरु राहु या केतु के साथ युति में होता है। यह विश्वासों में भ्रम और गुरुओं से चुनौतियां दे सकता है, लेकिन सही दिशा में अद्वितीय आध्यात्मिक अंतर्दृष्टि भी दे सकता है।'
-    },
-    {
-      question: locale === 'en' ? 'What is Angarak Yoga?' : 'अंगारक योग क्या है?',
-      answer: locale === 'en'
-        ? 'Angarak Yoga forms when Mars is conjunct with Rahu or Ketu. It can cause aggression, accidents, and impulsive decisions, but also gives courage and ability to overcome enemies.'
-        : 'अंगारक योग तब बनता है जब मंगल राहु या केतु के साथ युति में होता है। यह आक्रामकता, दुर्घटनाएं और आवेगी निर्णय दे सकता है, लेकिन साहस और शत्रुओं पर विजय की क्षमता भी देता है।'
-    },
-    {
-      question: locale === 'en' ? 'What is Parivartan Yoga?' : 'परिवर्तन योग क्या है?',
-      answer: locale === 'en'
-        ? 'Parivartan Yoga occurs when two planets exchange signs (each planet is in the other\'s sign). Maha Parivartan between Kendra/Trikona lords is highly auspicious, while Dainya Parivartan involving dusthana houses is challenging.'
-        : 'परिवर्तन योग तब होता है जब दो ग्रह राशियों का आदान-प्रदान करते हैं। केंद्र/त्रिकोण स्वामियों के बीच महा परिवर्तन अत्यंत शुभ है, जबकि दुस्थान भावों का दैन्य परिवर्तन चुनौतीपूर्ण है।'
-    },
-    {
-      question: locale === 'en' ? 'Can challenging yogas be remedied?' : 'क्या चुनौतीपूर्ण योगों का उपाय हो सकता है?',
-      answer: locale === 'en'
-        ? 'Yes, challenging yogas like Guru Chandal and Angarak can be mitigated through specific remedies like worship, mantras, donations, and lifestyle adjustments. The calculator provides specific remedies for each yoga found.'
-        : 'हां, गुरु चांडाल और अंगारक जैसे चुनौतीपूर्ण योगों को पूजा, मंत्र, दान और जीवनशैली समायोजन जैसे विशिष्ट उपायों से कम किया जा सकता है। कैलकुलेटर प्रत्येक योग के लिए विशिष्ट उपाय प्रदान करता है।'
-    }
-  ];
 
   const educational = {
     title: locale === 'en' ? 'Understanding Yogas in Vedic Astrology' : 'वैदिक ज्योतिष में योगों को समझना',
@@ -542,12 +508,6 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
             locale={locale}
           />
         )}
-
-        {/* FAQ Section */}
-        <FAQSection
-          faqs={faqItems}
-          title={locale === 'en' ? 'Frequently Asked Questions' : 'अक्सर पूछे जाने वाले प्रश्न'}
-        />
       </div>
     </ToolLayout>
   );

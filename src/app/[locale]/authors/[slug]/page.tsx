@@ -225,7 +225,7 @@ export default async function AuthorProfilePage({ params }: Props) {
         ]}
       />
 
-      <main className="max-w-3xl mx-auto px-4 py-10">
+      <div className="max-w-3xl mx-auto px-4 py-10">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-sm text-gray-600 mb-6">
           <ol className="flex flex-wrap items-center gap-2">
@@ -353,7 +353,7 @@ export default async function AuthorProfilePage({ params }: Props) {
             <ArrowRight className="w-5 h-5" />
           </Link>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

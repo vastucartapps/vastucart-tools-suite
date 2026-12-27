@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextRequest, NextResponse } from 'next/server';
 import { locales, defaultLocale } from '@/i18n/request';
+import { isEnglishOnlyPath } from '@/config/routes';
 
 const intlMiddleware = createMiddleware({
   locales,
@@ -41,18 +42,19 @@ const intlMiddleware = createMiddleware({
  * /hi/blog/* request to the canonical English path before next-intl
  * middleware sees it.
  *
- * Reversible: when Hindi blog content is authored, remove the
- * `HI_BLOG_REDIRECT` block below and restore the `pair()` form in
+ * Links on Hindi pages read the same rule (src/config/routes.ts), so none
+ * of them points at an address that is redirected here.
+ *
+ * Reversible: when Hindi blog content is authored, remove /blog from
+ * `ENGLISH_ONLY` in src/config/routes.ts and restore the `pair()` form in
  * sitemap.ts for blog post routes (see reports/audit-report.md §
  * "Pre-push checklist — Hindi blog content gap").
  */
-const HI_BLOG_REDIRECT = /^\/hi\/blog(\/|$)/;
-
 export default function middleware(req: NextRequest): NextResponse | Response {
   const { pathname, search, hash } = req.nextUrl;
 
-  if (HI_BLOG_REDIRECT.test(pathname)) {
-    const target = pathname.replace(/^\/hi/, '') || '/';
+  const target = pathname.replace(/^\/hi(?=\/)/, '');
+  if (target !== pathname && isEnglishOnlyPath(target)) {
     const url = new URL(`${target}${search}${hash}`, req.url);
     return NextResponse.redirect(url, 308);
   }

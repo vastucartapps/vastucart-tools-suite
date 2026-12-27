@@ -9,9 +9,7 @@ import {
   Star,
   Sparkles,
   Lightbulb,
-  HelpCircle,
   CheckCircle2,
-  XCircle,
   ArrowRight,
   Target,
   Zap,
@@ -24,7 +22,6 @@ import {
 import {
   InfoCard,
   HighlightBox,
-  FeatureList,
   SectionDivider,
   BlogImage,
   StatsCard
@@ -634,68 +631,6 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
               → Find your lucky colors
             </Link>
           </div>
-        </div>
-      </section>
-
-      <SectionDivider />
-
-      {/* FAQ Section */}
-      <section id="faqs" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            <HelpCircle className="w-5 h-5" />
-          </span>
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          <InfoCard title="If compatibility is low, should we break up?" variant="deepteal">
-            <p className="text-gray-700 mb-3">No. Low compatibility just means you need to work harder:</p>
-            <FeatureList
-              items={[
-                'Understand differences',
-                'Respect unique qualities',
-                'Build bridges',
-                'Remember: Love is choice + numerology'
-              ]}
-              variant="check"
-            />
-            <p className="text-deepteal-700 mt-3 font-medium">True love transcends numbers.</p>
-          </InfoCard>
-
-          <InfoCard title="Does destiny matter or is it just choice?" variant="amber">
-            <p className="text-gray-700 mb-3">Both:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li><strong>Numerology:</strong> Shows natural compatibility (destiny)</li>
-              <li><strong>Free will:</strong> Your choices determine outcome</li>
-              <li><strong>High compatibility:</strong> Makes it easier</li>
-              <li><strong>Low compatibility:</strong> Needs more effort</li>
-            </ul>
-            <p className="text-amber-700 mt-3 font-medium">Both can succeed with intention.</p>
-          </InfoCard>
-
-          <InfoCard title="If I'm incompatible, can I change my name?" variant="highlight">
-            <p className="text-gray-700 mb-3">Technically yes, but it&apos;s about changing yourself, not forcing compatibility.</p>
-            <p className="text-deepteal-700 font-medium">Better approach: Work on understanding differences, strengthen communication, deepen love.</p>
-          </InfoCard>
-
-          <InfoCard title="Are soulmates real according to numerology?" variant="deepteal">
-            <p className="text-gray-700 mb-3">Yes and no:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Perfect matches exist (high compatibility)</li>
-              <li className="flex items-center gap-2"><XCircle className="w-4 h-4 text-red-400" /> But you can build soulmate connection with anyone</li>
-            </ul>
-            <p className="text-deepteal-700 mt-3 font-medium">Numerology shows potential. Love creates destiny.</p>
-          </InfoCard>
-
-          <InfoCard title="What if our numbers change with name changes?" variant="amber">
-            <p className="text-gray-700 mb-3">Important distinction:</p>
-            <ul className="text-sm text-gray-700 space-y-1">
-              <li><strong>Life Path (birth):</strong> Never changes - this is core</li>
-              <li><strong>Expression (name):</strong> Can change with name change</li>
-            </ul>
-            <p className="text-gray-600 mt-3 text-sm italic">If you change your name, Expression number changes, affecting compatibility slightly. But core (Life Path) remains.</p>
-          </InfoCard>
         </div>
       </section>
 

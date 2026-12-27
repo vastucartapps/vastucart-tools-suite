@@ -9,7 +9,6 @@ import {
   TrendingUp,
   TrendingDown,
   Lightbulb,
-  HelpCircle,
   Target,
   Star,
   Crown,
@@ -93,7 +92,7 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
         </h2>
 
         <p className="text-gray-700 mb-6">
-          Your <Link href="/tools/business-name-numerology" className="text-warmaccent-600 hover:underline font-semibold">Business Name&apos;s</Link> luck is calculated by reducing all letters to a single number (1-9).
+          Your <Link href="/tools/business-name" className="text-warmaccent-600 hover:underline font-semibold">Business Name&apos;s</Link> luck is calculated by reducing all letters to a single number (1-9).
         </p>
 
         <BlogImage
@@ -217,7 +216,7 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
           <h3 className="text-2xl font-bold text-white mb-3">Analyze Your Business Name</h3>
           <p className="text-deepteal-50 mb-6">Discover your company name&apos;s success vibration instantly</p>
           <Link
-            href="/tools/business-name-numerology"
+            href="/tools/business-name"
             className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-3 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg"
           >
             Analyze Business Name Now
@@ -701,7 +700,7 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
               </div>
               <div>
                 <h4 className="font-bold text-deepteal-800 text-lg mb-2">Analyze Current Name</h4>
-                <p className="text-gray-700 mb-3">Calculate your business name&apos;s number using our <Link href="/tools/business-name-numerology" className="text-warmaccent-600 hover:underline">Business Name Calculator</Link>.</p>
+                <p className="text-gray-700 mb-3">Calculate your business name&apos;s number using our <Link href="/tools/business-name" className="text-warmaccent-600 hover:underline">Business Name Calculator</Link>.</p>
                 <div className="bg-white/80 rounded-lg p-4">
                   <p className="text-sm text-gray-700">
                     <strong>If 8 or 1:</strong> Keep it (already optimal)<br />
@@ -779,59 +778,6 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
 
       <SectionDivider />
 
-      {/* FAQ Section */}
-      <section id="faqs" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
-            <HelpCircle className="w-5 h-5" />
-          </span>
-          Frequently Asked Questions
-        </h2>
-
-        <div className="space-y-4">
-          <InfoCard title="Should I rebrand if my name is unlucky?" variant="deepteal">
-            <p className="text-gray-700">Not immediately. Test optimization strategies first. If business struggles despite good product, rebranding becomes ROI-positive. Many businesses succeed by using brand aliases or taglines to shift the energy.</p>
-          </InfoCard>
-
-          <InfoCard title="Does the name matter more than product quality?" variant="amber">
-            <p className="text-gray-700 mb-3">Both matter equally:</p>
-            <ul className="text-gray-700 space-y-1 text-sm">
-              <li><strong>Product (60%):</strong> Must be quality</li>
-              <li><strong>Name vibration (40%):</strong> Amplifies or limits growth</li>
-            </ul>
-            <p className="text-deepteal-700 mt-3 font-medium">Great product + lucky name = Explosive growth<br />Great product + unlucky name = Slow growth</p>
-          </InfoCard>
-
-          <InfoCard title="Can I change just the spelling to change luck?" variant="highlight">
-            <p className="text-gray-700">Sometimes. Subtle spelling changes can shift the number. Example: JOHN vs JON changes the vibration completely. Test with our calculator before finalizing any changes.</p>
-          </InfoCard>
-
-          <InfoCard title="What if my name is 5 or 9?" variant="deepteal">
-            <p className="text-gray-700 mb-3">Not disastrous. Just requires more work:</p>
-            <ul className="text-gray-700 space-y-1 text-sm">
-              <li><strong>#5:</strong> Accept variability, use flexibility as competitive advantage</li>
-              <li><strong>#9:</strong> Embrace transformation, don&apos;t resist change - pivot when needed</li>
-            </ul>
-          </InfoCard>
-
-          <InfoCard title="Do successful companies always have lucky names?" variant="amber">
-            <p className="text-gray-700 mb-3">Most do, but not all. Some overcome through:</p>
-            <FeatureList
-              items={[
-                'Exceptional product quality',
-                'Brilliant marketing strategy',
-                'Perfect market timing',
-                'Strong founder personality'
-              ]}
-              variant="check"
-            />
-            <p className="text-gray-600 mt-3 text-sm italic">But it&apos;s harder without name support.</p>
-          </InfoCard>
-        </div>
-      </section>
-
-      <SectionDivider />
-
       {/* Conclusion */}
       <section id="conclusion" className="mb-16 scroll-mt-24">
         <div className="bg-gradient-to-br from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-white">
@@ -868,7 +814,7 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
 
           <div className="text-center">
             <Link
-              href="/tools/business-name-numerology"
+              href="/tools/business-name"
               className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-4 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg text-lg"
             >
               <Building2 className="w-6 h-6" />

@@ -26,7 +26,7 @@ export default async function DesignPreviewPage({
 }) {
   const { locale } = await params;
   return (
-    <main className="min-h-screen bg-cream-50 py-12">
+    <div className="min-h-screen bg-cream-50 py-12">
       <div className="container mx-auto px-4 max-w-5xl">
         {/* Page Header */}
         <div className="text-center mb-12">
@@ -427,7 +427,7 @@ export default async function DesignPreviewPage({
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 

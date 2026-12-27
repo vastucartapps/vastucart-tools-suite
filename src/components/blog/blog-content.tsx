@@ -85,7 +85,7 @@ function FAQSection({ faqs }: FAQProps) {
   // server page component — not duplicated here.
 
   return (
-    <section className="my-12">
+    <section id="faqs" className="my-12 scroll-mt-24">
       <div className="bg-gradient-to-br from-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-warmaccent-200">
         <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-500 text-white">

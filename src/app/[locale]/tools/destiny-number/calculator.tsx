@@ -10,7 +10,6 @@ import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { NumberDisplay, ResultCard, TraitList, CelebrityList } from '@/components/tools/result-display';
 import { LetterBreakdown, ReductionSteps } from '@/components/tools/calculation-steps';
-import { FAQSection } from '@/components/tools/faq-section';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
@@ -80,8 +79,7 @@ export function DestinyCalculator({ locale }: DestinyCalculatorProps) {
     }
   };
 
-  // Get FAQ data
-  const faqs = t.raw('faqs') as Array<{ question: string; answer: string }>;
+  // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
@@ -399,9 +397,6 @@ export function DestinyCalculator({ locale }: DestinyCalculatorProps) {
             </Card>
         </div>
       )}
-
-      {/* FAQ Section */}
-      <FAQSection faqs={faqs} title={tCommon('faq')} />
     </ToolLayout>
   );
 }

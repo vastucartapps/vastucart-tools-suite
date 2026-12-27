@@ -155,7 +155,7 @@ export default async function ToolsPage({ params }: Props) {
       </div>
 
       {/* Tools Grid */}
-      <main className="max-w-7xl mx-auto px-4 pb-16">
+      <div className="max-w-7xl mx-auto px-4 pb-16">
         {categories.map((category) => {
           const CategoryIcon = CATEGORY_ICONS[category.id];
           return (
@@ -252,7 +252,7 @@ export default async function ToolsPage({ params }: Props) {
             </section>
           );
         })}
-      </main>
+      </div>
 
       {/* CTA Section */}
       <section className="bg-gradient-to-r from-deepteal-600 to-deepteal-700 py-12">
