@@ -191,7 +191,7 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Input Form */}
         <Card className="p-6">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-xl font-semibold mb-4 text-gray-900 flex items-center gap-2">
             <Calculator className="w-5 h-5" />
             {locale === 'en' ? 'Enter Birth Details' : 'जन्म विवरण दर्ज करें'}
           </h2>
