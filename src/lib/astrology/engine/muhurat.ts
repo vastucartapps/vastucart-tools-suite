@@ -1,468 +1,124 @@
 /**
- * Muhurat Scoring Engine
- * Finds and scores auspicious muhurats based on Panchang calculations
+ * Finding muhurats: first the season, then the hours when all five limbs are acceptable, and from those hours
+ * Rahu Kaal, Yamaganda and Gulika are cut out. What is left is a real start and end time, not a fixed slot.
  */
 
-import { calculatePanchang, calculateSunrise, calculateSunset, type PanchangResult } from './panchang';
 import {
-  getDailyInauspiciousPeriods,
-  calculateAbhijitMuhurat,
-  isTimeInPeriod,
-  type TimePeriod,
-  type DailyInauspiciousPeriods,
-} from './inauspicious';
-import { getMuhuratRules, type MuhuratType, type MuhuratRules } from '../data/muhurat-rules';
+  AVOID_KARANAS, AVOID_TITHIS, AVOID_WEDDING_QUARTERS, AVOID_YOGAS, BEST_TITHIS, getMuhuratRule, HOUSE_MONTHS,
+  type MuhuratRule, type MuhuratType, type Season,
+} from '../data/muhurat-rules';
+import { YOGAS } from '../data/panchang-data';
+import { addDays, dayAt, dayParts, limbsAt, lunarMonthAt, splitByLimbs, sunSignAt, sunTimes, weekdayOf, type Day, type DayParts, type Limbs, type Place, type Span } from './panchang';
+import { getSiderealLongitude } from './transits';
 
-export interface MuhuratScore {
-  total: number;      // 0-100
-  breakdown: {
-    tithi: number;
-    nakshatra: number;
-    yoga: number;
-    karana: number;
-    weekday: number;
-    inauspiciousPeriods: number;
+export type MuhuratQuality = 'excellent' | 'good' | 'average';
+
+export interface Muhurat extends Span {
+  day: Day;
+  limbs: Limbs;
+  quality: MuhuratQuality;
+  /** Abhijit falls inside this window. */
+  hasAbhijit: boolean;
+  /** Bhadra or Amavasya during an Abhijit window. */
+  caution: boolean;
+  parts: DayParts;
+}
+
+const SHORTEST = 30 * 60_000;
+
+/**
+ * Too close to the Sun to be seen: Venus within 8 degrees, Jupiter within 11. These are the distances at which
+ * the published almanac closed and reopened the seasons of 2026 and 2027, its days of rising and setting included.
+ */
+function isHidden(planet: 'venus' | 'jupiter', date: Date): boolean {
+  const apart = Math.abs(((getSiderealLongitude(planet, date) - getSiderealLongitude('sun', date) + 540) % 360) - 180);
+  return apart < (planet === 'jupiter' ? 11 : 8);
+}
+
+/** The first part of the year rule that closes this day, if any. */
+export function closedSeason(date: Date, seasons: Season[]): Season | null {
+  if (seasons.length === 0) return null;
+  const month = lunarMonthAt(date);
+  const { tithi } = limbsAt(date);
+  const closed: Record<Season, () => boolean> = {
+    // The Sun in Sagittarius or Pisces
+    kharmas: () => [8, 11].includes(sunSignAt(date)),
+    // From Shukla Ekadashi of Ashadha to Shukla Ekadashi of Kartika
+    chaturmas: () => (month.index === 3 && !month.adhika && tithi >= 10) || [4, 5, 6].includes(month.index) || (month.index === 7 && tithi < 10),
+    adhika: () => month.adhika,
+    combust: () => isHidden('venus', date) || isHidden('jupiter', date),
+    'pitru-paksha': () => month.index === 5 && tithi >= 15,
+    'house-months': () => !HOUSE_MONTHS.includes(month.index),
   };
-  quality: 'excellent' | 'good' | 'average' | 'poor';
+  return seasons.find((season) => closed[season]()) ?? null;
 }
 
-export interface MuhuratWindow {
-  date: Date;
-  startTime: { hour: number; minute: number };
-  endTime: { hour: number; minute: number };
-  score: MuhuratScore;
-  panchang: PanchangResult;
-  inauspiciousPeriods: DailyInauspiciousPeriods;
-  isAbhijit: boolean;
-  warnings: string[];
+function suits(rule: MuhuratRule, limbs: Limbs): boolean {
+  return rule.stars.includes(limbs.nakshatra)
+    && !AVOID_TITHIS.includes(limbs.tithi) && !AVOID_YOGAS.includes(limbs.yoga) && !AVOID_KARANAS.includes(limbs.karana)
+    && !(rule.id === 'marriage' && AVOID_WEDDING_QUARTERS.some(([star, pada]) => star === limbs.nakshatra && pada === limbs.pada));
 }
 
-export interface MuhuratSearchResult {
-  muhuratType: MuhuratType;
-  muhurats: MuhuratWindow[];
-  searchedDays: number;
-  foundCount: number;
+/** All windows here are acceptable. The grade counts what is better than acceptable: tithi, weekday, bright fortnight. */
+function gradeOf(rule: MuhuratRule, limbs: Limbs, weekday: number): MuhuratQuality {
+  const best = [BEST_TITHIS.includes(limbs.tithi), rule.bestDays.includes(weekday), limbs.tithi < 15 && YOGAS[limbs.yoga].nature === 'auspicious'];
+  const count = best.filter(Boolean).length;
+  return count === 3 ? 'excellent' : count === 2 ? 'good' : 'average';
 }
 
-/**
- * Calculate score for a specific Panchang against muhurat rules
- */
-function calculateMuhuratScore(
-  panchang: PanchangResult,
-  rules: MuhuratRules,
-  inauspiciousPeriods: DailyInauspiciousPeriods,
-  hour: number,
-  minute: number,
-  isAbhijitTime: boolean
-): MuhuratScore {
-  const breakdown = {
-    tithi: 0,
-    nakshatra: 0,
-    yoga: 0,
-    karana: 0,
-    weekday: 0,
-    inauspiciousPeriods: 0,
-  };
-
-  // Score Tithi
-  if (rules.favorable.tithis.includes(panchang.tithi.index)) {
-    breakdown.tithi = rules.weights.tithi;
-  } else if (rules.unfavorable.tithis.includes(panchang.tithi.index)) {
-    breakdown.tithi = 0;
-  } else {
-    breakdown.tithi = rules.weights.tithi * 0.5; // Neutral
-  }
-
-  // Score Nakshatra
-  if (rules.favorable.nakshatras.includes(panchang.nakshatra.index)) {
-    breakdown.nakshatra = rules.weights.nakshatra;
-  } else if (rules.unfavorable.nakshatras.includes(panchang.nakshatra.index)) {
-    breakdown.nakshatra = 0;
-  } else {
-    breakdown.nakshatra = rules.weights.nakshatra * 0.5;
-  }
-
-  // Score Yoga
-  if (rules.favorable.yogas.includes(panchang.yoga.index)) {
-    breakdown.yoga = rules.weights.yoga;
-  } else if (rules.unfavorable.yogas.includes(panchang.yoga.index)) {
-    breakdown.yoga = 0;
-  } else {
-    breakdown.yoga = rules.weights.yoga * 0.5;
-  }
-
-  // Score Karana
-  if (rules.favorable.karanas.includes(panchang.karana.index)) {
-    breakdown.karana = rules.weights.karana;
-  } else if (rules.unfavorable.karanas.includes(panchang.karana.index)) {
-    breakdown.karana = 0;
-  } else {
-    breakdown.karana = rules.weights.karana * 0.5;
-  }
-
-  // Score Weekday
-  if (rules.favorable.weekdays.includes(panchang.weekday.index)) {
-    breakdown.weekday = rules.weights.weekday;
-  } else if (rules.unfavorable.weekdays.includes(panchang.weekday.index)) {
-    breakdown.weekday = 0;
-  } else {
-    breakdown.weekday = rules.weights.weekday * 0.5;
-  }
-
-  // Score Inauspicious Periods
-  let inInauspicious = false;
-
-  if (rules.avoidRaahuKaal && isTimeInPeriod(hour, minute, inauspiciousPeriods.raahuKaal)) {
-    inInauspicious = true;
-  }
-  if (rules.avoidYamaganda && isTimeInPeriod(hour, minute, inauspiciousPeriods.yamagandaKaal)) {
-    inInauspicious = true;
-  }
-
-  // Abhijit muhurat overrides inauspicious periods
-  if (isAbhijitTime && !rules.avoidRaahuKaal) {
-    inInauspicious = false;
-  }
-
-  breakdown.inauspiciousPeriods = inInauspicious ? 0 : rules.weights.inauspiciousPeriods;
-
-  // Calculate total
-  const total = Math.round(
-    breakdown.tithi +
-    breakdown.nakshatra +
-    breakdown.yoga +
-    breakdown.karana +
-    breakdown.weekday +
-    breakdown.inauspiciousPeriods
-  );
-
-  // Determine quality
-  let quality: MuhuratScore['quality'];
-  if (total >= 80) {
-    quality = 'excellent';
-  } else if (total >= 60) {
-    quality = 'good';
-  } else if (total >= 40) {
-    quality = 'average';
-  } else {
-    quality = 'poor';
-  }
-
-  return { total, breakdown, quality };
+function without(span: Span, bad: Span[]): Span[] {
+  return bad.reduce<Span[]>((left, b) => left.flatMap((s) => {
+    if (b.end <= s.start || b.start >= s.end) return [s];
+    return [{ start: s.start, end: b.start }, { start: b.end, end: s.end }].filter((x) => x.end > x.start);
+  }), [span]);
 }
 
-/**
- * Get warnings for a muhurat window
- */
-function getWarnings(
-  panchang: PanchangResult,
-  rules: MuhuratRules,
-  inauspiciousPeriods: DailyInauspiciousPeriods,
-  hour: number,
-  minute: number,
-  locale: 'en' | 'hi' = 'en'
-): string[] {
-  const warnings: string[] = [];
+function muhuratsOn(day: Day, rule: MuhuratRule, place: Place): Muhurat[] {
+  const parts = dayParts(day, place);
+  const weekday = weekdayOf(day).index;
+  if (rule.avoidDays.includes(weekday)) return [];
 
-  // Check for unfavorable elements
-  if (rules.unfavorable.tithis.includes(panchang.tithi.index)) {
-    warnings.push(locale === 'en'
-      ? `Tithi "${panchang.tithi.info.name.en}" is not favorable for this muhurat`
-      : `तिथि "${panchang.tithi.info.name.hi}" इस मुहूर्त के लिए अनुकूल नहीं है`
-    );
+  if (rule.id === 'abhijit') {
+    const limbs = limbsAt(new Date((parts.abhijit.start.getTime() + parts.abhijit.end.getTime()) / 2));
+    const caution = limbs.karana === 10 || limbs.tithi === 29;
+    return [{ ...parts.abhijit, day, limbs, parts, hasAbhijit: true, caution, quality: caution ? 'average' : 'good' }];
   }
+  const nextSunrise = sunTimes(addDays(day, 1), place).sunrise;
+  // A day on which a season opens or closes belongs to the closed part.
+  if ([parts.sunrise, nextSunrise].some((date) => closedSeason(date, rule.avoidSeasons))) return [];
 
-  if (rules.unfavorable.nakshatras.includes(panchang.nakshatra.index)) {
-    warnings.push(locale === 'en'
-      ? `Nakshatra "${panchang.nakshatra.name.en}" is not favorable`
-      : `नक्षत्र "${panchang.nakshatra.name.hi}" अनुकूल नहीं है`
-    );
-  }
-
-  if (rules.unfavorable.weekdays.includes(panchang.weekday.index)) {
-    warnings.push(locale === 'en'
-      ? `${panchang.weekday.info.name.en} is not ideal for this activity`
-      : `${panchang.weekday.info.name.hi} इस गतिविधि के लिए आदर्श नहीं है`
-    );
-  }
-
-  // Check inauspicious periods
-  if (rules.avoidRaahuKaal && isTimeInPeriod(hour, minute, inauspiciousPeriods.raahuKaal)) {
-    warnings.push(locale === 'en' ? 'During Raahu Kaal' : 'राहु काल में');
-  }
-
-  if (rules.avoidYamaganda && isTimeInPeriod(hour, minute, inauspiciousPeriods.yamagandaKaal)) {
-    warnings.push(locale === 'en' ? 'During Yamaganda Kaal' : 'यमगंड काल में');
-  }
-
-  // Vishti Karana warning
-  if (panchang.karana.index === 6) {
-    warnings.push(locale === 'en' ? 'Vishti (Bhadra) Karana active' : 'विष्टि (भद्रा) करण सक्रिय');
-  }
-
-  return warnings;
-}
-
-/**
- * Find auspicious morning muhurat window for a day
- */
-function findMorningMuhurat(
-  year: number,
-  month: number,
-  day: number,
-  rules: MuhuratRules,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number
-): MuhuratWindow | null {
-  const sunrise = calculateSunrise(year, month, day, latitude, longitude, timezoneOffset);
-  const inauspiciousPeriods = getDailyInauspiciousPeriods(year, month, day, latitude, longitude, timezoneOffset);
-
-  // Morning window: 1 hour after sunrise to 12 PM
-  const startHour = sunrise.hour + 1;
-  const endHour = 12;
-
-  // Calculate Panchang at mid-morning
-  const midHour = Math.floor((startHour + endHour) / 2);
-  const panchang = calculatePanchang(year, month, day, midHour, 0, timezoneOffset);
-
-  const isAbhijit = false; // Morning is before Abhijit
-  const score = calculateMuhuratScore(panchang, rules, inauspiciousPeriods, midHour, 0, isAbhijit);
-
-  // Skip if poor quality
-  if (score.quality === 'poor') {
-    return null;
-  }
-
-  const warnings = getWarnings(panchang, rules, inauspiciousPeriods, midHour, 0);
-
-  return {
-    date: new Date(year, month - 1, day),
-    startTime: { hour: startHour, minute: 0 },
-    endTime: { hour: endHour, minute: 0 },
-    score,
-    panchang,
-    inauspiciousPeriods,
-    isAbhijit,
-    warnings,
-  };
-}
-
-/**
- * Find Abhijit muhurat window for a day
- */
-function findAbhijitMuhurat(
-  year: number,
-  month: number,
-  day: number,
-  rules: MuhuratRules,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number
-): MuhuratWindow | null {
-  const abhijit = calculateAbhijitMuhurat(year, month, day, latitude, longitude, timezoneOffset);
-  if (!abhijit) return null;
-
-  const inauspiciousPeriods = getDailyInauspiciousPeriods(year, month, day, latitude, longitude, timezoneOffset);
-  const midHour = Math.floor((abhijit.start.hour + abhijit.end.hour) / 2);
-  const midMinute = Math.floor((abhijit.start.minute + abhijit.end.minute) / 2);
-
-  const panchang = calculatePanchang(year, month, day, midHour, midMinute, timezoneOffset);
-  const score = calculateMuhuratScore(panchang, rules, inauspiciousPeriods, midHour, midMinute, true);
-
-  // Abhijit is always at least 'good' quality
-  if (score.total < 60) {
-    score.total = 60;
-    score.quality = 'good';
-  }
-
-  const warnings = getWarnings(panchang, rules, inauspiciousPeriods, midHour, midMinute);
-
-  return {
-    date: new Date(year, month - 1, day),
-    startTime: abhijit.start,
-    endTime: abhijit.end,
-    score,
-    panchang,
-    inauspiciousPeriods,
-    isAbhijit: true,
-    warnings,
-  };
-}
-
-/**
- * Find afternoon muhurat window for a day (after Abhijit, before sunset)
- */
-function findAfternoonMuhurat(
-  year: number,
-  month: number,
-  day: number,
-  rules: MuhuratRules,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number
-): MuhuratWindow | null {
-  const abhijit = calculateAbhijitMuhurat(year, month, day, latitude, longitude, timezoneOffset);
-  const sunset = calculateSunset(year, month, day, latitude, longitude, timezoneOffset);
-  const inauspiciousPeriods = getDailyInauspiciousPeriods(year, month, day, latitude, longitude, timezoneOffset);
-
-  // Afternoon window: after Abhijit to 1 hour before sunset
-  const startHour = abhijit ? abhijit.end.hour + 1 : 14;
-  const endHour = sunset.hour - 1;
-
-  if (endHour <= startHour) return null;
-
-  const midHour = Math.floor((startHour + endHour) / 2);
-  const panchang = calculatePanchang(year, month, day, midHour, 0, timezoneOffset);
-
-  const score = calculateMuhuratScore(panchang, rules, inauspiciousPeriods, midHour, 0, false);
-
-  if (score.quality === 'poor') {
-    return null;
-  }
-
-  const warnings = getWarnings(panchang, rules, inauspiciousPeriods, midHour, 0);
-
-  return {
-    date: new Date(year, month - 1, day),
-    startTime: { hour: startHour, minute: 0 },
-    endTime: { hour: endHour, minute: 0 },
-    score,
-    panchang,
-    inauspiciousPeriods,
-    isAbhijit: false,
-    warnings,
-  };
-}
-
-/**
- * Find all muhurats for a given date range and muhurat type
- */
-export function findMuhurats(
-  muhuratType: MuhuratType,
-  startDate: Date,
-  days: number = 30,
-  latitude: number = 28.6139,  // Delhi default
-  longitude: number = 77.2090,
-  timezoneOffset: number = 5.5,
-  minScore: number = 40
-): MuhuratSearchResult {
-  const rules = getMuhuratRules(muhuratType);
-  const muhurats: MuhuratWindow[] = [];
-
-  for (let i = 0; i < days; i++) {
-    const currentDate = new Date(startDate);
-    currentDate.setDate(startDate.getDate() + i);
-
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth() + 1;
-    const day = currentDate.getDate();
-
-    // For Abhijit muhurat type, only find Abhijit windows
-    if (muhuratType === 'abhijit') {
-      const abhijit = findAbhijitMuhurat(year, month, day, rules, latitude, longitude, timezoneOffset);
-      if (abhijit && abhijit.score.total >= minScore) {
-        muhurats.push(abhijit);
-      }
-      continue;
-    }
-
-    // For other types, find morning, abhijit, and afternoon windows
-    if (rules.preferMorning) {
-      const morning = findMorningMuhurat(year, month, day, rules, latitude, longitude, timezoneOffset);
-      if (morning && morning.score.total >= minScore) {
-        muhurats.push(morning);
-      }
-    }
-
-    // Always check Abhijit (highly auspicious)
-    const abhijit = findAbhijitMuhurat(year, month, day, rules, latitude, longitude, timezoneOffset);
-    if (abhijit && abhijit.score.total >= minScore) {
-      muhurats.push(abhijit);
-    }
-
-    if (rules.preferAfternoon) {
-      const afternoon = findAfternoonMuhurat(year, month, day, rules, latitude, longitude, timezoneOffset);
-      if (afternoon && afternoon.score.total >= minScore) {
-        muhurats.push(afternoon);
+  const span = { start: parts.sunrise, end: rule.atNight ? nextSunrise : parts.sunset };
+  const windows: Muhurat[] = [];
+  for (const piece of splitByLimbs(span)) {
+    if (!suits(rule, piece.limbs)) continue;
+    const quality = gradeOf(rule, piece.limbs, weekday);
+    for (const free of without(piece, [parts.rahuKaal, parts.yamaganda, parts.gulika])) {
+      const last = windows.at(-1);
+      // A change of karana or quarter that alters nothing for the reader does not start a new window.
+      if (last && last.end.getTime() === free.start.getTime() && last.quality === quality && last.limbs.tithi === piece.limbs.tithi && last.limbs.nakshatra === piece.limbs.nakshatra) {
+        last.end = free.end;
+      } else {
+        windows.push({ ...free, day, limbs: piece.limbs, quality, parts, hasAbhijit: false, caution: false });
       }
     }
   }
-
-  // Sort by score (highest first), then by date
-  muhurats.sort((a, b) => {
-    if (b.score.total !== a.score.total) {
-      return b.score.total - a.score.total;
-    }
-    return a.date.getTime() - b.date.getTime();
-  });
-
-  return {
-    muhuratType,
-    muhurats,
-    searchedDays: days,
-    foundCount: muhurats.length,
-  };
+  return windows
+    .filter((w) => w.end.getTime() - w.start.getTime() >= SHORTEST)
+    .map((w) => ({ ...w, hasAbhijit: weekday !== 3 && w.start < parts.abhijit.end && w.end > parts.abhijit.start }));
 }
 
-/**
- * Get muhurats for a specific date
- */
-export function getMuhuratsForDate(
-  date: Date,
-  muhuratType: MuhuratType,
-  latitude: number = 28.6139,
-  longitude: number = 77.2090,
-  timezoneOffset: number = 5.5
-): MuhuratWindow[] {
-  const result = findMuhurats(muhuratType, date, 1, latitude, longitude, timezoneOffset, 0);
-  return result.muhurats;
+/** In order of date. Hours that have already passed are left out. */
+export function findMuhurats(type: MuhuratType, from: Date, days: number, place: Place): Muhurat[] {
+  const rule = getMuhuratRule(type);
+  const first = dayAt(from, place.timezone);
+  return Array.from({ length: days }, (_, i) => muhuratsOn(addDays(first, i), rule, place)).flat()
+    .filter((w) => w.end.getTime() - Math.max(w.start.getTime(), from.getTime()) >= (type === 'abhijit' ? 1 : SHORTEST));
 }
 
-/**
- * Format time for display
- */
-export function formatMuhuratTime(time: { hour: number; minute: number }, use12Hour: boolean = true): string {
-  if (use12Hour) {
-    const period = time.hour >= 12 ? 'PM' : 'AM';
-    const hour12 = time.hour > 12 ? time.hour - 12 : time.hour === 0 ? 12 : time.hour;
-    return `${hour12}:${time.minute.toString().padStart(2, '0')} ${period}`;
-  }
-  return `${time.hour.toString().padStart(2, '0')}:${time.minute.toString().padStart(2, '0')}`;
-}
-
-/**
- * Format muhurat window for display
- */
-export function formatMuhuratWindow(muhurat: MuhuratWindow, use12Hour: boolean = true): string {
-  return `${formatMuhuratTime(muhurat.startTime, use12Hour)} - ${formatMuhuratTime(muhurat.endTime, use12Hour)}`;
-}
-
-/**
- * Get quality label with color class
- */
-export function getQualityInfo(quality: MuhuratScore['quality'], locale: 'en' | 'hi' = 'en'): {
-  label: string;
-  colorClass: string;
-  bgClass: string;
-} {
-  const labels = {
-    excellent: { en: 'Excellent', hi: 'उत्तम' },
-    good: { en: 'Good', hi: 'अच्छा' },
-    average: { en: 'Average', hi: 'सामान्य' },
-    poor: { en: 'Poor', hi: 'कमज़ोर' },
-  };
-
-  const colors = {
-    excellent: { color: 'text-green-700', bg: 'bg-green-100' },
-    good: { color: 'text-deepteal-700', bg: 'bg-deepteal-100' },
-    average: { color: 'text-amber-700', bg: 'bg-amber-100' },
-    poor: { color: 'text-red-700', bg: 'bg-red-100' },
-  };
-
-  return {
-    label: labels[quality][locale],
-    colorClass: colors[quality].color,
-    bgClass: colors[quality].bg,
-  };
+/** The parts of the year that close days in this search, in the order they are met. */
+export function closedSeasons(type: MuhuratType, from: Date, days: number, place: Place): Season[] {
+  const { avoidSeasons } = getMuhuratRule(type);
+  const first = dayAt(from, place.timezone);
+  const met = Array.from({ length: days }, (_, i) => closedSeason(sunTimes(addDays(first, i), place).sunrise, avoidSeasons));
+  return [...new Set(met.filter((season): season is Season => season !== null))];
 }

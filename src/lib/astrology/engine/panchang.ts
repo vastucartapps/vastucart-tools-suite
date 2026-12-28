@@ -1,438 +1,156 @@
 /**
- * Panchang Calculation Engine
- * Calculates Tithi, Yoga, Karana, and Nakshatra for muhurat finder
- *
- * Panchang = Five limbs (Panch + Anga):
- * 1. Tithi (Lunar day)
- * 2. Nakshatra (Lunar mansion)
- * 3. Yoga (Luni-solar combination)
- * 4. Karana (Half of Tithi)
- * 5. Vara (Weekday)
+ * The five limbs of the day (tithi, nakshatra, yoga, karana, weekday) and the parts of daylight.
+ * Every moment is a Date, so nothing here depends on the clock of the reader's device.
  */
 
-import { calculateSunLongitude, calculateMoonLongitude } from './planets';
-import { dateToJulianDay, normalizeAngle } from './julian';
+import { J2000, NAKSHATRAS } from '../constants';
+import { KARANAS, TITHIS, WEEKDAYS, YOGAS } from '../data/panchang-data';
 import { tropicalToSidereal } from './ayanamsa';
-import { J2000, NAKSHATRAS, NAKSHATRA_SPAN } from '../constants';
-import { TITHIS, YOGAS, KARANAS, WEEKDAYS, type TithiInfo, type YogaInfo, type KaranaInfo, type WeekdayInfo } from '../data/panchang-data';
+import { dateToJulianDay, normalizeAngle } from './julian';
+import { calculateMoonLongitude, calculateSunLongitude } from './planets';
+import { toJulianDay } from './transits';
 
-/**
- * Calculate the Moon-Sun elongation (angular distance)
- * This is the foundation for Tithi and Karana calculations
- */
-export function calculateElongation(jd: number): number {
-  const sunLong = calculateSunLongitude(jd);
-  const moonLong = calculateMoonLongitude(jd);
+const MINUTE = 60_000;
+export const DAY_MS = 86_400_000;
 
-  // Moon - Sun elongation (always positive, 0-360)
-  let elongation = moonLong - sunLong;
-  if (elongation < 0) {
-    elongation += 360;
-  }
-  return elongation;
+export interface Place { latitude: number; longitude: number; timezone: number }
+export interface Day { year: number; month: number; day: number }
+export interface Span { start: Date; end: Date }
+
+export interface Limbs { tithi: number; nakshatra: number; pada: number; yoga: number; karana: number }
+
+/** Karanas run Kimstughna, then Bava to Vishti eight times over, then Shakuni, Chatushpada and Naga. */
+function karanaAt(half: number): number {
+  if (half === 0) return 0;
+  if (half >= 57) return half - 56;
+  return 4 + ((half - 1) % 7);
 }
 
-/**
- * Calculate Tithi (Lunar day)
- * There are 30 Tithis in a lunar month
- * Each Tithi spans 12 degrees of Moon-Sun elongation
- *
- * Formula: Tithi index = floor(elongation / 12)
- */
-export function calculateTithi(jd: number): {
-  index: number;
-  info: TithiInfo;
-  progress: number; // 0-1, how far into this tithi
-  endTime: number;  // Approximate JD when this tithi ends
-} {
-  const elongation = calculateElongation(jd);
-  const tithiIndex = Math.floor(elongation / 12);
-  const progress = (elongation % 12) / 12;
+export function elongationAt(date: Date): number {
+  const jd = toJulianDay(date);
+  return normalizeAngle(calculateMoonLongitude(jd) - calculateSunLongitude(jd));
+}
 
-  // Approximate end time (Moon moves ~13.2° per day, Sun ~1°, net ~12° per day)
-  // So each tithi lasts ~1 day
-  const remainingDegrees = 12 - (elongation % 12);
-  const endTime = jd + (remainingDegrees / 12); // Approximate
-
+export function limbsAt(date: Date): Limbs {
+  const jd = toJulianDay(date);
+  const [sun, moon] = [calculateSunLongitude(jd), calculateMoonLongitude(jd)];
+  const apart = normalizeAngle(moon - sun);
+  const siderealMoon = tropicalToSidereal(moon, jd);
+  const quarter = Math.floor(siderealMoon / (360 / 108));
   return {
-    index: tithiIndex,
-    info: TITHIS[tithiIndex],
-    progress,
-    endTime,
+    tithi: Math.floor(apart / 12),
+    nakshatra: Math.floor(quarter / 4),
+    pada: (quarter % 4) + 1,
+    yoga: Math.floor(normalizeAngle(tropicalToSidereal(sun, jd) + siderealMoon) / (360 / 27)),
+    karana: karanaAt(Math.floor(apart / 6)),
   };
 }
 
-/**
- * Calculate Yoga (Luni-solar combination)
- * There are 27 Yogas
- * Formula: Yoga index = floor((sunSidereal + moonSidereal) / (360/27))
- * Each Yoga spans 13°20' (800 minutes)
- */
-export function calculateYoga(jd: number): {
-  index: number;
-  info: YogaInfo;
-  progress: number;
-} {
-  const sunTropical = calculateSunLongitude(jd);
-  const moonTropical = calculateMoonLongitude(jd);
+export const limbNames = (limbs: Limbs) => ({
+  tithi: TITHIS[limbs.tithi], nakshatra: NAKSHATRAS[limbs.nakshatra], yoga: YOGAS[limbs.yoga], karana: KARANAS[limbs.karana],
+});
 
-  const sunSidereal = tropicalToSidereal(sunTropical, jd);
-  const moonSidereal = tropicalToSidereal(moonTropical, jd);
-
-  // Sum of sidereal longitudes
-  let sum = sunSidereal + moonSidereal;
-  if (sum >= 360) {
-    sum -= 360;
-  }
-
-  const yogaSpan = 360 / 27; // 13.333...
-  const yogaIndex = Math.floor(sum / yogaSpan);
-  const progress = (sum % yogaSpan) / yogaSpan;
-
-  return {
-    index: yogaIndex,
-    info: YOGAS[yogaIndex],
-    progress,
-  };
-}
-
-/**
- * Calculate Karana (Half of Tithi)
- * There are 11 Karanas total:
- * - 4 Fixed (Shakuni, Chatushpada, Naga, Kimstughna) - appear once per lunar month
- * - 7 Repeating (Bava, Balava, Kaulava, Taitila, Gara, Vanija, Vishti) - repeat 8 times
- *
- * Each Tithi has 2 Karanas, so 60 Karanas per lunar month
- * Distribution:
- * - First half of Shukla Pratipada: Kimstughna (fixed)
- * - Then 7 repeating karanas cycle through
- * - Second half of Krishna Chaturdashi: Shakuni (fixed)
- * - First half of Krishna Amavasya: Chatushpada (fixed)
- * - Second half of Krishna Amavasya: Naga (fixed)
- */
-export function calculateKarana(jd: number): {
-  index: number;
-  info: KaranaInfo;
-  progress: number;
-} {
-  const elongation = calculateElongation(jd);
-
-  // Each karana spans 6 degrees (half of tithi)
-  const karanaPosition = Math.floor(elongation / 6);
-  const progress = (elongation % 6) / 6;
-
-  // Map position to karana index
-  // Position 0 = Kimstughna (fixed, index 10)
-  // Positions 1-56 = Repeating karanas (indices 0-6, cycling)
-  // Position 57 = Shakuni (fixed, index 7)
-  // Position 58 = Chatushpada (fixed, index 8)
-  // Position 59 = Naga (fixed, index 9)
-
-  let karanaIndex: number;
-
-  if (karanaPosition === 0) {
-    karanaIndex = 10; // Kimstughna
-  } else if (karanaPosition === 57) {
-    karanaIndex = 7; // Shakuni
-  } else if (karanaPosition === 58) {
-    karanaIndex = 8; // Chatushpada
-  } else if (karanaPosition === 59) {
-    karanaIndex = 9; // Naga
-  } else {
-    // Repeating karanas (positions 1-56)
-    karanaIndex = ((karanaPosition - 1) % 7); // Bava(0) to Vishti(6)
-  }
-
-  return {
-    index: karanaIndex,
-    info: KARANAS[karanaIndex],
-    progress,
-  };
-}
-
-/**
- * Calculate Nakshatra (Lunar mansion) from sidereal Moon position
- * There are 27 Nakshatras, each spanning 13°20'
- */
-export function calculateNakshatra(jd: number): {
-  index: number;
-  name: { en: string; hi: string };
-  lord: string;
-  pada: number;
-  progress: number;
-} {
-  const moonTropical = calculateMoonLongitude(jd);
-  const moonSidereal = tropicalToSidereal(moonTropical, jd);
-
-  const nakshatraIndex = Math.floor(moonSidereal / NAKSHATRA_SPAN);
-  const positionInNakshatra = moonSidereal % NAKSHATRA_SPAN;
-  const progress = positionInNakshatra / NAKSHATRA_SPAN;
-  const pada = Math.floor(positionInNakshatra / (NAKSHATRA_SPAN / 4)) + 1;
-
-  const nakshatra = NAKSHATRAS[nakshatraIndex];
-
-  return {
-    index: nakshatraIndex,
-    name: nakshatra.name,
-    lord: nakshatra.lord,
-    pada,
-    progress,
-  };
-}
-
-/**
- * Calculate weekday (Vara) from Julian Day
- * 0 = Sunday, 1 = Monday, etc.
- */
-export function calculateWeekday(jd: number): {
-  index: number;
-  info: WeekdayInfo;
-} {
-  // JD 0 was a Monday, so we offset by 1
-  const dayIndex = Math.floor(jd + 1.5) % 7;
-
-  return {
-    index: dayIndex,
-    info: WEEKDAYS[dayIndex],
-  };
-}
-
-/**
- * Full Panchang for a given moment
- */
-export interface PanchangResult {
-  jd: number;
-  date: Date;
-  tithi: {
-    index: number;
-    info: TithiInfo;
-    progress: number;
-    endTime: number;
-  };
-  nakshatra: {
-    index: number;
-    name: { en: string; hi: string };
-    lord: string;
-    pada: number;
-    progress: number;
-  };
-  yoga: {
-    index: number;
-    info: YogaInfo;
-    progress: number;
-  };
-  karana: {
-    index: number;
-    info: KaranaInfo;
-    progress: number;
-  };
-  weekday: {
-    index: number;
-    info: WeekdayInfo;
-  };
-  sunLongitude: number;
-  moonLongitude: number;
-  sunSidereal: number;
-  moonSidereal: number;
-}
-
-/**
- * Calculate complete Panchang for a given date/time
- */
-export function calculatePanchang(
-  year: number,
-  month: number,
-  day: number,
-  hour: number = 12,
-  minute: number = 0,
-  timezoneOffset: number = 5.5 // IST default
-): PanchangResult {
-  // Convert local time to UT
-  const utHour = hour - timezoneOffset;
-  const jd = dateToJulianDay(year, month, day, utHour, minute);
-
-  const sunTropical = calculateSunLongitude(jd);
-  const moonTropical = calculateMoonLongitude(jd);
-  const sunSidereal = tropicalToSidereal(sunTropical, jd);
-  const moonSidereal = tropicalToSidereal(moonTropical, jd);
-
-  return {
-    jd,
-    date: new Date(year, month - 1, day, hour, minute),
-    tithi: calculateTithi(jd),
-    nakshatra: calculateNakshatra(jd),
-    yoga: calculateYoga(jd),
-    karana: calculateKarana(jd),
-    weekday: calculateWeekday(jd),
-    sunLongitude: sunTropical,
-    moonLongitude: moonTropical,
-    sunSidereal,
-    moonSidereal,
-  };
-}
-
-/**
- * Calculate Panchang from a JavaScript Date object
- */
-export function calculatePanchangFromDate(
-  date: Date,
-  timezoneOffset: number = 5.5
-): PanchangResult {
-  return calculatePanchang(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate(),
-    date.getHours(),
-    date.getMinutes(),
-    timezoneOffset
-  );
-}
-
-/**
- * Calculate sunrise and sunset times for a given location and date
- * Uses NOAA Solar Calculator algorithm for accuracy within 2-3 minutes
- * Reference: https://gml.noaa.gov/grad/solcalc/calcdetails.html
- */
-function calculateSunriseSunsetInternal(
-  year: number,
-  month: number,
-  day: number,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number = 5.5
-): { sunrise: { hour: number; minute: number }; sunset: { hour: number; minute: number } } {
-  const DEG_TO_RAD = Math.PI / 180;
-
-  // Julian Day at start of the day (0h UT)
-  const jd = dateToJulianDay(year, month, day, 0, 0, 0);
-
-  // Julian Century from J2000
-  const T = (jd - J2000) / 36525;
-
-  // Geometric Mean Longitude of Sun (degrees)
-  const L0 = normalizeAngle(280.46646 + 36000.76983 * T);
-
-  // Geometric Mean Anomaly of Sun (degrees)
-  const M = normalizeAngle(357.52911 + 35999.05029 * T);
-  const MRad = M * DEG_TO_RAD;
-
-  // Eccentricity of Earth's Orbit
-  const e = 0.016708634 - 0.000042037 * T;
-
-  // Sun's Equation of Center
-  const C = Math.sin(MRad) * (1.914602 - T * 0.004817) +
-            Math.sin(2 * MRad) * (0.019993 - T * 0.000101) +
-            Math.sin(3 * MRad) * 0.000289;
-
-  // Sun's True Longitude
-  const sunLong = L0 + C;
-
-  // Sun's Apparent Longitude
-  const omega = 125.04 - 1934.136 * T;
-  const lambda = sunLong - 0.00569 - 0.00478 * Math.sin(omega * DEG_TO_RAD);
-
-  // Mean Obliquity of Ecliptic
-  const obliq0 = 23.439291 - 0.0130042 * T;
-  const obliq = obliq0 + 0.00256 * Math.cos(omega * DEG_TO_RAD);
-
-  // Sun's Declination
-  const sinDec = Math.sin(obliq * DEG_TO_RAD) * Math.sin(lambda * DEG_TO_RAD);
-  const dec = Math.asin(sinDec);
-
-  // Equation of Time (minutes)
-  const y = Math.tan(obliq * DEG_TO_RAD / 2) ** 2;
-  const L0Rad = L0 * DEG_TO_RAD;
-  const eqTime = 4 * (180 / Math.PI) * (
-    y * Math.sin(2 * L0Rad) -
-    2 * e * Math.sin(MRad) +
-    4 * e * y * Math.sin(MRad) * Math.cos(2 * L0Rad) -
-    0.5 * y * y * Math.sin(4 * L0Rad) -
-    1.25 * e * e * Math.sin(2 * MRad)
-  );
-
-  // Hour Angle at Sunrise/Sunset (90.833° accounts for refraction and sun radius)
-  const latRad = latitude * DEG_TO_RAD;
-  const cosHA = (Math.cos(90.833 * DEG_TO_RAD) / (Math.cos(latRad) * Math.cos(dec))) -
-                (Math.tan(latRad) * Math.tan(dec));
-
-  // Clamp to valid range (for polar regions)
-  const clampedCosHA = Math.max(-1, Math.min(1, cosHA));
-  const HA = Math.acos(clampedCosHA) * 180 / Math.PI; // degrees
-
-  // Solar Noon (minutes from midnight, local time)
-  const solarNoon = 720 - 4 * longitude - eqTime + timezoneOffset * 60;
-
-  // Sunrise and Sunset (minutes from midnight, local time)
-  const sunriseMinutes = solarNoon - 4 * HA;
-  const sunsetMinutes = solarNoon + 4 * HA;
-
-  return {
-    sunrise: {
-      hour: Math.floor(sunriseMinutes / 60),
-      minute: Math.round(sunriseMinutes % 60)
-    },
-    sunset: {
-      hour: Math.floor(sunsetMinutes / 60),
-      minute: Math.round(sunsetMinutes % 60)
+/** Cuts a span wherever any limb changes, to the minute. */
+export function splitByLimbs({ start, end }: Span): (Span & { limbs: Limbs })[] {
+  const keys = ['tithi', 'nakshatra', 'pada', 'yoga', 'karana'] as const;
+  const cuts = new Set<number>([start.getTime(), end.getTime()]);
+  // No limb changes twice within an hour, so each hour is searched once for each limb.
+  for (let from = start.getTime(); from < end.getTime(); from += 60 * MINUTE) {
+    const to = Math.min(from + 60 * MINUTE, end.getTime());
+    const [a, b] = [limbsAt(new Date(from)), limbsAt(new Date(to))];
+    for (const key of keys) {
+      if (a[key] === b[key]) continue;
+      let [low, high] = [from, to];
+      while (high - low > MINUTE / 2) {
+        const middle = (low + high) / 2;
+        if (limbsAt(new Date(middle))[key] === a[key]) low = middle; else high = middle;
+      }
+      cuts.add(high);
     }
-  };
+  }
+  const times = [...cuts].sort((x, y) => x - y);
+  return times.slice(1).map((to, i) => ({
+    start: new Date(times[i]), end: new Date(to), limbs: limbsAt(new Date((times[i] + to) / 2)),
+  }));
 }
 
-/**
- * Calculate sunrise time for a given location and date
- * Uses NOAA Solar Calculator algorithm - accuracy within 2-3 minutes
- */
-export function calculateSunrise(
-  year: number,
-  month: number,
-  day: number,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number = 5.5
-): { hour: number; minute: number } {
-  return calculateSunriseSunsetInternal(year, month, day, latitude, longitude, timezoneOffset).sunrise;
+/** Local midnight at the start of a day. */
+export const midnight = ({ year, month, day }: Day, timezone: number) => new Date(Date.UTC(year, month - 1, day) - timezone * 3_600_000);
+
+/** The calendar day at a place, at a given moment. */
+export function dayAt(date: Date, timezone: number): Day {
+  const local = new Date(date.getTime() + timezone * 3_600_000);
+  return { year: local.getUTCFullYear(), month: local.getUTCMonth() + 1, day: local.getUTCDate() };
 }
 
-/**
- * Calculate sunset time for a given location and date
- * Uses NOAA Solar Calculator algorithm - accuracy within 2-3 minutes
- */
-export function calculateSunset(
-  year: number,
-  month: number,
-  day: number,
-  latitude: number,
-  longitude: number,
-  timezoneOffset: number = 5.5
-): { hour: number; minute: number } {
-  return calculateSunriseSunsetInternal(year, month, day, latitude, longitude, timezoneOffset).sunset;
+export const addDays = ({ year, month, day }: Day, n: number): Day => {
+  const d = new Date(Date.UTC(year, month - 1, day + n));
+  return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+};
+
+export const weekdayOf = ({ year, month, day }: Day) => WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+
+/** Sunrise and sunset by the NOAA method, good to a minute or two in India. */
+export function sunTimes(day: Day, { latitude, longitude, timezone }: Place): { sunrise: Date; sunset: Date } {
+  const rad = Math.PI / 180;
+  const T = (dateToJulianDay(day.year, day.month, day.day, 0, 0, 0) - J2000) / 36525;
+  const L0 = normalizeAngle(280.46646 + 36000.76983 * T);
+  const M = normalizeAngle(357.52911 + 35999.05029 * T) * rad;
+  const e = 0.016708634 - 0.000042037 * T;
+  const C = Math.sin(M) * (1.914602 - T * 0.004817) + Math.sin(2 * M) * (0.019993 - T * 0.000101) + Math.sin(3 * M) * 0.000289;
+  const omega = (125.04 - 1934.136 * T) * rad;
+  const lambda = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) * rad;
+  const tilt = (23.439291 - 0.0130042 * T + 0.00256 * Math.cos(omega)) * rad;
+  const dec = Math.asin(Math.sin(tilt) * Math.sin(lambda));
+  const y = Math.tan(tilt / 2) ** 2;
+  const L = L0 * rad;
+  const equation = (4 / rad) * (y * Math.sin(2 * L) - 2 * e * Math.sin(M) + 4 * e * y * Math.sin(M) * Math.cos(2 * L)
+    - 0.5 * y * y * Math.sin(4 * L) - 1.25 * e * e * Math.sin(2 * M));
+  const cosHA = Math.cos(90.833 * rad) / (Math.cos(latitude * rad) * Math.cos(dec)) - Math.tan(latitude * rad) * Math.tan(dec);
+  const half = 4 * (Math.acos(Math.max(-1, Math.min(1, cosHA))) / rad);
+  const noon = 720 - 4 * longitude - equation + timezone * 60;
+  const at = (minutes: number) => new Date(midnight(day, timezone).getTime() + Math.round(minutes) * MINUTE);
+  return { sunrise: at(noon - half), sunset: at(noon + half) };
 }
 
-/**
- * Get daily Panchang summary for display
- */
-export function getDailyPanchangSummary(
-  date: Date,
-  latitude: number = 28.6139, // Delhi default
-  longitude: number = 77.2090,
-  timezoneOffset: number = 5.5
-): {
-  panchang: PanchangResult;
-  sunrise: { hour: number; minute: number };
-  sunset: { hour: number; minute: number };
-} {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+export interface DayParts { rahuKaal: Span; yamaganda: Span; gulika: Span; abhijit: Span; sunrise: Date; sunset: Date }
 
-  // Calculate at sunrise for traditional Panchang
-  const sunrise = calculateSunrise(year, month, day, latitude, longitude, timezoneOffset);
-  const panchang = calculatePanchang(year, month, day, sunrise.hour, sunrise.minute, timezoneOffset);
-  const sunset = calculateSunset(year, month, day, latitude, longitude, timezoneOffset);
-
-  return {
-    panchang,
-    sunrise,
-    sunset,
-  };
+/** Daylight in eighths gives Rahu Kaal, Yamaganda and Gulika. In fifteenths, the eighth part is Abhijit. */
+export function dayParts(day: Day, place: Place): DayParts {
+  const { sunrise, sunset } = sunTimes(day, place);
+  const light = sunset.getTime() - sunrise.getTime();
+  const part = (n: number, of: number): Span => ({
+    start: new Date(sunrise.getTime() + (light * n) / of), end: new Date(sunrise.getTime() + (light * (n + 1)) / of),
+  });
+  const { raahuKaalSlot, yamagandaSlot, gulikaSlot } = weekdayOf(day);
+  return { sunrise, sunset, rahuKaal: part(raahuKaalSlot, 8), yamaganda: part(yamagandaSlot, 8), gulika: part(gulikaSlot, 8), abhijit: part(7, 15) };
 }
+
+export interface LunarMonth {
+  /** 0 Chaitra to 11 Phalguna, counted from new moon to new moon. */
+  index: number;
+  /** An extra month, in which the Sun does not change sign. */
+  adhika: boolean;
+}
+
+const siderealSun = (date: Date) => {
+  const jd = toJulianDay(date);
+  return Math.floor(tropicalToSidereal(calculateSunLongitude(jd), jd) / 30);
+};
+
+function newMoonNear(guess: number): Date {
+  let time = guess;
+  for (let i = 0; i < 8; i++) {
+    const apart = elongationAt(new Date(time));
+    time -= ((apart > 180 ? apart - 360 : apart) / 12.19) * DAY_MS;
+  }
+  return new Date(time);
+}
+
+export function lunarMonthAt(date: Date): LunarMonth {
+  const start = newMoonNear(date.getTime() - (elongationAt(date) / 12.19) * DAY_MS);
+  const sign = siderealSun(start);
+  return { index: (sign + 1) % 12, adhika: siderealSun(newMoonNear(start.getTime() + 29.53 * DAY_MS)) === sign };
+}
+
+export const sunSignAt = siderealSun;

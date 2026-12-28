@@ -1,138 +1,170 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search, Calendar, MapPin, Clock, Star, AlertTriangle, ChevronDown, ChevronUp, ArrowRight, CalendarClock } from 'lucide-react';
 
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 
-import {
-  findMuhurats,
-  getMuhuratsForDate,
-  formatMuhuratTime,
-  formatMuhuratWindow,
-  getQualityInfo,
-  type MuhuratWindow,
-  type MuhuratSearchResult,
-} from '@/lib/astrology/engine/muhurat';
-import { formatTimePeriod } from '@/lib/astrology/engine/inauspicious';
-import { getAllMuhuratTypes, type MuhuratType } from '@/lib/astrology/data/muhurat-rules';
+import { closedSeasons, findMuhurats, type Muhurat, type MuhuratQuality } from '@/lib/astrology/engine/muhurat';
+import { limbNames, weekdayOf, type Span } from '@/lib/astrology/engine/panchang';
+import { getMuhuratRule, MUHURAT_RULES, SEASON_NAMES, type MuhuratType, type Season } from '@/lib/astrology/data/muhurat-rules';
+import { getTithiDisplayName } from '@/lib/astrology/data/panchang-data';
 import { INDIAN_CITIES as CITIES } from '@/lib/data/indian-cities';
 
 interface MuhuratFinderCalculatorProps {
   locale: string;
 }
 
-// Interface for Today's Muhurats result
-interface TodayMuhuratResult {
-  date: Date;
+type Lang = 'en' | 'hi';
+
+const IST = 5.5;
+const PERIODS = [7, 30, 90, 365];
+
+const GRADES: Record<MuhuratQuality, { en: string; hi: string; className: string }> = {
+  excellent: { en: 'Excellent', hi: 'उत्तम', className: 'bg-deepteal-700 text-white' },
+  good: { en: 'Good', hi: 'शुभ', className: 'bg-warmaccent-700 text-white' },
+  average: { en: 'Acceptable', hi: 'सामान्य', className: 'bg-gray-600 text-white' },
+};
+
+const timeOf = (date: Date, lang: Lang) =>
+  date.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' });
+
+const dateOf = (date: Date, lang: Lang, weekday: 'long' | 'short' = 'long') =>
+  date.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday, year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' });
+
+/** Names the date again at the end when a window runs past midnight. */
+function spanOf({ start, end }: Span, lang: Lang): string {
+  const sameDay = dateOf(start, lang) === dateOf(end, lang);
+  const next = end.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  return `${timeOf(start, lang)} – ${timeOf(end, lang)}${sameDay ? '' : `, ${next}`}`;
+}
+
+const Grade = ({ quality, lang }: { quality: MuhuratQuality; lang: Lang }) => (
+  <span className={`px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap ${GRADES[quality].className}`}>{GRADES[quality][lang]}</span>
+);
+
+function MuhuratDetails({ muhurat, lang }: { muhurat: Muhurat; lang: Lang }) {
+  const hi = lang === 'hi';
+  const names = limbNames(muhurat.limbs);
+  const limbs = [
+    [hi ? 'तिथि' : 'Tithi', getTithiDisplayName(muhurat.limbs.tithi, lang)],
+    [hi ? 'नक्षत्र' : 'Nakshatra', names.nakshatra.name[lang]],
+    [hi ? 'योग' : 'Yoga', names.yoga.name[lang]],
+    [hi ? 'करण' : 'Karana', names.karana.name[lang]],
+    [hi ? 'वार' : 'Day', weekdayOf(muhurat.day).name[lang]],
+  ];
+  const { sunrise, sunset, rahuKaal, yamaganda, gulika } = muhurat.parts;
+  const avoid: [string, Span][] = [[hi ? 'राहु काल' : 'Rahu Kaal', rahuKaal], [hi ? 'यमगंड' : 'Yamaganda', yamaganda], [hi ? 'गुलिक काल' : 'Gulika Kaal', gulika]];
+  return (
+    <div className="mt-4 pt-4 border-t border-gray-200 space-y-4">
+      <dl className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        {limbs.map(([label, value]) => (
+          <div key={label} className="p-3 bg-cream-50 border border-cream-300 rounded-lg">
+            <dt className="text-xs text-gray-600">{label}</dt>
+            <dd className="font-medium text-gray-900">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div>
+        <h4 className="font-semibold text-gray-900 mb-2">{hi ? 'इस दिन इन समयों से बचें' : 'Times to avoid on this day'}</h4>
+        <dl className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {avoid.map(([label, span]) => (
+            <div key={label} className="p-3 bg-warmaccent-50 border border-warmaccent-200 rounded-lg">
+              <dt className="text-xs text-warmaccent-800">{label}</dt>
+              <dd className="font-medium text-gray-900">{spanOf(span, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="text-sm text-gray-700">
+        {hi ? `सूर्योदय ${timeOf(sunrise, lang)}, सूर्यास्त ${timeOf(sunset, lang)}` : `Sunrise ${timeOf(sunrise, lang)}, sunset ${timeOf(sunset, lang)}`}
+      </p>
+    </div>
+  );
+}
+
+function MuhuratCard({ muhurat, lang, withDate }: { muhurat: Muhurat; lang: Lang; withDate: boolean }) {
+  const [open, setOpen] = useState(false);
+  const hi = lang === 'hi';
+  return (
+    <SectionCard accentBorder={muhurat.quality === 'excellent' ? 'deepteal' : 'warmaccent'}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="w-full text-left flex flex-wrap items-center justify-between gap-3">
+        <span>
+          {withDate && <span className="block text-lg font-semibold text-gray-900 mb-1">{dateOf(muhurat.start, lang)}</span>}
+          <span className="flex flex-wrap items-center gap-2 text-gray-800 font-medium">
+            <Clock className="w-4 h-4" aria-hidden />
+            {spanOf(muhurat, lang)}
+            {muhurat.hasAbhijit && (
+              <span className="px-2 py-0.5 bg-warmaccent-100 text-warmaccent-800 text-xs font-medium rounded-full">
+                {hi ? 'अभिजीत सहित' : 'includes Abhijit'}
+              </span>
+            )}
+          </span>
+        </span>
+        <span className="flex items-center gap-3">
+          <Grade quality={muhurat.quality} lang={lang} />
+          {open ? <ChevronUp className="w-5 h-5 text-gray-600" aria-hidden /> : <ChevronDown className="w-5 h-5 text-gray-600" aria-hidden />}
+        </span>
+      </button>
+      {muhurat.caution && (
+        <p className="mt-3 text-sm text-warmaccent-800 flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4" aria-hidden />
+          {hi ? 'इस समय भद्रा या अमावस्या है। बड़े काम के लिए दूसरा दिन चुनें।' : 'Bhadra or Amavasya falls at this time. Choose another day for something important.'}
+        </p>
+      )}
+      {open && <MuhuratDetails muhurat={muhurat} lang={lang} />}
+    </SectionCard>
+  );
+}
+
+interface Found {
+  mode: 'specific' | 'today';
+  type: MuhuratType;
+  days: number;
   cityName: { en: string; hi: string };
-  muhurats: Array<{
-    type: MuhuratType;
-    typeInfo: { id: MuhuratType; name: { en: string; hi: string }; icon: string };
-    windows: MuhuratWindow[];
-  }>;
-  totalCount: number;
+  date: Date;
+  groups: { type: MuhuratType; windows: Muhurat[] }[];
+  closed: Season[];
 }
 
 export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps) {
+  const lang: Lang = locale === 'hi' ? 'hi' : 'en';
   const t = useTranslations('tools.muhurat.muhuratFinder');
 
   const [searchMode, setSearchMode] = useState<'specific' | 'today'>('specific');
-  const [muhuratType, setMuhuratType] = useState<MuhuratType>('business-start');
+  const [muhuratType, setMuhuratType] = useState<MuhuratType>('marriage');
   const [selectedCity, setSelectedCity] = useState('delhi');
-  const [daysToSearch, setDaysToSearch] = useState(30);
-  const [result, setResult] = useState<MuhuratSearchResult | null>(null);
-  const [todayResult, setTodayResult] = useState<TodayMuhuratResult | null>(null);
+  const [daysToSearch, setDaysToSearch] = useState(90);
+  const [found, setFound] = useState<Found | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
-  const [expandedMuhurat, setExpandedMuhurat] = useState<number | null>(null);
-  const [expandedTodayType, setExpandedTodayType] = useState<MuhuratType | null>(null);
-
-  const muhuratTypes = useMemo(() => getAllMuhuratTypes(), []);
 
   const handleSearch = () => {
     setIsCalculating(true);
-    setExpandedMuhurat(null);
-    setExpandedTodayType(null);
-
-    // Use setTimeout to allow UI to update
+    // Lets the button show that it is working before the search starts
     setTimeout(() => {
-      const city = CITIES.find(c => c.id === selectedCity) || CITIES[0];
-      const today = new Date();
-
-      if (searchMode === 'today') {
-        // Get muhurats for today across all types
-        const todayMuhurats: TodayMuhuratResult['muhurats'] = [];
-        let totalCount = 0;
-
-        for (const muhuratTypeInfo of muhuratTypes) {
-          const windows = getMuhuratsForDate(
-            today,
-            muhuratTypeInfo.id,
-            city.lat,
-            city.lon,
-            5.5 // IST
-          );
-
-          // Filter to only show windows with score >= 40
-          const goodWindows = windows.filter(w => w.score.total >= 40);
-
-          if (goodWindows.length > 0) {
-            todayMuhurats.push({
-              type: muhuratTypeInfo.id,
-              typeInfo: muhuratTypeInfo,
-              windows: goodWindows,
-            });
-            totalCount += goodWindows.length;
-          }
-        }
-
-        setTodayResult({
-          date: today,
-          cityName: city.name,
-          muhurats: todayMuhurats,
-          totalCount,
-        });
-        setResult(null);
-      } else {
-        // Standard search for specific muhurat type
-        const searchResult = findMuhurats(
-          muhuratType,
-          today,
-          daysToSearch,
-          city.lat,
-          city.lon,
-          5.5, // IST
-          40   // Minimum score
-        );
-
-        setResult(searchResult);
-        setTodayResult(null);
-      }
+      const city = CITIES.find((c) => c.id === selectedCity) ?? CITIES[0];
+      const place = { latitude: city.lat, longitude: city.lon, timezone: IST };
+      const date = new Date();
+      const today = searchMode === 'today';
+      const days = today ? 1 : daysToSearch;
+      const types = today ? MUHURAT_RULES.map((rule) => rule.id) : [muhuratType];
+      setFound({
+        mode: searchMode, type: muhuratType, days, cityName: city.name, date,
+        groups: types.map((type) => ({ type, windows: findMuhurats(type, date, days, place) })).filter((group) => group.windows.length > 0),
+        closed: today ? [] : closedSeasons(muhuratType, date, days, place),
+      });
       setIsCalculating(false);
-    }, 100);
+    }, 50);
   };
 
-  const formatDate = (date: Date): string => {
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    };
-    return date.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN', options);
-  };
-
-  const getSelectedMuhuratInfo = () => {
-    return muhuratTypes.find(m => m.id === muhuratType);
-  };
+  const count = found ? found.groups.reduce((sum, group) => sum + group.windows.length, 0) : 0;
 
   // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
@@ -204,10 +236,7 @@ export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps
               <Select
                 value={muhuratType}
                 onChange={(value) => setMuhuratType(value as MuhuratType)}
-                options={muhuratTypes.map(m => ({
-                  value: m.id,
-                  label: `${m.icon} ${m.name[locale as 'en' | 'hi']}`,
-                }))}
+                options={MUHURAT_RULES.map((rule) => ({ value: rule.id, label: rule.name[lang] }))}
               />
             </div>
           )}
@@ -236,8 +265,8 @@ export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps
               <Calendar className="w-4 h-4 inline mr-1" />
               {locale === 'en' ? 'Search Period' : 'खोज अवधि'}
             </label>
-            <div className="flex gap-3">
-              {[7, 15, 30, 60].map((days) => (
+            <div className="flex flex-wrap gap-3">
+              {PERIODS.map((days) => (
                 <button
                   key={days}
                   onClick={() => setDaysToSearch(days)}
@@ -311,435 +340,59 @@ export function MuhuratFinderCalculator({ locale }: MuhuratFinderCalculatorProps
         </div>
       </section>
 
-      {!result && !todayResult && (
-        <EducationalSection
-          title={educational.title}
-          content={educational.content}
-        />
-      )}
+      {!found && <EducationalSection title={educational.title} content={educational.content} />}
 
-      {/* Today's Muhurats Results */}
-      {todayResult && (
-        <div className="animate-fade-in-up">
-          {/* Today's Summary */}
+      {found && (
+        <div className="animate-fade-in-up space-y-6" aria-live="polite">
           <HeroResultCard
-            title={locale === 'en' ? "Today's Auspicious Muhurats" : 'आज के शुभ मुहूर्त'}
-            subtitle={`${formatDate(todayResult.date)} • ${todayResult.cityName[locale as 'en' | 'hi']}`}
-            
-            colorScheme={todayResult.totalCount > 0 ? 'warmaccent' : 'deepteal'}
-            className="mb-6"
+            title={found.mode === 'today' ? (lang === 'hi' ? 'आज के शुभ मुहूर्त' : "Today's Auspicious Muhurats") : getMuhuratRule(found.type).name[lang]}
+            subtitle={`${dateOf(found.date, lang)} • ${found.cityName[lang]}`}
+            colorScheme={count > 0 ? 'warmaccent' : 'deepteal'}
           >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <HeroStatCard
-                label={locale === 'en' ? 'Auspicious Times' : 'शुभ समय'}
-                value={todayResult.totalCount.toString()}
-                colorScheme={todayResult.totalCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
-              <HeroStatCard
-                label={locale === 'en' ? 'Activity Types' : 'गतिविधि प्रकार'}
-                value={todayResult.muhurats.length.toString()}
-                colorScheme={todayResult.totalCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
-              <HeroStatCard
-                label={locale === 'en' ? 'Status' : 'स्थिति'}
-                value={todayResult.totalCount > 0
-                  ? (locale === 'en' ? 'Available' : 'उपलब्ध')
-                  : (locale === 'en' ? 'None' : 'कोई नहीं')}
-                colorScheme={todayResult.totalCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <HeroStatCard label={lang === 'hi' ? 'शुभ समय मिले' : 'Muhurats found'} value={count.toString()} colorScheme={count > 0 ? 'warmaccent' : 'deepteal'} />
+              <HeroStatCard label={lang === 'hi' ? 'खोज अवधि' : 'Search period'} value={`${found.days} ${lang === 'hi' ? 'दिन' : found.days === 1 ? 'day' : 'days'}`} colorScheme={count > 0 ? 'warmaccent' : 'deepteal'} />
             </div>
           </HeroResultCard>
 
-          {/* Muhurats by Type */}
-          {todayResult.muhurats.length > 0 ? (
-            <div className="space-y-4">
-              {todayResult.muhurats.map((muhuratGroup) => {
-                const isExpanded = expandedTodayType === muhuratGroup.type;
-
-                return (
-                  <SectionCard
-                    key={muhuratGroup.type}
-                    accentBorder="warmaccent"
-                    className="cursor-pointer hover:shadow-lg transition-all"
-                    onClick={() => setExpandedTodayType(isExpanded ? null : muhuratGroup.type)}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-100 to-warmaccent-100 flex items-center justify-center text-2xl">
-                          {muhuratGroup.typeInfo.icon}
-                        </div>
-                        <div>
-                          <h4 className="text-lg font-semibold text-gray-900">
-                            {muhuratGroup.typeInfo.name[locale as 'en' | 'hi']}
-                          </h4>
-                          <p className="text-gray-500 text-sm">
-                            {muhuratGroup.windows.length} {locale === 'en' ? 'time slot' : 'समय'}{muhuratGroup.windows.length !== 1 ? (locale === 'en' ? 's' : '') : ''}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        {/* Best score badge */}
-                        <div className={`px-3 py-1 rounded-full text-sm font-medium ${
-                          getQualityInfo(muhuratGroup.windows[0].score.quality, locale as 'en' | 'hi').bgClass
-                        } ${
-                          getQualityInfo(muhuratGroup.windows[0].score.quality, locale as 'en' | 'hi').colorClass
-                        }`}>
-                          {getQualityInfo(muhuratGroup.windows[0].score.quality, locale as 'en' | 'hi').label}
-                        </div>
-                        {isExpanded ? (
-                          <ChevronUp className="w-5 h-5 text-gray-400" />
-                        ) : (
-                          <ChevronDown className="w-5 h-5 text-gray-400" />
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Expanded time windows */}
-                    {isExpanded && (
-                      <div className="mt-4 pt-4 border-t border-gray-200 space-y-3">
-                        {muhuratGroup.windows.map((window, idx) => {
-                          const qualityInfo = getQualityInfo(window.score.quality, locale as 'en' | 'hi');
-                          return (
-                            <div
-                              key={idx}
-                              className={`p-4 rounded-lg ${
-                                window.isAbhijit ? 'bg-amber-50 ring-1 ring-amber-300' : 'bg-gray-50'
-                              }`}
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <div className="flex items-center justify-between mb-2">
-                                <div className="flex items-center gap-2">
-                                  <Clock className="w-4 h-4 text-gray-500" />
-                                  <span className="font-semibold text-gray-900">
-                                    {formatMuhuratWindow(window)}
-                                  </span>
-                                  {window.isAbhijit && (
-                                    <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-medium rounded-full flex items-center gap-1">
-                                      <Star className="w-3 h-3" />
-                                      {locale === 'en' ? 'Abhijit' : 'अभिजीत'}
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${qualityInfo.bgClass} ${qualityInfo.colorClass}`}>
-                                    {qualityInfo.label}
-                                  </span>
-                                  <span className="text-sm text-gray-500">
-                                    {window.score.total}/100
-                                  </span>
-                                </div>
-                              </div>
-
-                              {/* Panchang quick info */}
-                              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm mt-3">
-                                <div className="bg-white p-2 rounded">
-                                  <span className="text-gray-500">{locale === 'en' ? 'Tithi' : 'तिथि'}: </span>
-                                  <span className="font-medium">{window.panchang.tithi.info.name[locale as 'en' | 'hi']}</span>
-                                </div>
-                                <div className="bg-white p-2 rounded">
-                                  <span className="text-gray-500">{locale === 'en' ? 'Nakshatra' : 'नक्षत्र'}: </span>
-                                  <span className="font-medium">{window.panchang.nakshatra.name[locale as 'en' | 'hi']}</span>
-                                </div>
-                                <div className="bg-white p-2 rounded">
-                                  <span className="text-gray-500">{locale === 'en' ? 'Yoga' : 'योग'}: </span>
-                                  <span className="font-medium">{window.panchang.yoga.info.name[locale as 'en' | 'hi']}</span>
-                                </div>
-                                <div className="bg-white p-2 rounded">
-                                  <span className="text-gray-500">{locale === 'en' ? 'Day' : 'वार'}: </span>
-                                  <span className="font-medium">{window.panchang.weekday.info.name[locale as 'en' | 'hi']}</span>
-                                </div>
-                              </div>
-
-                              {/* Warnings */}
-                              {window.warnings.length > 0 && (
-                                <div className="mt-2 flex flex-wrap gap-2">
-                                  {window.warnings.map((warning, i) => (
-                                    <span
-                                      key={i}
-                                      className="inline-flex items-center gap-1 px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full"
-                                    >
-                                      <AlertTriangle className="w-3 h-3" />
-                                      {warning}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </SectionCard>
-                );
-              })}
-            </div>
-          ) : (
-            <SectionCard className="text-center py-12">
-              <div className="text-6xl mb-4"></div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {locale === 'en' ? 'No Muhurats Available Today' : 'आज कोई मुहूर्त उपलब्ध नहीं'}
-              </h3>
-              <p className="text-gray-600">
-                {locale === 'en'
-                  ? 'The Panchang elements today are not favorable. Try searching for upcoming days.'
-                  : 'आज का पंचांग अनुकूल नहीं है। आगामी दिनों के लिए खोज करें।'}
+          {found.closed.length > 0 && (
+            <SectionCard accentBorder="warmaccent">
+              <p className="text-gray-800">
+                {lang === 'hi' ? 'इस अवधि में ये दिन छोड़े गए हैं: ' : 'These days are left out of this search: '}
+                {found.closed.map((season) => SEASON_NAMES[season][lang]).join('; ')}{lang === 'hi' ? '।' : '.'}
               </p>
             </SectionCard>
           )}
-        </div>
-      )}
 
-      {/* Specific Muhurat Results */}
-      {result && (
-        <div className="animate-fade-in-up">
-          {/* Summary */}
-          <HeroResultCard
-            title={getSelectedMuhuratInfo()?.name[locale as 'en' | 'hi']}
-            subtitle={locale === 'en'
-              ? `Found ${result.foundCount} auspicious times in next ${result.searchedDays} days`
-              : `अगले ${result.searchedDays} दिनों में ${result.foundCount} शुभ समय मिले`}
-            colorScheme={result.foundCount > 0 ? 'warmaccent' : 'deepteal'}
-            className="mb-6"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <HeroStatCard
-                label={locale === 'en' ? 'Muhurats Found' : 'मुहूर्त मिले'}
-                value={result.foundCount.toString()}
-                colorScheme={result.foundCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
-              <HeroStatCard
-                label={locale === 'en' ? 'Search Period' : 'खोज अवधि'}
-                value={`${result.searchedDays} ${locale === 'en' ? 'days' : 'दिन'}`}
-                colorScheme={result.foundCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
-              <HeroStatCard
-                label={locale === 'en' ? 'Status' : 'स्थिति'}
-                value={result.foundCount > 0
-                  ? (locale === 'en' ? 'Available' : 'उपलब्ध')
-                  : (locale === 'en' ? 'None' : 'कोई नहीं')}
-                colorScheme={result.foundCount > 0 ? 'warmaccent' : 'deepteal'}
-              />
-            </div>
-          </HeroResultCard>
+          {found.groups.map((group) => (
+            <section key={group.type} className="space-y-4">
+              {found.mode === 'today' && <h3 className="text-xl font-semibold text-gray-900">{getMuhuratRule(group.type).name[lang]}</h3>}
+              {group.windows.map((muhurat) => (
+                <MuhuratCard key={`${group.type}-${muhurat.start.getTime()}`} muhurat={muhurat} lang={lang} withDate={found.mode === 'specific'} />
+              ))}
+            </section>
+          ))}
 
-          {/* Muhurat List */}
-          {result.muhurats.length > 0 ? (
-            <div className="space-y-4">
-              {result.muhurats.map((muhurat, index) => {
-                const qualityInfo = getQualityInfo(muhurat.score.quality, locale as 'en' | 'hi');
-                const isExpanded = expandedMuhurat === index;
-
-                return (
-                  <SectionCard
-                    key={index}
-                    accentBorder={muhurat.isAbhijit ? 'warmaccent' : 'deepteal'}
-                    className={`transition-all ${
-                      muhurat.isAbhijit ? 'ring-2 ring-amber-300' : ''
-                    }`}
-                  >
-                    {/* Main Info */}
-                    <div
-                      className="cursor-pointer"
-                      onClick={() => setExpandedMuhurat(isExpanded ? null : index)}
-                    >
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div className="flex items-start gap-4">
-                          {muhurat.isAbhijit && (
-                            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center">
-                              <Star className="w-5 h-5 text-amber-600" />
-                            </div>
-                          )}
-                          <div>
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-lg font-semibold text-gray-900">
-                                {formatDate(muhurat.date)}
-                              </span>
-                              {muhurat.isAbhijit && (
-                                <span className="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs font-medium rounded-full">
-                                  {locale === 'en' ? 'Abhijit' : 'अभिजीत'}
-                                </span>
-                              )}
-                            </div>
-                            <div className="flex items-center gap-2 text-gray-600">
-                              <Clock className="w-4 h-4" />
-                              <span className="font-medium">
-                                {formatMuhuratWindow(muhurat)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-4">
-                          <div className="text-right">
-                            <div className={`px-3 py-1 rounded-full text-sm font-medium ${qualityInfo.bgClass} ${qualityInfo.colorClass}`}>
-                              {qualityInfo.label}
-                            </div>
-                            <div className="text-sm text-gray-500 mt-1">
-                              {locale === 'en' ? 'Score' : 'स्कोर'}: {muhurat.score.total}/100
-                            </div>
-                          </div>
-                          {isExpanded ? (
-                            <ChevronUp className="w-5 h-5 text-gray-400" />
-                          ) : (
-                            <ChevronDown className="w-5 h-5 text-gray-400" />
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Warnings */}
-                      {muhurat.warnings.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {muhurat.warnings.map((warning, i) => (
-                            <span
-                              key={i}
-                              className="inline-flex items-center gap-1 px-2 py-1 bg-amber-50 text-amber-700 text-xs rounded-full"
-                            >
-                              <AlertTriangle className="w-3 h-3" />
-                              {warning}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Expanded Details */}
-                    {isExpanded && (
-                      <div className="mt-6 pt-6 border-t border-gray-200">
-                        <h4 className="font-semibold text-gray-900 mb-4">
-                          {locale === 'en' ? 'Panchang Details' : 'पंचांग विवरण'}
-                        </h4>
-
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                          {/* Tithi */}
-                          <div className="p-3 bg-gray-50 rounded-lg">
-                            <div className="text-xs text-gray-500 mb-1">
-                              {locale === 'en' ? 'Tithi' : 'तिथि'}
-                            </div>
-                            <div className="font-medium text-gray-900">
-                              {muhurat.panchang.tithi.info.name[locale as 'en' | 'hi']}
-                            </div>
-                          </div>
-
-                          {/* Nakshatra */}
-                          <div className="p-3 bg-gray-50 rounded-lg">
-                            <div className="text-xs text-gray-500 mb-1">
-                              {locale === 'en' ? 'Nakshatra' : 'नक्षत्र'}
-                            </div>
-                            <div className="font-medium text-gray-900">
-                              {muhurat.panchang.nakshatra.name[locale as 'en' | 'hi']}
-                            </div>
-                          </div>
-
-                          {/* Yoga */}
-                          <div className="p-3 bg-gray-50 rounded-lg">
-                            <div className="text-xs text-gray-500 mb-1">
-                              {locale === 'en' ? 'Yoga' : 'योग'}
-                            </div>
-                            <div className="font-medium text-gray-900">
-                              {muhurat.panchang.yoga.info.name[locale as 'en' | 'hi']}
-                            </div>
-                          </div>
-
-                          {/* Karana */}
-                          <div className="p-3 bg-gray-50 rounded-lg">
-                            <div className="text-xs text-gray-500 mb-1">
-                              {locale === 'en' ? 'Karana' : 'करण'}
-                            </div>
-                            <div className="font-medium text-gray-900">
-                              {muhurat.panchang.karana.info.name[locale as 'en' | 'hi']}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Inauspicious Periods */}
-                        <h4 className="font-semibold text-gray-900 mb-3">
-                          {locale === 'en' ? 'Inauspicious Periods to Avoid' : 'बचने योग्य अशुभ काल'}
-                        </h4>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                          <div className="p-3 bg-red-50 rounded-lg">
-                            <div className="text-xs text-red-600 mb-1">
-                              {locale === 'en' ? 'Raahu Kaal' : 'राहु काल'}
-                            </div>
-                            <div className="font-medium text-red-700">
-                              {formatTimePeriod(muhurat.inauspiciousPeriods.raahuKaal)}
-                            </div>
-                          </div>
-                          <div className="p-3 bg-red-50 rounded-lg">
-                            <div className="text-xs text-red-600 mb-1">
-                              {locale === 'en' ? 'Yamaganda' : 'यमगंड'}
-                            </div>
-                            <div className="font-medium text-red-700">
-                              {formatTimePeriod(muhurat.inauspiciousPeriods.yamagandaKaal)}
-                            </div>
-                          </div>
-                          <div className="p-3 bg-green-50 rounded-lg">
-                            <div className="text-xs text-green-600 mb-1">
-                              {locale === 'en' ? 'Abhijit Muhurat' : 'अभिजीत मुहूर्त'}
-                            </div>
-                            <div className="font-medium text-green-700">
-                              {muhurat.inauspiciousPeriods.abhijitMuhurat
-                                ? formatTimePeriod(muhurat.inauspiciousPeriods.abhijitMuhurat)
-                                : locale === 'en' ? 'Not available' : 'उपलब्ध नहीं'}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Score Breakdown */}
-                        <h4 className="font-semibold text-gray-900 mt-6 mb-3">
-                          {locale === 'en' ? 'Score Breakdown' : 'स्कोर विवरण'}
-                        </h4>
-                        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-                          {Object.entries(muhurat.score.breakdown).map(([key, value]) => (
-                            <div key={key} className="text-center p-2 bg-gray-50 rounded-lg">
-                              <div className="text-xs text-gray-500 capitalize">
-                                {key === 'inauspiciousPeriods'
-                                  ? (locale === 'en' ? 'Periods' : 'काल')
-                                  : (locale === 'en' ? key : getHindiKey(key))}
-                              </div>
-                              <div className="font-semibold text-deepteal-600">{value}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </SectionCard>
-                );
-              })}
-            </div>
-          ) : (
-            <SectionCard className="text-center py-12">
-              <div className="text-6xl mb-4"></div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                {locale === 'en' ? 'No Muhurats Found' : 'कोई मुहूर्त नहीं मिला'}
-              </h3>
-              <p className="text-gray-600">
-                {locale === 'en'
-                  ? 'Try extending the search period or selecting a different muhurat type.'
-                  : 'खोज अवधि बढ़ाएं या अलग मुहूर्त प्रकार चुनें।'}
+          {count === 0 && (
+            <SectionCard className="text-center py-10">
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">{lang === 'hi' ? 'कोई मुहूर्त नहीं मिला' : 'No muhurat found'}</h3>
+              <p className="text-gray-700">
+                {found.mode === 'today'
+                  ? (lang === 'hi' ? 'आज के बचे हुए समय में पंचांग अनुकूल नहीं है। आगे के दिनों में खोजें।' : 'The almanac is not favourable for the rest of today. Try the coming days.')
+                  : (lang === 'hi' ? 'खोज अवधि बढ़ाकर देखें।' : 'Try a longer search period.')}
               </p>
             </SectionCard>
           )}
-        </div>
-      )}
 
-      {(result || todayResult) && (
-        <RelatedToolsSection
-          tools={relatedTools}
-          locale={locale as 'en' | 'hi'}
-        />
+          <p className="text-sm text-gray-700">
+            {lang === 'hi'
+              ? 'ये समय पंचांग से निकले हैं। विवाह जैसे बड़े काम में वर-वधू की कुंडली और लग्न भी देखे जाते हैं, इसलिए तिथि पक्की करने से पहले अपने पंडित जी से पूछें। अलग-अलग पंचांगों में कुछ तिथियाँ अलग हो सकती हैं।'
+              : 'These times come from the almanac. For a wedding or another large event the charts of the people involved and the rising sign are also checked, so confirm the date with your priest. Almanacs can differ on some dates.'}
+          </p>
+
+          <RelatedToolsSection tools={relatedTools} locale={lang} />
+        </div>
       )}
     </ToolLayout>
   );
-}
-
-// Helper to get Hindi translations for score keys
-function getHindiKey(key: string): string {
-  const translations: Record<string, string> = {
-    tithi: 'तिथि',
-    nakshatra: 'नक्षत्र',
-    yoga: 'योग',
-    karana: 'करण',
-    weekday: 'वार',
-  };
-  return translations[key] || key;
 }

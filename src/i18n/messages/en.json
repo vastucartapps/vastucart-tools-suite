@@ -3610,31 +3610,31 @@
           },
           {
             "question": "What is Abhijit Muhurat?",
-            "answer": "Abhijit Muhurat is the most auspicious 48-minute window around solar noon each day. It's considered powerful enough to overcome most doshas and is ideal for starting important activities."
+            "answer": "Abhijit Muhurat is the eighth of the fifteen equal parts of daylight, around solar noon. It lasts about 48 minutes, a little less in winter and more in summer. Tradition uses it when no other good time is available. It is not used on Wednesday, and Bhadra or Amavasya still count against it."
           },
           {
             "question": "How accurate are these calculations?",
-            "answer": "Our calculations use precise astronomical formulas for planetary positions and follow traditional Vedic Panchang rules. Results are location-specific based on actual sunrise/sunset times for your city."
+            "answer": "Sunrise, tithi, nakshatra, yoga and karana times are worked out for your city and agreed to within about three minutes with the published almanac pages for New Delhi that we compared them with. Almanacs follow slightly different rules, so a few dates can differ from the one your family uses."
           },
           {
             "question": "Which activities need Muhurat and which don't?",
-            "answer": "Important life events benefit from Muhurat: starting a business, buying property/vehicle, marriage, griha pravesh, starting education, surgery dates. Daily activities like regular shopping or travel don't require Muhurat selection."
+            "answer": "People usually look for a muhurat before a marriage, griha pravesh, naming ceremony, new business, vehicle purchase or the start of studies. Everyday shopping and routine travel do not need one. Medical treatment should follow your doctor's advice, not a muhurat."
           },
           {
-            "question": "What is today's Shubh Muhurat for [common events]?",
-            "answer": "Today's Shubh Muhurat depends on your city (sunrise/sunset shifts the timing) and the event type. For most general purposes, the Abhijit Muhurat (around solar noon, ~48 minutes) is universally auspicious. Avoid Rahu Kaal (~90-min daily window). Our calculator shows live timings for marriage, griha pravesh, vehicle purchase, business start, naming ceremony and more — pick your city and event."
+            "question": "What is today's Shubh Muhurat?",
+            "answer": "It depends on your city and on what you are starting. Choose Today's Muhurats, pick your city and you will see the hours left today for marriage, griha pravesh, vehicle purchase, business, naming and more. Rahu Kaal, Yamaganda, Gulika Kaal and Bhadra are already removed from the times shown. Some days have no good time for a purpose, and then none is shown."
           },
           {
             "question": "How is vehicle purchase muhurat decided in Vedic astrology?",
-            "answer": "Vehicle purchase muhurat avoids Rahu Kaal, Yamaganda Kaal and Gulika Kaal. Favorable tithis are 1, 2, 3, 5, 7, 10, 11, 13. Favorable nakshatras are Ashwini, Pushya, Magha, Hasta, Chitra, Anuradha, Shravana, Revati. Favorable weekdays are Monday, Wednesday, Thursday and Friday. Avoid the dark fortnight (Krishna Paksha) when possible."
+            "answer": "The Moon should be in a star used for movement or gentle work, such as Ashwini, Rohini, Mrigashira, Punarvasu, Pushya, Hasta, Chitra, Swati, Anuradha, Shravana, Dhanishtha, Shatabhisha or Revati. Chaturthi, Navami, Chaturdashi and Amavasya are left out, as are Tuesday, Saturday and Pitru Paksha. Rahu Kaal, Yamaganda, Gulika Kaal and Bhadra are then removed from the day."
           }
         ],
         "educational": {
           "title": "What is Shubh Muhurat?",
           "content": [
             "Shubh Muhurat (auspicious time) is the practice of selecting favorable moments for important activities based on Vedic Panchang. The concept is rooted in the belief that cosmic energies vary throughout the day and certain times are more conducive to success.",
-            "The Panchang analyzes five elements: Tithi (lunar day), Nakshatra (birth star), Yoga (planetary combination), Karana (half-tithi), and Vara (weekday). Additionally, inauspicious periods like Raahu Kaal and Yamaganda are avoided.",
-            "Select your city and purpose above to find the best dates and times for your important activities based on complete Panchang analysis."
+            "The Panchang has five parts: Tithi (lunar day), Nakshatra (the Moon's star), Yoga (from the Sun and Moon together), Karana (half a tithi) and Vara (weekday). A time is shown only when all five are acceptable for your purpose, and Rahu Kaal, Yamaganda, Gulika Kaal and Bhadra are taken out.",
+            "Weddings and house ceremonies also have closed seasons: Kharmas, Chaturmas, Adhik Maas and the days when Venus or Jupiter cannot be seen. That is why some months have no dates at all. Select your city and purpose above to see the dates and times that remain."
           ]
         },
         "relatedTools": [

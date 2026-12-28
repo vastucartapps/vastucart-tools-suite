@@ -21,7 +21,7 @@ export const TITHIS: TithiInfo[] = [
   { index: 4, name: { en: 'Panchami', hi: 'पंचमी' }, paksha: 'shukla', deity: 'Naga', nature: 'auspicious' },
   { index: 5, name: { en: 'Shashthi', hi: 'षष्ठी' }, paksha: 'shukla', deity: 'Kartikeya', nature: 'auspicious' },
   { index: 6, name: { en: 'Saptami', hi: 'सप्तमी' }, paksha: 'shukla', deity: 'Surya', nature: 'auspicious' },
-  { index: 7, name: { en: 'Ashtami', hi: 'अष्टमी' }, paksha: 'shukla', deity: 'Rudra', nature: 'inauspicious' }, // Rikta
+  { index: 7, name: { en: 'Ashtami', hi: 'अष्टमी' }, paksha: 'shukla', deity: 'Rudra', nature: 'neutral' },
   { index: 8, name: { en: 'Navami', hi: 'नवमी' }, paksha: 'shukla', deity: 'Durga', nature: 'inauspicious' }, // Rikta
   { index: 9, name: { en: 'Dashami', hi: 'दशमी' }, paksha: 'shukla', deity: 'Yama', nature: 'auspicious' },
   { index: 10, name: { en: 'Ekadashi', hi: 'एकादशी' }, paksha: 'shukla', deity: 'Vishnu', nature: 'auspicious' },
@@ -129,9 +129,6 @@ export const WEEKDAYS: WeekdayInfo[] = [
   { index: 6, name: { en: 'Saturday', hi: 'शनिवार' }, lord: 'Saturn', raahuKaalSlot: 2, yamagandaSlot: 5, gulikaSlot: 0 },
 ];
 
-// Planetary Hora sequence (hour lords)
-export const HORA_SEQUENCE = ['Sun', 'Venus', 'Mercury', 'Moon', 'Saturn', 'Jupiter', 'Mars'];
-
 // Helper function to get Tithi display name
 export function getTithiDisplayName(index: number, locale: 'en' | 'hi'): string {
   const tithi = TITHIS[index];
@@ -141,26 +138,3 @@ export function getTithiDisplayName(index: number, locale: 'en' | 'hi'): string 
     : (locale === 'en' ? 'Krishna' : 'कृष्ण');
   return `${pakshaName} ${tithi.name[locale]}`;
 }
-
-// Helper function to get simplified Tithi index (0-14)
-export function getSimplifiedTithiIndex(index: number): number {
-  return index % 15;
-}
-
-// Auspicious Tithis for general activities
-export const AUSPICIOUS_TITHIS = [1, 2, 4, 5, 6, 9, 10, 11, 12, 16, 17, 19, 20, 21, 24, 25, 26, 27];
-
-// Inauspicious Tithis (Rikta Tithis)
-export const RIKTA_TITHIS = [3, 7, 8, 13, 18, 22, 23, 28, 29];
-
-// Auspicious Yogas
-export const AUSPICIOUS_YOGAS = [1, 2, 3, 4, 6, 7, 10, 11, 13, 15, 17, 19, 20, 21, 22, 23, 24, 25];
-
-// Inauspicious Yogas
-export const INAUSPICIOUS_YOGAS = [0, 5, 8, 9, 12, 16, 18, 26];
-
-// Auspicious Karanas (movable ones)
-export const AUSPICIOUS_KARANAS = [0, 4, 5, 6, 7, 8, 9];
-
-// Inauspicious Karanas
-export const INAUSPICIOUS_KARANAS = [1, 2, 3, 10]; // Shakuni, Chatushpada, Naga, Vishti/Bhadra
