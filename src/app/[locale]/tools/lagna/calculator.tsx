@@ -4,12 +4,11 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Sunrise } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
+import { NorthChart } from '@/components/tools/north-chart';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { ResultCard, TraitList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
@@ -17,11 +16,10 @@ import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
-import {
-  calculateLagna,
-  ZODIAC_SIGNS,
-  type Place,
-} from '@/lib/astrology';
+import { calculateFullChart, type FullChartData } from '@/lib/astrology';
+import { rashiChart } from '@/lib/astrology/divisional';
+import { planetRole } from '@/lib/astrology/planet-role';
+import { GRAHA_NAMES, SIGN_LORDS } from '@/lib/astrology/engine/rules';
 import { getLagnaMeaning } from '@/lib/astrology/data/lagna-meanings';
 
 interface LagnaCalculatorProps {
@@ -32,7 +30,7 @@ interface LagnaResultData {
   signIndex: number;
   signName: { en: string; hi: string };
   degree: number;
-  ascendant: number;
+  chart: FullChartData;
 }
 
 export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
@@ -40,10 +38,7 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<LagnaResultData | null>(null);
@@ -53,13 +48,9 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -67,26 +58,8 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
 
     setTimeout(() => {
       try {
-        const lagnaResult = calculateLagna({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
-
-        // Find sign index
-        const signIndex = ZODIAC_SIGNS.findIndex(s => s.name.en === lagnaResult.sign.name.en);
-
-        setResult({
-          signIndex,
-          signName: lagnaResult.sign.name,
-          degree: lagnaResult.degree,
-          ascendant: lagnaResult.ascendant,
-        });
+        const chart = calculateFullChart(birth);
+        setResult({ chart, signIndex: chart.lagna.sign.index, signName: chart.lagna.sign.name, degree: chart.lagna.degree });
       } catch (err) {
         setError(locale === 'en' ? 'Calculation error. Please check inputs.' : 'गणना त्रुटि। कृपया इनपुट जांचें।');
       } finally {
@@ -96,10 +69,7 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -131,36 +101,7 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
           </h2>
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <div>
-              <BirthDatePicker
-                label={t('form.birthDate')}
-                value={birthDate}
-                onChange={setBirthDate}
-                locale={locale}
-              />
-            </div>
-
-            {/* Birth Time */}
-            <TimePicker
-              label={t('form.birthTime')}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={t('form.birthPlace')}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
 
             {/* Error Message */}
             {error && (
@@ -222,7 +163,7 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
                   />
                   <HeroStatCard
                     label={t('results.lord')}
-                    value={lagnaMeaning.lord}
+                    value={GRAHA_NAMES[SIGN_LORDS[result.signIndex]][locale]}
                   />
                   <HeroStatCard
                     label={locale === 'en' ? 'Element' : 'तत्व'}
@@ -247,6 +188,12 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
                 </a>
               </p>
 
+              {/* The chart itself */}
+              <SectionCard title={locale === 'en' ? 'Your Lagna Chart' : 'आपकी लग्न कुंडली'} accentBorder="deepteal">
+                <NorthChart chart={rashiChart(result.chart)} locale={locale} title={locale === 'en' ? 'North Indian chart. The top box is the 1st house; the numbers are signs, 1 for Aries to 12 for Pisces.' : 'उत्तर भारतीय कुंडली। ऊपर का खाना पहला भाव है; अंक राशि के हैं, 1 मेष से 12 मीन तक।'} />
+                <p className="text-gray-800 mt-6">{planetRole(result.chart, SIGN_LORDS[result.signIndex])[locale]}</p>
+              </SectionCard>
+
               {/* Lagna Details Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Basic Info */}
@@ -254,9 +201,9 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
                   <div className="space-y-1">
                     <SectionInfoRow label={t('results.element')} value={locale === 'hi' ? lagnaMeaning.element.hi : lagnaMeaning.element.en} />
                     <SectionInfoRow label={t('results.quality')} value={locale === 'hi' ? lagnaMeaning.quality.hi : lagnaMeaning.quality.en} />
-                    <SectionInfoRow label={t('results.rulingPlanet')} value={lagnaMeaning.lord} />
-                    <SectionInfoRow label={t('results.bodyPart')} value={lagnaMeaning.bodyPart} />
-                    <SectionInfoRow label={t('results.gemstone')} value={lagnaMeaning.gemstone} highlight />
+                    <SectionInfoRow label={t('results.rulingPlanet')} value={GRAHA_NAMES[SIGN_LORDS[result.signIndex]][locale]} />
+                    <SectionInfoRow label={t('results.bodyPart')} value={lagnaMeaning.bodyPart[locale]} />
+                    <SectionInfoRow label={t('results.gemstone')} value={lagnaMeaning.gemstone[locale]} highlight />
                   </div>
                 </SectionCard>
 

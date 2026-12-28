@@ -4,22 +4,18 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Heart, AlertTriangle, User, Sparkles } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
+import { levelName, PeriodCard } from '@/components/tools/period-card';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
-import {
-  type Place,
-} from '@/lib/astrology';
-import { calculateMarriageTiming, formatAge, formatSpan, type MarriagePeriod, type MarriageTimingResult } from '@/lib/astrology/marriage-timing';
+import { calculateMarriageTiming, formatAge, formatSpan, type MarriageTimingResult } from '@/lib/astrology/marriage-timing';
 import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
 
 interface MarriageTimingCalculatorProps {
@@ -31,10 +27,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<MarriageTimingResult | null>(null);
@@ -44,13 +37,9 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -58,16 +47,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
 
     setTimeout(() => {
       try {
-        const marriageResult = calculateMarriageTiming({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
+        const marriageResult = calculateMarriageTiming(birth);
 
         setResult(marriageResult);
       } catch (err) {
@@ -79,10 +59,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -90,29 +67,6 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
   // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
-
-  const LEVEL = {
-    high: { label: locale === 'en' ? 'Strong' : 'प्रबल', box: 'bg-green-50 border-green-200', tag: 'bg-green-200 text-green-900' },
-    medium: { label: locale === 'en' ? 'Fair' : 'मध्यम', box: 'bg-yellow-50 border-yellow-200', tag: 'bg-yellow-200 text-yellow-900' },
-    low: { label: locale === 'en' ? 'Mild' : 'हल्का', box: 'bg-gray-50 border-gray-200', tag: 'bg-gray-200 text-gray-800' },
-  };
-
-  const periodCard = (period: MarriagePeriod) => (
-    <div key={period.start.getTime()} className={`p-4 rounded-lg border ${LEVEL[period.level].box}`}>
-      <div className="flex justify-between items-start gap-3 mb-2">
-        <div>
-          <p className="font-semibold text-gray-900">{formatSpan(period, locale)}</p>
-          <p className="text-sm text-gray-700">
-            {locale === 'en' ? `Age ${formatAge(period, locale)}` : `आयु ${formatAge(period, locale)} वर्ष`}
-            {' · '}
-            {GRAHA_NAMES[period.mahadasha][locale]} {locale === 'en' ? 'Mahadasha' : 'महादशा'}, {GRAHA_NAMES[period.antardasha][locale]} {locale === 'en' ? 'Antardasha' : 'अंतर्दशा'}
-          </p>
-        </div>
-        <span className={`px-2 py-1 rounded text-xs font-medium ${LEVEL[period.level].tag}`}>{LEVEL[period.level].label}</span>
-      </div>
-      <p className="text-sm text-gray-700">{period.reason[locale]}</p>
-    </div>
-  );
 
   // Severity color
   const getSeverityColor = (severity: 'mild' | 'moderate' | 'severe') => {
@@ -137,35 +91,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
           </h2>
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <BirthDatePicker
-              label={locale === 'en' ? 'Birth Date' : 'जन्म तिथि'}
-              value={birthDate}
-              onChange={setBirthDate}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Time */}
-            <TimePicker
-              label={locale === 'en' ? 'Birth Time' : 'जन्म समय'}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={locale === 'en' ? 'Birth Place' : 'जन्म स्थान'}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
 
             {/* Error Message */}
             {error && (
@@ -230,7 +156,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                 />
                 <HeroStatCard
                   label={locale === 'en' ? 'Strength' : 'बल'}
-                  value={LEVEL[result.best.level].label}
+                  value={levelName(result.best.level, locale)}
                   subValue=""
                   colorScheme="warmaccent"
                 />
@@ -262,7 +188,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                   ? 'The next ten years, in order of date. Each period is chosen for two reasons together: its planets are tied to marriage in your chart, and Jupiter and Saturn both support your marriage house at the time.'
                   : 'अगले दस वर्ष, तिथि के क्रम में। हर अवधि दो कारणों से चुनी जाती है: उसके ग्रह आपकी कुंडली में विवाह से जुड़े हैं, और उस समय गुरु और शनि दोनों विवाह भाव का साथ देते हैं।'}
               </p>
-              <div className="space-y-3">{result.marriageWindows.map(periodCard)}</div>
+              <div className="space-y-3">{result.marriageWindows.map((period) => <PeriodCard key={period.start.getTime()} period={period} locale={locale} />)}</div>
               <p className="text-sm text-gray-600 mt-4">
                 {locale === 'en'
                   ? 'These are traditional indications, not a promise. No chart can name a wedding day.'
@@ -277,7 +203,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                     ? 'The same method applied to earlier years. If you are married, or a proposal came close, compare the dates.'
                     : 'यही विधि बीते वर्षों पर। यदि आपका विवाह हो चुका है या कोई रिश्ता बनते-बनते रहा, तो तिथियाँ मिलाकर देखें।'}
                 </p>
-                <div className="space-y-3">{result.pastWindows.map(periodCard)}</div>
+                <div className="space-y-3">{result.pastWindows.map((period) => <PeriodCard key={period.start.getTime()} period={period} locale={locale} />)}</div>
               </SectionCard>
             )}
 

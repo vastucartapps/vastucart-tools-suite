@@ -4,12 +4,10 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Heart, AlertTriangle } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -55,17 +53,8 @@ export default function MarriageMatchingCalculator({ locale }: MarriageMatchingC
   const t = useTranslations('tools.astrology.marriage');
   const tCommon = useTranslations('common');
 
-  // Groom form state
-  const [groomDate, setGroomDate] = useState<Date | null>(null);
-  const [groomHour, setGroomHour] = useState('12');
-  const [groomMinute, setGroomMinute] = useState('00');
-  const [groomPlace, setGroomPlace] = useState<Place | null>(null);
-
-  // Bride form state
-  const [brideDate, setBrideDate] = useState<Date | null>(null);
-  const [brideHour, setBrideHour] = useState('12');
-  const [brideMinute, setBrideMinute] = useState('00');
-  const [bridePlace, setBridePlace] = useState<Place | null>(null);
+  const groom = useBirthForm(locale, 'groom');
+  const bride = useBirthForm(locale, 'bride');
 
   // "birth" uses date, time and place. "name" uses the first sound of each name.
   const [mode, setMode] = useState<'birth' | 'name'>('birth');
@@ -92,43 +81,19 @@ export default function MarriageMatchingCalculator({ locale }: MarriageMatchingC
       return;
     }
 
-    if (!groomDate || !groomPlace) {
-      setError(locale === 'en' ? 'Please enter groom\'s birth details' : 'कृपया वर का जन्म विवरण दर्ज करें');
+    const groomRead = groom.read();
+    const brideRead = bride.read();
+    if (!groomRead.birth || !brideRead.birth) {
+      setError(groomRead.error ?? brideRead.error);
       return;
     }
-
-    if (!brideDate || !bridePlace) {
-      setError(locale === 'en' ? 'Please enter bride\'s birth details' : 'कृपया वधू का जन्म विवरण दर्ज करें');
-      return;
-    }
+    const births = [groomRead.birth, brideRead.birth];
 
     setIsCalculating(true);
 
     setTimeout(() => {
       try {
-        // Calculate groom's chart
-        const groomChart = calculateFullChart({
-          year: groomDate.getFullYear(),
-          month: groomDate.getMonth() + 1,
-          day: groomDate.getDate(),
-          hour: parseInt(groomHour),
-          minute: parseInt(groomMinute),
-          latitude: groomPlace.lat,
-          longitude: groomPlace.lng,
-          timezone: groomPlace.tz,
-        });
-
-        // Calculate bride's chart
-        const brideChart = calculateFullChart({
-          year: brideDate.getFullYear(),
-          month: brideDate.getMonth() + 1,
-          day: brideDate.getDate(),
-          hour: parseInt(brideHour),
-          minute: parseInt(brideMinute),
-          latitude: bridePlace.lat,
-          longitude: bridePlace.lng,
-          timezone: bridePlace.tz,
-        });
+        const [groomChart, brideChart] = births.map(calculateFullChart);
 
         setManglik(manglikPair(manglikOf(groomChart), manglikOf(brideChart)));
         setResult(matchMoons(groomChart.moonSign.moonLongitude, brideChart.moonSign.moonLongitude));
@@ -141,14 +106,8 @@ export default function MarriageMatchingCalculator({ locale }: MarriageMatchingC
   };
 
   const handleReset = () => {
-    setGroomDate(null);
-    setGroomHour('12');
-    setGroomMinute('00');
-    setGroomPlace(null);
-    setBrideDate(null);
-    setBrideHour('12');
-    setBrideMinute('00');
-    setBridePlace(null);
+    groom.reset();
+    bride.reset();
     setResult(null);
     setManglik(null);
     setGroomSound('');
@@ -228,32 +187,7 @@ export default function MarriageMatchingCalculator({ locale }: MarriageMatchingC
                 {t('form.groomDetails')}
               </h3>
 
-              <BirthDatePicker
-                label={t('form.birthDate')}
-                value={groomDate}
-                onChange={setGroomDate}
-                locale={locale}
-                required
-              />
-
-              <TimePicker
-                label={t('form.birthTime')}
-                hour={groomHour}
-                minute={groomMinute}
-                onHourChange={setGroomHour}
-                onMinuteChange={setGroomMinute}
-                locale={locale}
-                required
-              />
-
-              <PlacePicker
-                label={t('form.birthPlace')}
-                value={groomPlace}
-                onChange={setGroomPlace}
-                locale={locale}
-                required
-                showManualInput
-              />
+              <BirthFields form={groom} locale={locale} />
             </div>
 
             {/* Bride Details */}
@@ -263,32 +197,7 @@ export default function MarriageMatchingCalculator({ locale }: MarriageMatchingC
                 {t('form.brideDetails')}
               </h3>
 
-              <BirthDatePicker
-                label={t('form.birthDate')}
-                value={brideDate}
-                onChange={setBrideDate}
-                locale={locale}
-                required
-              />
-
-              <TimePicker
-                label={t('form.birthTime')}
-                hour={brideHour}
-                minute={brideMinute}
-                onHourChange={setBrideHour}
-                onMinuteChange={setBrideMinute}
-                locale={locale}
-                required
-              />
-
-              <PlacePicker
-                label={t('form.birthPlace')}
-                value={bridePlace}
-                onChange={setBridePlace}
-                locale={locale}
-                required
-                showManualInput
-              />
+              <BirthFields form={bride} locale={locale} />
             </div>
           </div>
 

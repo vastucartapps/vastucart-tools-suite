@@ -4,19 +4,16 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { RefreshCw, Loader2, Gem, Check, X, AlertTriangle, Info } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
-import { type Place } from '@/lib/astrology';
 import { calculateGemstoneRecommendation, type GemstoneResult, type GemstoneRecommendation } from '@/lib/astrology/gemstone-recommender';
 
 interface GemstoneRecommenderCalculatorProps {
@@ -28,10 +25,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<GemstoneResult | null>(null);
@@ -41,13 +35,9 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -55,16 +45,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
 
     setTimeout(() => {
       try {
-        const gemstoneResult = calculateGemstoneRecommendation({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
+        const gemstoneResult = calculateGemstoneRecommendation(birth);
 
         setResult(gemstoneResult);
       } catch (err) {
@@ -76,10 +57,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -228,35 +206,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
           </h2>
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <BirthDatePicker
-              label={locale === 'en' ? 'Birth Date' : 'जन्म तिथि'}
-              value={birthDate}
-              onChange={setBirthDate}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Time */}
-            <TimePicker
-              label={locale === 'en' ? 'Birth Time' : 'जन्म समय'}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={locale === 'en' ? 'Birth Place' : 'जन्म स्थान'}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
 
             {/* Error Message */}
             {error && (

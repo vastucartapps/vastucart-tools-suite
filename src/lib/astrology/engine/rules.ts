@@ -82,3 +82,11 @@ export function strengthOf(chart: FullChartData, planet: string): Strength {
   if ([6, 8, 12].includes(house)) return 'weak';
   return [1, 4, 5, 7, 9, 10].includes(house) ? 'strong' : 'average';
 }
+
+/** A chart reduced to signs, 0 for Aries: enough to draw it. */
+export interface ChartSigns { lagna: number; planets: Record<string, number> }
+
+export const housesRuledBy = (chart: FullChartData, planet: string) =>
+  Array.from({ length: 12 }, (_, i) => i + 1).filter((house) => lordOfHouse(chart, house) === planet);
+
+export const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;

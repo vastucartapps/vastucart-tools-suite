@@ -20,16 +20,17 @@ export const ZODIAC_SIGNS = [
 ] as const;
 
 // Planets (Grahas)
+/** Colours come from the Heritage palette and stay readable on cream and under white text. */
 export const PLANETS = {
-  SUN: { id: 'sun', name: { en: 'Sun', hi: 'सूर्य' }, symbol: '', color: '#F97316', vimshottariYears: 6 },
-  MOON: { id: 'moon', name: { en: 'Moon', hi: 'चंद्र' }, symbol: '', color: '#E5E7EB', vimshottariYears: 10 },
-  MARS: { id: 'mars', name: { en: 'Mars', hi: 'मंगल' }, symbol: '', color: '#EF4444', vimshottariYears: 7 },
-  MERCURY: { id: 'mercury', name: { en: 'Mercury', hi: 'बुध' }, symbol: '', color: '#22C55E', vimshottariYears: 17 },
-  JUPITER: { id: 'jupiter', name: { en: 'Jupiter', hi: 'गुरु' }, symbol: '', color: '#EAB308', vimshottariYears: 16 },
-  VENUS: { id: 'venus', name: { en: 'Venus', hi: 'शुक्र' }, symbol: '', color: '#EC4899', vimshottariYears: 20 },
-  SATURN: { id: 'saturn', name: { en: 'Saturn', hi: 'शनि' }, symbol: '', color: '#3B82F6', vimshottariYears: 19 },
-  RAHU: { id: 'rahu', name: { en: 'Rahu', hi: 'राहु' }, symbol: '', color: '#6B7280', vimshottariYears: 18 },
-  KETU: { id: 'ketu', name: { en: 'Ketu', hi: 'केतु' }, symbol: '', color: '#92400E', vimshottariYears: 7 },
+  SUN: { id: 'sun', name: { en: 'Sun', hi: 'सूर्य' }, symbol: '', color: '#8f4a1e', vimshottariYears: 6 },
+  MOON: { id: 'moon', name: { en: 'Moon', hi: 'चंद्र' }, symbol: '', color: '#5b5a52', vimshottariYears: 10 },
+  MARS: { id: 'mars', name: { en: 'Mars', hi: 'मंगल' }, symbol: '', color: '#8b2f2f', vimshottariYears: 7 },
+  MERCURY: { id: 'mercury', name: { en: 'Mercury', hi: 'बुध' }, symbol: '', color: '#3f6245', vimshottariYears: 17 },
+  JUPITER: { id: 'jupiter', name: { en: 'Jupiter', hi: 'गुरु' }, symbol: '', color: '#7a5d2f', vimshottariYears: 16 },
+  VENUS: { id: 'venus', name: { en: 'Venus', hi: 'शुक्र' }, symbol: '', color: '#8c4a5e', vimshottariYears: 20 },
+  SATURN: { id: 'saturn', name: { en: 'Saturn', hi: 'शनि' }, symbol: '', color: '#4a3a36', vimshottariYears: 19 },
+  RAHU: { id: 'rahu', name: { en: 'Rahu', hi: 'राहु' }, symbol: '', color: '#3d3530', vimshottariYears: 18 },
+  KETU: { id: 'ketu', name: { en: 'Ketu', hi: 'केतु' }, symbol: '', color: '#7b4326', vimshottariYears: 7 },
 } as const;
 
 // Planet order for Vimshottari Dasha

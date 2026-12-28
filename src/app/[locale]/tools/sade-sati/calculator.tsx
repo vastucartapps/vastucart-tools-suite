@@ -4,12 +4,10 @@ import { useState, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, CheckCircle2, Loader2, Play, RefreshCw, TrendingDown, TrendingUp } from 'lucide-react';
 
+import { BirthFields, UnknownTimeNote, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -17,9 +15,7 @@ import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
 import {
-  calculateFullChart,
-  type Place,
-} from '@/lib/astrology';
+  calculateFullChart, type BirthDetails } from '@/lib/astrology';
 
 import {
   analyseSadeSati,
@@ -50,10 +46,8 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
+  const [noonBirth, setNoonBirth] = useState<BirthDetails | null>(null);
 
   // Result state
   const [result, setResult] = useState<SadeSatiResult | null>(null);
@@ -63,31 +57,19 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
-      return;
-    }
-
+    setNoonBirth(form.entry.timeUnknown ? birth : null);
     setIsCalculating(true);
 
     setTimeout(() => {
       try {
         // Calculate birth chart to get Moon sign
-        const chart = calculateFullChart({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
+        const chart = calculateFullChart(birth);
 
         const moonSign = chart.moonSign.sign.index;
 
@@ -110,10 +92,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -153,35 +132,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
           </h2>
 
           <div className="space-y-6 mb-6">
-            {/* Birth Date */}
-            <BirthDatePicker
-              label={t('form.birthDate')}
-              value={birthDate}
-              onChange={setBirthDate}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Time */}
-            <TimePicker
-              label={t('form.birthTime')}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={t('form.birthPlace')}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} timeOptional />
           </div>
 
           {/* Buttons */}
@@ -228,6 +179,8 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
         )}
 
         {/* Results */}
+        {result && noonBirth && <UnknownTimeNote birth={noonBirth} reads="signs" locale={locale} />}
+
         {result && (
           <div className="animate-fade-in-up space-y-6">
               {/* Main Status Card */}

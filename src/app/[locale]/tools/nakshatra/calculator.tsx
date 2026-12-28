@@ -5,12 +5,10 @@ import { useTranslations } from 'next-intl';
 import { STARS } from '@/lib/astrology/engine/stars';
 import { Calculator, RefreshCw, Star } from 'lucide-react';
 
+import { BirthFields, UnknownTimeNote, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { ResultCard, TraitList, CelebrityList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
@@ -19,9 +17,7 @@ import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
 import {
-  calculateMoonSign,
-  type Place,
-} from '@/lib/astrology';
+  calculateMoonSign, type BirthDetails } from '@/lib/astrology';
 import { getNakshatraMeaning } from '@/lib/astrology/data/nakshatra-meanings';
 import { getCelebritiesBySunSign } from '@/lib/data/celebrities';
 
@@ -44,10 +40,8 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState<string>('12');
-  const [birthMinute, setBirthMinute] = useState<string>('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
+  const [noonBirth, setNoonBirth] = useState<BirthDetails | null>(null);
 
   // Result state
   const [result, setResult] = useState<CalculationResult | null>(null);
@@ -57,33 +51,17 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select your birth date' : 'कृपया अपनी जन्म तिथि चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
-      return;
-    }
-
-    const latitude = selectedPlace.lat;
-    const longitude = selectedPlace.lng;
-    const timezone = selectedPlace.tz;
-
+    setNoonBirth(form.entry.timeUnknown ? birth : null);
     setIsCalculating(true);
 
     try {
-      const moonResult = calculateMoonSign({
-        year: birthDate.getFullYear(),
-        month: birthDate.getMonth() + 1,
-        day: birthDate.getDate(),
-        hour: parseInt(birthHour),
-        minute: parseInt(birthMinute),
-        latitude,
-        longitude,
-        timezone,
-      });
+      const moonResult = calculateMoonSign(birth);
 
       setResult({
         nakshatraIndex: moonResult.nakshatra.index,
@@ -102,10 +80,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -132,33 +107,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
           </h2>
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <BirthDatePicker
-              value={birthDate}
-              onChange={setBirthDate}
-              locale={locale}
-              label={t('form.birthDate')}
-              required
-            />
-
-            {/* Birth Time */}
-            <TimePicker
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              label={t('form.birthTime')}
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              label={t('form.birthPlace')}
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} timeOptional />
 
             {/* Error Message */}
             {error && (
@@ -199,6 +148,8 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
         )}
 
         {/* Results */}
+        {result && noonBirth && <UnknownTimeNote birth={noonBirth} reads="stars" locale={locale} />}
+
         {result && nakshatraMeaning && (
           <div className="animate-fade-in-up space-y-6">
               {/* Main Result Card */}

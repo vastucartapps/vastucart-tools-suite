@@ -10,7 +10,7 @@ import { calculateFullChart, type BirthDetails, type FullChartData } from './ind
 import { ZODIAC_SIGNS } from './constants';
 import { birthInstant, findActivePeriods, monthYear, strongest, YEAR_MS, type ActivePeriod } from './engine/periods';
 import {
-  aspectsSign, dignityOf, GRAHA_NAMES, isCombust, lordOfHouse, planetsInHouse, SIGN_LORDS, signOf, signOfHouse, strengthOf, together,
+  aspectsSign, dignityOf, GRAHA_NAMES, isCombust, lordOfHouse, ordinal, planetsInHouse, SIGN_LORDS, signOf, signOfHouse, strengthOf, together,
   type Graha, type Strength,
 } from './engine/rules';
 
@@ -161,8 +161,6 @@ function describeVenus(chart: FullChartData): BilingualText {
   if (strength === 'strong') return { en: `Venus is well placed in the ${ordinal(house)} house.`, hi: `शुक्र ${house}वें भाव में अच्छी स्थिति में है।` };
   return { en: `Venus is in the ${ordinal(house)} house, neither helped nor harmed by its place.`, hi: `शुक्र ${house}वें भाव में है, जहाँ उसे न विशेष बल मिलता है न हानि।` };
 }
-
-export const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 
 function findDelays(chart: FullChartData): MarriageTimingResult['delayFactors'] {
   const found: MarriageTimingResult['delayFactors'] = [];

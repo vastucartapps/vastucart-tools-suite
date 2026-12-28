@@ -3,6 +3,8 @@
  * Display data for birth chart visualization
  */
 
+import { PLANETS } from '../constants';
+
 export const PLANET_ABBREVIATIONS: Record<string, { en: string; hi: string }> = {
   sun: { en: 'Su', hi: 'सू' },
   moon: { en: 'Mo', hi: 'चं' },
@@ -138,62 +140,10 @@ export const HOUSE_SIGNIFICATIONS: { en: string; hi: string }[] = [
   },
 ];
 
-// North Indian chart house positions (relative coordinates for SVG)
-export const NORTH_INDIAN_HOUSES = [
-  { id: 1, x: 1, y: 0, label: '1' },   // Top center - Lagna
-  { id: 2, x: 0, y: 0, label: '2' },   // Top left
-  { id: 3, x: 0, y: 1, label: '3' },   // Left top
-  { id: 4, x: 0, y: 2, label: '4' },   // Left center
-  { id: 5, x: 0, y: 3, label: '5' },   // Left bottom
-  { id: 6, x: 1, y: 3, label: '6' },   // Bottom left
-  { id: 7, x: 2, y: 3, label: '7' },   // Bottom center
-  { id: 8, x: 3, y: 3, label: '8' },   // Bottom right
-  { id: 9, x: 3, y: 2, label: '9' },   // Right bottom
-  { id: 10, x: 3, y: 1, label: '10' }, // Right center
-  { id: 11, x: 3, y: 0, label: '11' }, // Right top
-  { id: 12, x: 2, y: 0, label: '12' }, // Top right
-];
+export const PLANET_COLORS: Record<string, string> = Object.fromEntries(Object.values(PLANETS).map(({ id, color }) => [id, color]));
 
-// Planet nature colors for chart
-export const PLANET_COLORS: Record<string, string> = {
-  sun: '#E67E22',     // Deep Orange (highly visible)
-  moon: '#5DADE2',    // Sky Blue (visible on all backgrounds)
-  mars: '#E74C3C',    // Red
-  mercury: '#27AE60', // Emerald Green
-  jupiter: '#D4AC0D', // Dark Gold (more visible than bright gold)
-  venus: '#8E44AD',   // Purple
-  saturn: '#34495E',  // Dark Blue-grey
-  rahu: '#2C3E50',    // Dark Navy
-  ketu: '#A04000',    // Dark Brown
-};
-
-// Planet karakas (significations)
-export const PLANET_KARAKAS: Record<string, { en: string; hi: string }> = {
-  sun: { en: 'Soul, father, authority, government', hi: 'आत्मा, पिता, अधिकार, सरकार' },
-  moon: { en: 'Mind, mother, emotions, public', hi: 'मन, माता, भावनाएं, जनता' },
-  mars: { en: 'Energy, siblings, property, courage', hi: 'ऊर्जा, भाई-बहन, संपत्ति, साहस' },
-  mercury: { en: 'Intelligence, speech, business, communication', hi: 'बुद्धि, वाणी, व्यापार, संचार' },
-  jupiter: { en: 'Wisdom, children, guru, fortune', hi: 'ज्ञान, संतान, गुरु, भाग्य' },
-  venus: { en: 'Love, marriage, arts, luxury', hi: 'प्रेम, विवाह, कला, विलासिता' },
-  saturn: { en: 'Longevity, karma, discipline, service', hi: 'आयु, कर्म, अनुशासन, सेवा' },
-  rahu: { en: 'Obsession, foreigners, illusion, technology', hi: 'जुनून, विदेशी, माया, तकनीक' },
-  ketu: { en: 'Spirituality, moksha, past karma, detachment', hi: 'आध्यात्मिकता, मोक्ष, पूर्व कर्म, वैराग्य' },
-};
-
-// Format degree to DMS
+/** Degrees, minutes and seconds inside the sign. */
 export function formatDegree(longitude: number): string {
-  const normalizedLong = ((longitude % 30) + 30) % 30;
-  const degrees = Math.floor(normalizedLong);
-  const minutesDecimal = (normalizedLong - degrees) * 60;
-  const minutes = Math.floor(minutesDecimal);
-  const seconds = Math.round((minutesDecimal - minutes) * 60);
-  return `${degrees}°${minutes}'${seconds}"`;
-}
-
-// Get retrograde status
-export function getRetrograde(planetId: string, longitude: number, prevLongitude?: number): boolean {
-  // Rahu and Ketu are always retrograde
-  if (planetId === 'rahu' || planetId === 'ketu') return true;
-  // For other planets, would need to compare with previous position
-  return false;
+  const seconds = Math.floor((((longitude % 30) + 30) % 30) * 3600);
+  return `${Math.floor(seconds / 3600)}°${Math.floor((seconds % 3600) / 60)}'${seconds % 60}"`;
 }

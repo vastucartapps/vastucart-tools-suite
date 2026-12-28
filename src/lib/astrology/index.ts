@@ -29,6 +29,7 @@ export {
 
 // High-level calculation functions
 
+import { birthInstant } from './engine/periods';
 import { dateToJulianDay, localToUT } from './engine/julian';
 import { tropicalToSidereal, getPositionDetails, getNakshatraIndex, getPada } from './engine/ayanamsa';
 import { calculateMoonLongitude, calculatePlanetSpeed, getAllPlanetPositions } from './engine/planets';
@@ -198,8 +199,7 @@ export function calculateFullChart(birth: BirthDetails): FullChartData {
   };
 
   // Dasha
-  const birthDate = new Date(birth.year, birth.month - 1, birth.day, birth.hour, birth.minute);
-  const dasha = getDashaHierarchy(planets.moon.longitude, birthDate);
+  const dasha = getDashaHierarchy(planets.moon.longitude, birthInstant(birth));
   const balanceAtBirth = getBalanceAtBirth(planets.moon.longitude);
 
   return {

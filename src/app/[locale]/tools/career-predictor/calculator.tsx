@@ -4,20 +4,20 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Briefcase, Building, Building2, Star, TrendingUp, AlertCircle, Check } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
-import { CompatibilityBar, ScoreMeter } from '@/components/tools/progress-display';
+import { levelName, PeriodCard } from '@/components/tools/period-card';
+import { YogaCard } from '@/components/tools/yoga-card';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 
-import { type Place } from '@/lib/astrology';
-import { calculateCareerPrediction, type CareerResult } from '@/lib/astrology/career-predictor';
+import { calculateCareerPrediction, type CareerMatter, type CareerResult } from '@/lib/astrology/career-predictor';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
+import { formatSpan } from '@/lib/astrology/marriage-timing';
 
 interface CareerPredictorCalculatorProps {
   locale: 'en' | 'hi';
@@ -28,10 +28,7 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<CareerResult | null>(null);
@@ -41,13 +38,9 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -55,16 +48,7 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
 
     setTimeout(() => {
       try {
-        const careerResult = calculateCareerPrediction({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
+        const careerResult = calculateCareerPrediction(birth);
 
         setResult(careerResult);
       } catch (err) {
@@ -76,10 +60,7 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -92,12 +73,33 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
   };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
-  // Suitability badge color
-  const getSuitabilityColor = (suitability: 'highly-suitable' | 'suitable' | 'moderate') => {
-    if (suitability === 'highly-suitable') return 'bg-green-100 text-green-800 border-green-200';
-    if (suitability === 'suitable') return 'bg-deepteal-100 text-deepteal-800 border-deepteal-200';
-    return 'bg-gray-100 text-gray-800 border-gray-200';
+  const hi = locale === 'hi';
+  const TYPE = {
+    job: hi ? 'नौकरी' : 'Job',
+    business: hi ? 'व्यापार' : 'Business',
+    both: hi ? 'दोनों' : 'Both',
+    unclear: hi ? 'स्पष्ट नहीं' : 'Not clear',
   };
+  const GOVERNMENT = {
+    strong: hi ? 'प्रबल संकेत' : 'Strong signs',
+    fair: hi ? 'कुछ संकेत' : 'Some signs',
+    mild: hi ? 'हल्के संकेत' : 'Few signs',
+  };
+  const STRENGTH = { strong: hi ? 'बलवान' : 'strong', average: hi ? 'सामान्य बल' : 'average strength', weak: hi ? 'कमज़ोर' : 'weak' };
+  const TIMING: { matter: CareerMatter; title: string; note: string }[] = [
+    {
+      matter: 'job', title: hi ? 'नौकरी कब लगेगी?' : 'When Will I Get a Job?',
+      note: hi ? 'नई नौकरी या पदोन्नति के लिए सहायक अवधियाँ। इनके ग्रह आपके करियर, सेवा या आय के भाव से जुड़े हैं।' : 'Periods that favour a new job or a promotion. Their planets are tied to your houses of career, service or income.',
+    },
+    {
+      matter: 'government', title: hi ? 'सरकारी नौकरी के लिए अनुकूल समय' : 'Best Time for a Government Job',
+      note: hi ? 'परीक्षा या आवेदन के लिए सहायक अवधियाँ, जिनके ग्रह सूर्य या करियर भाव से जुड़े हैं। चयन आपकी तैयारी और रिक्तियों पर निर्भर करता है।' : 'Periods that favour an exam or application, when planets tied to the Sun or your career house are active. Selection still depends on your preparation and on the vacancies.',
+    },
+    {
+      matter: 'change', title: hi ? 'नौकरी कब बदलेगी?' : 'When Will My Job Change?',
+      note: hi ? 'पद, कंपनी या शहर बदलने के लिए सक्रिय अवधियाँ। 9वाँ भाव वर्तमान पद छोड़ने का और 3रा भाव नए प्रयास का है।' : 'Periods active for a change of post, company or city. The 9th house stands for leaving the present post and the 3rd for a new effort.',
+    },
+  ];
 
   return (
     <ToolLayout
@@ -116,36 +118,7 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
         >
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <div>
-              <BirthDatePicker
-                label={locale === 'en' ? 'Birth Date' : 'जन्म तिथि'}
-                value={birthDate}
-                onChange={setBirthDate}
-                locale={locale}
-              />
-            </div>
-
-            {/* Birth Time */}
-            <TimePicker
-              label={locale === 'en' ? 'Birth Time' : 'जन्म समय'}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={locale === 'en' ? 'Birth Place' : 'जन्म स्थान'}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
 
             {/* Error Message */}
             {error && (
@@ -199,24 +172,28 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
               <div className="grid grid-cols-2 gap-3 mb-4">
                 <HeroStatCard
                   label={locale === 'en' ? 'Career Type' : 'करियर प्रकार'}
-                  value={result.careerType.type === 'job'
-                    ? (locale === 'en' ? 'Job' : 'नौकरी')
-                    : result.careerType.type === 'business'
-                      ? (locale === 'en' ? 'Business' : 'व्यापार')
-                      : (locale === 'en' ? 'Both' : 'दोनों')}
+                  value={TYPE[result.careerType.type]}
                   colorScheme="deepteal"
                 />
                 <HeroStatCard
-                  label={locale === 'en' ? 'Govt. Job Score' : 'सरकारी नौकरी स्कोर'}
-                  value={`${result.governmentJobPotential.score}%`}
+                  label={locale === 'en' ? 'Government service' : 'सरकारी सेवा'}
+                  value={GOVERNMENT[result.government.level]}
                   colorScheme="deepteal"
                 />
               </div>
 
+              {result.birthTimeSensitive && (
+                <p className="mb-4 text-sm text-white">
+                  {locale === 'en'
+                    ? 'Your rising sign changes within ten minutes of the time you gave, and the career house changes with it. Please check your exact birth time before relying on this reading.'
+                    : 'आपके दिए समय के दस मिनट के भीतर लग्न बदल जाता है और उसके साथ करियर भाव भी। इस परिणाम पर भरोसा करने से पहले सही जन्म समय जाँच लें।'}
+                </p>
+              )}
+
               <div className="flex justify-center">
                 <ShareResult
                   title={locale === 'en' ? 'My Career Prediction' : 'मेरी करियर भविष्यवाणी'}
-                  text={`${locale === 'en' ? `Career type: ${result.careerType.type}` : `करियर प्रकार: ${result.careerType.type}`}`}
+                  text={`${hi ? 'करियर प्रकार' : 'Career type'}: ${TYPE[result.careerType.type]}`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/career-predictor` : `https://www.vastucart.in/${locale}/tools/career-predictor`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
@@ -239,242 +216,133 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
                 <div className="p-4 bg-deepteal-50 rounded-lg text-center border border-deepteal-100">
                   <p className="text-sm text-deepteal-600 mb-1">{locale === 'en' ? '10th Lord' : '10वें भाव का स्वामी'}</p>
                   <p className="text-2xl font-bold text-gray-900">
-                    {result.tenthHouse.lord.charAt(0).toUpperCase() + result.tenthHouse.lord.slice(1)}
+                    {GRAHA_NAMES[result.tenthHouse.lord][locale]}
                   </p>
                   <p className="text-sm text-gray-500">
-                    {locale === 'en' ? `in House ${result.tenthHouse.lordPosition.house}` : `${result.tenthHouse.lordPosition.house}वें भाव में`}
+                    {locale === 'en' ? `in House ${result.tenthHouse.lordPosition.house}` : `${result.tenthHouse.lordPosition.house}वें भाव में`}, {STRENGTH[result.tenthHouse.lordStrength]}
                   </p>
                 </div>
                 <div className="p-4 bg-deepteal-50 rounded-lg text-center border border-deepteal-100">
                   <p className="text-sm text-deepteal-600 mb-1">{locale === 'en' ? 'Planets in 10th' : '10वें भाव में ग्रह'}</p>
                   <p className="text-lg font-bold text-gray-900">
                     {result.tenthHouse.planetsIn10th.length > 0
-                      ? result.tenthHouse.planetsIn10th.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')
+                      ? result.tenthHouse.planetsIn10th.map((p) => GRAHA_NAMES[p][locale]).join(', ')
                       : (locale === 'en' ? 'None' : 'कोई नहीं')}
                   </p>
                 </div>
               </div>
             </SectionCard>
 
+            {/* When */}
+            <SectionCard title={hi ? 'करियर का समय' : 'Career Timing'} icon={<TrendingUp className="w-5 h-5 text-deepteal-600" />} accentBorder="warmaccent">
+              <p className="text-gray-700 mb-6">
+                {hi
+                  ? 'अगले दस वर्ष, तिथि के क्रम में। हर अवधि आपकी विंशोत्तरी दशा से और उस समय गुरु तथा शनि की वास्तविक स्थिति से चुनी गई है।'
+                  : 'The next ten years, in order of date. Each period is chosen from your Vimshottari dasha and from where Jupiter and Saturn really are at the time.'}
+              </p>
+              <div className="space-y-8">
+                {TIMING.map(({ matter, title, note }) => {
+                  const { periods, best } = result.timing[matter];
+                  return (
+                    <div key={matter}>
+                      <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+                      <p className="text-sm text-gray-700 mt-1 mb-3">{note}</p>
+                      {best && (
+                        <p className="mb-3 font-medium text-deepteal-800">
+                          {hi ? 'सबसे प्रबल: ' : 'Strongest: '}{formatSpan(best, locale)} ({levelName(best.level, locale)})
+                        </p>
+                      )}
+                      <div className="space-y-3">{periods.map((period) => <PeriodCard key={period.start.getTime()} period={period} locale={locale} />)}</div>
+                      {periods.length === 0 && <p className="text-gray-700">{hi ? 'यह गणना 18 से 70 वर्ष की आयु के लिए है।' : 'This reading covers ages 18 to 70.'}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="text-sm text-gray-700 mt-6">
+                {hi ? 'ये पारंपरिक संकेत हैं, वचन नहीं। कोई कुंडली नौकरी लगने का दिन नहीं बता सकती।' : 'These are traditional indications, not a promise. No chart can name the day you will be hired.'}
+              </p>
+            </SectionCard>
+
             {/* Job vs Business */}
             <SectionCard
-              title={locale === 'en' ? 'Job vs Business Analysis' : 'नौकरी vs व्यापार विश्लेषण'}
+              title={locale === 'en' ? 'Job or Business?' : 'नौकरी या व्यापार?'}
               icon={<Building className="w-5 h-5 text-deepteal-600" />}
               accentBorder="gradient"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div className="text-center">
-                  <ScoreMeter
-                    value={result.careerType.jobScore}
-                    max={100}
-                    size="lg"
-                    color="deepteal"
-                    label={locale === 'en' ? 'Job' : 'नौकरी'}
-                    showValue
-                  />
-                  <div className="mt-2 flex items-center justify-center gap-2">
-                    <Building className="w-5 h-5 text-gray-500" />
-                    <span className="font-medium">{locale === 'en' ? 'Job/Service' : 'नौकरी/सेवा'}</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {([['job', Building], ['business', Building2]] as const).map(([side, Icon]) => (
+                  <div key={side} className={`p-4 rounded-lg border ${side === 'job' ? 'bg-deepteal-50 border-deepteal-200' : 'bg-warmaccent-50 border-warmaccent-200'}`}>
+                    <h3 className="font-semibold text-gray-900 flex items-center gap-2 mb-3">
+                      <Icon className="w-5 h-5" aria-hidden />
+                      {side === 'job' ? (hi ? 'नौकरी के संकेत' : 'Signs of a job') : (hi ? 'व्यापार के संकेत' : 'Signs of business')}
+                    </h3>
+                    <SignList signs={result.careerType[side]} locale={locale} />
                   </div>
-                </div>
-                <div className="text-center">
-                  <ScoreMeter
-                    value={result.careerType.businessScore}
-                    max={100}
-                    size="lg"
-                    color="warmaccent"
-                    label={locale === 'en' ? 'Business' : 'व्यापार'}
-                    showValue
-                  />
-                  <div className="mt-2 flex items-center justify-center gap-2">
-                    <Building2 className="w-5 h-5 text-gray-500" />
-                    <span className="font-medium">{locale === 'en' ? 'Business/Self' : 'व्यापार/स्वरोजगार'}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className={`p-4 rounded-lg ${
-                result.careerType.type === 'job' ? 'bg-deepteal-50 border border-deepteal-200' :
-                result.careerType.type === 'business' ? 'bg-warmaccent-50 border border-warmaccent-200' :
-                'bg-amber-50 border border-amber-200'
-              }`}>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    result.careerType.type === 'job' ? 'bg-deepteal-500 text-white' :
-                    result.careerType.type === 'business' ? 'bg-warmaccent-500 text-white' :
-                    'bg-amber-500 text-white'
-                  }`}>
-                    {result.careerType.type === 'job' ? (locale === 'en' ? 'Job Oriented' : 'नौकरी उन्मुख') :
-                     result.careerType.type === 'business' ? (locale === 'en' ? 'Business Oriented' : 'व्यापार उन्मुख') :
-                     (locale === 'en' ? 'Both Suitable' : 'दोनों उपयुक्त')}
-                  </span>
-                </div>
-                <p className="text-gray-700">
-                  {locale === 'hi' ? result.careerType.reason.hi : result.careerType.reason.en}
-                </p>
+                ))}
               </div>
             </SectionCard>
 
-            {/* Government Job Potential */}
+            {/* Government */}
             <SectionCard
               title={locale === 'en' ? 'Government Job Potential' : 'सरकारी नौकरी की संभावना'}
               icon={<Building className="w-5 h-5 text-deepteal-600" />}
-              accentBorder={result.governmentJobPotential.favorable ? 'warmaccent' : 'deepteal'}
+              accentBorder="deepteal"
             >
-              <div className="mb-4">
-                <CompatibilityBar
-                  score={result.governmentJobPotential.score}
-                  maxScore={100}
-                  label={locale === 'en' ? 'Government Job Score' : 'सरकारी नौकरी स्कोर'}
-                  size="lg"
-                  showPercentage
-                />
-              </div>
-
-              <div className={`p-4 rounded-lg ${result.governmentJobPotential.favorable ? 'bg-green-50 border border-green-200' : 'bg-gray-50 border border-gray-200'}`}>
-                <p className={`font-medium mb-2 ${result.governmentJobPotential.favorable ? 'text-green-800' : 'text-gray-700'}`}>
-                  {result.governmentJobPotential.favorable
-                    ? (locale === 'en' ? 'Good potential for government sector!' : 'सरकारी क्षेत्र के लिए अच्छी संभावना!')
-                    : (locale === 'en' ? 'Private sector may be more suitable' : 'निजी क्षेत्र अधिक उपयुक्त हो सकता है')}
-                </p>
-                {result.governmentJobPotential.indicators.length > 0 && (
-                  <ul className="space-y-1">
-                    {result.governmentJobPotential.indicators.map((indicator, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                        <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                        {locale === 'hi' ? indicator.hi : indicator.en}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              <p className="font-semibold text-gray-900 mb-3">{GOVERNMENT[result.government.level]}</p>
+              <SignList signs={result.government.signs} locale={locale} />
             </SectionCard>
 
-            {/* Suitable Career Fields */}
+            {/* Suitable work */}
             <SectionCard
               title={locale === 'en' ? 'Suitable Career Fields' : 'उपयुक्त करियर क्षेत्र'}
               icon={<Star className="w-5 h-5 text-warmaccent-500" />}
               accentBorder="warmaccent"
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {result.suitableFields.map((field, idx) => (
-                  <div
-                    key={idx}
-                    className={`p-4 rounded-lg border ${getSuitabilityColor(field.suitability)}`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold text-gray-900">
-                        {locale === 'hi' ? field.field.hi : field.field.en}
-                      </span>
-                      <span className={`px-2 py-0.5 rounded text-xs font-medium ${
-                        field.suitability === 'highly-suitable' ? 'bg-green-200 text-green-800' :
-                        field.suitability === 'suitable' ? 'bg-deepteal-200 text-deepteal-800' : 'bg-gray-200 text-gray-800'
-                      }`}>
-                        {field.suitability === 'highly-suitable'
-                          ? (locale === 'en' ? 'Highly Suitable' : 'अत्यधिक उपयुक्त')
-                          : field.suitability === 'suitable'
-                            ? (locale === 'en' ? 'Suitable' : 'उपयुक्त')
-                            : (locale === 'en' ? 'Moderate' : 'मध्यम')}
-                      </span>
+              <p className="text-gray-700 mb-4">
+                {hi ? 'जो ग्रह आपके काम के लिए सबसे अधिक बोलता है, वह पहले है।' : 'The planet that speaks most for your work comes first.'}
+              </p>
+              <div className="space-y-4">
+                {result.fields.map(({ planet, fields, reason }, idx) => (
+                  <div key={planet} className="p-4 rounded-lg border bg-cream-50 border-cream-300">
+                    <h3 className="font-semibold text-gray-900 mb-2">{idx + 1}. {GRAHA_NAMES[planet][locale]}</h3>
+                    <div className="flex flex-wrap gap-2 mb-2">
+                      {fields.map((field) => (
+                        <span key={field.en} className="px-3 py-1 rounded-full text-sm bg-deepteal-100 text-deepteal-800">{field[locale]}</span>
+                      ))}
                     </div>
-                    <p className="text-sm text-gray-600">
-                      {locale === 'hi' ? field.reason.hi : field.reason.en}
-                    </p>
+                    <p className="text-sm text-gray-700">{reason[locale]}</p>
                   </div>
                 ))}
               </div>
             </SectionCard>
 
-            {/* Raj Yogas */}
+            {/* Yogas */}
             <SectionCard
               title={locale === 'en' ? 'Raj Yogas (Success Combinations)' : 'राज योग (सफलता संयोग)'}
               icon={<Star className="w-5 h-5 text-warmaccent-500" />}
-              accentBorder={result.rajYogas.some(y => y.present) ? 'warmaccent' : 'deepteal'}
-            >
-              <div className="space-y-3">
-                {result.rajYogas.map((yoga, idx) => (
-                  <div
-                    key={idx}
-                    className={`p-4 rounded-lg border ${
-                      yoga.present ? 'bg-warmaccent-50 border-warmaccent-200' : 'bg-gray-50 border-gray-200'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2 mb-2">
-                      {yoga.present ? (
-                        <Star className="w-5 h-5 text-warmaccent-500 fill-warmaccent-500" />
-                      ) : (
-                        <Star className="w-5 h-5 text-gray-500" />
-                      )}
-                      <span className="font-semibold text-gray-900">
-                        {locale === 'hi' ? yoga.name.hi : yoga.name.en}
-                      </span>
-                      {yoga.present && (
-                        <span className="px-2 py-0.5 bg-warmaccent-200 text-warmaccent-800 rounded text-xs font-medium">
-                          {locale === 'en' ? 'Present' : 'मौजूद'}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-gray-600">
-                      {locale === 'hi' ? yoga.description.hi : yoga.description.en}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </SectionCard>
-
-            {/* Career Peaks */}
-            <SectionCard
-              title={locale === 'en' ? 'Favorable Career Periods' : 'अनुकूल करियर अवधि'}
-              icon={<TrendingUp className="w-5 h-5 text-green-600" />}
               accentBorder="warmaccent"
             >
-              <div className="space-y-3">
-                {result.careerPeaks.map((peak, idx) => (
-                  <div key={idx} className="p-4 bg-green-50 rounded-lg border border-green-200">
-                    <p className="font-semibold text-green-800">{peak.period}</p>
-                    <p className="text-sm text-green-700">
-                      {locale === 'hi' ? peak.description.hi : peak.description.en}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              {result.yogas.length > 0 ? (
+                <div className="space-y-4">{result.yogas.map(({ yoga, when }, idx) => <YogaCard key={`${yoga.id}-${idx}`} yoga={yoga} when={when} locale={locale} />)}</div>
+              ) : (
+                <p className="text-gray-700">
+                  {hi ? 'आपकी कुंडली में कोई बलवान या मध्यम राज योग नहीं बना। काम का आधार 10वाँ भाव और उसका स्वामी है।' : 'No strong or average success yoga is formed in your chart. Your work rests on the 10th house and its lord.'}
+                </p>
+              )}
             </SectionCard>
 
             {/* Strengths & Challenges */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Strengths */}
-              <SectionCard
-                title={locale === 'en' ? 'Career Strengths' : 'करियर की ताकत'}
-                icon={<Check className="w-5 h-5 text-green-600" />}
-                accentBorder="warmaccent"
-                className="bg-green-50/50"
-              >
-                <ul className="space-y-2">
-                  {result.strengths.map((strength, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-green-700">
-                      <Check className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm">{locale === 'hi' ? strength.hi : strength.en}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SectionCard>
-
-              {/* Challenges */}
-              <SectionCard
-                title={locale === 'en' ? 'Areas to Work On' : 'सुधार के क्षेत्र'}
-                icon={<AlertCircle className="w-5 h-5 text-amber-600" />}
-                accentBorder="deepteal"
-                className="bg-amber-50/50"
-              >
-                <ul className="space-y-2">
-                  {result.challenges.map((challenge, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-amber-700">
-                      <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <span className="text-sm">{locale === 'hi' ? challenge.hi : challenge.en}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SectionCard>
+              {result.strengths.length > 0 && (
+                <SectionCard title={locale === 'en' ? 'Career Strengths' : 'करियर की ताकत'} icon={<Check className="w-5 h-5 text-deepteal-600" />} accentBorder="deepteal">
+                  <SignList signs={result.strengths} locale={locale} />
+                </SectionCard>
+              )}
+              {result.challenges.length > 0 && (
+                <SectionCard title={locale === 'en' ? 'Areas to Work On' : 'सुधार के क्षेत्र'} icon={<AlertCircle className="w-5 h-5 text-warmaccent-700" />} accentBorder="warmaccent">
+                  <SignList signs={result.challenges} locale={locale} />
+                </SectionCard>
+              )}
             </div>
           </div>
         )}
@@ -487,5 +355,19 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
         )}
       </div>
     </ToolLayout>
+  );
+}
+
+function SignList({ signs, locale }: { signs: { en: string; hi: string }[]; locale: 'en' | 'hi' }) {
+  if (signs.length === 0) return <p className="text-gray-700">{locale === 'hi' ? 'कोई स्पष्ट संकेत नहीं' : 'No clear sign'}</p>;
+  return (
+    <ul className="space-y-2">
+      {signs.map((sign) => (
+        <li key={sign.en} className="flex items-start gap-2 text-gray-800">
+          <Check className="w-4 h-4 flex-shrink-0 mt-1 text-deepteal-600" aria-hidden />
+          <span>{sign[locale]}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -339,6 +339,7 @@ export function TimePicker({
       </div>
 
       {/* Selected time display */}
+      {hour !== '' && minute !== '' && (
       <div className="mt-3 px-4 py-2 bg-deepteal-50 rounded-lg border border-deepteal-200 flex items-center gap-2">
         <Clock className="w-4 h-4 text-deepteal-600" />
         <span className="text-sm font-medium text-deepteal-700">
@@ -346,6 +347,7 @@ export function TimePicker({
           {hour}:{minute} ({formatTimeDisplay()})
         </span>
       </div>
+      )}
 
       {/* Error message */}
       {error && (

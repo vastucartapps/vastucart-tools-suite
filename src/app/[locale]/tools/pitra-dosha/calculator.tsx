@@ -4,12 +4,10 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2 } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -19,7 +17,6 @@ import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-too
 import {
   calculateFullChart,
   ZODIAC_SIGNS,
-  type Place,
 } from '@/lib/astrology';
 
 import { EFFECTS, REMEDIES } from '@/lib/astrology/data/pitra-dosha-data';
@@ -41,10 +38,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<PitraResult | null>(null);
@@ -54,13 +48,9 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -69,16 +59,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
     setTimeout(() => {
       try {
         // Calculate birth chart
-        const chart = calculateFullChart({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
+        const chart = calculateFullChart(birth);
 
         setResult(pitraOf(chart));
       } catch (err) {
@@ -90,10 +71,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
   };
@@ -122,35 +100,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
           </h2>
 
           <div className="space-y-6 mb-6">
-            {/* Birth Date */}
-            <BirthDatePicker
-              label={t('form.birthDate')}
-              value={birthDate}
-              onChange={setBirthDate}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Time */}
-            <TimePicker
-              label={t('form.birthTime')}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={t('form.birthPlace')}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
           </div>
 
           {/* Buttons */}

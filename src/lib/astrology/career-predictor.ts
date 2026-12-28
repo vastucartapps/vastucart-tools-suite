@@ -1,730 +1,274 @@
 /**
- * Career Predictor
- * Full Vedic astrology-based career analysis
- * Analyzes 10th house, Raj Yogas, and planetary influences
+ * Career reading: what kind of work, job or business, government service, and when.
+ *
+ * Until 2026-12-28 the scores were sums added to a starting 50 or 30, and Jupiter's "transit" was the person's
+ * age rounded up to a multiple of twelve. Now each answer lists the signs it rests on, and every date comes from
+ * the Vimshottari sub-periods and the real movement of Jupiter and Saturn.
  */
 
 import { calculateFullChart, type BirthDetails, type FullChartData } from './index';
-import { ZODIAC_SIGNS, PLANETS } from './constants';
+import { ZODIAC_SIGNS } from './constants';
+import { navamshaSign } from './divisional';
+import { birthInstant, findActivePeriods, strongest, YEAR_MS, type ActivePeriod } from './engine/periods';
+import {
+  aspectsSign, dignityOf, GRAHA_NAMES, isCombust, lordOfHouse, ordinal, planetsInHouse, SIGN_LORDS, signOf, signOfHouse, strengthOf, together,
+  type Graha, type Strength,
+} from './engine/rules';
+import { FIELDS, PLANET_WORK } from './data/career-texts';
+import { formatAge, formatSpan } from './marriage-timing';
+import { linkBetween, whenActive, yogasOf, type Yoga, type YogaTime } from './yogas';
 
-export interface BilingualText {
-  en: string;
-  hi: string;
+export interface BilingualText { en: string; hi: string }
+
+export interface CareerPeriod extends ActivePeriod { reason: BilingualText }
+
+export type CareerMatter = 'job' | 'government' | 'change';
+
+export interface CareerTiming {
+  /** The coming years, in order of date. */
+  periods: CareerPeriod[];
+  best: CareerPeriod | null;
 }
 
-export interface CareerField {
-  field: BilingualText;
-  suitability: 'highly-suitable' | 'suitable' | 'moderate';
+export interface FieldGroup {
+  planet: Graha;
+  fields: BilingualText[];
   reason: BilingualText;
 }
 
 export interface CareerResult {
-  // 10th House Analysis
   tenthHouse: {
     sign: typeof ZODIAC_SIGNS[number];
-    lord: string;
-    lordPosition: {
-      sign: typeof ZODIAC_SIGNS[number];
-      house: number;
-    };
-    planetsIn10th: string[];
+    lord: Graha;
+    lordPosition: { sign: typeof ZODIAC_SIGNS[number]; house: number };
+    lordStrength: Strength;
+    planetsIn10th: Graha[];
   };
-
-  // Career Type (Job vs Business)
-  careerType: {
-    type: 'job' | 'business' | 'both';
-    jobScore: number;
-    businessScore: number;
-    reason: BilingualText;
-  };
-
-  // Government Job Potential
-  governmentJobPotential: {
-    score: number; // 0-100
-    indicators: BilingualText[];
-    favorable: boolean;
-  };
-
-  // Suitable Career Fields
-  suitableFields: CareerField[];
-
-  // Raj Yogas (success combinations)
-  rajYogas: {
-    name: BilingualText;
-    present: boolean;
-    description: BilingualText;
-  }[];
-
-  // Career Timing (favorable periods)
-  careerPeaks: {
-    period: string;
-    description: BilingualText;
-  }[];
-
-  // Strengths and Challenges
+  careerType: { type: 'job' | 'business' | 'both' | 'unclear'; job: BilingualText[]; business: BilingualText[] };
+  government: { level: 'strong' | 'fair' | 'mild'; signs: BilingualText[] };
+  /** The planets that speak for the profession, the strongest first. */
+  fields: FieldGroup[];
+  timing: Record<CareerMatter, CareerTiming>;
+  yogas: { yoga: Yoga; when: YogaTime | null }[];
   strengths: BilingualText[];
   challenges: BilingualText[];
-
-  // Overall Career Summary
   summary: BilingualText;
-
-  // Chart data
+  birthTimeSensitive: boolean;
   chartData: FullChartData;
 }
 
-// Sign lords
-const SIGN_LORDS: Record<number, string> = {
-  0: 'mars', 1: 'venus', 2: 'mercury', 3: 'moon',
-  4: 'sun', 5: 'mercury', 6: 'venus', 7: 'mars',
-  8: 'jupiter', 9: 'saturn', 10: 'saturn', 11: 'jupiter',
-};
+const EARLIEST_AGE = 18;
+const LATEST_AGE = 70;
+const YEARS_AHEAD = 10;
 
-// Career fields by planet dominance
-const CAREER_BY_PLANET: Record<string, BilingualText[]> = {
-  sun: [
-    { en: 'Government/Administration', hi: 'सरकार/प्रशासन' },
-    { en: 'Politics', hi: 'राजनीति' },
-    { en: 'Leadership roles', hi: 'नेतृत्व भूमिकाएं' },
-    { en: 'Medicine (Physician)', hi: 'चिकित्सा (डॉक्टर)' },
-  ],
-  moon: [
-    { en: 'Hospitality/Hotels', hi: 'आतिथ्य/होटल' },
-    { en: 'Nursing/Healthcare', hi: 'नर्सिंग/स्वास्थ्य सेवा' },
-    { en: 'Psychology', hi: 'मनोविज्ञान' },
-    { en: 'Dairy/Agriculture', hi: 'डेयरी/कृषि' },
-  ],
-  mars: [
-    { en: 'Military/Defense', hi: 'सेना/रक्षा' },
-    { en: 'Engineering', hi: 'इंजीनियरिंग' },
-    { en: 'Sports', hi: 'खेल' },
-    { en: 'Real Estate', hi: 'रियल एस्टेट' },
-    { en: 'Surgery', hi: 'सर्जरी' },
-  ],
-  mercury: [
-    { en: 'IT/Software', hi: 'आईटी/सॉफ्टवेयर' },
-    { en: 'Writing/Journalism', hi: 'लेखन/पत्रकारिता' },
-    { en: 'Accounting/Finance', hi: 'लेखा/वित्त' },
-    { en: 'Teaching', hi: 'शिक्षण' },
-    { en: 'Trading/Commerce', hi: 'व्यापार/वाणिज्य' },
-  ],
-  jupiter: [
-    { en: 'Banking/Finance', hi: 'बैंकिंग/वित्त' },
-    { en: 'Law/Judiciary', hi: 'कानून/न्यायपालिका' },
-    { en: 'Education/Academia', hi: 'शिक्षा/अकादमिक' },
-    { en: 'Consulting', hi: 'परामर्श' },
-    { en: 'Religious/Spiritual', hi: 'धार्मिक/आध्यात्मिक' },
-  ],
-  venus: [
-    { en: 'Entertainment/Arts', hi: 'मनोरंजन/कला' },
-    { en: 'Fashion/Beauty', hi: 'फैशन/सौंदर्य' },
-    { en: 'Luxury goods', hi: 'लक्जरी सामान' },
-    { en: 'Interior Design', hi: 'इंटीरियर डिजाइन' },
-    { en: 'Hotels/Tourism', hi: 'होटल/पर्यटन' },
-  ],
-  saturn: [
-    { en: 'Manufacturing', hi: 'विनिर्माण' },
-    { en: 'Mining/Minerals', hi: 'खनन/खनिज' },
-    { en: 'Labour/HR', hi: 'श्रम/एचआर' },
-    { en: 'Agriculture', hi: 'कृषि' },
-    { en: 'Construction', hi: 'निर्माण' },
-  ],
-  rahu: [
-    { en: 'Technology/Innovation', hi: 'प्रौद्योगिकी/नवाचार' },
-    { en: 'Foreign companies', hi: 'विदेशी कंपनियां' },
-    { en: 'Research', hi: 'अनुसंधान' },
-    { en: 'Aviation', hi: 'विमानन' },
-    { en: 'Pharmaceutical', hi: 'फार्मास्युटिकल' },
-  ],
-  ketu: [
-    { en: 'Spiritual healing', hi: 'आध्यात्मिक उपचार' },
-    { en: 'Occult sciences', hi: 'गूढ़ विद्या' },
-    { en: 'Research (deep)', hi: 'गहन अनुसंधान' },
-    { en: 'Psychology', hi: 'मनोविज्ञान' },
-  ],
-};
+const name = (planet: string) => GRAHA_NAMES[planet];
 
-// Career fields by 10th house sign element
-const CAREER_BY_ELEMENT: Record<string, BilingualText[]> = {
-  fire: [
-    { en: 'Leadership positions', hi: 'नेतृत्व पद' },
-    { en: 'Entrepreneurship', hi: 'उद्यमिता' },
-    { en: 'Sports/Athletics', hi: 'खेल/एथलेटिक्स' },
-  ],
-  earth: [
-    { en: 'Finance/Banking', hi: 'वित्त/बैंकिंग' },
-    { en: 'Real Estate', hi: 'रियल एस्टेट' },
-    { en: 'Agriculture', hi: 'कृषि' },
-  ],
-  air: [
-    { en: 'Communication/Media', hi: 'संचार/मीडिया' },
-    { en: 'IT/Technology', hi: 'आईटी/प्रौद्योगिकी' },
-    { en: 'Networking/Sales', hi: 'नेटवर्किंग/बिक्री' },
-  ],
-  water: [
-    { en: 'Healthcare/Medicine', hi: 'स्वास्थ्य/चिकित्सा' },
-    { en: 'Psychology/Counseling', hi: 'मनोविज्ञान/परामर्श' },
-    { en: 'Marine/Liquids', hi: 'समुद्री/तरल पदार्थ' },
-  ],
-};
+interface Tie { points: number; why: BilingualText }
+type Ties = Record<string, Tie[]>;
 
-/**
- * Calculate career prediction
- */
-export function calculateCareerPrediction(birth: BirthDetails): CareerResult {
-  const chartData = calculateFullChart(birth);
+/** What each planet has to do with one matter of work in this chart, the closest tie first. */
+export function getCareerTies(chart: FullChartData, matter: CareerMatter): Ties {
+  const ties: Ties = {};
+  const tie = (planet: string, points: number, en: string, hi: string) => (ties[planet] ??= []).push({ points, why: { en, hi } });
+  const tenth = signOfHouse(chart, 10);
+  const lord = lordOfHouse(chart, 10);
+  const rules = (house: number, points: number, en: string, hi: string) => tie(lordOfHouse(chart, house), points, `rules your ${ordinal(house)} house of ${en}`, `आपके ${hi} के ${house}वें भाव का स्वामी है`);
 
-  // Get lagna and 10th house details
-  const lagnaIndex = ZODIAC_SIGNS.findIndex(s => s.name.en === chartData.lagna.sign.name.en);
-  const tenthHouseIndex = (lagnaIndex + 9) % 12;
-  const tenthSign = ZODIAC_SIGNS[tenthHouseIndex];
-  const tenthLord = SIGN_LORDS[tenthHouseIndex];
-  const tenthLordPosition = chartData.planets[tenthLord];
-
-  // Find planets in 10th house
-  const planetsIn10th: string[] = [];
-  for (const [planet, data] of Object.entries(chartData.planets)) {
-    if (data.house === 10) {
-      planetsIn10th.push(planet);
+  if (matter === 'change') {
+    // The 9th is the 12th from the 10th: the present post is left behind.
+    rules(9, 3, 'leaving one post for the next', 'एक पद छोड़कर आगे बढ़ने');
+    rules(3, 2, 'moves and new efforts', 'स्थान परिवर्तन और नए प्रयास');
+    rules(10, 2, 'career', 'करियर');
+    rules(8, 1, 'sudden change', 'अचानक बदलाव');
+    for (const p of planetsInHouse(chart, 9)) tie(p, 2, 'stands in your 9th house', 'आपके 9वें भाव में स्थित है');
+    for (const p of planetsInHouse(chart, 3)) tie(p, 1, 'stands in your 3rd house', 'आपके 3रे भाव में स्थित है');
+    tie('rahu', 2, 'is the natural planet of change', 'बदलाव का स्वाभाविक कारक है');
+  } else {
+    rules(10, 3, 'career', 'करियर');
+    for (const p of planetsInHouse(chart, 10)) tie(p, 3, 'stands in your 10th house', 'आपके 10वें भाव में स्थित है');
+    rules(6, 2, 'service and employment', 'सेवा और नौकरी');
+    if (matter === 'government') {
+      tie('sun', 3, 'is the natural planet of government', 'सरकार का स्वाभाविक कारक है');
+      for (const p of Object.keys(chart.planets)) if (together(chart, p, 'sun')) tie(p, 1, 'stands with your Sun', 'आपके सूर्य के साथ है');
+    } else {
+      rules(11, 1, 'income', 'आय');
+      rules(2, 1, 'earnings', 'कमाई');
+      tie('saturn', 1, 'is the natural planet of work', 'कर्म का स्वाभाविक कारक है');
     }
+    for (const p of Object.keys(chart.planets)) if (aspectsSign(p, signOf(chart, p), tenth)) tie(p, 1, 'looks at your 10th house', 'आपके 10वें भाव पर दृष्टि डालता है');
   }
+  for (const p of Object.keys(chart.planets)) if (together(chart, p, lord)) tie(p, 1, `stands with your 10th lord ${name(lord).en}`, `आपके 10वें भाव के स्वामी ${name(lord).hi} के साथ है`);
+  for (const node of ['rahu', 'ketu']) if (SIGN_LORDS[signOf(chart, node)] === lord) tie(node, 1, `acts for your 10th lord ${name(lord).en}`, `आपके 10वें भाव के स्वामी ${name(lord).hi} का फल देता है`);
+  for (const list of Object.values(ties)) list.sort((a, b) => b.points - a.points);
+  return ties;
+}
 
-  // Analyze career type (job vs business)
-  const careerType = analyzeCareerType(chartData, tenthLord, planetsIn10th);
+const HOUSE_NAME: Record<CareerMatter, BilingualText> = {
+  job: { en: 'your career house', hi: 'आपके करियर भाव' },
+  government: { en: 'your career house or your Sun', hi: 'आपके करियर भाव या सूर्य' },
+  change: { en: 'your houses of career and change', hi: 'आपके करियर और बदलाव के भाव' },
+};
 
-  // Government job potential
-  const governmentJobPotential = analyzeGovernmentJobPotential(chartData, planetsIn10th);
+function explain(period: ActivePeriod, ties: Ties, matter: CareerMatter): BilingualText {
+  const say = (planet: string, lang: 'en' | 'hi') => {
+    const list = (ties[planet] ?? []).slice(0, 2).map((t) => t.why[lang]);
+    if (!list.length) return lang === 'en' ? `${name(planet).en} has no direct tie to this in your chart` : `${name(planet).hi} का आपकी कुंडली में इससे सीधा संबंध नहीं है`;
+    return `${name(planet)[lang]} ${list.join(lang === 'en' ? ' and ' : ' और ')}`;
+  };
+  const planets = [...new Set([period.antardasha, period.mahadasha])];
+  const [en, hi] = [planets.map((p) => say(p, 'en')).join('. '), planets.map((p) => say(p, 'hi')).join('। ')];
+  return period.peak
+    ? { en: `${en}. Jupiter and Saturn both support ${HOUSE_NAME[matter].en} in these months.`, hi: `${hi}। इन महीनों में गुरु और शनि दोनों ${HOUSE_NAME[matter].hi} का साथ देते हैं।` }
+    : { en: `${en}. Jupiter and Saturn do not both support ${HOUSE_NAME[matter].en} here, so this period is weaker.`, hi: `${hi}। यहाँ गुरु और शनि दोनों एक साथ ${HOUSE_NAME[matter].hi} का साथ नहीं देते, इसलिए यह अवधि कमज़ोर है।` };
+}
 
-  // Suitable career fields
-  const suitableFields = determineSuitableFields(chartData, tenthSign, tenthLord, planetsIn10th);
+function timingOf(chart: FullChartData, birth: BirthDetails, matter: CareerMatter, now: Date): CareerTiming {
+  const born = birthInstant(birth).getTime();
+  const from = new Date(Math.max(now.getTime(), born + EARLIEST_AGE * YEAR_MS));
+  const to = new Date(Math.min(from.getTime() + YEARS_AHEAD * YEAR_MS, born + LATEST_AGE * YEAR_MS));
+  const ties = getCareerTies(chart, matter);
+  const points = Object.fromEntries(Object.entries(ties).map(([p, list]) => [p, list.reduce((sum, t) => sum + t.points, 0)]));
+  const tenth = signOfHouse(chart, 10);
+  const signs = { job: [tenth, signOf(chart, lordOfHouse(chart, 10))], government: [tenth, signOf(chart, 'sun')], change: [tenth, signOfHouse(chart, 9)] }[matter];
+  const periods = findActivePeriods({ chart, birth, ties: points, signs, from, to, limit: 3 }).map((p): CareerPeriod => ({ ...p, reason: explain(p, ties, matter) }));
+  return { periods, best: strongest(periods) as CareerPeriod | null };
+}
 
-  // Check for Raj Yogas
-  const rajYogas = checkRajYogas(chartData, lagnaIndex);
-
-  // Career peaks
-  const careerPeaks = determineCareerPeaks(chartData, birth, tenthLord);
-
-  // Strengths and challenges
-  const { strengths, challenges } = analyzeStrengthsChallenges(chartData, tenthLord, planetsIn10th);
-
-  // Generate summary
-  const summary = generateCareerSummary(careerType, governmentJobPotential, suitableFields, rajYogas);
-
+export function calculateCareerPrediction(birth: BirthDetails, now: Date = new Date()): CareerResult {
+  const chart = calculateFullChart(birth);
+  const lord = lordOfHouse(chart, 10);
+  const careerType = readCareerType(chart);
+  const government = readGovernment(chart);
+  const fields = readFields(chart);
+  const timing = { job: timingOf(chart, birth, 'job', now), government: timingOf(chart, birth, 'government', now), change: timingOf(chart, birth, 'change', now) };
+  const { strengths, challenges } = readStrengths(chart);
+  const shifted = (minutes: number) => {
+    const d = new Date(Date.UTC(birth.year, birth.month - 1, birth.day, birth.hour, birth.minute + minutes));
+    return calculateFullChart({ ...birth, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() });
+  };
   return {
     tenthHouse: {
-      sign: tenthSign,
-      lord: tenthLord,
-      lordPosition: {
-        sign: tenthLordPosition.sign,
-        house: tenthLordPosition.house,
-      },
-      planetsIn10th,
+      sign: ZODIAC_SIGNS[signOfHouse(chart, 10)], lord,
+      lordPosition: { sign: chart.planets[lord].sign, house: chart.planets[lord].house },
+      lordStrength: strengthOf(chart, lord),
+      planetsIn10th: planetsInHouse(chart, 10),
     },
-    careerType,
-    governmentJobPotential,
-    suitableFields,
-    rajYogas,
-    careerPeaks,
-    strengths,
-    challenges,
-    summary,
-    chartData,
+    careerType, government, fields, timing,
+    yogas: yogasOf(chart)
+      .filter((yoga) => yoga.category !== 'challenging' && yoga.strength !== 'weak' && !(yoga.id === 'kendra_trikona' && yoga.byExchange))
+      .map((yoga) => ({ yoga, when: whenActive(yoga, chart, birth, now) })),
+    strengths, challenges,
+    summary: summarise(careerType.type, government.level, fields, timing.job),
+    birthTimeSensitive: [-10, 10].some((minutes) => shifted(minutes).lagna.sign.index !== chart.lagna.sign.index),
+    chartData: chart,
   };
 }
 
-function analyzeCareerType(
-  chartData: FullChartData,
-  tenthLord: string,
-  planetsIn10th: string[]
-): CareerResult['careerType'] {
-  let jobScore = 50;
-  let businessScore = 50;
+/** The 6th house stands for service, the 7th for trade. Signs for each are listed; the longer list leads. */
+function readCareerType(chart: FullChartData): CareerResult['careerType'] {
+  const [tenth, sixth, seventh, eleventh] = [10, 6, 7, 11].map((h) => lordOfHouse(chart, h));
+  const at = (planet: string) => chart.planets[planet].house;
+  const job: BilingualText[] = [];
+  const business: BilingualText[] = [];
+  const add = (list: BilingualText[], en: string, hi: string) => list.push({ en, hi });
 
-  // Saturn in 10th or as 10th lord favors service/job
-  if (planetsIn10th.includes('saturn') || tenthLord === 'saturn') {
-    jobScore += 20;
-  }
+  if (tenth === sixth || linkBetween(chart, tenth, sixth)) add(job, 'The lords of career (10th) and service (6th) are joined', 'करियर (10वें) और सेवा (6वें) भाव के स्वामी जुड़े हैं');
+  if (at(tenth) === 6) add(job, 'The lord of career is in the house of service', 'करियर भाव का स्वामी सेवा भाव में है');
+  if (at(sixth) === 10) add(job, 'The lord of service is in the house of career', 'सेवा भाव का स्वामी करियर भाव में है');
+  if (at('saturn') === 10 || aspectsSign('saturn', signOf(chart, 'saturn'), signOfHouse(chart, 10))) add(job, 'Saturn, the planet of steady work, touches the 10th house', 'स्थिर कर्म का ग्रह शनि 10वें भाव से जुड़ा है');
+  if (strengthOf(chart, sixth) === 'strong') add(job, `The lord of service, ${name(sixth).en}, is strong`, `सेवा भाव का स्वामी ${name(sixth).hi} बलवान है`);
+  if (at('sun') === 10) add(job, 'The Sun in the 10th house favours a post with authority', '10वें भाव में सूर्य अधिकार वाले पद का पक्षधर है');
 
-  // Sun in 10th or strong favors government/authority
-  if (planetsIn10th.includes('sun')) {
-    jobScore += 15;
-    businessScore += 10;
-  }
+  if (tenth === seventh || linkBetween(chart, tenth, seventh)) add(business, 'The lords of career (10th) and trade (7th) are joined', 'करियर (10वें) और व्यापार (7वें) भाव के स्वामी जुड़े हैं');
+  if (at(tenth) === 7) add(business, 'The lord of career is in the house of trade', 'करियर भाव का स्वामी व्यापार भाव में है');
+  if (at(seventh) === 10) add(business, 'The lord of trade is in the house of career', 'व्यापार भाव का स्वामी करियर भाव में है');
+  if (tenth !== eleventh && linkBetween(chart, tenth, eleventh)) add(business, 'The lords of career (10th) and profit (11th) are joined', 'करियर (10वें) और लाभ (11वें) भाव के स्वामी जुड़े हैं');
+  if (at('mercury') === 7 || at('mercury') === 10) add(business, `Mercury, the planet of trade, is in the ${ordinal(at('mercury'))} house`, `व्यापार का ग्रह बुध ${at('mercury')}वें भाव में है`);
+  if (strengthOf(chart, seventh) === 'strong') add(business, `The lord of trade, ${name(seventh).en}, is strong`, `व्यापार भाव का स्वामी ${name(seventh).hi} बलवान है`);
+  if ([7, 10].includes(at('rahu'))) add(business, `Rahu in the ${ordinal(at('rahu'))} house favours an independent path`, `${at('rahu')}वें भाव में राहु स्वतंत्र मार्ग का पक्षधर है`);
 
-  // Mars/Rahu in 10th or strong favors business/entrepreneurship
-  if (planetsIn10th.includes('mars') || planetsIn10th.includes('rahu')) {
-    businessScore += 20;
-  }
+  const gap = job.length - business.length;
+  return { type: !job.length && !business.length ? 'unclear' : gap === 0 ? 'both' : gap > 0 ? 'job' : 'business', job, business };
+}
 
-  // Mercury strong favors both trade and service
-  const mercuryHouse = chartData.planets.mercury.house;
-  if ([1, 2, 4, 5, 7, 9, 10, 11].includes(mercuryHouse)) {
-    businessScore += 15;
-    jobScore += 10;
-  }
+function readGovernment(chart: FullChartData): CareerResult['government'] {
+  const lord = lordOfHouse(chart, 10);
+  const tenth = signOfHouse(chart, 10);
+  const signs: BilingualText[] = [];
+  const add = (yes: boolean, en: string, hi: string) => { if (yes) signs.push({ en, hi }); };
+  add(chart.planets.sun.house === 10, 'The Sun stands in your 10th house, where it is strongest by direction', 'सूर्य आपके 10वें भाव में है, जहाँ उसे दिशा बल मिलता है');
+  add(chart.planets.sun.house === 4, 'The Sun looks at your 10th house', 'सूर्य आपके 10वें भाव को देखता है');
+  add(lord === 'sun', 'The Sun rules your 10th house', 'सूर्य आपके 10वें भाव का स्वामी है');
+  add(lord !== 'sun' && linkBetween(chart, 'sun', lord) !== null, `The Sun is joined to your 10th lord ${name(lord).en}`, `सूर्य आपके 10वें भाव के स्वामी ${name(lord).hi} से जुड़ा है`);
+  add(['exalted', 'own'].includes(dignityOf(chart, 'sun')), 'The Sun is in a sign where it is strong', 'सूर्य अपनी बलवान राशि में है');
+  add(linkBetween(chart, 'sun', lordOfHouse(chart, 6)) !== null, 'The Sun is joined to the lord of competition and service (6th)', 'सूर्य प्रतियोगिता और सेवा (6वें) भाव के स्वामी से जुड़ा है');
+  add(chart.planets.mars.house === 10, 'Mars in the 10th house suits uniformed and administrative service', '10वें भाव में मंगल वर्दी और प्रशासनिक सेवा के अनुकूल है');
+  add(chart.planets.jupiter.house === 10 || aspectsSign('jupiter', signOf(chart, 'jupiter'), tenth), 'Jupiter supports your 10th house', 'गुरु आपके 10वें भाव का साथ देता है');
+  add(linkBetween(chart, lord, lordOfHouse(chart, 9)) !== null, 'The lords of the 9th and 10th houses are joined', '9वें और 10वें भाव के स्वामी जुड़े हैं');
+  return { level: signs.length >= 4 ? 'strong' : signs.length >= 2 ? 'fair' : 'mild', signs };
+}
 
-  // Jupiter in angular houses favors advisory/consulting roles
-  const jupiterHouse = chartData.planets.jupiter.house;
-  if ([1, 4, 7, 10].includes(jupiterHouse)) {
-    jobScore += 15;
-    businessScore += 10;
-  }
-
-  // Venus strong favors creative business
-  const venusHouse = chartData.planets.venus.house;
-  if ([1, 2, 4, 5, 7, 9, 10, 11].includes(venusHouse)) {
-    businessScore += 10;
-  }
-
-  // 10th lord in 1st, 4th, 7th, 10th houses - strong career in both
-  const tenthLordHouse = chartData.planets[tenthLord].house;
-  if ([1, 4, 7, 10].includes(tenthLordHouse)) {
-    jobScore += 10;
-    businessScore += 10;
-  }
-
-  // 10th lord in 3rd, 6th house favors service
-  if ([3, 6].includes(tenthLordHouse)) {
-    jobScore += 15;
-  }
-
-  // 10th lord in 2nd, 11th house favors business/gains
-  if ([2, 11].includes(tenthLordHouse)) {
-    businessScore += 15;
-  }
-
-  const total = jobScore + businessScore;
-  const jobPercent = Math.round((jobScore / total) * 100);
-  const businessPercent = 100 - jobPercent;
-
-  let type: 'job' | 'business' | 'both';
-  let reason: BilingualText;
-
-  if (Math.abs(jobPercent - businessPercent) < 20) {
-    type = 'both';
-    reason = {
-      en: 'Your chart shows equal potential for both job and business. You can succeed in either path or even combine both.',
-      hi: 'आपकी कुंडली नौकरी और व्यापार दोनों के लिए समान क्षमता दर्शाती है। आप किसी भी मार्ग में या दोनों को मिलाकर भी सफल हो सकते हैं।'
-    };
-  } else if (jobPercent > businessPercent) {
-    type = 'job';
-    reason = {
-      en: 'Your chart indicates stronger potential for employment/service. Structured roles with defined responsibilities suit you well.',
-      hi: 'आपकी कुंडली नौकरी/सेवा के लिए मजबूत क्षमता दर्शाती है। निर्धारित जिम्मेदारियों वाली संरचित भूमिकाएं आपके लिए अनुकूल हैं।'
-    };
-  } else {
-    type = 'business';
-    reason = {
-      en: 'Your chart shows strong entrepreneurial potential. Self-employment or running your own venture will bring success.',
-      hi: 'आपकी कुंडली मजबूत उद्यमशीलता क्षमता दर्शाती है। स्वरोजगार या अपना उद्यम चलाना सफलता लाएगा।'
-    };
-  }
-
-  return {
-    type,
-    jobScore: jobPercent,
-    businessScore: businessPercent,
-    reason,
+/** Planets in the 10th house, its lord, and the ruler of the lord's navamsha, which the old texts name for the profession. */
+function readFields(chart: FullChartData): FieldGroup[] {
+  const lord = lordOfHouse(chart, 10);
+  const inTenth = planetsInHouse(chart, 10);
+  const navamsha = SIGN_LORDS[navamshaSign(chart.planets[lord].longitude)];
+  const votes = new Map<Graha, { points: number; why: BilingualText[] }>();
+  const vote = (planet: Graha, points: number, en: string, hi: string) => {
+    const v = votes.get(planet) ?? { points: 0, why: [] };
+    votes.set(planet, { points: v.points + points, why: [...v.why, { en, hi }] });
   };
+  for (const p of inTenth) vote(p, 3, 'stands in your 10th house', 'आपके 10वें भाव में स्थित है');
+  vote(lord, 2.5, 'rules your 10th house', 'आपके 10वें भाव का स्वामी है');
+  vote(navamsha, 2, 'rules the navamsha of your 10th lord', 'आपके 10वें भाव के स्वामी के नवांश का स्वामी है');
+  for (const p of Object.keys(chart.planets) as Graha[]) {
+    if (together(chart, p, lord) && !inTenth.includes(p)) vote(p, 1, 'stands with your 10th lord', 'आपके 10वें भाव के स्वामी के साथ है');
+    if (aspectsSign(p, signOf(chart, p), signOfHouse(chart, 10))) vote(p, 1, 'looks at your 10th house', 'आपके 10वें भाव पर दृष्टि डालता है');
+  }
+  const bonus: Record<Strength, number> = { strong: 0.5, average: 0, weak: -0.5 };
+  return [...votes.entries()]
+    .sort(([a, x], [b, y]) => (y.points + bonus[strengthOf(chart, b)]) - (x.points + bonus[strengthOf(chart, a)]))
+    .slice(0, 3)
+    .map(([planet, { why }]) => ({
+      planet, fields: FIELDS[planet],
+      reason: { en: `${name(planet).en} ${why.map((w) => w.en).join(' and ')}.`, hi: `${name(planet).hi} ${why.map((w) => w.hi).join(' और ')}।` },
+    }));
 }
 
-function analyzeGovernmentJobPotential(
-  chartData: FullChartData,
-  planetsIn10th: string[]
-): CareerResult['governmentJobPotential'] {
-  let score = 30; // Base score
-  const indicators: BilingualText[] = [];
-
-  // Sun in 10th house - strong government indicator
-  if (planetsIn10th.includes('sun')) {
-    score += 25;
-    indicators.push({
-      en: 'Sun in 10th house strongly indicates government authority',
-      hi: '10वें भाव में सूर्य सरकारी अधिकार का मजबूत संकेत देता है'
-    });
-  }
-
-  // Sun in angular houses
-  const sunHouse = chartData.planets.sun.house;
-  if ([1, 4, 7, 10].includes(sunHouse)) {
-    score += 15;
-    indicators.push({
-      en: 'Sun in angular house supports government career',
-      hi: 'केंद्र भाव में सूर्य सरकारी करियर का समर्थन करता है'
-    });
-  }
-
-  // Moon strong (for public service)
-  const moonHouse = chartData.planets.moon.house;
-  if ([1, 4, 5, 9, 10].includes(moonHouse)) {
-    score += 10;
-    indicators.push({
-      en: 'Strong Moon indicates success in public service',
-      hi: 'मजबूत चंद्रमा लोक सेवा में सफलता का संकेत देता है'
-    });
-  }
-
-  // Saturn well-placed (discipline, service)
-  const saturnHouse = chartData.planets.saturn.house;
-  if ([3, 6, 10, 11].includes(saturnHouse)) {
-    score += 10;
-    indicators.push({
-      en: 'Saturn placement supports disciplined service roles',
-      hi: 'शनि की स्थिति अनुशासित सेवा भूमिकाओं का समर्थन करती है'
-    });
-  }
-
-  // Mars in 10th (military, police, administration)
-  if (planetsIn10th.includes('mars')) {
-    score += 15;
-    indicators.push({
-      en: 'Mars in 10th favors defense, police, or administrative services',
-      hi: '10वें भाव में मंगल रक्षा, पुलिस या प्रशासनिक सेवाओं के लिए अनुकूल है'
-    });
-  }
-
-  score = Math.min(score, 100);
-
-  return {
-    score,
-    indicators,
-    favorable: score >= 50,
-  };
-}
-
-function determineSuitableFields(
-  chartData: FullChartData,
-  tenthSign: typeof ZODIAC_SIGNS[number],
-  tenthLord: string,
-  planetsIn10th: string[]
-): CareerField[] {
-  const fields: CareerField[] = [];
-  const addedFields = new Set<string>();
-
-  // Add fields based on planets in 10th house (highest priority)
-  for (const planet of planetsIn10th) {
-    const planetFields = CAREER_BY_PLANET[planet] || [];
-    for (const field of planetFields.slice(0, 2)) {
-      if (!addedFields.has(field.en)) {
-        addedFields.add(field.en);
-        fields.push({
-          field,
-          suitability: 'highly-suitable',
-          reason: {
-            en: `${planet.charAt(0).toUpperCase() + planet.slice(1)} in 10th house indicates excellence in this field`,
-            hi: `10वें भाव में ${planet} इस क्षेत्र में उत्कृष्टता का संकेत देता है`
-          }
-        });
-      }
-    }
-  }
-
-  // Add fields based on 10th lord
-  const lordFields = CAREER_BY_PLANET[tenthLord] || [];
-  for (const field of lordFields.slice(0, 2)) {
-    if (!addedFields.has(field.en)) {
-      addedFields.add(field.en);
-      fields.push({
-        field,
-        suitability: fields.length < 3 ? 'highly-suitable' : 'suitable',
-        reason: {
-          en: `10th lord ${tenthLord} brings opportunities in this area`,
-          hi: `10वें भाव का स्वामी ${tenthLord} इस क्षेत्र में अवसर लाता है`
-        }
-      });
-    }
-  }
-
-  // Add fields based on 10th house sign element
-  const elementFields = CAREER_BY_ELEMENT[tenthSign.element] || [];
-  for (const field of elementFields.slice(0, 2)) {
-    if (!addedFields.has(field.en)) {
-      addedFields.add(field.en);
-      fields.push({
-        field,
-        suitability: 'suitable',
-        reason: {
-          en: `${tenthSign.element} element in 10th house supports this career`,
-          hi: `10वें भाव में ${tenthSign.element} तत्व इस करियर का समर्थन करता है`
-        }
-      });
-    }
-  }
-
-  // Add based on strongest planet in chart
-  const angularPlanets = Object.entries(chartData.planets)
-    .filter(([_, data]) => [1, 4, 7, 10].includes(data.house))
-    .map(([planet]) => planet);
-
-  for (const planet of angularPlanets.slice(0, 1)) {
-    const planetFields = CAREER_BY_PLANET[planet] || [];
-    for (const field of planetFields.slice(0, 1)) {
-      if (!addedFields.has(field.en)) {
-        addedFields.add(field.en);
-        fields.push({
-          field,
-          suitability: 'moderate',
-          reason: {
-            en: `Strong ${planet} in chart also supports this field`,
-            hi: `कुंडली में मजबूत ${planet} भी इस क्षेत्र का समर्थन करता है`
-          }
-        });
-      }
-    }
-  }
-
-  return fields.slice(0, 6);
-}
-
-function checkRajYogas(
-  chartData: FullChartData,
-  lagnaIndex: number
-): CareerResult['rajYogas'] {
-  const yogas: CareerResult['rajYogas'] = [];
-
-  // Get kendra and trikona lords
-  const kendraHouses = [1, 4, 7, 10];
-  const trikonaHouses = [1, 5, 9];
-
-  const kendraLords = kendraHouses.map(h => SIGN_LORDS[(lagnaIndex + h - 1) % 12]);
-  const trikonaLords = trikonaHouses.map(h => SIGN_LORDS[(lagnaIndex + h - 1) % 12]);
-
-  // Check for Kendra-Trikona conjunction (Raj Yoga)
-  for (const kendraLord of kendraLords) {
-    for (const trikonaLord of trikonaLords) {
-      if (kendraLord === trikonaLord) continue; // Same planet
-
-      const kendraPos = chartData.planets[kendraLord];
-      const trikonaPos = chartData.planets[trikonaLord];
-
-      // Check if they are in same house or aspecting
-      if (kendraPos && trikonaPos && kendraPos.house === trikonaPos.house) {
-        yogas.push({
-          name: { en: 'Raj Yoga', hi: 'राज योग' },
-          present: true,
-          description: {
-            en: `${kendraLord} and ${trikonaLord} conjunction creates powerful Raj Yoga for success and recognition`,
-            hi: `${kendraLord} और ${trikonaLord} का संयोग शक्तिशाली राज योग बनाता है जो सफलता और मान्यता देता है`
-          }
-        });
-        break;
-      }
-    }
-  }
-
-  // Gaja Kesari Yoga (Jupiter in kendra from Moon)
-  const jupiterHouse = chartData.planets.jupiter.house;
-  const moonHouse = chartData.planets.moon.house;
-  const jupiterFromMoon = ((jupiterHouse - moonHouse + 12) % 12) + 1;
-  if ([1, 4, 7, 10].includes(jupiterFromMoon)) {
-    yogas.push({
-      name: { en: 'Gaja Kesari Yoga', hi: 'गज केसरी योग' },
-      present: true,
-      description: {
-        en: 'Jupiter in kendra from Moon brings fame, wealth, and high position',
-        hi: 'चंद्रमा से केंद्र में गुरु यश, धन और उच्च पद लाता है'
-      }
-    });
-  }
-
-  // Budhaditya Yoga (Sun-Mercury conjunction)
-  const sunHouse = chartData.planets.sun.house;
-  const mercuryHouse = chartData.planets.mercury.house;
-  if (sunHouse === mercuryHouse) {
-    yogas.push({
-      name: { en: 'Budhaditya Yoga', hi: 'बुधादित्य योग' },
-      present: true,
-      description: {
-        en: 'Sun-Mercury conjunction brings intelligence, communication skills, and success in career',
-        hi: 'सूर्य-बुध संयोग बुद्धि, संचार कौशल और करियर में सफलता लाता है'
-      }
-    });
-  }
-
-  // Dhana Yoga check (2nd and 11th lord connection)
-  const secondLord = SIGN_LORDS[(lagnaIndex + 1) % 12];
-  const eleventhLord = SIGN_LORDS[(lagnaIndex + 10) % 12];
-  const secondPos = chartData.planets[secondLord];
-  const eleventhPos = chartData.planets[eleventhLord];
-  if (secondPos && eleventhPos && (secondPos.house === eleventhPos.house || secondPos.house === 11 || eleventhPos.house === 2)) {
-    yogas.push({
-      name: { en: 'Dhana Yoga', hi: 'धन योग' },
-      present: true,
-      description: {
-        en: '2nd and 11th lord connection indicates strong wealth accumulation through career',
-        hi: '2nd और 11th भाव के स्वामी का संबंध करियर के माध्यम से मजबूत धन संचय का संकेत देता है'
-      }
-    });
-  }
-
-  // If no yogas found, add a note
-  if (yogas.length === 0) {
-    yogas.push({
-      name: { en: 'Standard Chart', hi: 'सामान्य कुंडली' },
-      present: false,
-      description: {
-        en: 'No major Raj Yogas present, but individual planet strengths determine career success',
-        hi: 'कोई प्रमुख राज योग नहीं है, लेकिन व्यक्तिगत ग्रहों की शक्ति करियर की सफलता निर्धारित करती है'
-      }
-    });
-  }
-
-  return yogas;
-}
-
-function determineCareerPeaks(
-  chartData: FullChartData,
-  birth: BirthDetails,
-  tenthLord: string
-): CareerResult['careerPeaks'] {
-  const peaks: CareerResult['careerPeaks']= [];
-
-  // Saturn return (around 29-30 years) is significant for career
-  const saturnReturn = birth.year + 29;
-  peaks.push({
-    period: `${saturnReturn - 1} - ${saturnReturn + 1}`,
-    description: {
-      en: 'Saturn return period - Major career decisions and establishment',
-      hi: 'शनि वापसी काल - प्रमुख करियर निर्णय और स्थापना'
-    }
-  });
-
-  // Jupiter transit over 10th house (approximately every 12 years)
-  const currentAge = new Date().getFullYear() - birth.year;
-  const nextJupiterIn10th = Math.ceil(currentAge / 12) * 12;
-  peaks.push({
-    period: `Age ${nextJupiterIn10th} - ${nextJupiterIn10th + 1}`,
-    description: {
-      en: 'Jupiter transit over 10th house - Career growth and recognition',
-      hi: '10वें भाव पर गुरु का गोचर - करियर में वृद्धि और मान्यता'
-    }
-  });
-
-  // 10th lord dasha/antardasha
-  peaks.push({
-    period: `${tenthLord.charAt(0).toUpperCase() + tenthLord.slice(1)} Dasha`,
-    description: {
-      en: `Period of 10th lord ${tenthLord} brings career opportunities and advancement`,
-      hi: `10वें भाव के स्वामी ${tenthLord} की दशा करियर के अवसर और उन्नति लाती है`
-    }
-  });
-
-  return peaks;
-}
-
-function analyzeStrengthsChallenges(
-  chartData: FullChartData,
-  tenthLord: string,
-  planetsIn10th: string[]
-): { strengths: BilingualText[]; challenges: BilingualText[] } {
+/** Only what the chart shows. Either list may be empty. */
+function readStrengths(chart: FullChartData): { strengths: BilingualText[]; challenges: BilingualText[] } {
+  const lord = lordOfHouse(chart, 10);
   const strengths: BilingualText[] = [];
   const challenges: BilingualText[] = [];
-
-  const tenthLordHouse = chartData.planets[tenthLord].house;
-
-  // Strengths
-  if ([1, 4, 7, 10].includes(tenthLordHouse)) {
-    strengths.push({
-      en: '10th lord in angular house gives strong career foundation',
-      hi: 'केंद्र भाव में 10वें भाव का स्वामी मजबूत करियर आधार देता है'
-    });
+  const { house } = chart.planets[lord];
+  const strength = strengthOf(chart, lord);
+  if (strength === 'strong') strengths.push({ en: `Your 10th lord ${name(lord).en} is strong, which gives your work a firm base.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} बलवान है, जो काम को मज़बूत आधार देता है।` });
+  if ([6, 8, 12].includes(house)) challenges.push({ en: `Your 10th lord ${name(lord).en} is in the ${ordinal(house)} house, so results come after more effort or in unusual ways.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} ${house}वें भाव में है, इसलिए फल अधिक प्रयास से या अलग ढंग से मिलता है।` });
+  if (dignityOf(chart, lord) === 'debilitated') challenges.push({ en: `Your 10th lord ${name(lord).en} is debilitated, so confidence at work grows slowly.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} नीच राशि में है, इसलिए काम में आत्मविश्वास धीरे-धीरे बनता है।` });
+  if (isCombust(chart, lord)) challenges.push({ en: `Your 10th lord ${name(lord).en} is very close to the Sun, so credit may go to seniors. Keep a record of your work.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} सूर्य के बहुत निकट है, इसलिए श्रेय वरिष्ठों को मिल सकता है। अपने काम का लेखा रखें।` });
+  for (const p of planetsInHouse(chart, 10)) {
+    const { good, care } = PLANET_WORK[p];
+    if (strengthOf(chart, p) !== 'weak') strengths.push(good);
+    if (strengthOf(chart, p) === 'weak' || ['saturn', 'rahu', 'ketu', 'mars'].includes(p)) challenges.push(care);
   }
-
-  if (planetsIn10th.includes('jupiter')) {
-    strengths.push({
-      en: 'Jupiter in 10th brings ethics, wisdom, and mentorship abilities',
-      hi: '10वें भाव में गुरु नैतिकता, ज्ञान और मार्गदर्शन क्षमता लाता है'
-    });
-  }
-
-  if (planetsIn10th.includes('sun')) {
-    strengths.push({
-      en: 'Sun in 10th gives leadership qualities and authority',
-      hi: '10वें भाव में सूर्य नेतृत्व गुण और अधिकार देता है'
-    });
-  }
-
-  const mercuryHouse = chartData.planets.mercury.house;
-  if ([1, 4, 5, 7, 9, 10].includes(mercuryHouse)) {
-    strengths.push({
-      en: 'Strong Mercury enhances communication and analytical skills',
-      hi: 'मजबूत बुध संचार और विश्लेषणात्मक कौशल बढ़ाता है'
-    });
-  }
-
-  // Challenges
-  if ([6, 8, 12].includes(tenthLordHouse)) {
-    challenges.push({
-      en: '10th lord in difficult house may require extra effort for career success',
-      hi: 'कठिन भाव में 10वें भाव का स्वामी करियर की सफलता के लिए अतिरिक्त प्रयास की आवश्यकता हो सकती है'
-    });
-  }
-
-  if (planetsIn10th.includes('saturn')) {
-    challenges.push({
-      en: 'Saturn in 10th may cause delays but brings lasting success through hard work',
-      hi: '10वें भाव में शनि देरी कर सकता है लेकिन कड़ी मेहनत से स्थायी सफलता लाता है'
-    });
-  }
-
-  if (planetsIn10th.includes('rahu')) {
-    challenges.push({
-      en: 'Rahu in 10th may bring unconventional career path and sudden changes',
-      hi: '10वें भाव में राहु अपरंपरागत करियर मार्ग और अचानक परिवर्तन ला सकता है'
-    });
-  }
-
-  if (planetsIn10th.includes('ketu')) {
-    challenges.push({
-      en: 'Ketu in 10th may cause lack of interest in material success initially',
-      hi: '10वें भाव में केतु शुरू में भौतिक सफलता में रुचि की कमी कर सकता है'
-    });
-  }
-
-  // Ensure at least one strength and challenge
-  if (strengths.length === 0) {
-    strengths.push({
-      en: 'Natural adaptability helps in various career situations',
-      hi: 'प्राकृतिक अनुकूलन क्षमता विभिन्न करियर स्थितियों में मदद करती है'
-    });
-  }
-
-  if (challenges.length === 0) {
-    challenges.push({
-      en: 'Maintain work-life balance to avoid burnout',
-      hi: 'थकान से बचने के लिए कार्य-जीवन संतुलन बनाए रखें'
-    });
-  }
-
-  return { strengths: strengths.slice(0, 4), challenges: challenges.slice(0, 4) };
+  if (!planetsInHouse(chart, 10).includes('jupiter') && aspectsSign('jupiter', signOf(chart, 'jupiter'), signOfHouse(chart, 10))) strengths.push({ en: 'Jupiter looks at your 10th house, a sign of help from teachers and seniors.', hi: 'गुरु की दृष्टि आपके 10वें भाव पर है, जो गुरुजनों और वरिष्ठों से सहायता का संकेत है।' });
+  return { strengths, challenges };
 }
 
-function generateCareerSummary(
-  careerType: CareerResult['careerType'],
-  govPotential: CareerResult['governmentJobPotential'],
-  fields: CareerField[],
-  yogas: CareerResult['rajYogas']
-): BilingualText {
-  const hasRajYoga = yogas.some(y => y.present && y.name.en !== 'Standard Chart');
-  const topField = fields[0]?.field.en || 'various fields';
-
-  let en = `Your chart indicates ${careerType.type === 'both' ? 'balanced potential for job and business' : `stronger inclination towards ${careerType.type}`}. `;
-  let hi = `आपकी कुंडली ${careerType.type === 'both' ? 'नौकरी और व्यापार दोनों के लिए संतुलित क्षमता' : `${careerType.type === 'job' ? 'नौकरी' : 'व्यापार'} के प्रति मजबूत झुकाव`} दर्शाती है। `;
-
-  if (govPotential.favorable) {
-    en += `Government sector shows good potential (${govPotential.score}%). `;
-    hi += `सरकारी क्षेत्र अच्छी संभावना दर्शाता है (${govPotential.score}%)। `;
+function summarise(type: CareerResult['careerType']['type'], government: CareerResult['government']['level'], fields: FieldGroup[], job: CareerTiming): BilingualText {
+  const lead: Record<typeof type, BilingualText> = {
+    job: { en: 'Your chart has more signs of a job than of business.', hi: 'आपकी कुंडली में व्यापार से अधिक नौकरी के संकेत हैं।' },
+    business: { en: 'Your chart has more signs of business than of a job.', hi: 'आपकी कुंडली में नौकरी से अधिक व्यापार के संकेत हैं।' },
+    both: { en: 'Your chart has equal signs of a job and of business.', hi: 'आपकी कुंडली में नौकरी और व्यापार दोनों के बराबर संकेत हैं।' },
+    unclear: { en: 'Your chart has no clear sign for a job or for business.', hi: 'आपकी कुंडली में नौकरी या व्यापार का स्पष्ट संकेत नहीं है।' },
+  };
+  const [first] = fields;
+  const en = [lead[type].en, `The planet that speaks most for your work is ${name(first.planet).en}, linked with ${first.fields.slice(0, 2).map((f) => f.en.toLowerCase()).join(' and ')}.`];
+  const hi = [lead[type].hi, `आपके काम के लिए सबसे अधिक बोलने वाला ग्रह ${name(first.planet).hi} है, जो ${first.fields.slice(0, 2).map((f) => f.hi).join(' और ')} से जुड़ा है।`];
+  if (government === 'strong') { en.push('Signs of government service are strong.'); hi.push('सरकारी सेवा के संकेत प्रबल हैं।'); }
+  if (job.best) {
+    en.push(`Your strongest period for a new job or a rise in the next ten years is ${formatSpan(job.best, 'en')}, at age ${formatAge(job.best, 'en')}.`);
+    hi.push(`अगले दस वर्षों में नई नौकरी या उन्नति के लिए आपकी सबसे प्रबल अवधि ${formatSpan(job.best, 'hi')} है, जब आयु ${formatAge(job.best, 'hi')} वर्ष होगी।`);
   }
-
-  en += `Best suited fields include ${topField}. `;
-  hi += `सबसे उपयुक्त क्षेत्रों में ${fields[0]?.field.hi || 'विभिन्न क्षेत्र'} शामिल हैं। `;
-
-  if (hasRajYoga) {
-    en += `Presence of Raj Yoga(s) indicates potential for significant career success and recognition.`;
-    hi += `राज योग की उपस्थिति महत्वपूर्ण करियर सफलता और मान्यता की संभावना दर्शाती है।`;
-  } else {
-    en += `Focus on consistent effort and skill development for career growth.`;
-    hi += `करियर वृद्धि के लिए निरंतर प्रयास और कौशल विकास पर ध्यान दें।`;
-  }
-
-  return { en, hi };
+  return { en: en.join(' '), hi: hi.join(' ') };
 }

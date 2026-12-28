@@ -4,12 +4,10 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, ChevronDown, ChevronUp, Timer } from 'lucide-react';
 
+import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { TimePicker } from '@/components/ui/time-picker';
-import { PlacePicker } from '@/components/ui/place-picker';
 import { ResultCard, TraitList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
@@ -18,16 +16,18 @@ import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
 import {
-  calculateMoonSign,
+  calculateFullChart,
   calculateMahadashas,
   calculateAntardashas,
   getCurrentMahadasha,
   getBalanceAtBirth,
   VIMSHOTTARI_ORDER,
-  type Place,
+  type FullChartData,
   type DashaPeriod,
   type AntarDashaPeriod,
 } from '@/lib/astrology';
+import { birthInstant } from '@/lib/astrology/engine/periods';
+import { planetRole } from '@/lib/astrology/planet-role';
 import { getMahadashaMeaning } from '@/lib/astrology/data/mahadasha-meanings';
 
 interface MahadashaCalculatorProps {
@@ -35,7 +35,7 @@ interface MahadashaCalculatorProps {
 }
 
 interface MahadashaResult {
-  moonLongitude: number;
+  chart: FullChartData;
   balanceAtBirth: { planet: string; years: number; months: number; days: number };
   mahadashas: DashaPeriod[];
   currentMahadasha: DashaPeriod | null;
@@ -47,10 +47,7 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
   const tCommon = useTranslations('common');
 
   // Form state
-  const [birthDate, setBirthDate] = useState<Date | null>(null);
-  const [birthHour, setBirthHour] = useState('12');
-  const [birthMinute, setBirthMinute] = useState('00');
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+  const form = useBirthForm(locale);
 
   // Result state
   const [result, setResult] = useState<MahadashaResult | null>(null);
@@ -61,13 +58,9 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
   const handleCalculate = () => {
     setError(null);
 
-    if (!birthDate) {
-      setError(locale === 'en' ? 'Please select birth date' : 'कृपया जन्म तिथि चुनें');
-      return;
-    }
-
-    if (!selectedPlace) {
-      setError(locale === 'en' ? 'Please select a birth place' : 'कृपया जन्म स्थान चुनें');
+    const { birth, error: missing } = form.read();
+    if (!birth) {
+      setError(missing);
       return;
     }
 
@@ -75,30 +68,10 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
 
     setTimeout(() => {
       try {
-        // Calculate Moon position first
-        const moonResult = calculateMoonSign({
-          year: birthDate.getFullYear(),
-          month: birthDate.getMonth() + 1,
-          day: birthDate.getDate(),
-          hour: parseInt(birthHour),
-          minute: parseInt(birthMinute),
-          latitude: selectedPlace.lat,
-          longitude: selectedPlace.lng,
-          timezone: selectedPlace.tz,
-        });
-
-        // Calculate Mahadashas
-        const birthDateTime = new Date(
-          birthDate.getFullYear(),
-          birthDate.getMonth(),
-          birthDate.getDate(),
-          parseInt(birthHour),
-          parseInt(birthMinute)
-        );
-
-        const mahadashas = calculateMahadashas(moonResult.moonLongitude, birthDateTime);
+        const chart = calculateFullChart(birth);
+        const moonLongitude = chart.moonSign.moonLongitude;
+        const mahadashas = calculateMahadashas(moonLongitude, birthInstant(birth));
         const currentMahadasha = getCurrentMahadasha(mahadashas);
-        const balanceAtBirth = getBalanceAtBirth(moonResult.moonLongitude);
 
         // Calculate Antardashas for current Mahadasha
         let currentAntardashas: AntarDashaPeriod[] = [];
@@ -108,8 +81,8 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
         }
 
         setResult({
-          moonLongitude: moonResult.moonLongitude,
-          balanceAtBirth,
+          chart,
+          balanceAtBirth: getBalanceAtBirth(moonLongitude),
           mahadashas,
           currentMahadasha,
           currentAntardashas,
@@ -123,10 +96,7 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
   };
 
   const handleReset = () => {
-    setBirthDate(null);
-    setBirthHour('12');
-    setBirthMinute('00');
-    setSelectedPlace(null);
+    form.reset();
     setResult(null);
     setError(null);
     setExpandedMahadasha(null);
@@ -142,8 +112,11 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
       day: 'numeric',
       month: 'short',
       year: 'numeric',
+      timeZone: 'Asia/Kolkata',
     });
   };
+
+  const monthsLeft = (end: Date) => Math.max(0, Math.floor((end.getTime() - Date.now()) / (30.4375 * 86_400_000)));
 
   // Check if a period is current
   const isCurrent = (period: DashaPeriod | AntarDashaPeriod) => {
@@ -180,36 +153,7 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
           </h2>
 
           <div className="space-y-6">
-            {/* Birth Date */}
-            <div>
-              <BirthDatePicker
-                label={t('form.birthDate')}
-                value={birthDate}
-                onChange={setBirthDate}
-                locale={locale}
-              />
-            </div>
-
-            {/* Birth Time */}
-            <TimePicker
-              label={t('form.birthTime')}
-              hour={birthHour}
-              minute={birthMinute}
-              onHourChange={setBirthHour}
-              onMinuteChange={setBirthMinute}
-              locale={locale}
-              required
-            />
-
-            {/* Birth Place */}
-            <PlacePicker
-              label={t('form.birthPlace')}
-              value={selectedPlace}
-              onChange={setSelectedPlace}
-              locale={locale}
-              required
-              showManualInput
-            />
+            <BirthFields form={form} locale={locale} />
 
             {/* Error Message */}
             {error && (
@@ -278,12 +222,12 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
                       value={result.currentMahadasha.years.toFixed(1)}
                     />
                     <HeroStatCard
-                      label={locale === 'en' ? 'Balance Years' : 'शेष वर्ष'}
-                      value={result.balanceAtBirth.years.toString()}
+                      label={locale === 'en' ? 'Years left' : 'शेष वर्ष'}
+                      value={Math.floor(monthsLeft(result.currentMahadasha.endDate) / 12).toString()}
                     />
                     <HeroStatCard
-                      label={locale === 'en' ? 'Balance Months' : 'शेष महीने'}
-                      value={result.balanceAtBirth.months.toString()}
+                      label={locale === 'en' ? 'Months left' : 'शेष महीने'}
+                      value={(monthsLeft(result.currentMahadasha.endDate) % 12).toString()}
                     />
                   </div>
 
@@ -297,6 +241,21 @@ export default function MahadashaCalculator({ locale }: MahadashaCalculatorProps
                     />
                   </div>
                 </HeroResultCard>
+              )}
+
+              {result.currentMahadasha && (
+                <SectionCard title={locale === 'en' ? 'What These Planets Do in Your Chart' : 'आपकी कुंडली में इन ग्रहों की भूमिका'} accentBorder="deepteal">
+                  <div className="space-y-3 text-gray-800">
+                    {[...new Set([result.currentMahadasha.planet, ...result.currentAntardashas.filter(isCurrent).map((ad) => ad.planet)])].map((planet) => (
+                      <p key={planet}>{planetRole(result.chart, planet)[locale]}</p>
+                    ))}
+                    <p className="text-sm text-gray-700">
+                      {locale === 'en'
+                        ? 'A period brings forward the houses its planet rules and stands in. The first line is your Mahadasha, the second your running Antardasha.'
+                        : 'दशा उन भावों के विषय सामने लाती है जिनका ग्रह स्वामी है और जहाँ वह स्थित है। पहली पंक्ति महादशा की है, दूसरी चल रही अंतर्दशा की।'}
+                    </p>
+                  </div>
+                </SectionCard>
               )}
 
               {/* Balance at Birth */}
