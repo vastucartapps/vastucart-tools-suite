@@ -24,7 +24,7 @@ describe('gemstone advice', () => {
   })
 
   it('follows house rulership for each ascendant', () => {
-    const verdicts = new Map(readings.map(({ r }) => [r.ascendant.sign.name.en, Object.fromEntries([r.primary, ...r.others, ...r.neutral, ...r.avoid].map((a) => [a.planet, a.verdict]))]))
+    const verdicts = new Map<string, Record<string, string>>(readings.map(({ r }) => [r.ascendant.sign.name.en, Object.fromEntries([r.primary, ...r.others, ...r.neutral, ...r.avoid].map((a) => [a.planet, a.verdict]))]))
     expect(verdicts.size).toBe(12)
     // The yogakarakas named in the classical texts.
     for (const [sign, planet] of [['Taurus', 'saturn'], ['Libra', 'saturn'], ['Cancer', 'mars'], ['Leo', 'mars'], ['Capricorn', 'venus'], ['Aquarius', 'venus']]) expect(verdicts.get(sign)![planet]).toBe('good')

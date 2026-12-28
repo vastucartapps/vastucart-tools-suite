@@ -1,6 +1,6 @@
 /**
  * Lucky Vehicle Number Calculator
- * Numerology-based vehicle number analysis for safety and luck
+ * Numerology-based vehicle number analysis. No number is presented as safer or more dangerous than another.
  */
 
 import type { Rating, RatingLevel } from './core';
@@ -22,7 +22,6 @@ export interface VehicleNumberResult {
   digitSum: number;
   reductionSteps: number[];
 
-  // Safety/luck rating (0-100)
   level: RatingLevel;
   rating: Rating | null;
 
@@ -31,9 +30,6 @@ export interface VehicleNumberResult {
 
   // Positive attributes
   positiveAttributes: BilingualText[];
-
-  // Cautions
-  cautions: BilingualText[];
 
   // Safety tips
   safetyTips: BilingualText[];
@@ -54,252 +50,161 @@ export interface VehicleNumberResult {
 const VEHICLE_MEANINGS: Record<number, {
   meaning: BilingualText;
   positiveAttributes: BilingualText[];
-  cautions: BilingualText[];
   bestVehicleTypes: BilingualText[];
   rulingPlanet: BilingualText;
   /** How well tradition speaks of the number in general, for ranking only. Never shown. */
-  safetyScore: number;
+  baseScore: number;
 }> = {
   1: {
     meaning: {
       en: 'Number 1 represents leadership and independence. This vehicle will take you to new beginnings and solo adventures.',
       hi: 'अंक 1 नेतृत्व और स्वतंत्रता का प्रतिनिधित्व करता है। यह वाहन आपको नई शुरुआत और एकल साहसिक कार्यों में ले जाएगा।'
     },
-    positiveAttributes: [
-      { en: 'Great for daily commute and personal use', hi: 'दैनिक यात्रा और व्यक्तिगत उपयोग के लिए बढ़िया' },
-      { en: 'Attracts new opportunities during travel', hi: 'यात्रा के दौरान नए अवसर आकर्षित करता है' },
-      { en: 'Good for first-time vehicle owners', hi: 'पहली बार वाहन मालिकों के लिए अच्छा' },
-    ],
-    cautions: [
-      { en: 'Avoid road rage and aggressive driving', hi: 'रोड रेज और आक्रामक ड्राइविंग से बचें' },
-      { en: 'May attract minor scratches', hi: 'मामूली खरोंच आकर्षित कर सकता है' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with leadership and new beginnings', hi: 'परंपरा में नेतृत्व और नई शुरुआत से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Sports cars', hi: 'स्पोर्ट्स कार' },
       { en: 'Motorcycles', hi: 'मोटरसाइकिल' },
       { en: 'Personal sedans', hi: 'व्यक्तिगत सेडान' },
     ],
     rulingPlanet: { en: 'Sun (Surya)', hi: 'सूर्य' },
-    safetyScore: 75,
+    baseScore: 75,
   },
   2: {
     meaning: {
       en: 'Number 2 represents partnership and cooperation. This vehicle is excellent for family trips and shared journeys.',
       hi: 'अंक 2 साझेदारी और सहयोग का प्रतिनिधित्व करता है। यह वाहन पारिवारिक यात्राओं और साझा यात्राओं के लिए उत्कृष्ट है।'
     },
-    positiveAttributes: [
-      { en: 'Excellent for family vehicles', hi: 'पारिवारिक वाहनों के लिए उत्कृष्ट' },
-      { en: 'Promotes peaceful journeys', hi: 'शांतिपूर्ण यात्राओं को बढ़ावा देता है' },
-      { en: 'Good for carpooling', hi: 'कारपूलिंग के लिए अच्छा' },
-    ],
-    cautions: [
-      { en: 'Be cautious during night driving', hi: 'रात की ड्राइविंग के दौरान सावधान रहें' },
-      { en: 'Moon influence may affect concentration', hi: 'चंद्र प्रभाव एकाग्रता को प्रभावित कर सकता है' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with family and shared journeys', hi: 'परंपरा में परिवार और साझा यात्राएँ से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Family SUVs', hi: 'फैमिली एसयूवी' },
       { en: 'Minivans', hi: 'मिनीवैन' },
       { en: 'Hatchbacks', hi: 'हैचबैक' },
     ],
     rulingPlanet: { en: 'Moon (Chandra)', hi: 'चंद्रमा' },
-    safetyScore: 70,
+    baseScore: 70,
   },
   3: {
     meaning: {
       en: 'Number 3 brings Jupiter\'s blessings of expansion and protection. One of the most auspicious numbers for vehicles.',
       hi: 'अंक 3 गुरु की विस्तार और सुरक्षा का आशीर्वाद लाता है। वाहनों के लिए सबसे शुभ अंकों में से एक।'
     },
-    positiveAttributes: [
-      { en: 'Divine protection during travel', hi: 'यात्रा के दौरान दैवीय सुरक्षा' },
-      { en: 'Excellent for long-distance journeys', hi: 'लंबी दूरी की यात्राओं के लिए उत्कृष्ट' },
-      { en: 'Attracts positive experiences', hi: 'सकारात्मक अनुभव आकर्षित करता है' },
-      { en: 'Good resale value', hi: 'अच्छा पुनर्विक्रय मूल्य' },
-    ],
-    cautions: [
-      { en: 'Avoid overconfidence while driving', hi: 'ड्राइविंग करते समय अति आत्मविश्वास से बचें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with learning and long journeys', hi: 'परंपरा में विद्या और लंबी यात्राएँ से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Premium sedans', hi: 'प्रीमियम सेडान' },
       { en: 'Luxury SUVs', hi: 'लक्जरी एसयूवी' },
       { en: 'Commercial vehicles', hi: 'वाणिज्यिक वाहन' },
     ],
     rulingPlanet: { en: 'Jupiter (Guru)', hi: 'गुरु/बृहस्पति' },
-    safetyScore: 92,
+    baseScore: 92,
   },
   4: {
     meaning: {
       en: 'Number 4 represents stability but also unexpected events. Rahu\'s influence requires extra caution.',
       hi: 'अंक 4 स्थिरता का प्रतिनिधित्व करता है लेकिन अप्रत्याशित घटनाएं भी। राहु के प्रभाव में अतिरिक्त सावधानी की आवश्यकता है।'
     },
-    positiveAttributes: [
-      { en: 'Reliable for everyday use', hi: 'रोजमर्रा के उपयोग के लिए विश्वसनीय' },
-      { en: 'Good for commercial work vehicles', hi: 'वाणिज्यिक कार्य वाहनों के लिए अच्छा' },
-    ],
-    cautions: [
-      { en: 'Higher chance of unexpected breakdowns', hi: 'अप्रत्याशित ब्रेकडाउन की अधिक संभावना' },
-      { en: 'Extra caution needed at intersections', hi: 'चौराहों पर अतिरिक्त सावधानी आवश्यक' },
-      { en: 'Perform regular vehicle puja', hi: 'नियमित वाहन पूजा करें' },
-      { en: 'Rahu influence - be alert', hi: 'राहु प्रभाव - सतर्क रहें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with order and daily work', hi: 'परंपरा में व्यवस्था और रोज़ का काम से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Work trucks', hi: 'कार्य ट्रक' },
       { en: 'Delivery vehicles', hi: 'डिलीवरी वाहन' },
     ],
     rulingPlanet: { en: 'Rahu', hi: 'राहु' },
-    safetyScore: 50,
+    baseScore: 50,
   },
   5: {
     meaning: {
       en: 'Number 5 represents Mercury\'s energy of movement and communication. Excellent for frequent travelers.',
       hi: 'अंक 5 बुध की गति और संचार ऊर्जा का प्रतिनिधित्व करता है। बार-बार यात्रा करने वालों के लिए उत्कृष्ट।'
     },
-    positiveAttributes: [
-      { en: 'Perfect for frequent travel', hi: 'बार-बार यात्रा के लिए एकदम सही' },
-      { en: 'Brings variety and adventure', hi: 'विविधता और साहस लाता है' },
-      { en: 'Quick and responsive performance', hi: 'तेज और उत्तरदायी प्रदर्शन' },
-      { en: 'Great fuel efficiency', hi: 'बढ़िया ईंधन दक्षता' },
-    ],
-    cautions: [
-      { en: 'Avoid overspeeding', hi: 'ओवरस्पीडिंग से बचें' },
-      { en: 'Be careful during monsoon', hi: 'मानसून के दौरान सावधान रहें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with movement and trade', hi: 'परंपरा में गति और व्यापार से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Compact cars', hi: 'कॉम्पैक्ट कार' },
       { en: 'Scooters and bikes', hi: 'स्कूटर और बाइक' },
       { en: 'Taxi/Uber vehicles', hi: 'टैक्सी/उबर वाहन' },
     ],
     rulingPlanet: { en: 'Mercury (Budh)', hi: 'बुध' },
-    safetyScore: 85,
+    baseScore: 85,
   },
   6: {
     meaning: {
       en: 'Number 6 is Venus\'s number bringing comfort and luxury. Excellent for beautiful and comfortable vehicles.',
       hi: 'अंक 6 शुक्र का अंक है जो आराम और विलासिता लाता है। सुंदर और आरामदायक वाहनों के लिए उत्कृष्ट।'
     },
-    positiveAttributes: [
-      { en: 'Attracts safe and comfortable journeys', hi: 'सुरक्षित और आरामदायक यात्राएं आकर्षित करता है' },
-      { en: 'Great aesthetic appeal', hi: 'बढ़िया सौंदर्य अपील' },
-      { en: 'Perfect for family outings', hi: 'पारिवारिक सैर के लिए एकदम सही' },
-      { en: 'Low maintenance issues', hi: 'कम रखरखाव समस्याएं' },
-    ],
-    cautions: [
-      { en: 'May attract envy - use evil eye protection', hi: 'ईर्ष्या आकर्षित कर सकता है - नजर सुरक्षा का उपयोग करें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with comfort and beauty', hi: 'परंपरा में सुख और सौंदर्य से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Luxury cars', hi: 'लक्जरी कार' },
       { en: 'Premium SUVs', hi: 'प्रीमियम एसयूवी' },
       { en: 'Beautiful vintage cars', hi: 'सुंदर विंटेज कार' },
     ],
     rulingPlanet: { en: 'Venus (Shukra)', hi: 'शुक्र' },
-    safetyScore: 88,
+    baseScore: 88,
   },
   7: {
     meaning: {
       en: 'Number 7 represents Ketu\'s spiritual and unconventional energy. May bring unexpected travel experiences.',
       hi: 'अंक 7 केतु की आध्यात्मिक और अपरंपरागत ऊर्जा का प्रतिनिधित्व करता है। अप्रत्याशित यात्रा अनुभव ला सकता है।'
     },
-    positiveAttributes: [
-      { en: 'Good for spiritual journeys', hi: 'आध्यात्मिक यात्राओं के लिए अच्छा' },
-      { en: 'Unique travel experiences', hi: 'अनूठे यात्रा अनुभव' },
-    ],
-    cautions: [
-      { en: 'May face unexpected detours', hi: 'अप्रत्याशित चक्कर का सामना करना पड़ सकता है' },
-      { en: 'GPS issues possible', hi: 'जीपीएस समस्याएं संभव' },
-      { en: 'Not ideal for commercial vehicles', hi: 'वाणिज्यिक वाहनों के लिए आदर्श नहीं' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with quiet and pilgrimage', hi: 'परंपरा में शांति और तीर्थ यात्रा से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Off-road vehicles', hi: 'ऑफ-रोड वाहन' },
       { en: 'Adventure bikes', hi: 'एडवेंचर बाइक' },
     ],
     rulingPlanet: { en: 'Ketu', hi: 'केतु' },
-    safetyScore: 55,
+    baseScore: 55,
   },
   8: {
     meaning: {
       en: 'Number 8 represents Saturn\'s karma. Requires discipline and patience. Results depend on karmic factors.',
       hi: 'अंक 8 शनि के कर्म का प्रतिनिधित्व करता है। अनुशासन और धैर्य की आवश्यकता है। परिणाम कर्मिक कारकों पर निर्भर करते हैं।'
     },
-    positiveAttributes: [
-      { en: 'Builds long-term reliability', hi: 'दीर्घकालिक विश्वसनीयता बनाता है' },
-      { en: 'Good for disciplined drivers', hi: 'अनुशासित ड्राइवरों के लिए अच्छा' },
-      { en: 'Suitable for heavy vehicles', hi: 'भारी वाहनों के लिए उपयुक्त' },
-    ],
-    cautions: [
-      { en: 'May face delays and obstacles', hi: 'देरी और बाधाओं का सामना करना पड़ सकता है' },
-      { en: 'Regular servicing essential', hi: 'नियमित सर्विसिंग आवश्यक' },
-      { en: 'Perform Shani remedies if needed', hi: 'आवश्यकता हो तो शनि उपाय करें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with patience and heavy work', hi: 'परंपरा में धैर्य और भारी काम से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Heavy trucks', hi: 'भारी ट्रक' },
       { en: 'Industrial vehicles', hi: 'औद्योगिक वाहन' },
       { en: 'Old reliable cars', hi: 'पुरानी विश्वसनीय कार' },
     ],
     rulingPlanet: { en: 'Saturn (Shani)', hi: 'शनि' },
-    safetyScore: 58,
+    baseScore: 58,
   },
   9: {
     meaning: {
       en: 'Number 9 represents Mars\'s energy and courage. Great for powerful vehicles and adventurous journeys.',
       hi: 'अंक 9 मंगल की ऊर्जा और साहस का प्रतिनिधित्व करता है। शक्तिशाली वाहनों और साहसिक यात्राओं के लिए बढ़िया।'
     },
-    positiveAttributes: [
-      { en: 'Excellent for powerful engines', hi: 'शक्तिशाली इंजनों के लिए उत्कृष्ट' },
-      { en: 'Good for emergency and rescue', hi: 'आपातकाल और बचाव के लिए अच्छा' },
-      { en: 'Attracts dynamic energy', hi: 'गतिशील ऊर्जा आकर्षित करता है' },
-    ],
-    cautions: [
-      { en: 'Avoid aggressive driving', hi: 'आक्रामक ड्राइविंग से बचें' },
-      { en: 'Higher accident risk if careless', hi: 'लापरवाह होने पर दुर्घटना का अधिक जोखिम' },
-      { en: 'Mars can bring heated situations', hi: 'मंगल गर्म स्थितियां ला सकता है' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with energy and courage', hi: 'परंपरा में ऊर्जा और साहस से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Sports bikes', hi: 'स्पोर्ट्स बाइक' },
       { en: 'Emergency vehicles', hi: 'आपातकालीन वाहन' },
       { en: 'High-performance cars', hi: 'हाई-परफॉर्मेंस कार' },
     ],
     rulingPlanet: { en: 'Mars (Mangal)', hi: 'मंगल' },
-    safetyScore: 72,
+    baseScore: 72,
   },
   11: {
     meaning: {
       en: 'Master Number 11 brings spiritual protection and intuitive driving. Highly auspicious for vehicles.',
       hi: 'मास्टर नंबर 11 आध्यात्मिक सुरक्षा और सहज ड्राइविंग लाता है। वाहनों के लिए अत्यधिक शुभ।'
     },
-    positiveAttributes: [
-      { en: 'Intuitive sense of danger', hi: 'खतरे की सहज समझ' },
-      { en: 'Spiritual protection during travel', hi: 'यात्रा के दौरान आध्यात्मिक सुरक्षा' },
-      { en: 'Attracts helpful people on the road', hi: 'सड़क पर मददगार लोगों को आकर्षित करता है' },
-    ],
-    cautions: [
-      { en: 'Stay grounded while driving', hi: 'ड्राइविंग करते समय जमीन से जुड़े रहें' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with intuition and ideals', hi: 'परंपरा में अंतर्ज्ञान और आदर्श से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Any vehicle with proper care', hi: 'उचित देखभाल के साथ कोई भी वाहन' },
       { en: 'Electric vehicles', hi: 'इलेक्ट्रिक वाहन' },
     ],
     rulingPlanet: { en: 'Uranus/Moon', hi: 'यूरेनस/चंद्रमा' },
-    safetyScore: 90,
+    baseScore: 90,
   },
   22: {
     meaning: {
       en: 'Master Number 22 is the Master Builder. Excellent for commercial and high-value vehicles.',
       hi: 'मास्टर नंबर 22 मास्टर बिल्डर है। वाणिज्यिक और उच्च मूल्य वाले वाहनों के लिए उत्कृष्ट।'
     },
-    positiveAttributes: [
-      { en: 'Perfect for business vehicles', hi: 'व्यावसायिक वाहनों के लिए एकदम सही' },
-      { en: 'Long-lasting reliability', hi: 'दीर्घकालिक विश्वसनीयता' },
-      { en: 'Great for fleet vehicles', hi: 'फ्लीट वाहनों के लिए बढ़िया' },
-    ],
-    cautions: [
-      { en: 'Requires responsible ownership', hi: 'जिम्मेदार स्वामित्व की आवश्यकता' },
-    ],
+    positiveAttributes: [{ en: 'Traditionally linked with large plans and business', hi: 'परंपरा में बड़ी योजनाएँ और व्यवसाय से जुड़ा' }],
     bestVehicleTypes: [
       { en: 'Luxury buses', hi: 'लक्जरी बसें' },
       { en: 'Commercial trucks', hi: 'वाणिज्यिक ट्रक' },
       { en: 'Fleet vehicles', hi: 'फ्लीट वाहन' },
     ],
     rulingPlanet: { en: 'Saturn/Master Energy', hi: 'शनि/मास्टर ऊर्जा' },
-    safetyScore: 88,
+    baseScore: 88,
   },
 };
 
@@ -375,8 +280,7 @@ export function analyzeVehicleNumber(
   const meaningKey = VEHICLE_MEANINGS[sum] ? sum : (sum === 33 ? 6 : sum % 9 || 9);
   const vehicleData = VEHICLE_MEANINGS[meaningKey] || VEHICLE_MEANINGS[1];
 
-  const { rating, level, verdict } = readOwnedNumber(sum, vehicleData.safetyScore, { en: 'vehicle number', hi: 'वाहन नंबर' }, birthDate);
-  const safetyTips = generateSafetyTips(sum, level);
+  const { rating, level, verdict } = readOwnedNumber(sum, vehicleData.baseScore, { en: 'vehicle number', hi: 'वाहन नंबर' }, birthDate);
 
   return {
     vehicleNumber: cleanNumber,
@@ -388,45 +292,17 @@ export function analyzeVehicleNumber(
     rating,
     numberMeaning: vehicleData.meaning,
     positiveAttributes: vehicleData.positiveAttributes,
-    cautions: vehicleData.cautions,
-    safetyTips,
+    safetyTips: SAFETY_TIPS,
     bestVehicleTypes: vehicleData.bestVehicleTypes,
     rulingPlanet: vehicleData.rulingPlanet,
     verdict,
   };
 }
 
-function generateSafetyTips(totalNumber: number, level: RatingLevel): BilingualText[] {
-  const tips: BilingualText[] = [
-    {
-      en: 'Always perform vehicle puja before first use',
-      hi: 'पहले उपयोग से पहले हमेशा वाहन पूजा करें'
-    },
-  ];
-
-  if ([4, 7, 8].includes(totalNumber)) {
-    tips.push({
-      en: 'Place Hanuman or Ganesh idol in the vehicle for protection',
-      hi: 'सुरक्षा के लिए वाहन में हनुमान या गणेश की मूर्ति रखें'
-    });
-    tips.push({
-      en: 'Avoid traveling during Rahu Kaal',
-      hi: 'राहु काल में यात्रा से बचें'
-    });
-  }
-
-  if ([3, 5, 6].includes(totalNumber) || level === 'excellent') {
-    tips.push({
-      en: 'This is an auspicious number - maintain it well',
-      hi: 'यह एक शुभ अंक है - इसे अच्छी तरह से बनाए रखें'
-    });
-  }
-
-  tips.push({
-    en: 'Keep emergency contacts saved',
-    hi: 'आपातकालीन संपर्क सेव रखें'
-  });
-
-  return tips;
-}
-
+/** The same for every number: road safety has nothing to do with the plate. */
+const SAFETY_TIPS: BilingualText[] = [
+  { en: 'Wear a seat belt or helmet on every trip, however short', hi: 'हर यात्रा में, चाहे छोटी हो, सीट बेल्ट या हेलमेट पहनें' },
+  { en: 'Check tyres, brakes and lights every month', hi: 'हर महीने टायर, ब्रेक और लाइट जाँचें' },
+  { en: 'Keep insurance, registration and emergency contacts up to date', hi: 'बीमा, पंजीकरण और आपातकालीन संपर्क अद्यतन रखें' },
+  { en: 'Many families perform a vehicle puja before the first drive', hi: 'कई परिवार पहली बार चलाने से पहले वाहन पूजा करते हैं' },
+];

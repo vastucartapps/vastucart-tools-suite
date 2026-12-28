@@ -77,8 +77,8 @@
     },
     "features": {
       "accurate": {
-        "title": "100% Accurate",
-        "description": "Calculations based on authentic Vedic texts"
+        "title": "Checked Calculations",
+        "description": "Planet positions tested against a standard astronomical reference"
       },
       "transparent": {
         "title": "Transparent Logic",
@@ -696,7 +696,7 @@
           "title": "What is Name Correction Numerology?",
           "content": [
             "Name Correction Numerology is the practice of optimizing your name's spelling to achieve a more favorable numerical vibration. Since each letter carries a specific numerical value, small changes—like adding a silent letter or adjusting a vowel—can shift your name number to one that harmonizes better with your birth numbers.",
-            "This ancient practice is based on the belief that your name creates a vibration you carry throughout life. When this vibration aligns with your core numbers (Life Path and Birth Day), you experience less resistance and more natural flow in achieving your goals.",
+            "The practice rests on the belief that a name carries a number, and that the number should be friendly with those of your birth date. It is a tradition. Changing a spelling cannot by itself bring success.",
             "Enter your name and birth date above to see the rating of your present spelling and the changes that score higher, if there are any."
           ]
         },
@@ -791,8 +791,8 @@
         "educational": {
           "title": "What is Business Name Numerology?",
           "content": [
-            "Business Name Numerology analyzes the numerical vibration of your company or brand name to determine its energetic alignment with success. Just as personal names carry vibrations, business names create an energy field that influences customer perception, partnerships, and growth potential.",
-            "The most successful business names harmonize with the owner's personal numerology (Life Path and Birth Day numbers) while also aligning with industry-favorable numbers. For example, financial businesses thrive with 8 (power, money) while creative agencies benefit from 3 (expression, joy).",
+            "Business name numerology adds up the letters of a company or brand name and compares the total with the numbers of its owner. It is one traditional way to choose between names you already like.",
+            "The tool compares the name with the owner's birth number and Life Path. Some numbers are also linked with kinds of trade: 8 with finance and industry, 3 with teaching and creative work, 5 with trade and communication. A clear, memorable name that is free to register matters more.",
             "Enter your business name and birth details above to see your brand's numerological profile, compatibility score, and suggestions for optimization."
           ]
         },
@@ -964,7 +964,7 @@
           "title": "What is Bhagyodaya Year?",
           "content": [
             "Bhagyodaya (भाग्योदय) is a Sanskrit term meaning 'Rise of Fortune' or 'Dawn of Luck'. In Vedic numerology, it refers to specific years in your life when cosmic energies align to support your success and prosperity. Understanding these peak fortune periods helps you time major decisions for maximum impact.",
-            "Your primary Bhagyodaya year is calculated by combining your Birth Day Number with your Life Path Number. Multiple fortune years occur throughout life, with varying intensities based on Personal Year cycles, planetary returns (Saturn at 29, 58; Jupiter every 12 years), and Pinnacle phases.",
+            "The tool looks at the traditional age at which the planet of each of your numbers is said to mature, such as 16 for Jupiter or 36 for Saturn. Beside it you see your personal years and the four long phases called pinnacles.",
             "Enter your birth date above to discover your complete fortune timeline—including your primary Bhagyodaya age, upcoming luck peaks, Pinnacle cycles, and guidance for maximizing each favorable period."
           ]
         },
@@ -1043,7 +1043,7 @@
         "educational": {
           "title": "What is Baby Name Numerology?",
           "content": [
-            "Baby Name Numerology is the practice of selecting a child's name based on numerical harmony with the family. In Vedic tradition, a name carries vibrations that influence the child's life path, personality development, and success. By choosing a name that harmonizes with parents' numerological profiles, you create supportive energy for your child.",
+            "Baby name numerology compares the number of a name with the birth numbers of the family. It is used to choose between names the family already likes.",
             "The process involves analyzing both parents' Life Path and Birth Day numbers, then identifying which name numbers will create harmony within the family. We also consider your desired qualities for your child—leadership, creativity, wisdom, compassion—and match names that resonate with those attributes.",
             "Enter both parents' birth dates and preferences above to get personalized name suggestions with compatibility scores and meanings."
           ]
@@ -1086,7 +1086,7 @@
       "luckyMobileNumber": {
         "title": "Lucky Mobile Number Calculator",
         "shortTitle": "Lucky Mobile Number",
-        "subtitle": "Analyze your mobile number's numerological vibration. Ensure your phone number attracts success and positive connections.",
+        "subtitle": "See what your mobile number adds up to and how it compares with your birth numbers.",
         "description": "Is your mobile number lucky? Free mobile numerology calculator by date of birth. Get lucky digits, business compatibility and number-change advice.",
         "meta": {
           "title": "Lucky Mobile Number by Numerology — Free Check | VastuCart",
@@ -1166,7 +1166,7 @@
       "luckyBankAccountNumber": {
         "title": "Lucky Bank Account Number Calculator",
         "shortTitle": "Lucky Bank Account",
-        "subtitle": "Discover the hidden energy of your bank account number. See if it aligns with wealth attraction and financial growth.",
+        "subtitle": "See what your bank account number adds up to and how it compares with your birth numbers.",
         "description": "Is your bank account number lucky? Free numerology check for wealth attraction, financial stability and account-holder compatibility by date of birth.",
         "meta": {
           "title": "Lucky Bank Account Number Check — Free | VastuCart",
@@ -1203,7 +1203,7 @@
         "educational": {
           "title": "What is Bank Account Number Numerology?",
           "content": [
-            "Bank Account Number Numerology analyzes the vibrational energy of your account number to determine its alignment with wealth attraction and financial stability. In numerology, numbers associated with money and finances carry specific energies that can support or hinder your financial flow.",
+            "Bank account numerology adds up an account number and compares it with the numbers of your birth date. It is a tradition, and it has no effect on the money itself.",
             "We calculate your account number's total by summing all digits to a single number. Numbers like 3 (Jupiter/Wealth), 6 (Venus/Luxury), and 8 (Saturn/Accumulation) are traditionally favorable for financial matters. The key is matching your account's vibration with your personal numerology.",
             "Enter your bank account number and birth date above to analyze your financial number's luck score and get recommendations for optimal account selection."
           ]
@@ -1246,7 +1246,7 @@
       "luckyVehicleNumber": {
         "title": "Lucky Vehicle Number Calculator",
         "shortTitle": "Lucky Vehicle Number",
-        "subtitle": "Analyze your car or bike number plate for numerological luck. Drive with confidence and safety.",
+        "subtitle": "Check the number plate of your car or bike by numerology and see how it compares with your birth date.",
         "description": "Is your car or bike number lucky? Free vehicle numerology check for safety, compatibility with owner and travel success by date of birth.",
         "meta": {
           "title": "Lucky Vehicle Number Check — Free Numerology | VastuCart",
@@ -1257,7 +1257,7 @@
         "faqs": [
           {
             "question": "Is my car number lucky for me?",
-            "answer": "A lucky vehicle number is one that is compatible with your birth date (Driver/Conductor number) and free from negative vibrations."
+            "answer": "Enter the number and your birth date. The tool adds up the number and shows whether its planet is a friend of the planets of your birth number and Life Path."
           },
           {
             "question": "How to choose a lucky number for a new car?",
@@ -1269,23 +1269,23 @@
           },
           {
             "question": "Does the series (e.g., MH02) matter?",
-            "answer": "The core numerology impact comes from the unique 4-digit number, but adding the series provides a complete vibration analysis."
+            "answer": "Yes. The tool counts the whole registration, letters and digits together, and shows the steps of the sum."
           },
           {
             "question": "What is the best color for my car?",
-            "answer": "Along with the number, choosing a color compatible with your lucky planet (e.g., White for Moon/Venus) enhances positive energy."
+            "answer": "Tradition links colours with planets, such as white with the Moon and Venus. For safety on the road, light and bright colours are easier to see."
           },
           {
             "question": "Can I use a sticker to correct the number?",
-            "answer": "Some practitioners suggest adding a small sticker of a positive number to 'balance' the total, though a naturally lucky plate is preferred."
+            "answer": "Do not put a sticker on or near the number plate. Changing how a plate looks is against the rules in India. If the number matters to you, choose one when you register the vehicle."
           }
         ],
         "educational": {
           "title": "What is Vehicle Number Numerology?",
           "content": [
-            "Vehicle Number Numerology analyzes the vibrational energy of your car or bike's registration number to determine its compatibility with your personal numerology. In Vedic tradition, numbers associated with vehicles influence safety, travel success, and the overall energy you carry while moving.",
+            "Vehicle number numerology adds up a registration number and compares it with the numbers of your birth date. It is a tradition some people follow when they choose a number. It has no bearing on road safety, which depends on care, speed and maintenance.",
             "We calculate both the Chaldean letter values (for alphabets in your plate) and digit sum to arrive at a single number. This is compared against your Birth Day and Life Path numbers to determine compatibility. Numbers like 5 (Mercury/Movement) and 9 (Mars/Courage) are often favorable for vehicles.",
-            "Enter your vehicle registration number and birth date above to check your plate's luck score, safety rating, and get color recommendations for your vehicle."
+            "Enter your registration number and birth date above to see how the number compares with yours and which colours are considered friendly."
           ]
         },
         "relatedTools": [
@@ -1488,7 +1488,7 @@
       "moonSign": {
         "title": "Moon Sign Calculator (Rashi Finder)",
         "shortTitle": "Moon Sign",
-        "subtitle": "Free Moon Sign (Chandra Rashi) calculator — instantly computes your sidereal moon sign and birth nakshatra from your date, time and place of birth. Returns the Moon's exact zodiacal degree, its ruling planet (dasha-lord at birth), and the personality / emotional pattern attached to your Janma Rashi. Uses Lahiri ayanamsa and the same sidereal calculation prescribed in Brihat Parashara Hora Shastra — the Moon sign is the most important reference point in Vedic astrology, more fundamental than the Sun sign used in Western astrology.",
+        "subtitle": "Free Moon Sign (Chandra Rashi) calculator. Enter your date, time and place of birth to see the sign the Moon was in, its exact degree, your birth nakshatra and pada, and the temperament tradition connects with that sign. If you do not know your birth time, you can still use it. Calculated with the Lahiri ayanamsa.",
         "description": "Find your moon sign (chandra rashi) free by date of birth and time. Vedic rashi with personality, emotions and compatibility insights in Hindi & English.",
         "meta": {
           "title": "Moon Sign Calculator — Free Rashi by Date of Birth, Time & Place",
@@ -1539,59 +1539,59 @@
           "title": "Moon Sign / Chandra Rashi — The Most Important Reference in Vedic Astrology",
           "content": [
             "In Vedic astrology, your Moon Sign (Chandra Rashi) is the zodiac sign where the Moon was positioned at your birth. Unlike Western astrology which focuses on Sun Sign, Vedic astrology considers Moon Sign as more important because it governs your mind (Manas), emotions, and subconscious patterns.",
-            "The Moon changes signs approximately every 2.5 days, which is why exact birth time is essential for accurate calculation. Your Moon Sign determines your emotional responses, instincts, habits, and how you nurture yourself and others.",
+            "The Moon stays in one sign for about two and a quarter days, so on most dates your Moon sign is the same whatever the birth time. If the Moon changed sign that day, the time decides. The calculator tells you when that happens.",
             "Enter your birth details above to discover your Moon Sign, understand your emotional nature, and get insights into relationships, career strengths, and spiritual guidance."
           ],
           "sections": [
             {
               "heading": "Why your Moon sign matters more than your Sun sign in Vedic astrology",
               "paragraphs": [
-                "In Vedic (Jyotish) tradition, the Moon — Chandra — is the karaka (significator) of the mind, emotions, and the felt-sense of life. Your Janma Rashi (birth moon sign) is consulted before almost every important predictive question: dasha periods (Vimshottari is computed from your birth nakshatra, which is a moon-position concept), muhurta selection, marriage matching (Bhakoot and Nadi koots are moon-sign-based), and even your daily horoscope which is read against your moon sign in Indian tradition, not your sun sign.",
-                "Western astrology emphasizes the Sun sign because the Sun's position by tropical zodiac is what most people know. Vedic astrology emphasizes the Moon for a deeper reason: the Moon completes a zodiac circuit in ~27 days versus the Sun's 365 days, which gives 12× the temporal resolution. The Moon's faster motion and stronger experiential pull made it the natural anchor for classical Indian predictive work."
+                "In Jyotish the Moon stands for the mind and feelings. The Moon sign at birth (Janma Rashi) is used for daily horoscopes, for Sade Sati and for marriage matching. The Moon's nakshatra sets the order of your mahadashas.",
+                "Western astrology starts with the Sun, which stays in a sign for a month. The Moon goes round the whole zodiac in about 27 days, so it tells apart people born in the same month."
               ]
             },
             {
               "heading": "What the calculator computes from your birth data",
               "paragraphs": [
-                "From your date, time, and place of birth, the calculator computes: (1) The Moon's sidereal longitude using Lahiri ayanamsa — the standard correction adopted by the Government of India and used in every authoritative panchang. (2) Your Janma Rashi — the zodiac sign in which the Moon was positioned at the moment of your birth. (3) Your Janma Nakshatra — the specific 13°20' lunar mansion (one of 27) within that sign. (4) The dasha-lord at birth, derived from your nakshatra, which determines which planet's mahadasha was running when you were born and the entire 120-year Vimshottari sequence that follows.",
-                "Birth-time accuracy matters: the Moon moves roughly 13° per day, so a 30-minute error can place you in an adjacent nakshatra and shift your dasha-lord. If you have any uncertainty about your birth time, the calculator's result for the nakshatra-pada is the most sensitive field — verify against life events using birth-time rectification techniques."
+                "From your birth details the calculator finds the Moon's position in the sidereal zodiac with the Lahiri ayanamsa, the standard used by the Government of India's Rashtriya Panchang. From that come your Janma Rashi, your nakshatra with its pada, and the planet whose mahadasha was running at birth.",
+                "The Moon moves about 13 degrees a day, or a quarter of a degree in half an hour. A small error in time rarely changes the sign or the nakshatra. It can change the pada, and it moves the dates of your mahadashas by some months."
               ]
             },
             {
               "heading": "The 12 Janma Rashis and their classical signatures",
               "paragraphs": [
-                "Mesha (Aries) — Mars-ruled. Independent, decisive, leadership-oriented. Quick-tempered when frustrated. Vrishabha (Taurus) — Venus-ruled. Patient, beauty-loving, methodical. The Moon is exalted here, so people born under this rashi often have unusually stable emotional temperament.",
+                "Mesha (Aries), ruled by Mars: independent, quick to decide, impatient when held back. Vrishabha (Taurus), ruled by Venus: patient, fond of beauty, steady. The Moon is exalted here.",
                 "Mithuna (Gemini) — Mercury-ruled. Communicative, intellectually agile, adaptable. Karka (Cancer) — Moon-ruled (the Moon's own sign). Emotionally deep, family-oriented, intuitive. Simha (Leo) — Sun-ruled. Confident, authoritative, dignified. Kanya (Virgo) — Mercury-ruled. Analytical, service-oriented, perfectionist.",
-                "Tula (Libra) — Venus-ruled. Balanced, partnership-focused, diplomatic. Vrishchika (Scorpio) — Mars-ruled. Intense, transformative, secretive. The Moon is debilitated here, which classical Jyotish flags as a source of emotional volatility (one of the conditions of Sade Sati intensification). Dhanu (Sagittarius) — Jupiter-ruled. Philosophical, optimistic, freedom-loving.",
-                "Makara (Capricorn) — Saturn-ruled. Disciplined, ambitious, structured. Kumbha (Aquarius) — Saturn-ruled (also Rahu in modern Jyotish). Unconventional, humanitarian, intellectually independent. Meena (Pisces) — Jupiter-ruled. Compassionate, imaginative, mystical."
+                "Tula (Libra), ruled by Venus: balanced, diplomatic, happiest in partnership. Vrishchika (Scorpio), ruled by Mars: intense, private, loyal. The Moon is debilitated here, which is read as strong feelings kept inside. Dhanu (Sagittarius), ruled by Jupiter: hopeful, thoughtful, fond of freedom.",
+                "Makara (Capricorn), ruled by Saturn: disciplined, ambitious, practical. Kumbha (Aquarius), ruled by Saturn: independent in thought, concerned for others. Meena (Pisces), ruled by Jupiter: kind, imaginative, spiritual."
               ]
             },
             {
-              "heading": "Birth nakshatra — the finer reading",
+              "heading": "Birth nakshatra: the finer reading",
               "paragraphs": [
-                "Inside your Moon sign, your Janma Nakshatra adds 27-way precision. Each nakshatra spans 13°20' and has a specific deity, planetary lord, gana (godly/human/demonic temperament), yoni (animal totem), and gunas (sattvic/rajasic/tamasic quality). Your nakshatra's planetary lord is also your birth-dasha lord — the planet whose Vimshottari mahadasha was running when you were born.",
-                "A few high-impact examples: Ashwini (Mars-Ketu) nakshatra natives are pioneering and impulsive; Rohini (Moon-ruled, the Moon's exaltation nakshatra) natives are charismatic and abundance-oriented; Pushya (Saturn-ruled) is classically the most auspicious nakshatra for any new beginning. The calculator displays your nakshatra, its lord, and the specific pada (quarter, 3°20' each) you were born in."
+                "The zodiac is also divided into 27 nakshatras of 13°20' each. Your nakshatra has its own deity, ruling planet, gana (temperament) and yoni (animal), which are used in marriage matching. Its ruling planet is the one whose mahadasha was running when you were born.",
+                "Some examples: Ashwini, ruled by Ketu, is linked with speed and healing. Rohini, ruled by the Moon, is linked with charm and growth. Pushya, ruled by Saturn, is praised as one of the best stars for new work, though not for weddings."
               ]
             },
             {
               "heading": "Moon sign in marriage matching (Ashtakoot)",
               "paragraphs": [
-                "Eight of the eight koots in the classical Ashtakoot system reference the moon sign or nakshatra. Varna (caste), Vashya (control), Tara (star compatibility — 9-star nakshatra calculation), Yoni (animal totem from nakshatra), Graha Maitri (lord friendship), Gana (deva/manushya/rakshasa temperament), Bhakoot (moon-sign distance — the 6/8 and 5/9 placements are doshas), and Nadi (pulse-energy from nakshatra) — all derive from where the Moons of the two charts sit.",
-                "If you're using VastuCart's Kundali Milan calculator, the moon sign result here is exactly what feeds that scoring. Sub-tools to run after this one: the Nakshatra calculator (for nakshatra-pada details), the Marriage Matching tool (for partner compatibility), and the Sade Sati calculator (Saturn's 7.5-year transit pattern is moon-sign-based)."
+                "All eight parts of Ashtakoot matching start from the Moon: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi. Some use the sign and some use the nakshatra.",
+                "Our Kundli Matching tool uses the same Moon position you see here. After this, the Nakshatra calculator gives more about your star, and the Sade Sati calculator shows when Saturn passes over your Moon sign."
               ]
             },
             {
               "heading": "Daily, weekly and yearly horoscope — how to read it",
               "paragraphs": [
-                "Indian daily horoscope and panchang systems (newspapers, mobile apps, the VastuCart Horoscope subdomain) always read predictions against your moon sign, not your sun sign. So if you've been told you're 'Sagittarius' based on a Western reading and the predictions never seem to fit, you may be a different rashi by Vedic calculation. About 80% of people are a different sign in Vedic vs Western tradition because of the ayanamsa correction (~24° as of 2026).",
-                "Once you know your moon sign from this calculator, read horoscopes under that rashi from now on. The fit is typically dramatic — Vedic predictions track lived experience more closely because the moon-sign system is calibrated to actual constellation positions."
+                "In India a daily rashifal is read by the Moon sign. A sign you know from a Western magazine is your Sun sign, counted from a different starting point about 24 degrees away. For roughly four people in five, even the Sun sign is one sign earlier in the Vedic zodiac.",
+                "So use the Moon sign from this page when you read an Indian horoscope."
               ]
             },
             {
               "heading": "Use this alongside",
               "paragraphs": [
-                "For the complete picture: the Kundali (full birth chart) calculator combines moon sign with lagna and the other planetary positions; the Lagna calculator gives your ascendant (the third pillar of identity reading along with Sun and Moon); the Mahadasha calculator uses your nakshatra to lay out the 120-year Vimshottari planetary period sequence; the Nakshatra-pada calculator gives you the four-fold subdivision detail.",
-                "For deeper context on moon-sign interpretation and the classical sources cited in this article — Brihat Parashara Hora Shastra, Saravali, Phaladeepika — see the VastuCart concepts library and the Jyotish Blog."
+                "The Kundli calculator puts your Moon sign beside your rising sign and all the planets. The Lagna calculator explains the rising sign. The Mahadasha calculator turns your nakshatra into a timeline of planetary periods.",
+                "For more on each sign and star, see the VastuCart concepts library and the Jyotish Blog."
               ]
             }
           ]
@@ -1767,7 +1767,7 @@
       "lagna": {
         "title": "Lagna / Ascendant Calculator",
         "shortTitle": "Lagna",
-        "subtitle": "Free Lagna (Ascendant) calculator — finds the zodiac sign rising on the eastern horizon at your exact moment of birth, the lagna lord (your chart's owning planet), and the precise lagna degree. The lagna defines the entire house structure of your birth chart — every other planetary placement, dasha, and yoga reading depends on it. Birth-time accurate to the minute is required because the rising sign changes every ~2 hours. Uses Lahiri ayanamsa and the sidereal calculations of classical Vedic astrology (Brihat Parashara Hora Shastra).",
+        "subtitle": "Free Lagna (Ascendant) calculator. It finds the sign that was rising in the east when you were born, its exact degree and its ruling planet, and draws your lagna chart with all nine planets in their houses. The rising sign changes about every two hours, so a correct birth time matters. Calculated with the Lahiri ayanamsa.",
         "description": "Find your lagna (ascendant / rising sign) free by date of birth, time and place. Accurate Vedic lagna with chart interpretation in Hindi & English.",
         "meta": {
           "title": "Lagna Calculator by Date of Birth — Free Ascendant | VastuCart",
@@ -1850,53 +1850,53 @@
           ],
           "sections": [
             {
-              "heading": "What the lagna is and why it owns your whole chart",
+              "heading": "What the lagna is and why the chart starts from it",
               "paragraphs": [
-                "The lagna (also called the ascendant or rising sign) is the zodiac sign that was rising on the eastern horizon at the exact moment you were born, observed from your exact place of birth. In Vedic astrology, the lagna is the most personal and chart-defining point: every house in your birth chart is counted starting from the lagna (the 2nd house from the lagna, the 7th house from the lagna, etc.), so every planetary placement reading depends on where the lagna falls.",
-                "Brihat Parashara Hora Shastra (Chapter 7) gives the lagna primacy over the sun and moon for chart casting. Your sun sign is the same for ~30 days; your moon sign is the same for ~2.5 days; your lagna changes every ~2 hours. That's why birth time matters so much in Vedic astrology — a 15-minute error can shift your lagna and re-map every house."
+                "The lagna, or ascendant, is the sign that was rising on the eastern horizon at the moment and place of your birth. It becomes the 1st house, and the other eleven houses are counted from it. So it decides which part of life each planet speaks about.",
+                "The Sun stays in a sign for about 30 days and the Moon for a little over two. The lagna changes about every two hours, which makes it the most personal of the three. When a birth falls near the change, even ten minutes can move every house."
               ]
             },
             {
               "heading": "What this calculator returns",
               "paragraphs": [
-                "From your date, time and place of birth: (1) Your lagna rashi (one of the 12 zodiac signs) and its exact degree. (2) The lagna lord — the planet ruling that sign, which becomes your chart's most important planet. (3) The bhava (house) cusp positions, computed in whole-sign houses (the classical Vedic convention) plus their Krishnamurti / Placidus equivalents for cross-reference. (4) The lagna's nakshatra pada — which 3°20' subdivision the ascendant point falls in.",
-                "If your birth time is uncertain by more than 10 minutes, the result for the bhava cusps near the borderline may shift to the adjacent sign. The calculator flags this when the lagna is within 2° of a sign boundary."
+                "You get your rising sign and its degree, its ruling planet, and a drawn North Indian chart with the nine planets in their houses. Below it, the tool says which houses your lagna lord rules, where it stands and how strong it is.",
+                "Look at the degree. If it is below 3 or above 27, the lagna is close to a change of sign, and you should check your birth time from a hospital record if you can."
               ]
             },
             {
               "heading": "The 12 lagnas and the temperament each gives",
               "paragraphs": [
                 "Mesha lagna (Aries-rising) gives a Mars-ruled chart: assertive, physically active, leadership-oriented. Vrishabha lagna (Taurus-rising) is Venus-ruled: patient, sensory, financially focused. Mithuna (Gemini-rising) is Mercury-ruled: communicative, intellectually mobile. Karka (Cancer-rising) is Moon-ruled: emotional, family-focused.",
-                "Simha (Leo-rising) is Sun-ruled: confident, authoritative, attention-oriented. Kanya (Virgo-rising) is Mercury-ruled: detailed, analytical, service-driven. Tula (Libra-rising) is Venus-ruled: balanced, partnership-oriented. Vrishchika (Scorpio-rising) is Mars-ruled (and now Pluto in modern Vedic): intense, transformative, deep.",
-                "Dhanu (Sagittarius-rising) is Jupiter-ruled: philosophical, expansive, ethical. Makara (Capricorn-rising) is Saturn-ruled: disciplined, ambitious, slow-burning. Kumbha (Aquarius-rising) is Saturn-ruled (Rahu co-ruled in modern): unconventional, humanitarian. Meena (Pisces-rising) is Jupiter-ruled: compassionate, intuitive, boundaryless."
+                "Simha (Leo), ruled by the Sun: confident, dignified, likes to lead. Kanya (Virgo), ruled by Mercury: careful, analytical, helpful. Tula (Libra), ruled by Venus: balanced, sociable. Vrishchika (Scorpio), ruled by Mars: intense, determined, private.",
+                "Dhanu (Sagittarius), ruled by Jupiter: thoughtful, open, principled. Makara (Capricorn), ruled by Saturn: disciplined, ambitious, patient. Kumbha (Aquarius), ruled by Saturn: original, concerned for others. Meena (Pisces), ruled by Jupiter: kind, intuitive, imaginative."
               ]
             },
             {
-              "heading": "Lagna lord placement — the single most important yoga",
+              "heading": "Where your lagna lord stands",
               "paragraphs": [
-                "Where your lagna lord is placed in your chart is the single most predictive single fact in classical Jyotish. A lagna lord in the 1st, 4th, 7th, 9th or 10th house (kendras and the 9th trine) gives an exceptionally strong chart. The same lord in the 6th, 8th, or 12th (dusthanas) typically gives a chart where life requires more effort to reach the same outcomes.",
-                "Specific cases worth knowing: lagna lord in the 11th house indicates strong gain-orientation; lagna lord in the 5th house indicates academic / spiritual / progeny-related fortune; lagna lord in the 7th (its own opposite house) creates a partnership-driven life; lagna lord conjunct or aspected by Jupiter is a Mahalakshmi-yoga combination indicating overall prosperity."
+                "After the sign itself, astrologers look at its ruler. In the 1st, 4th, 5th, 7th, 9th or 10th house it is considered well placed. In the 6th, 8th or 12th it is said to ask for more effort.",
+                "The house also gives a direction. In the 11th it points towards income and friends, in the 5th towards learning and children, and in the 7th towards partnership. Jupiter's look upon it is taken as support."
               ]
             },
             {
-              "heading": "Lagna for muhurta — picking auspicious times",
+              "heading": "The lagna in muhurta",
               "paragraphs": [
-                "Muhurta selection — choosing the right moment for marriages, business launches, property purchase, naming ceremonies, etc. — is essentially the art of choosing a time when the lagna at that moment is favorable for the purpose. Classical muhurta rules require the lagna at the chosen time to be: in a fixed or movable sign (depending on event type), with benefics in kendras, with the moon strong, and avoiding malefics in the 8th from lagna.",
-                "If you're planning an important event, run VastuCart's Shubh Muhurat Finder which uses this same lagna logic at scale across upcoming dates."
+                "The same idea is used for choosing a time. A priest who fixes the hour of a wedding also looks at the sign rising at that hour and keeps the 8th house from it free of harsh planets.",
+                "Our Shubh Muhurat Finder chooses days and hours from the panchang. It does not examine the rising sign, so ask your priest for the final hour of a wedding."
               ]
             },
             {
               "heading": "Differences between Vedic lagna and Western ascendant",
               "paragraphs": [
                 "Western astrology calculates the ascendant using the tropical zodiac (anchored to the spring equinox). Vedic astrology uses the sidereal zodiac (anchored to fixed stars), which has drifted ~24° from the tropical zodiac as of 2026 due to the precession of the equinoxes. The result: ~80% of people have a different ascendant in Vedic calculation than in Western calculation.",
-                "Both systems are mathematically valid for their own framework. Vedic predictions tend to align more closely with actual star positions and the classical 27-nakshatra division, which is why the calculator uses sidereal exclusively. If you've seen a Western ascendant elsewhere, expect this result to be one sign earlier."
+                "Neither is wrong. They measure from different starting points. If you know your Western ascendant, expect this one to be the same or one sign earlier."
               ]
             },
             {
-              "heading": "Pair with the rest of VastuCart",
+              "heading": "What to read next",
               "paragraphs": [
-                "After computing your lagna, run the Kundli calculator (full birth chart with houses, planets, dashas, yogas), the Moon Sign calculator (your second-most-important reference), the Mahadasha calculator (Vimshottari planetary periods from your nakshatra), and the Raj Yoga checker (which yogas your lagna and its lord participate in). The Lagna result you have here feeds all of those.",
-                "For deeper conceptual reading on house lordships, divisional charts, and ascendant exaltation/debilitation, see the VastuCart concepts library — entries on Lagna Bhava, Kendra Houses, and the Lagna Lord interpretation chapter of Brihat Parashara Hora Shastra."
+                "The Kundli calculator adds the divisional charts, yogas, doshas and periods. The Raj Yoga checker and the Career Predictor both begin from your lagna.",
+                "The concepts library explains each house and its ruler."
               ]
             }
           ]
@@ -1939,7 +1939,7 @@
       "mahadasha": {
         "title": "Vimshottari Mahadasha Calculator",
         "shortTitle": "Mahadasha",
-        "subtitle": "Free Vimshottari Mahadasha calculator — computes your complete 120-year Vedic planetary period sequence from your birth nakshatra. Returns the currently-running mahadasha (major period) and antardasha (sub-period), the exact start/end dates of every upcoming dasha transition, and the specific life themes each planetary period emphasizes. The Vimshottari dasha system is the primary timing engine of classical Jyotish — Brihat Parashara Hora Shastra Chapter 46. More predictively powerful than any transit-based timing technique for major life events.",
+        "subtitle": "Free Vimshottari Mahadasha calculator. It turns the Moon's position at your birth into a 120-year timeline of planetary periods and shows which mahadasha, antardasha and pratyantardasha you are in now, when each one starts and ends, and what the ruling planet does in your own chart. Calculated with the Lahiri ayanamsa.",
         "description": "Free mahadasha calculator by date of birth: your full Vimshottari dasha and antardasha timeline, the current dasha and the effects of each planetary period.",
         "meta": {
           "title": "Mahadasha Calculator — Free Dasha & Antardasha by Date of Birth",
@@ -1995,7 +1995,7 @@
           },
           {
             "question": "Can remedies change Mahadasha effects?",
-            "answer": "Remedies like gemstones, mantras, charity, and worship can help mitigate negative effects and enhance positive ones. However, they work best when performed with faith and consistency. The fundamental karmic patterns remain, but their intensity can be modified."
+            "answer": "Remedies do not change the dates or the chart. Mantra, charity and worship are done for steadiness and peace of mind in a hard period. A gemstone should be chosen only after checking which houses its planet rules."
           },
           {
             "question": "Which is the best Mahadasha?",
@@ -2045,50 +2045,50 @@
             {
               "heading": "What Vimshottari mahadasha is",
               "paragraphs": [
-                "Vimshottari is the most-used dasha system in Vedic astrology — a 120-year cycle in which each of the 9 planets (the 7 visible planets plus Rahu and Ketu) governs a specific major period (mahadasha) of your life. Each major period is then subdivided into 9 antardashas, one for each planet, in a fractal structure. The system is described in Brihat Parashara Hora Shastra Chapter 46 and has been the dominant timing technique in Indian astrology for over a millennium.",
+                "Vimshottari is the most widely used system of planetary periods. It runs for 120 years. Each of the nine planets has one long period (mahadasha), and each of those is divided into nine sub-periods (antardasha). It is described in the Brihat Parashara Hora Shastra.",
                 "The 120 years break down as: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17. The dasha sequence starts from the lord of your birth nakshatra, which is why your nakshatra (not your moon sign) is the input to the dasha calculation."
               ]
             },
             {
               "heading": "What this calculator gives you",
               "paragraphs": [
-                "From your date, time, and place of birth: (1) The complete sequence of 9 mahadashas spanning your 120-year window, with exact start and end dates. (2) The currently-running mahadasha and antardasha, plus the next 3 antardasha transitions so you can see what's coming. (3) The pratyantar (third-level subdivision) for finer event-timing within the current antardasha. (4) The planet whose energy is dominant in your life right now, with classical themes attached.",
-                "Birth time matters here because the dasha sequence starts at the moment-of-birth balance — the portion of the first dasha already elapsed depends on how far the Moon had traveled into your nakshatra at the moment of birth. A 30-minute error can shift the entire sequence by months."
+                "You get the full list of mahadashas with their dates, the period and sub-period running today, how much of the present mahadasha is left, and the part each ruling planet plays in your chart.",
+                "The first period is already partly used up at birth, depending on how far the Moon had moved through its nakshatra. A birth time that is wrong by half an hour moves every date by about two per cent of the first period. That is five months if you were born in Venus mahadasha."
               ]
             },
             {
               "heading": "Reading the running mahadasha and antardasha",
               "paragraphs": [
                 "A useful reading goes: mahadasha lord ⇒ life theme; antardasha lord ⇒ specific manifestation. Example: if you're in a Jupiter mahadasha with a Venus antardasha, the broad theme is expansion/wisdom (Jupiter), expressed through relationships/aesthetics/comfort (Venus). The actual outcomes depend on the strength and placement of both planets in your chart.",
-                "The 'good' or 'bad' character of a dasha period is not the planet's general signification but the planet's specific role in YOUR chart. Saturn is feared in general but a Saturn dasha for a Capricorn or Aquarius lagna native (Saturn = lagna lord) can be the best period of life. Conversely, a Jupiter dasha for a Gemini lagna native (Jupiter rules 7th and 10th but is a maraka) can be challenging."
+                "No planet is good or bad for everyone. What counts is the houses it rules in your chart. Saturn has a stern name, yet for Taurus and Libra rising it is the most helpful planet. Jupiter is gentle, yet for Gemini rising it rules the 7th and 10th and gives mixed results."
               ]
             },
             {
               "heading": "Sade Sati vs Mahadasha — distinguishing the two",
               "paragraphs": [
-                "Sade Sati (Saturn's 7.5-year transit through three signs — the 12th, 1st, and 2nd from your moon sign) is a transit phenomenon. Mahadasha is a dasha phenomenon. They're calculated differently, last for different periods, and have different mechanisms.",
-                "Many people confuse a tough phase as 'Sade Sati' when it's actually a Saturn or Ketu mahadasha. Run VastuCart's Sade Sati calculator alongside this one to distinguish them. The two can overlap (a Sade Sati window during a Saturn mahadasha is a classical Saturn-saturated period), but they're distinct effects."
+                "Sade Sati is the time when Saturn passes through the sign before your Moon sign, the Moon sign itself and the one after. It depends on where Saturn is in the sky. A mahadasha depends on your birth nakshatra. The two are separate and can overlap.",
+                "If a hard stretch makes you think of Sade Sati, check both. It may be a Saturn or Ketu period instead, or neither."
               ]
             },
             {
               "heading": "What life events to expect under each planet's mahadasha",
               "paragraphs": [
-                "Ketu mahadasha (7 years): spiritual orientation, withdrawal, sudden detachments, occasionally health concerns. Often marks renunciation of one phase of life. Venus mahadasha (20 years): relationships, marriage, comfort, artistic and aesthetic pursuits, financial growth through partnership. The longest mahadasha. Sun (6): career visibility, authority, government recognition, but also father-related themes.",
-                "Moon (10): emotional and family-life prominence, motherly nurturing themes, popularity-related events. Mars (7): assertive action, real estate or property acquisition, sometimes conflicts or surgeries. Rahu (18): foreign elements, unconventional success, sudden growth, sometimes deception or scandal. Jupiter (16): expansion, education, children, spiritual growth, financial prosperity through guidance roles. Saturn (19): long-tenure work, hardship-tested gains, slow but solid accumulation, sometimes loss or restriction. Mercury (17): communication, commerce, learning, sibling-related themes."
+                "These are the traditional themes. Your own chart changes them. Ketu (7 years): letting go, inner life. Venus (20): relationships, comfort, art. Sun (6): position, authority, matters of the father. Moon (10): home, feelings, public contact.",
+                "Mars (7): action, property, competition. Rahu (18): ambition, foreign links, sudden turns. Jupiter (16): learning, children, good advice. Saturn (19): steady work, duty, slow gains. Mercury (17): study, trade, communication."
               ]
             },
             {
               "heading": "Practical use — career timing, marriage timing, major decisions",
               "paragraphs": [
-                "Career change usually correlates with a mahadasha or antardasha lord of the 10th house, the 6th house (job), or the 11th house (gains). Marriage usually correlates with the 7th-lord's dasha, or with Venus / Jupiter antardasha for women, Venus / Mars antardasha for men. Major property purchases typically happen during 4th-lord or Mars dasha periods.",
-                "Use the calculator's transition dates to plan: schedule major launches for the start of a favorable dasha period, defer high-stakes decisions to the middle of a malefic antardasha, and avoid major financial commitments during a Saturn or Rahu antardasha unless those are your benefic-yogakarakas."
+                "A change of work is usually looked for in the periods of the rulers of the 10th, 6th and 11th houses, and marriage in those of the 7th house and Venus. Property is linked with the 4th house and Mars.",
+                "Use the dates to understand the season you are in. They are not a reason to stop a decision that is right for other reasons, and nobody should make a financial choice on a dasha alone."
               ]
             },
             {
               "heading": "Run alongside",
               "paragraphs": [
-                "The Career Predictor (interprets your current dasha against career themes), Marriage Timing Predictor (uses 7th-lord dasha windows), Manglik checker (Mars-related issues compound during Mars dashas), Sade Sati calculator (Saturn transit pattern, complements Saturn dashas), and the Kundli calculator (full chart with dasha integrated into the interpretation).",
-                "For classical-source context on Vimshottari mechanics, dasha-antardasha-pratyantar nesting, and the timing of yoga manifestations, see the VastuCart concepts library and the Jyotish Blog's mahadasha guide series."
+                "The Career Predictor and the Marriage Timing Predictor use these same periods together with the movement of Jupiter and Saturn. The Sade Sati calculator follows Saturn in the sky.",
+                "The concepts library explains how the three levels of period work together."
               ]
             }
           ]
@@ -2131,7 +2131,7 @@
       "kundli": {
         "title": "Free Online Kundali (Vedic Birth Chart)",
         "shortTitle": "Kundli",
-        "subtitle": "Free online kundali (Janam Patri / Vedic birth chart) — generates your complete rashi (D-1) chart, navamsha (D-9), Vimshottari Mahadasha and Antardasha timeline (120 years), key yogas (Gaja-Kesari, Raj Yoga, Manglik check, Sade Sati window), birth nakshatra, lagna details and running planetary period. Uses Lahiri ayanamsa and the sidereal calculations prescribed in Brihat Parashara Hora Shastra. Bilingual (English / Hindi); no signup, no paywall on the result.",
+        "subtitle": "Free online kundali (Janam Patri). You get your lagna chart, navamsha (D-9) and dashamsha (D-10), the position of all nine planets, the 120-year mahadasha timeline, yogas, and checks for Manglik, Pitra and Kaal Sarp dosha and Sade Sati, with short career and marriage readings. In English and Hindi, with no signup. Calculated with the Lahiri ayanamsa.",
         "description": "Make your free janam kundli online. Vedic birth chart with planetary positions, dasha, yoga, dosha analysis and PDF. Lahiri ayanamsa. Hindi & English.",
         "meta": {
           "title": "Free Kundli by Date of Birth — Janam Kundali with Dasha & Dosha",
@@ -2180,11 +2180,11 @@
           },
           {
             "question": "How do I check Manglik Dosha and Pitra Dosha in my Kundli?",
-            "answer": "Our free Kundli result includes a dedicated Doshas section. We auto-detect Manglik Dosha (Mars in 1/2/4/7/8/12 from Lagna, Moon, Venus), Pitra Dosha (Sun-Rahu, Moon-Rahu, Sun-Saturn afflictions), Kaal Sarp Dosha (all planets between Rahu-Ketu) and Sade Sati. Each comes with severity, intensity score, and classical remedies."
+            "answer": "Your free result has a Doshas section. It checks Manglik Dosha (Mars in the 1st, 2nd, 4th, 7th, 8th or 12th from the lagna, the Moon and Venus), Pitra Dosha (the Sun or 9th house with Rahu or Ketu), Kaal Sarp Dosha (all planets on one side of Rahu and Ketu) and Sade Sati. Each one links to its own tool, which gives the reasons and the customary remedies."
           },
           {
             "question": "Can my Kundli predict my career and marriage timing?",
-            "answer": "Yes. The Kundli result has dedicated sections for the 10th house (career), 7th house (marriage), running Mahadasha and Antardasha, and the Dashamsha (D-10) divisional chart. The career section flags business vs job suitability; the marriage section identifies favorable years and delay factors using Vedic Marriage Timing rules."
+            "answer": "It shows periods that tradition considers favourable. It cannot give a certain date. The result includes your Dashamsha (D-10) chart, whether the 10th house has more signs of a job or of business, and your strongest period in the coming ten years. For marriage it reads the 7th house and Venus in the same way."
           }
         ],
         "educational": {
@@ -2192,7 +2192,7 @@
           "content": [
             "A Kundli, also known as Janam Patri or Birth Chart, is a map of the sky at the exact moment of your birth. It shows where each planet was positioned in the 12 zodiac signs and 12 houses, creating a unique blueprint that Vedic astrologers use to understand your personality, predict life events, and guide important decisions.",
             "The Kundli contains three key components: your Lagna (Ascendant) which determines your personality and appearance, your Moon Sign which governs your mind and emotions, and the positions of all 9 Vedic planets which influence different life areas based on the houses they occupy.",
-            "Enter your birth details above to generate your complete Kundli with planetary positions, house placements, and current Dasha period."
+            "Enter your birth details above to see your charts, planets, periods, yogas and doshas, and a short reading for career and marriage."
           ]
         },
         "relatedTools": [
@@ -2296,8 +2296,8 @@
             {
               "heading": "What Raj Yoga actually means",
               "paragraphs": [
-                "Raj Yoga in Vedic astrology is not a single combination — it's a class of combinations between the lords of kendra houses (1st, 4th, 7th, 10th) and trikona houses (1st, 5th, 9th). When a kendra-lord and a trikona-lord come together (conjunction, mutual aspect, mutual exchange, or one's placement in the other's house), the result is a yoga that promises authority, recognition, and material success during the periods when those planets are active.",
-                "The name 'Raj Yoga' literally means 'royal combination' — in classical Indian society it indicated who would attain political power. The modern interpretation is broader: career success, leadership, fame, and the kind of life-trajectory people call 'rising' regardless of the field."
+                "Raj Yoga is not one combination. It is a family of links between the rulers of the kendra houses (1st, 4th, 7th, 10th) and the trikona houses (1st, 5th, 9th). When two such rulers stand together, look at each other or exchange signs, tradition reads it as support for position and recognition in the periods of those planets.",
+                "The name means royal combination. Today it is read as progress at work, responsibility and a good name."
               ]
             },
             {
@@ -2310,7 +2310,7 @@
             {
               "heading": "Why kendra-trikona is the key",
               "paragraphs": [
-                "The 1st, 4th, 7th and 10th houses are kendras (angles) — they govern action, home, partnerships, and career. The 1st, 5th and 9th are trikonas (trines) — they govern self, intelligence, and fortune. Classical Jyotish considers the lords of these houses to be the natural benefics for any chart, regardless of their general signification. When a kendra-lord and a trikona-lord interact, both their houses are simultaneously strengthened.",
+                "The kendras stand for action: self, home, partnership and work. The trikonas stand for fortune: self, learning and good luck. A link between their rulers joins effort with luck, which is why it is valued.",
                 "Brihat Parashara Hora Shastra gives this link between kendra and trikona rulers a special place. It is still one part of the chart. The strength of the planets and the running period decide how much of it is felt."
               ]
             },
@@ -2332,14 +2332,14 @@
               "heading": "What a Raj Yoga doesn't promise",
               "paragraphs": [
                 "A Raj Yoga speaks about position and work. It does not speak about happiness, marriage or health. Many people have contented, successful lives without a strong one.",
-                "Read your Raj Yoga result alongside the rest of your chart — the 4th house, the 7th house, the 5th-house planets, and the karaka of marriage (Venus for men, Jupiter for women). The picture is always multidimensional."
+                "So read it together with the rest of your chart: the 4th house for peace at home, the 7th for marriage and the 5th for children and learning."
               ]
             },
             {
               "heading": "Use this with",
               "paragraphs": [
-                "The Mahadasha calculator (tells you when each Raj Yoga in your chart will activate), the Kundli calculator (the full chart context the Raj Yoga is embedded in), the Lagna calculator (kendra-trikona is read from your lagna), and the Career Predictor (interprets Raj Yogas specifically for career trajectory).",
-                "For deeper reading on each named yoga's classical-source citation (Brihat Parashara Hora Shastra Chapters 36–40, Saravali, Phaladeepika), see the VastuCart concepts library entries for each yoga name."
+                "The Mahadasha calculator shows the periods in which each yoga is active. The Lagna calculator confirms your rising sign, from which the houses are counted. The Career Predictor uses these yogas for work.",
+                "The concepts library has a page for each named yoga."
               ]
             }
           ]
@@ -2484,7 +2484,7 @@
       "manglik": {
         "title": "Manglik / Mangal Dosha Calculator",
         "shortTitle": "Manglik",
-        "subtitle": "Free manglik dosha (mangal dosha) calculator — checks Mars in the 1st, 2nd, 4th, 7th, 8th, and 12th houses from Lagna, Moon, and Venus per classical Phaladeepika rules, identifies the dosha's severity (anshik, madhya, purna), lists the seven classical cancellation conditions (manglik dosha parihar), and prescribes the validated remedies including the Kumbh Vivah ritual for severe cases. Used in pre-marriage kundali matching alongside the 36-guna Ashtakoot system.",
+        "subtitle": "Free Manglik (Mangal) dosha calculator. It checks whether Mars is in the 1st, 2nd, 4th, 7th, 8th or 12th house from your lagna, your Moon and your Venus, tells you whether the result is mild, medium or full, and shows any traditional exception that cancels or softens it. Customary remedies are listed too.",
         "description": "Free manglik check by date of birth. See whether mangal dosha is present, how strong it is, which cancellation rules apply and what the remedies are.",
         "meta": {
           "title": "Am I Manglik? Free Mangal & Kuja Dosha Check by DOB",
@@ -2575,23 +2575,23 @@
             {
               "heading": "What Manglik Dosha actually is",
               "paragraphs": [
-                "Manglik Dosha (also called Mangal Dosha, मांगलिक दोष, or Kuja Dosha in South Indian tradition) is a chart configuration in which Mars occupies the 1st, 2nd, 4th, 7th, 8th, or 12th house from the Lagna (ascendant), the Moon, or Venus. Each of those six house positions affects a different domain of married life — temperament (1st), speech in marriage (2nd), domestic harmony (4th), the spouse and marriage partner (7th), longevity of marriage (8th), or marital intimacy (12th).",
-                "The classical sources — Phaladeepika Chapter 17, Saravali, and Brihat Parashara Hora Shastra in scattered references — codify the dosha as one of the marriage-affecting kuta breaks, separate from but often considered alongside the 36-guna Ashtakoot matching system."
+                "Manglik Dosha, also called Mangal Dosha or Kuja Dosha, is read when Mars is in the 1st, 2nd, 4th, 7th, 8th or 12th house from the lagna, the Moon or Venus. Each house touches a side of married life: temperament (1st), speech and family (2nd), home (4th), the partner (7th), shared resources (8th) and rest and closeness (12th).",
+                "South Indian lists count the 2nd house, while many North Indian lists count the 1st instead. This tool counts both. It is considered beside the 36-guna matching and is not part of that score."
               ]
             },
             {
               "heading": "Why Manglik is checked from three references, not one",
               "paragraphs": [
-                "Modern practitioners often check Mars only from the Lagna and report manglik or non-manglik based on that single reference. The classical rule is stricter: Mars must be examined from the Lagna, the Moon, AND Venus. A chart can be manglik from one reference but not the others (anshik manglik — partial), manglik from two (madhya — medium), or from all three (purna manglik — full).",
-                "This three-reference checking is what produces the surprisingly common 'I was told I'm not manglik but you say I am' confusion. The calculator runs all three references and reports the layered result explicitly."
+                "Many quick checks look at Mars only from the lagna. Astrologers usually look from the Moon and from Venus as well. Your chart may count from one of them and not from the others.",
+                "That is why one person tells you that you are Manglik and another says you are not. This tool shows all three counts, so you can see where a difference comes from."
               ]
             },
             {
               "heading": "Severity grading — anshik, madhya, purna",
               "paragraphs": [
-                "Anshik Manglik (partial): Mars in one of the manglik houses from only one reference (typically the Lagna). The dosha's effect is mild and often dissolves through standard cancellation conditions.",
-                "Madhya Manglik (medium): Mars manglik from two references — usually Lagna and Moon, or Lagna and Venus. Stronger effects on marriage; needs at least one classical cancellation OR a specific remedy.",
-                "Purna Manglik (full): Mars manglik from all three references. The strongest grade. Traditional matching requires either marriage to another manglik (manglik-manglik match cancels), one of the seven classical parihar conditions, or the Kumbh Vivah remedy before regular marriage."
+                "Mild (anshik): Mars counts from one of the three. Most families do not treat this as an obstacle.",
+                "Medium (madhya): Mars counts from two of the three. Tradition advises comparing it with the partner's chart.",
+                "Full (purna): Mars counts from all three. Tradition prefers a partner who is also Manglik, or one of the exceptions below."
               ]
             },
             {
@@ -2606,21 +2606,21 @@
               "heading": "Vedic remedies for unresolved manglik dosha",
               "paragraphs": [
                 "The usual remedies are the Mars mantra, worship of Hanuman, a fast on Tuesdays, and giving red lentils, jaggery or copper on that day. Red coral is the stone of Mars and strengthens it, so it should not be worn for this without advice.",
-                "For severe purna-manglik cases, Kumbh Vivah is the classical heavy remedy: the manglik person 'marries' a clay pot, a peepal tree, a banana tree, or a statue of Vishnu in a brief ceremonial ritual before the actual marriage. The symbolic first marriage absorbs the dosha's effect, leaving the real marriage unaffected. The ritual is widespread in Rajasthan, Gujarat, and parts of South India."
+                "Kumbh Vivah is a customary rite in some regions for a full Manglik chart. The person goes through a short symbolic wedding with a clay pot, a tree or an image of Vishnu before the real one. It is a custom and not a requirement. Ask your own family priest."
               ]
             },
             {
               "heading": "What manglik does NOT mean",
               "paragraphs": [
-                "Manglik dosha does not mean a person is unlucky, will face certain divorce, or is unmarriageable. It identifies one specific Mars-related stress pattern in married life and prescribes well-defined classical remedies. Far more marriages succeed than fail despite manglik configurations.",
+                "It does not mean that a person is unlucky, cannot marry or will divorce. It is one sign among many, and countless happy couples have it.",
                 "It is also very common. Counted from the ascendant alone, about half of all people have it. From at least one of the three references it is almost nine in ten, but from all three only about one in seven. That is why the grade matters more than the word Manglik."
               ]
             },
             {
               "heading": "Use this with kundali matching",
               "paragraphs": [
-                "Manglik dosha checking complements but does not replace the 36-guna Ashtakoot matching. A non-manglik pair with poor guna match is not necessarily a better match than a manglik pair with strong guna match. Run the Kundali Milan (Marriage Matching) calculator alongside this one for the complete pre-marriage compatibility reading.",
-                "For Mars-related questions beyond marriage — temperament, accidents, surgeries, real estate timing — see the Mahadasha calculator (Mars dasha periods) and the Kalsarpa calculator (when Mars is hemmed between Rahu and Ketu)."
+                "Compare both charts in the Kundli Matching tool. It shows the 36-guna score and says whether the Manglik results of the two of you balance each other.",
+                "The Marriage Timing Predictor shows when your chart supports marriage."
               ]
             }
           ]
@@ -2830,7 +2830,7 @@
               "heading": "What pitra dosha actually is",
               "paragraphs": [
                 "Pitra dosha (also written pitru dosha, पितृ दोष) is read when the Sun or the 9th house, which stand for the father and the forefathers, are touched by Rahu or Ketu. Tradition sees it as a duty to the forefathers left unfinished.",
-                "The dosha is not a punishment in the moral sense. Classical sources describe it as a karmic inheritance — an obligation the soul carries forward — that can be discharged through specific Vedic remedies. The point of identifying it is to address the cause, not to fear it."
+                "It is not a punishment. Tradition describes it as a duty that can be met by remembering the forefathers. The point is respect, not fear."
               ]
             },
             {
@@ -2857,16 +2857,16 @@
             {
               "heading": "Vedic remedies — Tarpan, Pitru Paksha, Tripindi Shraddha",
               "paragraphs": [
-                "The classical remedy for pitra dosha is performing Tarpan (offering water with sesame seeds and rice to the pitrs) and Shraddha (a more elaborate ancestral ritual involving Brahmin feeding and offerings) during Pitru Paksha, the 15-day waning fortnight in Bhadrapada month (typically September). Pitru Paksha is the prescribed window because the pitrs are believed to descend to the earthly plane during this period and receive offerings most directly.",
+                "The usual observance is Tarpan, an offering of water with sesame seeds, and Shraddha, a meal and prayers in memory of the forefathers. Both are done in Pitru Paksha, the waning fortnight that ends with the new moon of Ashwin, usually in September. Tradition holds that the forefathers receive offerings most readily in these days.",
                 "Tripindi Shraddha is a rite for three generations, performed at places such as Trimbakeshwar and Gaya, usually when yearly Shraddha has been missed for some years. A family priest can say whether it applies to you.",
-                "Lighting a south-facing oil lamp on amavasya (new moon) every month, donating black sesame seeds, and feeding stray crows on the appropriate dates are smaller daily practices the classical sources prescribe alongside the main ritual."
+                "Smaller customs are lighting a lamp facing south on Amavasya, giving black sesame, and feeding crows, cows or people in need."
               ]
             },
             {
-              "heading": "Sarpa Dosha and Kaal Sarpa Dosha — how they relate",
+              "heading": "Pitra Dosha and Kaal Sarp Dosha",
               "paragraphs": [
-                "Kaal Sarpa Dosha (formed when all seven non-nodal planets are hemmed between Rahu and Ketu) is a stronger karmic-pattern dosha that overlaps with pitra dosha but is not identical. Charts can carry both, either, or neither. The remedies have a common core (Tarpan, Pitru Paksha rituals, mahamrityunjaya jaap) but Kaal Sarpa specifically calls for Naga Pratishtha — installing serpent deities — and visiting Trimbakeshwar or Kalahasti for a dedicated Kaal Sarpa Shanti puja.",
-                "Run VastuCart's separate Kaal Sarpa Dosha calculator alongside this one if you want to know which (or both) is operative in your chart. Treating them with the same remedy is a common shortcut that produces partial results; the calculator separation reflects the classical distinction."
+                "Kaal Sarp Dosha is read when all seven planets lie on one side of Rahu and Ketu. It is a different rule, so a chart can have both, one or neither. Its customary rite is a Shanti puja, often at Trimbakeshwar or Srikalahasti.",
+                "Our Kaal Sarp calculator checks it separately."
               ]
             },
             {
@@ -2879,8 +2879,8 @@
             {
               "heading": "Related concepts and tools to run next",
               "paragraphs": [
-                "Pair this with: the Kaal Sarpa Dosha calculator (for the related but distinct dosha), the Sade Sati calculator (Saturn's 7.5-year cycle, often confused with pitra dosha because both create persistent obstacles), the Manglik calculator (for marriage-delay alternatives), and the Mahadasha calculator (to identify the periods when pitra dosha effects manifest most strongly).",
-                "For deeper context on the Sun-Rahu axis, ancestral karma in Jyotish, and the Pitru Paksha calendar, see the VastuCart Concepts library and Jyotish Blog. Classical sources cited throughout: Brihat Parashara Hora Shastra, Phaladeepika, Saravali, and the Garuda Purana for the pitr-loka cosmology."
+                "The Kundli calculator shows this dosha together with the others. The Mahadasha calculator shows whether a period of the Sun, Rahu or the 9th lord is running, when the subject is said to come forward.",
+                "The concepts library and the Jyotish Blog have more on the 9th house and Pitru Paksha."
               ]
             }
           ]
@@ -2923,7 +2923,7 @@
       "marriage": {
         "title": "Kundali Milan (Ashtakoot Guna Matching)",
         "shortTitle": "Kundli Milan",
-        "subtitle": "Free Kundali Milan (Ashtakoot 36-Guna matching) calculator — compares two birth charts on the eight classical compatibility axes: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, and Nadi. Returns the total guna match out of 36, a breakdown per axis, and the major doshas (Bhakoot and Nadi specifically) including the rules under which they're cancelled. Used in classical Hindu pre-marriage compatibility across regional traditions.",
+        "subtitle": "Free Kundali Milan (Ashtakoot 36-guna matching). It compares two birth charts on the eight traditional points: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi. You see the total out of 36, the points for each part, whether Nadi or Bhakoot dosha is present or cancelled, and how the Manglik results of both charts compare.",
         "description": "Free kundli matching by name and date of birth. 36 guna score, manglik check, nadi dosha analysis. Complete ashtakoot gun milan in Hindi & English.",
         "meta": {
           "title": "Free Kundli Matching — 36 Guna Milan Online | VastuCart",
@@ -3107,7 +3107,7 @@
       "gemstoneRecommender": {
         "title": "Gemstone Calculator — Lucky Stone Recommender",
         "shortTitle": "Gemstone Calculator",
-        "subtitle": "Free lucky gemstone calculator by date of birth — identifies your best primary gemstone (jyotish ratna) based on your Lagna lord, the strongest yoga-karaka planet in your chart, and the running mahadasha. Returns ratti weight, the correct finger and metal for wearing, the muhurta day and time, the validated mantra for energization, and substitutes (upa-ratnas) for the primary stone. Based on Brihat Samhita Chapter 79 and classical Jyotish ratna principles.",
+        "subtitle": "Free gemstone calculator by date, time and place of birth. It finds the stone (jyotish ratna) of your Lagna lord, your yogakaraka and your running mahadasha, and gives one clear answer for each planet. You also get the weight in ratti, the finger, the metal, the mantra, the next suitable days to wear it, cheaper substitutes (upa-ratna) and the stones to avoid.",
         "description": "Find your lucky gemstone (rashi ratna) by date of birth free. Personalized suggestion with wearing method, weight, metal, mantra and starting day.",
         "meta": {
           "title": "Find Your Lucky Stone by Date of Birth — Free | VastuCart",
@@ -3118,15 +3118,15 @@
         "faqs": [
           {
             "question": "Which gemstone should I wear?",
-            "answer": "You should wear a gemstone that strengthens the benefic planets in your birth chart, typically lords of the 1st, 5th, or 9th houses."
+            "answer": "The safest choice is the stone of the planet that rules your rising sign. The rulers of the 5th and 9th houses are also good. A planet that rules only the 6th, 8th or 12th house is left alone."
           },
           {
             "question": "How do I find my lucky stone by date of birth?",
-            "answer": "Enter your birth details into our calculator to identify your strongest planets and their corresponding lucky gemstones."
+            "answer": "Enter your date, time and place of birth. The calculator finds your rising sign, looks at which houses each planet rules, and gives one answer for each of the seven planets."
           },
           {
             "question": "Can I wear multiple gemstones together?",
-            "answer": "Only compatible gemstones should be worn together. Our tool helps identify conflicting stones to avoid."
+            "answer": "Yes, if each of them suits your chart. Stay with those shown as suitable, and never combine one with a stone from the avoid list. Many people start with a single stone."
           },
           {
             "question": "What is the correct finger for wearing gemstones?",
@@ -3134,7 +3134,7 @@
           },
           {
             "question": "Do gemstones really work for success?",
-            "answer": "Many believe gemstones amplify planetary energy, helping to overcome obstacles and attract positive vibrations."
+            "answer": "There is no scientific proof that they do. Wearing them is a tradition, and many people find it gives them confidence and focus. It does not replace work, medical care or financial advice."
           },
           {
             "question": "How much weight (ratti) should my gemstone be?",
@@ -3142,11 +3142,11 @@
           },
           {
             "question": "How do I find my lucky gemstone by date of birth for free?",
-            "answer": "Enter your date, time and place of birth. We compute your Vedic Lagna and Moon sign, identify the strongest benefic for your chart, and recommend the matching gemstone (ratna) with wearing finger, day, weight in ratti, and metal. The full report is free — no email, no signup."
+            "answer": "Enter your date, time and place of birth. The result shows your main stone, the reason, and its weight, finger, metal, mantra and day. It is free, with no email and no signup."
           },
           {
             "question": "Which gemstone should I wear without a kundli reading?",
-            "answer": "If you do not have a full kundli, our calculator falls back to your Moon sign (rashi). The result is the classical \"rashi ratna\" — Ruby for Leo, Pearl for Cancer, Red Coral for Aries and Scorpio, Emerald for Gemini and Virgo, Yellow Sapphire for Sagittarius and Pisces, Diamond for Taurus and Libra, Blue Sapphire for Capricorn and Aquarius, Hessonite for Rahu, Cat's Eye for Ketu."
+            "answer": "Without a birth time, tradition uses the stone of the Moon sign, called rashi ratna. It is ruby for Leo, pearl for Cancer, red coral for Aries and Scorpio, emerald for Gemini and Virgo, yellow sapphire for Sagittarius and Pisces, diamond for Taurus and Libra, and blue sapphire for Capricorn and Aquarius. Our Moon Sign calculator works without a birth time. A stone chosen from the rising sign is more personal."
           },
           {
             "question": "Is the lucky stone recommendation different for women and men?",
@@ -3164,49 +3164,49 @@
             {
               "heading": "How the right gemstone is determined in Vedic astrology",
               "paragraphs": [
-                "The right gemstone (jyotish ratna) for a person is not chosen by birth-month or sun-sign as in Western astrology. In Jyotish, it is chosen by examining three things: the Lagna lord (your ascendant ruler), the yoga-karaka (the planet that simultaneously rules a kendra and a trikona house in your chart, automatically benefic), and the planet whose mahadasha you are currently running.",
-                "The classical rule is to strengthen what is already friendly to your Lagna, not to compensate for a weak planet. A weak Saturn does not get a blue sapphire — that's the most common gemstone mistake. The correct gem is the one that supports the planets working FOR you, not against you."
+                "In Vedic astrology a stone is not chosen by birth month. Three things are examined: the Lagna lord, which rules your rising sign; the yogakaraka, a planet that rules both a kendra and a trikona house in your chart; and the planet whose mahadasha is running.",
+                "A stone is believed to add to its planet. So the first question is what that planet does in your chart. The rulers of the 1st, 5th and 9th houses are helpful. A planet that rules only the 6th, 8th or 12th is not strengthened with a stone, even when it is weak."
               ]
             },
             {
               "heading": "The nine primary gems and their planetary rulers",
               "paragraphs": [
                 "Ruby (Manik) — Sun. Pearl (Moti) — Moon. Red Coral (Moonga) — Mars. Emerald (Panna) — Mercury. Yellow Sapphire (Pukhraj) — Jupiter. Diamond (Heera) — Venus. Blue Sapphire (Neelam) — Saturn. Hessonite (Gomed) — Rahu. Cat's Eye (Lehsuniya) — Ketu.",
-                "Brihat Samhita Chapter 79 (Varahamihira, 6th century CE) is the classical canonical source for gemstone properties, regional origin standards, and the criteria by which a stone is considered jyotish-grade (free of internal flaws like fissures, cloudiness, or color irregularity that classical texts call dosha). Modern lab certifications validate the same criteria with modern terminology."
+                "The Brihat Samhita of Varahamihira (6th century) has four chapters on gems, 80 to 83 in most editions. They describe the quality of diamond, pearl, ruby and emerald. For a stone you buy today, a report from a gem laboratory tells you whether it is natural and whether it has been treated."
               ]
             },
             {
               "heading": "Ratti weight, finger and metal — the wearing rules",
               "paragraphs": [
-                "Each planetary gem has a recommended minimum weight: Ruby and Yellow Sapphire perform from 3 ratti upward; Pearl and Coral from 5–7 ratti; Emerald from 4 ratti. Below the minimum threshold, classical sources hold that the stone does not carry sufficient planetary energy to produce results.",
-                "Finger and metal pairings are equally specific. Ruby in gold on the ring finger. Pearl in silver on the little finger. Coral in gold or copper on the ring finger. Emerald in gold on the little finger. Yellow Sapphire in gold on the index finger. Diamond in white gold or platinum on the middle or ring finger. Blue Sapphire in iron or panchadhatu on the middle finger. Wearing the wrong metal (e.g., silver instead of gold for ruby) reduces the gemstone's effectiveness."
+                "The usual smallest weights are 3 ratti for ruby and yellow sapphire, 5 for pearl and coral, and 4 for emerald and blue sapphire. One ratti is about 0.91 carat. Some astrologers count one ratti for every 12 kg of body weight instead.",
+                "Each stone has its finger and metal. Ruby goes in gold on the ring finger. Pearl goes in silver on the little finger. Coral goes in gold or copper on the ring finger. Emerald goes in gold on the little finger. Yellow sapphire goes in gold on the index finger. Diamond goes in white gold or platinum on the middle or ring finger. Blue sapphire goes in iron, silver or panchadhatu on the middle finger."
               ]
             },
             {
-              "heading": "The energization process — muhurta, mantra, day",
+              "heading": "Wearing it for the first time: day, hour and mantra",
               "paragraphs": [
-                "Before first wearing, every Jyotish gemstone needs activation. The ritual: bathe the gem in cow's milk, then Ganga water, then leave it overnight in a copper plate facing east on the planet's auspicious day (Sunday for Ruby, Monday for Pearl, etc.). On the morning of wearing, recite the planet's bija mantra 108 times — Om Suryaya Namah for Ruby, Om Chandraya Namah for Pearl, and so on.",
-                "Muhurta matters. The stone should be worn during shukla paksha (waxing moon) on the planet's hora (planetary hour), avoiding rahu kalam. The calculator surfaces the next valid muhurta windows based on your local panchang."
+                "The custom is to wash the stone in milk and then in clean water, and to put it on after repeating the mantra of its planet 108 times. Pearl and coral are soft, so rinse them quickly and dry them.",
+                "The day is the weekday of the planet in the waxing fortnight, in the first hour after sunrise. That hour is the planet's own hora, and Rahu Kaal never falls in it. The calculator lists the next three such days with their times."
               ]
             },
             {
               "heading": "Substitutes (upa-ratna) when the primary stone is unaffordable",
               "paragraphs": [
-                "Classical Jyotish accepts substitutes called upa-ratnas — secondary gems that share the planetary energy at a fraction of the cost. For Ruby: garnet, red spinel, or rubellite. For Yellow Sapphire: yellow topaz or citrine. For Blue Sapphire: amethyst, blue tourmaline, or iolite. For Emerald: peridot, green tourmaline, or green onyx. The upa-ratna should be worn in larger weight (typically 1.5× the primary stone's recommended ratti) to compensate for reduced potency.",
-                "The substitutes are not inferior — they are tradition-validated alternatives, and Brihat Samhita itself acknowledges them. The choice between primary and substitute is practical, not spiritual."
+                "When the main stone costs too much, tradition accepts a substitute of similar colour. Garnet or red spinel stands in for ruby, yellow topaz or citrine for yellow sapphire, amethyst or iolite for blue sapphire, and peridot or green onyx for emerald. A substitute is usually worn in a larger weight.",
+                "Many astrologers consider substitutes milder. They are a sensible way to try a planet's stone before spending more."
               ]
             },
             {
               "heading": "What this calculator gives you",
               "paragraphs": [
-                "Enter your date, time, and place of birth, and the calculator computes your Lagna, identifies your Lagna lord and yoga-karaka, examines your running mahadasha, and recommends the primary gemstone, its ratti weight, the metal and finger for wearing, the bija mantra, the next valid muhurta window, and validated upa-ratnas. Each recommendation includes the planetary reasoning so you can verify the logic against your chart.",
-                "If you've already been wearing a gem prescribed by someone else and it doesn't seem to work, the calculator's result will tell you why — most commonly because the prescribed gem strengthened a maraka (death-inflicting) planet for your Lagna instead of a benefic."
+                "The result shows your main stone and why it was chosen, the other stones that suit you, those you do not need and those to avoid. It also checks the stone of your Moon sign (rashi ratna) against your rising sign, because the two do not always agree.",
+                "If you already wear a stone, look for it in the lists. If it is under stones to avoid, its planet rules a difficult house in your chart. Ask the astrologer who advised it for the reason."
               ]
             },
             {
               "heading": "Run alongside",
               "paragraphs": [
-                "The Lagna calculator (confirm your ascendant), the Mahadasha calculator (verify your current dasha lord), the Manglik checker (separate Mars-related issues from the ratna question), and the Lucky Color calculator (complementary daily-wear guidance). For deep context, the Jyotish Blog's gemstone guide series cites Brihat Samhita extensively."
+                "Check your rising sign with the Lagna calculator and your running period with the Mahadasha calculator. The stone depends on both."
               ]
             }
           ]
@@ -3249,7 +3249,7 @@
       "careerPredictor": {
         "title": "Career Predictor (Job vs Business)",
         "shortTitle": "Career Predictor",
-        "subtitle": "Free Vedic career prediction by date of birth — analyzes your 10th house of profession, its lord and the running Vimshottari mahadasha to determine whether you are destined for a salaried job or business, your most-suitable industry, government-job potential, and the dasha periods when career changes are most likely. Birth chart computed instantly with Lahiri ayanamsa; the same Jyotish framework used in Brihat Parashara Hora Shastra.",
+        "subtitle": "Free Vedic career prediction by date of birth. It reads your 10th house, its ruler and your running periods, lists the signs of a job and of business in your chart, names the kinds of work that suit you, and shows the periods in the next ten years that favour a new job, a government job or a change of job. Calculated with the Lahiri ayanamsa.",
         "description": "Free career prediction by date of birth. Vedic astrology reveals best professions, job vs business fit, promotion timing and success strategy.",
         "meta": {
           "title": "Career Prediction by Date of Birth — Free Vedic Tool",
@@ -3260,43 +3260,43 @@
         "faqs": [
           {
             "question": "Which career is best for me according to astrology?",
-            "answer": "Your 10th house, its lord, and planetary influences determine the most suitable industries and professions for you."
+            "answer": "The planets in your 10th house, its ruler, and the ruler of the navamsha in which that ruler stands point to the kinds of work that suit you. The tool lists the three planets that speak most, with the reason for each."
           },
           {
             "question": "Will I be successful in business or job?",
-            "answer": "This calculator analyzes the strength of your 7th house (business) vs. 6th house (service) to guide your choice."
+            "answer": "The tool lists the signs of a job (6th house and Saturn) and of business (7th and 11th houses and Mercury) in your chart, so you can see which side has more. Many charts have both."
           },
           {
             "question": "When will I get a job?",
-            "answer": "Favorable Dasha periods of 10th or 11th house lords often indicate the timing of getting a new job or promotion."
+            "answer": "Look at the Career Timing section of your result. It gives up to three periods in the next ten years when planets tied to career, service or income are active, and marks the months when Jupiter and Saturn support them. It cannot name the day."
           },
           {
             "question": "Can astrology predict a government job?",
-            "answer": "Strong influence of Sun and Jupiter on the 10th house is a classic indicator of government service or authority roles."
+            "answer": "It can show signs, not a selection. The Sun joined to the 10th house or its ruler is the main one, and Mars or Jupiter there helps. The tool counts these signs and shows the periods that favour an exam or application."
           },
           {
             "question": "What are the best years for my career growth?",
-            "answer": "Our tool identifies your 'Bhagyodaya' or lucky years where career advancement is most likely."
+            "answer": "They are the periods marked strong in the Career Timing section, with your age and the reason. For most people only one or two stand out in ten years."
           },
           {
             "question": "Does my birth chart indicate fame in my profession?",
-            "answer": "Certain 'Raj Yogas' and angular planet placements can indicate high status and fame in your chosen field."
+            "answer": "Raj yogas and a strong 10th lord are read as signs of recognition. If your chart has them, the result names each one and says when it is active. Fame itself cannot be read from a chart with certainty."
           },
           {
             "question": "Can astrology predict business success by date of birth?",
-            "answer": "Yes. Your 10th house (karma bhava), 11th house (gains), 2nd house (wealth) and the strength of Mercury, Sun and Saturn show whether business or job suits you better. Strong Mars-Mercury combinations and dhana yogas favor independent business; strong Saturn-Sun favors structured employment."
+            "answer": "It can show whether the chart has signs of business: links between the 10th, 7th and 11th houses, Mercury in the 7th or 10th, and dhana yoga. Success also depends on the product, money and effort, which no chart shows."
           },
           {
             "question": "When will I get a job according to my birth chart?",
-            "answer": "Job timing is read from the running Mahadasha and Antardasha. The dasha lord must connect to the 10th house (career), 6th house (employment) or their lords. Saturn, Mercury and Sun dashas often trigger job placements. Our tool flags your next 3 favorable career windows free."
+            "answer": "Two things are checked. The running mahadasha and antardasha should belong to planets tied to your 10th, 6th, 11th or 2nd house. Jupiter and Saturn should also support your 10th house or its ruler at that time. The result shows such periods for the next ten years."
           },
           {
             "question": "Is career prediction by date of birth accurate without birth time?",
-            "answer": "Approximate predictions are possible from the date alone (using Sun sign and Solar chart), but Lagna-based career analysis (which 10th-house occupant rules your career) needs accurate birth time. We provide both — partial prediction without time, full Vedic analysis with time."
+            "answer": "No. The 10th house is counted from the rising sign, which changes about every two hours. Without a birth time this reading is not possible, so the tool asks for it. The Moon Sign and Nakshatra calculators work without one."
           },
           {
             "question": "Which planet decides my career in Vedic astrology?",
-            "answer": "The 10th house lord, the strongest planet in the 10th house, and the Sun (atmakaraka of profession) jointly decide career. The Dashamsha (D-10) divisional chart gives the deepest career view — we show all three layers in the result."
+            "answer": "No single planet. The planets in the 10th house and its ruler come first, then the ruler of its navamsha. The Sun stands for authority and Saturn for steady work in every chart."
           }
         ],
         "educational": {
@@ -3304,63 +3304,63 @@
           "content": [
             "Career prediction in Vedic astrology primarily analyzes the 10th house (house of profession, karma, and public status), its lord, and the planets influencing it. The 6th house (service/employment) and 7th house (business/partnerships) are also examined.",
             "Key indicators include: the 10th lord's placement and strength, planets in the 10th house, aspects on the 10th house, and the Dasha periods of career-related planets. Saturn indicates discipline-based careers, Mercury favors communication/trade, Jupiter suits teaching/advisory roles.",
-            "Enter your birth details above to discover your ideal career path, job vs business inclination, and favorable periods for professional growth."
+            "Enter your birth details above to see the work that suits you, whether job or business has more signs, and the favourable periods ahead."
           ],
           "sections": [
             {
-              "heading": "How Vedic career prediction actually works",
+              "heading": "How a career is read from the chart",
               "paragraphs": [
-                "A Vedic career reading reads three houses in your birth chart in parallel: the 10th house (karma sthana — your visible profession), the 6th house (service, employment, salaried work) and the 7th house (partnership, business, public dealings). The lord of the 10th house, the planets occupying or aspecting it, and the strength of the 10th house in the Dashamsha (D-10) divisional chart together describe the type of work you are most suited to.",
-                "The classical Jyotish sources (Brihat Parashara Hora Shastra Chapter 38, Phaladeepika Chapter 13) prescribe this exact protocol. Modern Vedic astrology adds the Dashamsha as a finer lens for professional life specifically. Our calculator runs all of these layers together and gives you a single career-direction reading instead of an isolated planet-by-planet summary."
+                "Three houses are read together. The 10th house stands for your profession, the 6th for service and employment, and the 7th for trade and partnership. The ruler of the 10th, the planets in it and the planets looking at it describe the kind of work.",
+                "One more step comes from the older texts: the ruler of the navamsha in which the 10th lord stands. It is used here to choose the kinds of work, together with the planets of the 10th house."
               ]
             },
             {
-              "heading": "Career timing prediction — Vimshottari mahadasha and antardasha",
+              "heading": "When a job comes: periods and transits",
               "paragraphs": [
-                "The most common question people ask is not what their career is, but when it will change. Career timing prediction in Vedic astrology comes from the Vimshottari dasha system. Each major life period (mahadasha) lasts between 6 and 20 years depending on the planet, and within it, antardashas of around 6 to 36 months bring the actual triggering events.",
-                "The dasha periods that consistently produce career change, promotion, or business launch are those of the 10th lord, the 6th lord (for salaried jobs), the 11th lord (gains), and any planet placed in the 10th house. When two such dashas overlap — for example, a 10th-lord mahadasha running an 11th-lord antardasha — the calculator flags the window as career-significant."
+                "Most people ask when. The answer comes from two tests. The first is the Vimshottari period: its planets should be tied to the houses of career, service or income in your chart.",
+                "The second is the sky. Jupiter and Saturn should both stand in or look at your 10th house or its ruler. A period that passes both is marked strong, and one that passes only part is marked fair or mild. For a change of job, the 9th and 3rd houses are read as well."
               ]
             },
             {
-              "heading": "Job vs business — the planetary signature",
+              "heading": "Job or business",
               "paragraphs": [
-                "A strong Sun in the 10th house, especially supported by Saturn, indicates leadership in a structured organization — government service, public administration, or a senior salaried role. A strong Mercury, particularly in connection with the 7th house, indicates business, trade, or any activity requiring negotiation and communication. Saturn alone in the 10th gives long, stable salaried tenure; Saturn with Rahu inclines toward independent ventures.",
-                "Mars in the 10th house pushes toward entrepreneurship, but the type depends on the rashi: in Aries or Scorpio it favors engineering, real estate, or defense; in Capricorn it favors construction or manufacturing. Venus in the 10th points to artistic, hospitality, or luxury industries; Jupiter in the 10th points to teaching, advisory, or law."
+                "A link between the 10th and 6th houses, or Saturn's touch on the 10th, speaks for employment. A link between the 10th and 7th or 11th houses, or Mercury in the 7th or 10th, speaks for trade.",
+                "The tool lists the signs it finds on each side. Many charts have some of both, and then your skills, savings and circumstances should decide."
               ]
             },
             {
-              "heading": "Business astrology by date of birth — the 7th and 11th houses",
+              "heading": "The 7th and 11th houses in business",
               "paragraphs": [
-                "Specifically for business, the 7th house (partnerships and public dealings) and the 11th house (gains and large income) carry more weight than the 10th alone. A 10th lord placed in the 11th house, or a 7th-11th house exchange, indicates a chart well-suited to entrepreneurship. The presence of Dhana Yoga (wealth-producing planetary combinations between the 2nd, 5th, 9th, and 11th lords) further supports business success.",
-                "Vipareeta Raja Yoga — formed when the lords of the 6th, 8th, and 12th houses are mutually placed in each other's houses — is the classical signature of a businessperson who profits through adversity, downturns, or hidden opportunity. The Lakshmi Yoga (Venus and the 9th lord both strong) supports long-running profitable enterprise."
+                "The 7th house is the customer and the partner. The 11th is profit. When their rulers are joined to the ruler of the 10th, tradition reads support for a business of one's own.",
+                "Dhana Yoga, a link between the rulers of the 2nd and 11th houses, and Lakshmi Yoga, a strong 9th lord with a strong Venus, are read as signs of growing means. When you have one, the tool shows its reason and its dates."
               ]
             },
             {
-              "heading": "Industry of success — the karaka-to-profession map",
+              "heading": "Which work belongs to which planet",
               "paragraphs": [
-                "Each planet rules a set of natural professions in Vedic astrology. The strongest planet in your 10th house — by sign, aspect, and Shadbala (six-fold strength) — points to the industry where your career will produce the most gain:",
+                "Each planet has its traditional kinds of work. The planets that speak most for your 10th house point to the fields that suit you:",
                 "Sun: government, administration, leadership, gold/jewelry, medicine (especially cardiology), politics. Moon: hospitality, healthcare, food and beverages, women's products, public services, shipping. Mars: real estate, engineering, defense, surgery, mining, fitness, manufacturing. Mercury: writing, IT, accounting, education, journalism, trading, commerce. Jupiter: teaching, law, advisory, finance, religious institutions, publishing. Venus: arts, entertainment, fashion, luxury goods, beauty, automobiles, design. Saturn: oil and mining, labor-intensive industries, antiques, agriculture, leather, machinery. Rahu: pharmaceuticals, photography and film, foreign trade, technology, aviation. Ketu: research, healing, spirituality, occult sciences, software security."
               ]
             },
             {
-              "heading": "Government job potential — the classical yogas",
+              "heading": "Signs of a government job",
               "paragraphs": [
-                "For government service prospects, the classical indicators are: Sun strong (preferably in own sign or exalted, or in the 10th from the Moon), Saturn supporting (Saturn-Sun mutual aspect is favorable for bureaucratic roles even though personally tense), and a 10th-lord-9th-lord exchange or conjunction.",
-                "Adhi Yoga (benefics in the 6th, 7th, and 8th from the Moon) and Akhanda Samrajya Yoga (a powerful combination involving the 2nd, 9th, 10th and 11th houses) are the strongest classical yogas for high government office. The calculator surfaces these when present in your chart so you can recognize them by name."
+                "The Sun stands for the state. It speaks for government service when it is in the 10th house, looks at it, rules it or is joined to its ruler, and when it is in a strong sign. Mars in the 10th suits uniformed service, and Jupiter's support helps in examinations.",
+                "The tool counts these signs and calls the result strong, some or few. It cannot tell you whether you will be selected. That depends on your preparation, the vacancies and the competition."
               ]
             },
             {
-              "heading": "What the calculator gives you, and what it doesn't",
+              "heading": "What this reading can and cannot do",
               "paragraphs": [
-                "The result distills your 10th-house signature, current dasha, and active yogas into one of three readings: highly suitable for business, suitable for both job and business, or suited for a structured salaried career. Each reading is accompanied by the planetary reasoning so you can verify it against your chart yourself.",
-                "Two important limits: first, birth-time accuracy matters more than people realize — a 15-minute error can shift your ascendant and re-map every house, including the 10th. Second, this is a directional reading, not a prediction of a specific job offer. For nuanced career decisions during a critical dasha (especially Saturn or Rahu periods), consult a qualified Jyotish practitioner who can examine your full Dashamsha alongside transits."
+                "It shows which signs are in your chart and when they are active, with the reason for each. It does not name an employer, a salary or a joining date.",
+                "The birth time matters. If your rising sign changes within ten minutes of the time you gave, the tool tells you, because every house would change with it."
               ]
             },
             {
-              "heading": "Use this with the rest of VastuCart",
+              "heading": "What to read next",
               "paragraphs": [
-                "For maximum clarity, run this Career Predictor alongside the Mahadasha calculator (to see your current and upcoming dasha windows), the Raj Yoga checker (to identify the wealth and authority yogas in your chart), and the Lagna calculator (to verify your ascendant before any deeper reading). For partnership-driven businesses, the Marriage Matching tool reveals 7th-house compatibility patterns that affect joint enterprise.",
-                "Long-form context for the concepts mentioned here — Dhana Yoga, Vipareeta Raja Yoga, Navamsha, and the Vimshottari sequence — lives in the VastuCart Concepts library and Jyotish Blog, with classical-source citations against Brihat Parashara, Phaladeepika, and Saravali."
+                "The Mahadasha calculator shows your whole timeline. The Raj Yoga checker explains the yogas mentioned here. The Lagna calculator confirms your rising sign.",
+                "The concepts library explains Dhana Yoga, the navamsha and the Vimshottari periods."
               ]
             }
           ]

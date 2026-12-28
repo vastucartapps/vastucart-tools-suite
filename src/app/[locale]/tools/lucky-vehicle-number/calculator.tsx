@@ -268,24 +268,6 @@ export default function LuckyVehicleNumberCalculator({ locale }: LuckyVehicleNum
             </Card>
 
             {/* Cautions */}
-            {result.cautions.length > 0 && (
-              <Card className="p-6 bg-amber-50 border-amber-200">
-                <h3 className="text-lg font-semibold text-amber-800 mb-4 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5" />
-                  {locale === 'en' ? 'Cautions' : 'सावधानियां'}
-                </h3>
-                <ul className="space-y-2">
-                  {result.cautions.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-amber-700">
-                      <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <span>{locale === 'hi' ? item.hi : item.en}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            )}
-
-
             {/* Best Vehicle Types */}
             <Card className="p-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -306,7 +288,7 @@ export default function LuckyVehicleNumberCalculator({ locale }: LuckyVehicleNum
             <Card className="p-6 bg-deepteal-50 border-deepteal-200">
               <h3 className="text-lg font-semibold text-deepteal-800 mb-4 flex items-center gap-2">
                 <Shield className="w-5 h-5" />
-                {locale === 'en' ? 'Safety Tips & Remedies' : 'सुरक्षा टिप्स और उपाय'}
+                {locale === 'en' ? 'Safe Driving, Whatever the Number' : 'नंबर कोई भी हो, सुरक्षित चलाएँ'}
               </h3>
               <ul className="space-y-2">
                 {result.safetyTips.map((item, idx) => (

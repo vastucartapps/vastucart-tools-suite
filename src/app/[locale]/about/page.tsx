@@ -69,7 +69,7 @@ export default async function AboutPage({ params }: Props) {
         title: 'Our Story',
         paragraphs: [
           'VastuCart was born from a simple observation: millions of people seek guidance from numerology, astrology, and vastu shastra, yet finding accurate, trustworthy calculators online was surprisingly difficult. Many existing tools were either inaccurate, hidden behind paywalls, or failed to explain the ancient wisdom behind their calculations.',
-          'We set out to change this. We assembled a team of Vedic scholars, software engineers, and UX designers to create tools that are not just accurate, but also educational and transparent. Every calculation shows its methodology, allowing users to learn and verify results.',
+          'We set out to change this. Our tools show the reason behind each result, so you can learn from it and check it against your own chart.',
           'Today, VastuCart offers 32 free calculators across numerology, Vedic astrology, vastu shastra, and muhurat (auspicious timing) — paired with 39 long-form classical references on rashis and nakshatras, 9 in-depth Mahadasha planet guides, and 12 life-path number guides. Every page is fully bilingual in English and Hindi, honoring the linguistic heritage of these ancient sciences while making them accessible globally.',
         ],
       },
@@ -79,12 +79,12 @@ export default async function AboutPage({ params }: Props) {
           {
             icon: Target,
             title: 'Accuracy',
-            description: 'Our calculations are based on authentic Vedic texts and traditional methodologies, verified by scholars.',
+            description: 'Planet positions are calculated from astronomy and tested against a standard reference. Interpretations follow the traditional rules, and where traditions differ we say so.',
           },
           {
             icon: BookOpen,
             title: 'Transparency',
-            description: 'We show you how every result is calculated. No black boxes, no mystery - just clear, educational explanations.',
+            description: 'We show you how every result is calculated. You see the houses, planets or numbers it rests on.',
           },
           {
             icon: Heart,
@@ -151,7 +151,7 @@ export default async function AboutPage({ params }: Props) {
         title: 'हमारी कहानी',
         paragraphs: [
           'वास्तुकार्ट एक साधारण अवलोकन से पैदा हुआ: लाखों लोग अंकशास्त्र, ज्योतिष और वास्तु शास्त्र से मार्गदर्शन चाहते हैं, फिर भी ऑनलाइन सटीक, भरोसेमंद कैलकुलेटर खोजना आश्चर्यजनक रूप से कठिन था।',
-          'हमने इसे बदलने का फैसला किया। हमने वैदिक विद्वानों, सॉफ्टवेयर इंजीनियरों और UX डिजाइनरों की एक टीम बनाई ताकि ऐसे उपकरण बनाए जा सकें जो न केवल सटीक हों, बल्कि शैक्षिक और पारदर्शी भी हों।',
+          'हमने इसे बदलने का फैसला किया। हमारे टूल हर परिणाम का कारण दिखाते हैं, ताकि आप उससे सीख सकें और अपनी कुंडली से मिला सकें।',
           'आज, वास्तुकार्ट अंकशास्त्र, वैदिक ज्योतिष, वास्तु शास्त्र और मुहूर्त को कवर करने वाले 32 निःशुल्क कैलकुलेटर प्रदान करता है — साथ ही राशियों एवं नक्षत्रों पर 39 दीर्घ शास्त्रीय सन्दर्भ, 9 गहन महादशा ग्रह मार्गदर्शिकाएँ, और 12 मूलांक मार्गदर्शिकाएँ। प्रत्येक पृष्ठ अंग्रेज़ी एवं हिन्दी दोनों में पूर्णतः द्विभाषी है, इन प्राचीन विद्याओं की भाषाई धरोहर का सम्मान करते हुए उन्हें वैश्विक रूप से सुलभ बनाता है।',
         ],
       },
@@ -161,12 +161,12 @@ export default async function AboutPage({ params }: Props) {
           {
             icon: Target,
             title: 'सटीकता',
-            description: 'हमारी गणनाएं प्रामाणिक वैदिक ग्रंथों और पारंपरिक पद्धतियों पर आधारित हैं, जो विद्वानों द्वारा सत्यापित हैं।',
+            description: 'ग्रहों की स्थिति खगोल गणना से निकाली जाती है और मानक संदर्भ से जाँची गई है। अर्थ पारंपरिक नियमों से दिए जाते हैं और जहाँ परंपराएँ अलग हैं, वहाँ हम बताते हैं।',
           },
           {
             icon: BookOpen,
             title: 'पारदर्शिता',
-            description: 'हम आपको दिखाते हैं कि हर परिणाम की गणना कैसे की जाती है। कोई ब्लैक बॉक्स नहीं, कोई रहस्य नहीं।',
+            description: 'हम आपको दिखाते हैं कि हर परिणाम की गणना कैसे की जाती है। आप वे भाव, ग्रह या अंक देखते हैं जिन पर वह आधारित है।',
           },
           {
             icon: Heart,
