@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { STARS } from '@/lib/astrology/engine/stars';
 import { Calculator, RefreshCw, Star } from 'lucide-react';
 
 import { ToolLayout } from '@/components/tools/tool-layout';
@@ -325,7 +326,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
               {/* Name Syllables */}
               <SectionCard title={t('results.nameSyllables')} accentBorder="warmaccent">
                 <div className="flex flex-wrap gap-4">
-                  {nakshatraMeaning.syllables.map((s, i) => (
+                  {STARS[nakshatraMeaning.index].sounds.map((sound) => `${sound.en} ${sound.hi}`).map((s, i) => (
                     <div
                       key={i}
                       className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-gradient-to-br from-warmaccent-100 to-deepteal-100 rounded-lg text-xl sm:text-2xl font-bold text-deepteal-700"

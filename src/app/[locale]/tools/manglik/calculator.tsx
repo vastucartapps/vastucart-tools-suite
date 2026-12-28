@@ -21,34 +21,40 @@ import {
   type Place,
 } from '@/lib/astrology';
 
-import {
-  MANGLIK_HOUSES,
-  HOUSE_SEVERITY,
-  HOUSE_EFFECTS,
-  CANCELLATION_RULES,
-  REMEDIES,
-  SEVERITY_INTERPRETATION,
-  doesJupiterAspectMars,
-  areConjunct,
-  FIRST_HOUSE_EXEMPT_SIGNS,
-  MARS_OWN_SIGNS,
-  MARS_EXALTATION_SIGN,
-} from '@/lib/astrology/data/manglik-data';
+import { manglikOf, type ManglikGrade, type ManglikResult } from '@/lib/astrology/manglik';
+import { HOUSE_EFFECTS, REMEDIES } from '@/lib/astrology/data/manglik-data';
+
+const GRADE: Record<ManglikGrade | 'cancelled', { title: { en: string; hi: string }; text: { en: string; hi: string } }> = {
+  none: {
+    title: { en: 'Not Manglik', hi: 'मांगलिक नहीं' },
+    text: { en: 'Mars is in none of the Manglik houses from the ascendant, the Moon or Venus.', hi: 'लग्न, चंद्र या शुक्र से मंगल किसी भी मांगलिक भाव में नहीं है।' },
+  },
+  mild: {
+    title: { en: 'Mildly Manglik (Anshik)', hi: 'आंशिक मांगलिक' },
+    text: { en: 'Mars counts from one of the three references. This is common, and most families do not treat it as an obstacle.', hi: 'तीन में से एक गणना से मंगल दोष बनता है। यह आम है और अधिकतर परिवार इसे बाधा नहीं मानते।' },
+  },
+  medium: {
+    title: { en: 'Manglik, medium', hi: 'मध्यम मांगलिक' },
+    text: { en: 'Mars counts from two of the three references. Tradition advises comparing it with the partner’s chart.', hi: 'तीन में से दो गणनाओं से मंगल दोष बनता है। परंपरा इसे साथी की कुंडली से मिलाने की सलाह देती है।' },
+  },
+  full: {
+    title: { en: 'Fully Manglik (Purna)', hi: 'पूर्ण मांगलिक' },
+    text: { en: 'Mars counts from the ascendant, the Moon and Venus. Tradition advises a partner whose chart has it too.', hi: 'लग्न, चंद्र और शुक्र तीनों से मंगल दोष बनता है। परंपरा ऐसे साथी की सलाह देती है जिसकी कुंडली में भी यह हो।' },
+  },
+  cancelled: {
+    title: { en: 'Manglik, but cancelled', hi: 'मांगलिक, पर दोष निरस्त' },
+    text: { en: 'Mars is in a Manglik house, but a traditional exception sets the dosha aside.', hi: 'मंगल मांगलिक भाव में है, पर एक पारंपरिक अपवाद के कारण दोष नहीं माना जाता।' },
+  },
+};
+
+const FROM = {
+  lagna: { en: 'From the ascendant', hi: 'लग्न से' },
+  moon: { en: 'From the Moon', hi: 'चंद्र से' },
+  venus: { en: 'From Venus', hi: 'शुक्र से' },
+};
 
 interface ManglikCalculatorProps {
   locale: 'en' | 'hi';
-}
-
-interface ManglikResult {
-  isManglik: boolean;
-  marsHouseFromLagna: number;
-  marsHouseFromMoon: number;
-  marsSignIndex: number;
-  severity: 'none' | 'low' | 'medium' | 'high' | 'cancelled';
-  affectedAreas: { en: string; hi: string }[];
-  activeCancellations: string[];
-  manglikFromLagna: boolean;
-  manglikFromMoon: boolean;
 }
 
 export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
@@ -94,96 +100,7 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
           timezone: selectedPlace.tz,
         });
 
-        const marsHouseFromLagna = chart.planets.mars.house;
-        const marsSignIndex = chart.planets.mars.sign.index;
-
-        // Calculate Mars house from Moon
-        const moonSignIndex = chart.moonSign.sign.index;
-        const marsSignFromMoon = chart.planets.mars.sign.index;
-        const marsHouseFromMoon = ((marsSignFromMoon - moonSignIndex + 12) % 12) + 1;
-
-        // Check Manglik from Lagna
-        const manglikFromLagna = MANGLIK_HOUSES.includes(marsHouseFromLagna);
-
-        // Check Manglik from Moon
-        const manglikFromMoon = MANGLIK_HOUSES.includes(marsHouseFromMoon);
-
-        // Check for cancellations
-        const activeCancellations: string[] = [];
-
-        // Own sign cancellation
-        if (MARS_OWN_SIGNS.includes(marsSignIndex)) {
-          activeCancellations.push('own_sign');
-        }
-
-        // Exaltation cancellation
-        if (marsSignIndex === MARS_EXALTATION_SIGN) {
-          activeCancellations.push('exalted');
-        }
-
-        // First house special signs
-        if (marsHouseFromLagna === 1 && FIRST_HOUSE_EXEMPT_SIGNS.includes(marsSignIndex)) {
-          activeCancellations.push('first_house_special');
-        }
-
-        // Jupiter aspects Mars
-        const jupiterHouse = chart.planets.jupiter.house;
-        if (doesJupiterAspectMars(jupiterHouse, marsHouseFromLagna)) {
-          activeCancellations.push('jupiter_aspect');
-        }
-
-        // Venus conjunct Mars
-        const venusHouse = chart.planets.venus.house;
-        if (areConjunct(venusHouse, marsHouseFromLagna)) {
-          activeCancellations.push('venus_conjunction');
-        }
-
-        // Determine if Manglik
-        const isManglik = manglikFromLagna || manglikFromMoon;
-
-        // Collect affected areas
-        const affectedAreas: { en: string; hi: string }[] = [];
-        if (manglikFromLagna && HOUSE_EFFECTS[marsHouseFromLagna]) {
-          affectedAreas.push(HOUSE_EFFECTS[marsHouseFromLagna]);
-        }
-        if (manglikFromMoon && marsHouseFromMoon !== marsHouseFromLagna && HOUSE_EFFECTS[marsHouseFromMoon]) {
-          affectedAreas.push(HOUSE_EFFECTS[marsHouseFromMoon]);
-        }
-
-        // Determine severity
-        let severity: 'none' | 'low' | 'medium' | 'high' | 'cancelled' = 'none';
-
-        if (isManglik) {
-          if (activeCancellations.length > 0) {
-            severity = 'cancelled';
-          } else {
-            // Use highest severity from affected houses
-            const severities = [];
-            if (manglikFromLagna) severities.push(HOUSE_SEVERITY[marsHouseFromLagna]);
-            if (manglikFromMoon) severities.push(HOUSE_SEVERITY[marsHouseFromMoon]);
-
-            if (severities.includes('high')) severity = 'high';
-            else if (severities.includes('medium')) severity = 'medium';
-            else severity = 'low';
-
-            // Both Lagna and Moon Manglik increases severity
-            if (manglikFromLagna && manglikFromMoon && severity !== 'high') {
-              severity = severity === 'low' ? 'medium' : 'high';
-            }
-          }
-        }
-
-        setResult({
-          isManglik,
-          marsHouseFromLagna,
-          marsHouseFromMoon,
-          marsSignIndex,
-          severity,
-          affectedAreas,
-          activeCancellations,
-          manglikFromLagna,
-          manglikFromMoon,
-        });
+        setResult(manglikOf(chart));
       } catch (err) {
         setError(locale === 'en' ? 'Calculation error. Please check inputs.' : 'गणना त्रुटि। कृपया इनपुट जांचें।');
       } finally {
@@ -201,8 +118,9 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
     setError(null);
   };
 
-  // Get severity info
-  const severityInfo = result ? SEVERITY_INTERPRETATION[result.severity] : null;
+  const isManglik = !!result && result.grade !== 'none';
+  const stillCounts = isManglik && !result.cancelled;
+  const shown = result ? GRADE[result.cancelled ? 'cancelled' : result.grade] : null;
 
   // Get severity color
   const getSeverityColor = (severity: string) => {
@@ -306,52 +224,44 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
         )}
 
         {/* Results Section */}
-          {result && severityInfo && (
+          {result && shown && (
             <div className="animate-fade-in-up space-y-6">
               {/* Main Result Card - Use warmaccent for positive results */}
               <HeroResultCard
                 title={locale === 'en' ? 'Manglik Dosha Analysis' : 'मांगलिक दोष विश्लेषण'}
                 subtitle={locale === 'en' ? 'Mars Position Assessment' : 'मंगल स्थिति मूल्यांकन'}
                 icon={<Heart className="w-6 h-6 text-white" />}
-                colorScheme={result.severity === 'none' || result.severity === 'cancelled' ? 'warmaccent' : 'deepteal'}
+                colorScheme={stillCounts ? 'deepteal' : 'warmaccent'}
               >
                 <div className="text-center py-6">
                   <div className="flex justify-center mb-4">
-                    {result.severity === 'none' ? (
-                      <CheckCircle className="w-16 h-16 text-white" />
-                    ) : result.severity === 'cancelled' ? (
-                      <CheckCircle className="w-16 h-16 text-white" />
-                    ) : (
-                      <AlertTriangle className="w-16 h-16 text-white" />
-                    )}
+                    {stillCounts ? <AlertTriangle className="w-16 h-16 text-white" /> : <CheckCircle className="w-16 h-16 text-white" />}
                   </div>
                   <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-                    {locale === 'hi' ? severityInfo.title.hi : severityInfo.title.en}
+                    {shown.title[locale]}
                   </h2>
-                  <p className={`${result.severity === 'none' || result.severity === 'cancelled' ? 'text-white/90' : 'text-white/90'} max-w-2xl mx-auto`}>
-                    {locale === 'hi' ? severityInfo.description.hi : severityInfo.description.en}
+                  <p className="text-white max-w-2xl mx-auto">
+                    {shown.text[locale]}
                   </p>
                 </div>
 
                 {/* Mars Position Stats */}
-                <div className="grid grid-cols-2 gap-4 mt-4">
-                  <HeroStatCard
-                    label={t('results.marsFromLagna')}
-                    value={`${t(`results.house${result.marsHouseFromLagna}`)}${result.manglikFromLagna ? ' ' : ''}`}
-                    colorScheme={result.severity === 'none' || result.severity === 'cancelled' ? 'warmaccent' : 'deepteal'}
-                  />
-                  <HeroStatCard
-                    label={t('results.marsFromMoon')}
-                    value={`${t(`results.house${result.marsHouseFromMoon}`)}${result.manglikFromMoon ? ' ' : ''}`}
-                    colorScheme={result.severity === 'none' || result.severity === 'cancelled' ? 'warmaccent' : 'deepteal'}
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                  {result.marks.map((mark) => (
+                    <HeroStatCard
+                      key={mark.from}
+                      label={FROM[mark.from][locale]}
+                      value={`${t(`results.house${mark.house}`)}: ${mark.counts ? (locale === 'hi' ? 'दोष' : 'counts') : (locale === 'hi' ? 'दोष नहीं' : 'clear')}`}
+                      colorScheme={stillCounts ? 'deepteal' : 'warmaccent'}
+                    />
+                  ))}
                 </div>
 
                 <div className="mt-6">
                   <ShareResult
                     title={`Manglik Dosha Check Result`}
-                    text={result.isManglik
-                      ? `I checked my Manglik status - ${severityInfo.title.en}. Check yours:`
+                    text={isManglik
+                      ? `I checked my Manglik status - ${shown.title.en}. Check yours:`
                       : `I'm not Manglik! Check your Manglik status:`}
                     url={locale === 'en' ? `https://www.vastucart.in/tools/manglik` : `https://www.vastucart.in/${locale}/tools/manglik`}
                     shareLabel={tCommon('share')}
@@ -360,7 +270,7 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
                 </div>
               </HeroResultCard>
 
-              {result.isManglik && (
+              {isManglik && (
                 <div className="text-[13px] text-gray-500 space-y-1">
                   <p>
                     <a href="https://stotra.vastucart.in/purpose/mangal-dosh" className="text-deepteal-600 hover:text-deepteal-700 underline">
@@ -375,49 +285,32 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
                 </div>
               )}
 
-              {/* Cancellations (if any) */}
-              {result.activeCancellations.length > 0 && (
+              {/* What sets it aside, and what softens it */}
+              {(result.cancellations.length > 0 || result.softenings.length > 0) && (
                 <SectionCard
-                  title={t('results.cancellations')}
+                  title={result.cancelled ? t('results.cancellations') : (locale === 'hi' ? 'क्या इसे कम करता है' : 'What softens it')}
                   accentBorder="warmaccent"
                   icon={<CheckCircle className="w-5 h-5 text-warmaccent-600" />}
                 >
-                  <div className="space-y-3">
-                    {result.activeCancellations.map((cancellationId) => {
-                      const rule = CANCELLATION_RULES.find(r => r.id === cancellationId);
-                      if (!rule) return null;
-                      return (
-                        <div key={cancellationId} className="bg-warmaccent-50 p-3 rounded-lg border border-warmaccent-100">
-                          <p className="font-medium text-warmaccent-800">
-                            {locale === 'hi' ? rule.name.hi : rule.name.en}
-                          </p>
-                          <p className="text-sm text-warmaccent-700 mt-1">
-                            {locale === 'hi' ? rule.description.hi : rule.description.en}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <ul className="list-disc list-inside space-y-2 text-gray-800">
+                    {[...result.cancellations, ...result.softenings].map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
+                  </ul>
                 </SectionCard>
               )}
 
               {/* Affected Areas */}
-              {result.isManglik && result.affectedAreas.length > 0 && result.severity !== 'cancelled' && (
+              {stillCounts && (
                 <SectionCard title={t('results.affectedAreas')}>
-                  <div className="space-y-3">
-                    {result.affectedAreas.map((area, idx) => (
-                      <div key={idx} className="p-3 bg-red-50 border border-red-200 rounded-lg">
-                        <p className="text-red-800">
-                          {locale === 'hi' ? area.hi : area.en}
-                        </p>
-                      </div>
+                  <ul className="list-disc list-inside space-y-2 text-gray-800">
+                    {[...new Set(result.marks.filter((mark) => mark.counts).map((mark) => mark.house))].map((house) => (
+                      <li key={house}>{HOUSE_EFFECTS[house][locale]}</li>
                     ))}
-                  </div>
+                  </ul>
                 </SectionCard>
               )}
 
               {/* Remedies */}
-              {result.isManglik && result.severity !== 'cancelled' && (
+              {stillCounts && (
                 <SectionCard title={t('results.remedies')} accentBorder="gradient">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {REMEDIES.map((remedy) => (
@@ -442,7 +335,7 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
               )}
 
               {/* Not Manglik - Good News */}
-              {!result.isManglik && (
+              {!isManglik && (
                 <SectionCard title={t('results.noManglikTitle')} accentBorder="warmaccent">
                   <div className="text-center py-4">
                     <CheckCircle className="w-12 h-12 text-warmaccent-600 mx-auto mb-3" />

@@ -2519,25 +2519,25 @@
           "cancellations": "Dosha Cancellation Factors",
           "affectedAreas": "Affected Life Areas",
           "remedies": "Recommended Remedies",
-          "noManglikTitle": "No Marriage Concerns",
-          "noManglikDescription": "Mars is well-placed in your chart. You can marry anyone without Manglik-related concerns. Focus on other compatibility factors for a successful marriage."
+          "noManglikTitle": "Not Manglik",
+          "noManglikDescription": "Mars is not in a Manglik house from the ascendant, the Moon or Venus, so this question does not arise for you."
         },
         "faqs": [
           {
             "question": "What is Manglik Dosha?",
-            "answer": "Manglik Dosha (also called Mangal Dosha or Kuja Dosha) occurs when Mars is placed in the 1st, 2nd, 4th, 7th, 8th, or 12th house from Lagna, Moon, or Venus. It is believed to cause challenges in marriage and relationships due to Mars's aggressive energy."
+            "answer": "Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house, counted from the ascendant, the Moon or Venus. Tradition links it with friction in marriage. About half of all people have it when it is counted from the ascendant alone."
           },
           {
             "question": "Can Manglik marry non-Manglik?",
-            "answer": "Yes, a Manglik can marry a non-Manglik, especially if there are cancellation factors in the chart. Additionally, if the Manglik effect is mild or if proper remedies like Kumbh Vivah are performed, the marriage can be successful. Many astrologers also suggest that the effect diminishes after age 28."
+            "answer": "Yes, and many do. It is often cancelled or mild. Families who follow the rule prefer the two charts to be close in this respect, which the Kundli Matching tool compares for you."
           },
           {
             "question": "How is Manglik Dosha cancelled?",
-            "answer": "Manglik Dosha can be cancelled if: Mars is in its own sign (Aries/Scorpio), Mars is exalted in Capricorn, Jupiter aspects Mars, Venus is conjunct Mars, Mars is in certain signs in the 1st house (Aries, Leo, Scorpio, Capricorn, Aquarius), or both partners are Manglik."
+            "answer": "This tool takes it as cancelled when Mars is in its own sign (Aries or Scorpio), when Mars is exalted in Capricorn, or when Jupiter is with Mars or looks at it. Jupiter or Venus in the 7th house, and a few special signs, soften it without cancelling it. Two Manglik partners are also held to balance each other."
           },
           {
             "question": "What are the remedies for Manglik Dosha?",
-            "answer": "Common remedies include: Kumbh Vivah (symbolic marriage to a pot/tree before actual marriage), wearing Red Coral gemstone, chanting Mangal mantras, Hanuman worship on Tuesdays, donating red items, and fasting on Tuesdays. Consult an astrologer for personalized remedies."
+            "answer": "The usual ones are worship of Hanuman on Tuesdays, the Mars mantra, a Tuesday fast and giving red lentils or jaggery. Some families perform Kumbh Vivah before the wedding. Do not wear red coral for this without advice, because it strengthens Mars."
           },
           {
             "question": "Does Manglik Dosha affect after age 28?",
@@ -2545,11 +2545,11 @@
           },
           {
             "question": "Is Manglik Dosha checked from Lagna or Moon?",
-            "answer": "Traditionally, it's checked from Lagna, Moon, and Venus. Our tool analyzes Mars from both Lagna and Moon for a comprehensive assessment, showing exact house positions and cancellation factors."
+            "answer": "From all three: the ascendant, the Moon and Venus. The tool shows the house from each, and says which of them count."
           },
           {
             "question": "Am I manglik or not? How do I find out for free?",
-            "answer": "Enter your date, time and place of birth. We check Mars' position from your Lagna (Ascendant), Moon and Venus across all 8 classical houses (1, 2, 4, 7, 8, 12 plus Sun-based variants). If Mars sits in any of these positions in the majority of references, you are Manglik. Severity is graded as Mild, Medium or High."
+            "answer": "Enter your date, time and place of birth. The tool finds the house of Mars from the ascendant, the Moon and Venus. If none counts you are not Manglik, one is mild, two is medium and all three is full. Then it checks what cancels or softens it."
           },
           {
             "question": "What is the difference between Manglik Dosha and Kuja Dosha?",
@@ -2557,11 +2557,11 @@
           },
           {
             "question": "How do I check Manglik Dosha in my Kundli without an astrologer?",
-            "answer": "Look at your Kundli for Mars' house position. If Mars is in the 1st, 2nd, 4th, 7th, 8th or 12th house from the Lagna (Ascendant), you carry Manglik Dosha to some degree. We do this check automatically and also apply the 32+ classical cancellation rules so you get a final yes/no with intensity."
+            "answer": "Find Mars in your chart and count from the ascendant, calling its own house 1. If Mars is in the 1st, 2nd, 4th, 7th, 8th or 12th, it counts. Do the same from the Moon and from Venus. The tool does all three and shows the exceptions."
           },
           {
             "question": "Is Manglik Dosha cancelled after age 28?",
-            "answer": "Partial yes. Classical texts say Mars' malefic effects on marriage soften after 28 years. But the full dosha is only \"cancelled\" by specific astrological combinations (Mars in own/exalted sign, Mars-Moon mutual aspect, both partners Manglik, Mars conjunct benefics, etc.). Our tool checks all 32+ cancellation rules."
+            "answer": "Many astrologers say it weakens after 28, because Mars is said to mature at that age. Others do not accept this. The tool does not use your age: it only reports what is in the chart."
           }
         ],
         "educational": {
@@ -2595,17 +2595,17 @@
               ]
             },
             {
-              "heading": "The seven classical cancellation conditions (parihar)",
+              "heading": "What cancels it and what softens it",
               "paragraphs": [
-                "Classical Jyotish lists seven conditions under which manglik dosha is considered cancelled without remedy:",
-                "1. The person is over 28 years old at marriage — Mars's youthful aggression is considered tempered by then. 2. Both partners are manglik — the doshas neutralize each other. 3. Mars is in its own sign (Aries, Scorpio) or exalted (Capricorn) — the dosha is benign. 4. Mars is conjunct or aspected by Jupiter or by a benefic — the malefic energy is softened. 5. Mars is in the 7th house in the signs Cancer or Leo specifically — a classical exception. 6. The Moon is in a kendra (1st, 4th, 7th, 10th) from Mars — Moon's tempering presence cancels the dosha. 7. The 7th house has Jupiter or Venus — strong marital benefic dilutes the effect.",
-                "The calculator checks every condition and reports each that applies. If any cancellation is satisfied, the practical concern is significantly reduced, even with a purna-manglik reading."
+                "Traditions differ on the exceptions, and lists of them vary from book to book. This tool uses the ones most widely accepted, and shows which of them it found in your chart.",
+                "It is taken as cancelled when Mars is in its own sign (Aries or Scorpio), when Mars is exalted (Capricorn), or when Jupiter is with Mars or looks at it. It is only softened when Jupiter or Venus is in the 7th house, when Mars is in the 7th in Cancer or Leo, or when Mars is in the 1st in Leo or Aquarius.",
+                "Two more are often named: marriage after 28, and a partner who is also Manglik. They depend on life and not on your chart, so the tool leaves them to you. The Kundli Matching tool compares both partners."
               ]
             },
             {
               "heading": "Vedic remedies for unresolved manglik dosha",
               "paragraphs": [
-                "When no classical cancellation applies, the prescribed remedies are: chanting the Mangal Stotra (108 times daily on Tuesdays for 41 days), worshiping Hanuman (the deity associated with Mars), donating red lentils, jaggery, and copper on Tuesdays, fasting on Tuesdays, and wearing coral (Mars's gemstone) — typically 5-7 ratti in gold or copper on the ring finger.",
+                "The usual remedies are the Mars mantra, worship of Hanuman, a fast on Tuesdays, and giving red lentils, jaggery or copper on that day. Red coral is the stone of Mars and strengthens it, so it should not be worn for this without advice.",
                 "For severe purna-manglik cases, Kumbh Vivah is the classical heavy remedy: the manglik person 'marries' a clay pot, a peepal tree, a banana tree, or a statue of Vishnu in a brief ceremonial ritual before the actual marriage. The symbolic first marriage absorbs the dosha's effect, leaving the real marriage unaffected. The ritual is widespread in Rajasthan, Gujarat, and parts of South India."
               ]
             },
@@ -2613,7 +2613,7 @@
               "heading": "What manglik does NOT mean",
               "paragraphs": [
                 "Manglik dosha does not mean a person is unlucky, will face certain divorce, or is unmarriageable. It identifies one specific Mars-related stress pattern in married life and prescribes well-defined classical remedies. Far more marriages succeed than fail despite manglik configurations.",
-                "It also is not a moral judgment — the dosha appears in roughly 50% of all charts when checked from all three references. A high-severity reading is an indicator to use the remedies, not to delay marriage indefinitely."
+                "It is also very common. Counted from the ascendant alone, about half of all people have it. From at least one of the three references it is almost nine in ten, but from all three only about one in seven. That is why the grade matters more than the word Manglik."
               ]
             },
             {
@@ -2954,11 +2954,11 @@
           },
           {
             "question": "How many points are required for a good match?",
-            "answer": "Generally, 18+ points is considered acceptable, 25+ points is a good match, and 32+ points is an excellent match. However, the presence of major doshas like Nadi Dosha or Bhakoot Dosha can significantly impact compatibility regardless of total score."
+            "answer": "Tradition accepts 18 points and above. From 25 the match is called good, and from 33 excellent. The same Nadi without an exception is treated as serious whatever the total, so the tool does not call such a match good."
           },
           {
             "question": "What is Nadi Dosha and why is it important?",
-            "answer": "Nadi Dosha occurs when both partners have the same Nadi (Adi, Madhya, or Antya). It is considered serious as it may affect health and progeny. Remedies like Nadi Dosha Nivaran Puja are recommended before proceeding with marriage."
+            "answer": "Both have the same Nadi: Adi, Madhya or Antya. Tradition links it with the health of the couple and their children. That is a belief, not a medical finding. It is taken as cancelled when the birth star is the same but the quarter or the Moon sign differs, or when the Moon sign is the same but the stars differ."
           },
           {
             "question": "What are the 8 Kootas (aspects) in Kundali matching?",
@@ -2966,11 +2966,11 @@
           },
           {
             "question": "Can a low-score match still work?",
-            "answer": "Yes, many factors beyond Gun Milan affect marital success. If major doshas (Nadi, Bhakoot) are absent and individual charts show good 7th house strength, even a score of 18-24 can work well. Modern astrologers also consider Manglik status and planetary strengths."
+            "answer": "Yes. The points compare only the two Moons. The whole of both charts, and above all the two people, their families and their wishes, matter more. Many families with a low score ask an astrologer to look at the full charts."
           },
           {
             "question": "Is exact birth time necessary for Kundali matching?",
-            "answer": "Yes, accurate birth time is crucial as it determines the Moon sign and Nakshatra (birth star), which form the basis of all 8 Kootas. Even a 15-minute difference can change the Nakshatra and affect the matching score."
+            "answer": "It helps, because the Manglik check needs it. The Moon stays in one birth star for about a day, so the 36 points stay the same for most of the day and change only if the Moon moved to the next star near the time of birth. If the time is not known, use the match by name."
           }
         ],
         "educational": {

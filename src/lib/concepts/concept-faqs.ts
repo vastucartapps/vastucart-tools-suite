@@ -15,6 +15,7 @@
  * citations.
  */
 import { MOON_SIGN_MEANINGS } from '@/lib/astrology/data/moon-sign-meanings';
+import { STARS } from '@/lib/astrology/engine/stars';
 import { NAKSHATRA_MEANINGS } from '@/lib/astrology/data/nakshatra-meanings';
 
 type LocaleStr = { en: string; hi: string };
@@ -208,7 +209,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
       },
       {
         question: `${hiName} नक्षत्र की पहली अक्षर क्या होती हैं?`,
-        answer: `${hiName} नक्षत्र के अन्तर्गत जन्मे शिशुओं के नामकरण के लिए शास्त्रीय रूप से अनुशंसित प्रारम्भिक अक्षर: ${n.syllables.join(', ')}। यह विधान चतुष्पाद नक्षत्र-विभाजन पर आधारित है — प्रत्येक पाद को एक अक्षर मिलता है। अनुकूल नाम जातक के व्यक्तित्व-विकास एवं भाग्य-दिशा से तालमेल बनाते हैं।`,
+        answer: `${hiName} नक्षत्र के अन्तर्गत जन्मे शिशुओं के नामकरण के लिए शास्त्रीय रूप से अनुशंसित प्रारम्भिक अक्षर: ${STARS[n.index].sounds.map((x) => x.hi).join(', ')}। यह विधान चतुष्पाद नक्षत्र-विभाजन पर आधारित है — प्रत्येक पाद को एक अक्षर मिलता है। अनुकूल नाम जातक के व्यक्तित्व-विकास एवं भाग्य-दिशा से तालमेल बनाते हैं।`,
       },
       {
         question: `${hiName} नक्षत्र का शुभ रंग, रत्न और अंक क्या है?`,
@@ -244,7 +245,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
     },
     {
       question: `What are the starting syllables for ${enName} nakshatra names?`,
-      answer: `Children born under ${enName} are classically named beginning with ${n.syllables.join(', ')} — one syllable per pada (the four 3°20\' divisions of the nakshatra). A name aligned with the nakshatra reinforces the personality\'s natural development and life direction.`,
+      answer: `Children born under ${enName} are classically named beginning with ${STARS[n.index].sounds.map((x) => `${x.en} (${x.hi})`).join(', ')} — one syllable per pada (the four 3°20\' divisions of the nakshatra). A name aligned with the nakshatra reinforces the personality\'s natural development and life direction.`,
     },
     {
       question: `What are the lucky colour, gemstone, and number for ${enName}?`,

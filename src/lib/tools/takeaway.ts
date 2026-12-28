@@ -299,7 +299,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     searchedPhrase: 'manglik check',
     impressions: 1074,
     en: {
-      lead: 'A manglik check looks for Mars in the first, fourth, seventh, eighth or twelfth house of your chart. That placement is what the tradition calls mangal dosha, and the same tradition lists a long set of conditions that cancel it, which is why so many people told they are manglik are not, in practice, affected.',
+      lead: 'A manglik check looks for Mars in the first, second, fourth, seventh, eighth or twelfth house, counted from the ascendant, the Moon and Venus. The tradition also lists conditions that cancel it, which is why many people told they are manglik are not, in practice, affected.',
       facts: [
         { label: 'You give it', value: 'Date, time and place of birth. Mars changes house roughly every two hours.' },
         { label: 'You get back', value: 'Whether the dosha is present, its intensity, which cancellation rules apply, and remedies.' },
@@ -307,7 +307,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
       ],
     },
     hi: {
-      lead: 'मंगलिक जांच यह देखती है कि मंगल कुंडली के पहले, चौथे, सातवें, आठवें या बारहवें भाव में तो नहीं है। यही स्थिति मंगल दोष कहलाती है, और वही परंपरा इसे रद्द करने वाली अनेक स्थितियां भी बताती है, इसीलिए मंगलिक कहे गए बहुत से लोग वास्तव में प्रभावित नहीं होते।',
+      lead: 'मंगलिक जांच यह देखती है कि लग्न, चंद्र और शुक्र से गिनने पर मंगल पहले, दूसरे, चौथे, सातवें, आठवें या बारहवें भाव में तो नहीं है। यही स्थिति मंगल दोष कहलाती है, और वही परंपरा इसे रद्द करने वाली अनेक स्थितियां भी बताती है, इसीलिए मंगलिक कहे गए बहुत से लोग वास्तव में प्रभावित नहीं होते।',
       facts: [
         { label: 'आप क्या भरते हैं', value: 'जन्म की तारीख, समय और स्थान। मंगल लगभग हर दो घंटे में भाव बदलता है।' },
         { label: 'आपको क्या मिलता है', value: 'दोष है या नहीं, उसकी तीव्रता, कौन से रद्द करने वाले नियम लागू हैं, और उपाय।' },
@@ -543,7 +543,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     en: {
       lead: 'Kundli matching scores two charts against each other on eight koota, giving a total out of thirty-six, and then checks separately for mangal dosha and nadi dosha. The score is a starting point for a conversation, not a verdict, and the two dosha checks matter more than a point or two in the total.',
       facts: [
-        { label: 'You give it', value: 'Both dates, times and places of birth, since every koota is read from the Moon.' },
+        { label: 'You give it', value: 'Both dates, times and places of birth. If a birth time is not known, the first sound of each name.' },
         { label: 'You get back', value: 'The guna score out of thirty-six broken down by koota, with manglik and nadi dosha checked separately.' },
         { label: 'Common mix-up', value: 'Eighteen out of thirty-six is the usual threshold, and a high score with an unresolved dosha is not a pass.' },
       ],
@@ -551,7 +551,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     hi: {
       lead: 'कुंडली मिलान दो कुंडलियों को आठ कूटों पर मिलाकर छत्तीस में से अंक देता है, और उसके अलग से मंगल दोष तथा नाड़ी दोष की जांच करता है। यह अंक बातचीत की शुरुआत है, निर्णय नहीं, और दोनों दोषों की जांच कुल अंक में एक दो गुण से अधिक महत्व रखती है।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'दोनों की जन्म तारीख, समय और स्थान, क्योंकि हर कूट चंद्रमा से देखा जाता है।' },
+        { label: 'आप क्या भरते हैं', value: 'दोनों की जन्म तारीख, समय और स्थान। समय न पता हो तो दोनों नामों का पहला अक्षर।' },
         { label: 'आपको क्या मिलता है', value: 'छत्तीस में से गुण, कूट के अनुसार विभाजन, और अलग से मंगल तथा नाड़ी दोष की जांच।' },
         { label: 'आम भ्रम', value: 'छत्तीस में से अठारह सामान्य सीमा है, और दोष रहते अधिक अंक भी स्वीकृति नहीं है।' },
       ],
