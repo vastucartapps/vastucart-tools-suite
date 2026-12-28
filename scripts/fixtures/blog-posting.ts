@@ -1,3 +1,5 @@
+import { PRIMARY_AUTHOR } from '@/config/authors';
+
 /**
  * Fixture for buildBlogPostingNode(params).
  *
@@ -17,7 +19,7 @@ export const blogPostingFixture = {
       datePublished: '2024-05-18',
       dateModified: '2026-03-04',
       primaryImageId: 'https://www.vastucart.in/blog/kundli-birth-chart-guide#primary-image',
-      authorId: 'https://blog.vastucart.in/authors/pt-raghav-sharma#person',
+      authorId: `${PRIMARY_AUTHOR.profileUrl}#person`,
       locale: 'en',
       articleSection: 'Jyotish',
       keywords: ['kundli', 'birth chart', 'jyotish', 'vedic astrology', 'bhava', 'dasha'],

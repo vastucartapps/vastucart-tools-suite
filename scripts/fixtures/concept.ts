@@ -9,6 +9,7 @@
  * single-builder fixture pass.
  */
 import type { ConceptCategory } from '@/lib/concepts';
+import { PRIMARY_AUTHOR } from '@/config/authors';
 
 export interface ConceptFixture {
   category: ConceptCategory;
@@ -23,15 +24,15 @@ export interface ConceptFixture {
   expectedTermSetId: string | null;
 }
 
-const JYOTISH_AUTHOR = 'https://blog.vastucart.in/authors/pt-raghav-sharma#person';
-const EDITORIAL_AUTHOR = 'https://blog.vastucart.in/authors/vastucart-editorial#person';
+// Every page on this site is by the editorial team; a named person is never used (src/config/authors.ts).
+const EDITORIAL_AUTHOR = `${PRIMARY_AUTHOR.profileUrl}#person`;
 
 export const CONCEPT_FIXTURES: ConceptFixture[] = [
   {
     category: 'graha',
     slug: 'surya',
     expectedEntityId: 'https://www.vastucart.in/concepts/surya#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/surya',
     expectedTermSetId: null,
   },
@@ -39,7 +40,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'rashi',
     slug: 'mesha',
     expectedEntityId: 'https://www.vastucart.in/concepts/mesha#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/mesha',
     expectedTermSetId: null,
   },
@@ -47,7 +48,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'nakshatra',
     slug: 'ashwini',
     expectedEntityId: 'https://www.vastucart.in/concepts/ashwini#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/ashwini',
     expectedTermSetId: 'https://www.vastucart.in/concepts/nakshatra-set#termset',
   },
@@ -55,7 +56,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'tithi',
     slug: 'pratipada',
     expectedEntityId: 'https://www.vastucart.in/concepts/pratipada#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/tithi/pratipada',
     expectedTermSetId: 'https://www.vastucart.in/concepts/tithi-set#termset',
   },
@@ -63,7 +64,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'bhava',
     slug: 'tanu-bhava',
     expectedEntityId: 'https://www.vastucart.in/concepts/tanu-bhava#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/tanu-bhava',
     expectedTermSetId: null,
   },
@@ -71,7 +72,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'dosha',
     slug: 'mangal-dosha',
     expectedEntityId: 'https://www.vastucart.in/concepts/mangal-dosha#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/mangal-dosha',
     expectedTermSetId: null,
   },
@@ -79,7 +80,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'yoga',
     slug: 'raj-yoga',
     expectedEntityId: 'https://www.vastucart.in/concepts/raj-yoga#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/raj-yoga',
     expectedTermSetId: null,
   },
@@ -87,7 +88,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'kuta',
     slug: 'varna-koota',
     expectedEntityId: 'https://www.vastucart.in/concepts/varna-koota#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/varna-koota',
     expectedTermSetId: null,
   },
@@ -95,7 +96,7 @@ export const CONCEPT_FIXTURES: ConceptFixture[] = [
     category: 'varga',
     slug: 'navamsha-d9',
     expectedEntityId: 'https://www.vastucart.in/concepts/navamsha-d9#entity',
-    expectedAuthorId: JYOTISH_AUTHOR,
+    expectedAuthorId: EDITORIAL_AUTHOR,
     expectedPageUrl: 'https://www.vastucart.in/concepts/navamsha-d9',
     expectedTermSetId: null,
   },

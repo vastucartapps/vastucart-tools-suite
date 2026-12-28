@@ -11,13 +11,15 @@
  * the diff is the record of what was renamed.
  */
 
+import { PRIMARY_AUTHOR } from '@/config/authors';
+
 /** §2.1 Organization — owned by vastucart.in */
 export const CANONICAL_ORG_ID = 'https://www.vastucart.in/#organization' as const;
 
-/** §2.2 Persons — owned by blog.vastucart.in */
+/** §2.2 Persons — this site's pages are by the editorial team, never a named person */
 export const CANONICAL_PERSON_IDS = {
-  ptRaghavSharma: 'https://blog.vastucart.in/authors/pt-raghav-sharma#person',
-  vastucartEditorial: 'https://blog.vastucart.in/authors/vastucart-editorial#person',
+  // The team profile lives on this site (src/config/authors.ts), so its id follows that address.
+  vastucartEditorial: `${PRIMARY_AUTHOR.profileUrl}#person`,
 } as const;
 
 /** §2.3 Sub-brand @ids — each owned by its respective subdomain */

@@ -1,3 +1,5 @@
+import { PRIMARY_AUTHOR } from '@/config/authors';
+
 /**
  * Fixture for buildArticleNode(params).
  *
@@ -17,7 +19,7 @@ export const articleFixture = {
       datePublished: '2024-09-02',
       dateModified: '2026-02-28',
       primaryImageId: 'https://www.vastucart.in/tools/life-path-number/7#primary-image',
-      authorId: 'https://blog.vastucart.in/authors/vastucart-editorial#person',
+      authorId: `${PRIMARY_AUTHOR.profileUrl}#person`,
       locale: 'en',
       articleSection: 'Numerology',
       keywords: ['life path number', 'numerology', 'number 7', 'seeker'],
