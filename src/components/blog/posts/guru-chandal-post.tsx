@@ -471,7 +471,6 @@ export default function GuruChandalPost({ locale }: GuruChandalPostProps) {
                   <p className="text-xs text-gray-600">Cost: ₹2,000-5,000 | Thursday ritual | Offerings: Yellow flowers, turmeric, honey</p>
                 </div>
               </div>
-              <p className="text-xs text-green-600 mt-3 font-bold">Effectiveness: HIGH (70-80%)</p>
             </div>
           </div>
         </div>
@@ -502,7 +501,6 @@ export default function GuruChandalPost({ locale }: GuruChandalPostProps) {
                   <p className="text-xs text-gray-600">Cost: ₹2,000-5,000 | Ritual for serpent pacification</p>
                 </div>
               </div>
-              <p className="text-xs text-orange-600 mt-3 font-bold">Effectiveness: MODERATE (50-60%)</p>
             </div>
           </div>
         </div>
@@ -536,7 +534,6 @@ export default function GuruChandalPost({ locale }: GuruChandalPostProps) {
                   <span className="text-sm text-gray-700"><strong>Mentorship:</strong> Find genuine, ethical guides with verified integrity</span>
                 </div>
               </div>
-              <p className="text-xs text-green-700 mt-3 font-bold">Effectiveness: HIGHEST (90%+) | Cost: FREE</p>
             </div>
           </div>
         </div>
@@ -565,7 +562,6 @@ export default function GuruChandalPost({ locale }: GuruChandalPostProps) {
               </ul>
             </div>
           </div>
-          <p className="text-xs text-deepteal-600 mt-4 font-bold">Effectiveness: HIGHEST (addresses root cause)</p>
         </div>
       </section>
 

@@ -25,25 +25,25 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
           &quot;Does my bank account number affect my wealth? Can I choose a better one?&quot;
         </p>
         <p className="text-gray-700 mb-4">
-          Your <strong className="text-deepteal-700">Bank Account Number</strong> isn&apos;t random. Every digit vibrates at a frequency that either:
+          Your <strong className="text-deepteal-700">Bank Account Number</strong> isn&apos;t random. Numerology adds it up and compares it with your birth date. What it can and cannot tell you:
         </p>
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <div className="bg-green-50 rounded-xl p-4 border border-green-200">
             <p className="text-green-700 font-medium flex items-center gap-2 mb-0">
               <Check className="w-5 h-5" />
-              Attracts money, savings growth &amp; financial stability
+              Whether the total agrees with your birth date
             </p>
           </div>
           <div className="bg-red-50 rounded-xl p-4 border border-red-200">
             <p className="text-red-700 font-medium flex items-center gap-2 mb-0">
               <XCircle className="w-5 h-5" />
-              Causes financial loss &amp; blocked prosperity
+              Whether you will gain or lose money. No number can show that
             </p>
           </div>
         </div>
         <div className="bg-white/80 rounded-xl p-4 border border-warmaccent-200">
           <p className="text-warmaccent-700 font-semibold mb-0">
-             Choosing a lucky bank account number can increase wealth growth by 20-30% through better financial flow.
+             An account number does not make money grow. Saving regularly does. Numerology only shows whether the total agrees with your birth date.
           </p>
         </div>
       </div>
@@ -52,9 +52,9 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <InfoCard title="What You&apos;ll Learn" variant="deepteal">
         <div className="grid md:grid-cols-2 gap-3">
           {[
-            'Calculate your account number\'s luck score',
-            'Understand which numbers attract wealth',
-            'Discover numbers that cause financial loss',
+            'Work out the total of your account number',
+            'What each number stands for',
+            'Why no number causes a loss',
             'Choose a lucky account number',
             'Learn account opening strategy',
           ].map((item, i) => (
@@ -69,7 +69,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 1: What is Lucky Bank Account Number */}
-      <section className="mb-12">
+      <section id="what-is-account-numerology" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Banknote className="w-5 h-5" />
@@ -145,7 +145,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 2: How to Calculate */}
-      <section className="mb-12">
+      <section id="how-to-calculate" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Calculator className="w-5 h-5" />
@@ -203,7 +203,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
         {/* Calculator CTA */}
         <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-600 rounded-2xl p-6 text-center text-white">
           <h3 className="text-xl font-bold mb-2"> Calculate Your Bank Account Luck</h3>
-          <p className="text-deepteal-100 mb-4">Discover if your account number attracts or repels wealth</p>
+          <p className="text-deepteal-100 mb-4">See how your account number agrees with your birth date</p>
           <Link
             href="/tools/lucky-bank-account-number"
             className="inline-block bg-white text-deepteal-700 font-bold px-6 py-3 rounded-xl hover:bg-cream-50 transition-colors shadow-lg"
@@ -216,7 +216,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 3: Wealth Numbers Explained */}
-      <section className="mb-12">
+      <section id="number-rankings" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Star className="w-5 h-5" />
@@ -440,7 +440,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 4: Best Numbers Rankings */}
-      <section className="mb-12">
+      <section id="account-type-guide" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Award className="w-5 h-5" />
@@ -544,54 +544,33 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 5: Numbers to Avoid */}
-      <section className="mb-12">
+      <section id="numbers-to-avoid" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-600">
             <AlertTriangle className="w-5 h-5" />
           </span>
-          Numbers to Avoid
+          Do Some Numbers Cause Losses?
         </h2>
 
         <p className="text-gray-700 mb-6">
-          These numbers can cause financial challenges. Consider switching accounts if you have one of these.
+          No. An account number cannot cause a loss, and you do not need to close an account because of its total. Numerology gives each number a theme, nothing more. These habits do protect your money:
         </p>
 
-        <BlogImage
-          src="/images/blog/lucky-bank-account-number/warning.webp"
-          alt="Warning about risky bank account numbers"
-          caption="Numbers 2, 3, 5, and 9 require caution for wealth accounts"
+        <FeatureList
+          items={[
+            'Never share your PIN, password or one-time code',
+            'Check your statement every month',
+            'Keep some savings for emergencies',
+            'Compare interest and charges before choosing a bank',
+          ]}
+          variant="check"
         />
-
-        <div className="grid md:grid-cols-2 gap-4">
-          {[
-            { num: 2, title: 'Money Division', issues: ['Money scattered', 'Partnership conflict', 'Unexpected loss', 'Slow growth'], avoid: 'Primary wealth account' },
-            { num: 3, title: 'Scattered Spending', issues: ['Impulsive purchases', 'Social expenses', 'Entertainment costs', 'Difficulty saving'], avoid: 'Savings account' },
-            { num: 5, title: 'Unpredictable Flow', issues: ['Variable income', 'Travel expenses', 'High risk', 'Volatile returns'], avoid: 'Use only for active trading' },
-            { num: 9, title: 'Account Closures', issues: ['Business endings', 'Financial transitions', 'Cycle completions', 'Wind-down energy'], avoid: 'Ongoing accounts' },
-          ].map((item) => (
-            <div key={item.num} className="bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-5 border border-red-200">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-xl">{item.num}</div>
-                <h4 className="font-bold text-red-800">{item.title}</h4>
-              </div>
-              <ul className="space-y-1 mb-3">
-                {item.issues.map((issue, i) => (
-                  <li key={i} className="flex items-center gap-2 text-sm text-gray-700">
-                    <XCircle className="w-4 h-4 text-red-500 flex-shrink-0" />
-                    {issue}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-xs text-red-700 font-medium"><strong>Avoid for:</strong> {item.avoid}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <SectionDivider />
 
       {/* Section 6: Account Opening Strategy */}
-      <section className="mb-12">
+      <section id="bank-selection" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Sparkles className="w-5 h-5" />
@@ -701,8 +680,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       {/* Stats Card */}
       <StatsCard
         stats={[
-          { label: 'Accuracy', value: '95%+' },
-          { label: 'Users', value: '18K+' },
+          { label: 'Input', value: 'Number + birth date' },
           { label: 'Based On', value: 'Numerology' },
           { label: 'Cost', value: 'FREE' },
         ]}
@@ -712,7 +690,7 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-600 rounded-2xl p-8 text-center text-white mt-10">
         <h3 className="text-2xl font-bold mb-3"> Optimize Your Banking Luck</h3>
         <p className="text-deepteal-100 mb-6 max-w-xl mx-auto">
-          Check your account number and discover the lucky number for wealth growth.
+          See the total of your account number and how it agrees with your birth date.
         </p>
         <Link
           href="/tools/lucky-bank-account-number"

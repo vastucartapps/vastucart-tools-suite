@@ -83,7 +83,7 @@ export const SURYA: PlanetRecord = {
       duration: { en: 'About 4 months 6 days', hi: 'लगभग 4 माह 6 दिन' },
       effect: {
         en: `Sun and Mars are friends; the combination is decisive, action-oriented, and brief. Property, real estate, sports, military matters, and surgical interventions all align with this window. Conflicts that needed to be ended get ended — sometimes sharply. Younger brothers and male colleagues figure prominently. Watch blood pressure and avoid surgery without muhurta if Mars is afflicted.`,
-        hi: `सूर्य और मंगल मित्र हैं; संयोजन निर्णायक, कर्म-केन्द्रित, और संक्षिप्त। सम्पत्ति, अचल सम्पत्ति, खेल, सैन्य विषय, एवं शल्य चिकित्सा हस्तक्षेप — सब इस खण्ड से मेल खाते हैं। जिन विवादों को समाप्त होना था वे होते हैं — कभी-कभी तीक्ष्ण रूप से। छोटे भाई एवं पुरुष सहकर्मी प्रमुख रूप से उभरते हैं। रक्तचाप पर निगरानी; पीड़ित मंगल हो तो बिना मुहूर्त के शल्य चिकित्सा से बचें।`,
+        hi: `सूर्य और मंगल मित्र हैं; संयोजन निर्णायक, कर्म-केन्द्रित, और संक्षिप्त। सम्पत्ति, अचल सम्पत्ति, खेल, सैन्य विषय, एवं शल्य चिकित्सा हस्तक्षेप — सब इस खण्ड से मेल खाते हैं। जिन विवादों को समाप्त होना था वे होते हैं — कभी-कभी तीक्ष्ण रूप से। छोटे भाई एवं पुरुष सहकर्मी प्रमुख रूप से उभरते हैं। उपचार या शल्य चिकित्सा का निर्णय चिकित्सक की सलाह से ही लें, दशा कोई भी हो।`,
       },
     },
     {

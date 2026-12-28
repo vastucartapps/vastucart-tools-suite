@@ -73,7 +73,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
 
       <StatsCard
         stats={[
-          { label: 'Accuracy', value: '85%+' },
+          { label: 'Input', value: 'Two birth dates' },
           { label: 'Factors', value: '3+' },
           { label: 'Analysis', value: 'Instant' },
           { label: 'Cost', value: 'FREE' },
@@ -272,7 +272,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">1 + 3: Leader + Creator</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">90%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Excellent</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Excellent dynamic</li>
@@ -285,7 +285,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">1 + 5: Leader + Freedom</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">85%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Very good</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Exciting relationship</li>
@@ -299,7 +299,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
             <div className="absolute top-2 right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full">BEST</div>
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">2 + 4: Sensitive + Stable</h4>
-              <span className="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full">95%</span>
+              <span className="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded-full">Excellent</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><Star className="w-4 h-4 text-green-600 fill-green-600" /> Perfect balance</li>
@@ -312,7 +312,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">2 + 6: Sensitive + Caring</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">92%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Excellent</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Deep compassion</li>
@@ -325,7 +325,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">3 + 6: Creator + Caregiver</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">88%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Very good</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Creative + Supportive</li>
@@ -338,7 +338,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">4 + 8: Foundation + Power</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">87%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Very good</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Stability + Ambition</li>
@@ -351,7 +351,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">6 + 6: Caring + Caring</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">89%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Very good</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Mutual support</li>
@@ -364,7 +364,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
             <div className="flex items-center justify-between mb-3">
               <h4 className="font-bold text-green-800">8 + 8: Power Couple</h4>
-              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">86%</span>
+              <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">Very good</span>
             </div>
             <ul className="text-sm text-gray-700 space-y-1">
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-500" /> Ambitious together</li>
@@ -397,7 +397,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-2 border-green-400">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-green-800 text-xl">2 + 4: The Dream Couple</h3>
-              <span className="bg-green-500 text-white font-bold px-4 py-2 rounded-full">95%</span>
+              <span className="bg-green-500 text-white font-bold px-4 py-2 rounded-full">Excellent</span>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white/80 rounded-xl p-4">
@@ -424,7 +424,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border-2 border-warmaccent-400">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-warmaccent-800 text-xl">3 + 6: Creative & Nurturing</h3>
-              <span className="bg-warmaccent-500 text-white font-bold px-4 py-2 rounded-full">88%</span>
+              <span className="bg-warmaccent-500 text-white font-bold px-4 py-2 rounded-full">Very good</span>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white/80 rounded-xl p-4">
@@ -470,7 +470,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-amber-800 text-lg">1 + 2: Leader + Follower</h3>
-              <span className="bg-amber-500 text-white font-bold px-3 py-1 rounded-full text-sm">65%</span>
+              <span className="bg-amber-500 text-white font-bold px-3 py-1 rounded-full text-sm">Needs work</span>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white/80 rounded-xl p-4">
@@ -496,7 +496,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-orange-800 text-lg">3 + 5: Scattered + Restless</h3>
-              <span className="bg-orange-500 text-white font-bold px-3 py-1 rounded-full text-sm">60%</span>
+              <span className="bg-orange-500 text-white font-bold px-3 py-1 rounded-full text-sm">Needs work</span>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white/80 rounded-xl p-4">
@@ -522,7 +522,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
           <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 border border-red-200">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold text-red-800 text-lg">5 + 7: Freedom + Isolation</h3>
-              <span className="bg-red-400 text-white font-bold px-3 py-1 rounded-full text-sm">68%</span>
+              <span className="bg-red-400 text-white font-bold px-3 py-1 rounded-full text-sm">Needs work</span>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-white/80 rounded-xl p-4">
@@ -560,7 +560,7 @@ export default function LoveCompatibilityPost({ locale }: LoveCompatibilityPostP
         <BlogImage
           src="/images/blog/love-compatibility-numerology/remedy.webp"
           alt="Relationship Strengthening Strategies"
-          caption="Four proven strategies to strengthen your bond"
+          caption="Four common strategies to strengthen your bond"
         />
 
         <div className="grid md:grid-cols-2 gap-6 my-8">

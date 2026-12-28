@@ -34,7 +34,7 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
       <StatsCard
         stats={[
           { label: 'Types', value: '12' },
-          { label: 'Impact Reduction', value: '60-70%' },
+          { label: 'How Common', value: 'About 1 in 16 charts' },
           { label: 'Free Remedies', value: '3 Powerful' },
           { label: 'Cost Range', value: 'FREE-₹15K' },
         ]}
@@ -343,7 +343,7 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
         <BlogImage
           src="/images/blog/kalsarp-dosha/comparison.webp"
           alt="Kalsarp Dosha Myths vs Reality Comparison"
-          caption="Debunking 5 major myths: Separating fear-mongering from scientific Vedic truth"
+          caption="Debunking 5 major myths: Separating fear-mongering from what the texts say"
         />
 
         <div className="space-y-4 mt-6">
@@ -393,7 +393,7 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
                   <CheckCircle className="w-6 h-6 text-green-600" />
                   <h4 className="font-bold text-green-700">REALITY: Highly manageable through remedies</h4>
                 </div>
-                <p className="text-sm text-gray-700 ml-8">Proper remedies reduce severity by 60-70%. The dosha remains but its impact decreases significantly.</p>
+                <p className="text-sm text-gray-700 ml-8">The dosha is a pattern in the birth chart, so it stays. The rituals are done for peace of mind, and no one has measured their effect.</p>
               </div>
             </div>
           </div>
@@ -597,7 +597,6 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
           <div className="bg-gradient-to-br from-deepteal-100 to-deepteal-200 rounded-2xl p-6 border-2 border-deepteal-400 shadow-lg">
             <h3 className="font-bold text-deepteal-800 text-lg mb-2 flex items-center gap-2">
               Remedy #1: Perform Kalsarp Puja
-              <span className="text-xs bg-deepteal-500 text-white px-2 py-1 rounded-full">HIGH 80%</span>
             </h3>
             <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-3 mt-3">
               <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What it is:</strong> Special ritual honoring Rahu-Ketu and seeking their grace</p>
@@ -612,14 +611,12 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
               </ul>
               <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Frequency:</strong> Once initially, then annually on important dates</p>
             </div>
-            <p className="text-xs text-deepteal-600 mt-3 italic font-medium">Effectiveness: HIGH (80%+ when done correctly with devotion)</p>
           </div>
 
           {/* Remedy 2: Gemstones */}
           <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border border-warmaccent-200 shadow-sm">
             <h3 className="font-bold text-warmaccent-800 text-lg mb-2 flex items-center gap-2">
               Remedy #2: Wear Gomed & Cat's Eye (Rahu-Ketu Stones)
-              <span className="text-xs bg-warmaccent-500 text-white px-2 py-1 rounded-full">MODERATE 60-75%</span>
             </h3>
             <div className="grid md:grid-cols-2 gap-4 mt-3">
               <div className="bg-white/90 backdrop-blur rounded-xl p-4">
@@ -648,7 +645,6 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
           <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm">
             <h3 className="font-bold text-amber-800 text-lg mb-2 flex items-center gap-2">
               Remedy #3: Chant Rahu & Ketu Mantras
-              <span className="text-xs bg-green-500 text-white px-2 py-1 rounded-full">FREE + HIGH 70-80%</span>
             </h3>
             <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-3 mt-3">
               <div>
@@ -675,7 +671,6 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
           <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm">
             <h3 className="font-bold text-deepteal-800 text-lg mb-2 flex items-center gap-2">
               Remedy #4: Naga Puja (Snake Worship)
-              <span className="text-xs bg-deepteal-500 text-white px-2 py-1 rounded-full">HIGH 75%</span>
             </h3>
             <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-3 mt-3">
               <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What it is:</strong> Ritual honoring serpent energy, seeking release from restriction</p>
@@ -689,7 +684,6 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
               </ul>
               <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Why it works:</strong> Directly appeals to serpent energy (Rahu-Ketu) for release</p>
             </div>
-            <p className="text-xs text-deepteal-600 mt-3 italic font-medium">Effectiveness: HIGH (75%+ especially for those with spiritual inclination)</p>
           </div>
 
           {/* Remedy 5: Spiritual Practice - HIGHEST */}

@@ -30,7 +30,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
       </p>
 
       <HighlightBox type="important">
-        <strong>Did you know?</strong> Your <Link href="/tools/lagna" className="text-warmaccent-600 hover:underline">Lagna (Ascendant)</Link> determines how the world sees you, while your <Link href="/tools/moon-sign" className="text-warmaccent-600 hover:underline">Moon sign</Link> reveals your true emotional nature. 87% of people don't know their accurate Moon sign, which is why they often make decisions that don't align with their inner self.
+        <strong>Did you know?</strong> Your <Link href="/tools/lagna" className="text-warmaccent-600 hover:underline">Lagna (Ascendant)</Link> determines how the world sees you, while your <Link href="/tools/moon-sign" className="text-warmaccent-600 hover:underline">Moon sign</Link> reveals your true emotional nature. Many people know only their Western Sun sign and have never seen the other two.
       </HighlightBox>
 
       <InfoCard title="What You'll Learn" variant="deepteal" icon={<Sparkles className="w-5 h-5" />}>
@@ -399,7 +399,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
                   <p className="text-sm"><strong className="text-warmaccent-700">Effects:</strong> Marriage delays, relationship conflicts</p>
                   <p className="text-sm"><strong className="text-deepteal-600">Remedies:</strong> Red Coral gemstone, Hanuman Puja on Tuesdays, marry another Manglik</p>
                 </div>
-                <p className="text-xs text-warmaccent-600 mt-3 italic font-medium">60-70% of Mangliks find perfect matches. Don't worry!</p>
+                <p className="text-xs text-warmaccent-600 mt-3 italic font-medium">About half of all charts have it when counted from the Lagna, so it is no reason to worry.</p>
               </div>
             </div>
           </div>
@@ -421,7 +421,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
                   <p className="text-sm"><strong className="text-deepteal-700">Effects:</strong> Challenges, obstacles, but also maturity & wisdom</p>
                   <p className="text-sm"><strong className="text-warmaccent-600">Remedies:</strong> Blue Sapphire, Saturn mantra, donations on Saturdays</p>
                 </div>
-                <p className="text-xs text-deepteal-600 mt-3 italic font-medium">80% report major positive transformations after Sade Sati!</p>
+                <p className="text-xs text-deepteal-600 mt-3 italic font-medium">Everyone who lives long enough passes through it two or three times.</p>
               </div>
             </div>
           </div>
@@ -467,8 +467,7 @@ export default function KundliPost({ locale }: KundliPostProps) {
 
         <StatsCard
           stats={[
-            { label: 'Accuracy', value: '99.9%' },
-            { label: 'Users', value: '50K+' },
+            { label: 'Charts', value: 'D-1, D-9, D-10' },
             { label: 'Based On', value: 'Vedic' },
             { label: 'Cost', value: 'FREE' },
           ]}

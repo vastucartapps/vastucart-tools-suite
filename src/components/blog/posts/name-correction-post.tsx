@@ -82,14 +82,14 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
         <HighlightBox type="tip">
           <p className="font-bold text-deepteal-800 mb-2">The Power of Name Correction</p>
-          <p className="text-gray-700">Changing to a lucky name can improve life outcomes by 25-40% within 6-12 months.</p>
+          <p className="text-gray-700">A new spelling does not change your life by itself. Some people find it gives them a fresh start.</p>
         </HighlightBox>
       </div>
 
       <StatsCard
         stats={[
-          { label: 'Improvement', value: '25-40%' },
-          { label: 'Timeline', value: '6-12 Mo' },
+          { label: 'System', value: 'Chaldean' },
+          { label: 'Input', value: 'Name + birth date' },
           { label: 'Analysis', value: 'Instant' },
           { label: 'Cost', value: 'FREE' },
         ]}

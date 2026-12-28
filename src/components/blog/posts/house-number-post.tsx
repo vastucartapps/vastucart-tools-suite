@@ -205,40 +205,35 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       icon: Palette,
       description: 'Paint accent walls in color matching your house number',
       examples: ['#3: Yellow (creativity)', '#5: Blue (freedom, calm)', '#9: Red (completion, grounding)'],
-      cost: '₹5,000-15,000',
-      effectiveness: '30-40%'
+      cost: '₹5,000-15,000'
     },
     {
       title: 'Numerology Plate',
       icon: Target,
       description: 'Place house number plate with lucky number additions',
       examples: ['Instead of House #3', 'Use House #36 (3+6=9)', 'Adds completion energy'],
-      cost: '₹1,000-3,000',
-      effectiveness: '40-50%'
+      cost: '₹1,000-3,000'
     },
     {
       title: 'Crystal Grid',
       icon: Gem,
-      description: 'Create crystal grid matching house number&apos;s element',
+      description: 'Create crystal grid matching house number’s element',
       examples: ['#3: Citrine (creativity)', '#5: Moonstone (flexibility)', '#9: Red Jasper (grounding)'],
-      cost: '₹500-2,000',
-      effectiveness: '30-40%'
+      cost: '₹500-2,000'
     },
     {
       title: 'Entrance Adjustment',
       icon: DoorOpen,
       description: 'Enhance main entrance with lucky elements',
       examples: ['Lucky plant (harmony)', 'Protective symbol (Om/Swastika)', 'Welcoming mat in house color'],
-      cost: '₹500-2,000',
-      effectiveness: '40-50%'
+      cost: '₹500-2,000'
     },
     {
       title: 'Conscious Living',
       icon: Lightbulb,
       description: 'Most powerful remedy through intention',
       examples: ['Set clear intentions', 'Treat home with respect', 'Practice gratitude regularly'],
-      cost: 'FREE',
-      effectiveness: '60-70%'
+      cost: 'FREE'
     }
   ];
 
@@ -760,7 +755,7 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
         </h2>
 
         <p className="text-gray-700 mb-8">
-          If your house number is challenging, enhance its energy with these proven remedies.
+          If your house number is challenging, enhance its energy with these common remedies.
         </p>
 
         <BlogImage
@@ -793,7 +788,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
                       </div>
                       <div className="flex gap-4 text-sm">
                         <span className="text-amber-700 font-medium">Cost: {remedy.cost}</span>
-                        <span className="text-deepteal-700 font-medium">Effectiveness: {remedy.effectiveness}</span>
                       </div>
                     </div>
                   </div>
@@ -806,7 +800,7 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
         <HighlightBox type="tip">
           <p className="font-bold text-deepteal-700 mb-2">Most Powerful Remedy:</p>
           <p className="text-gray-700">
-            <strong>Conscious Living</strong> is the most powerful remedy (60-70% effectiveness) and it&apos;s completely FREE.
+            <strong>Conscious Living</strong> costs nothing, and it is the one most people can start today.
             Set clear intentions for your home, treat it with respect, invite positive people, and practice gratitude regularly.
           </p>
         </HighlightBox>

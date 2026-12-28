@@ -210,8 +210,8 @@ export const SMALL_PANOTI: SmallPanoti[] = [
     position: 8,
     name: { en: 'Ashtam Shani (8th)', hi: 'अष्टम शनि (आठवां)' },
     description: {
-      en: 'Saturn in 8th from Moon brings health crises, accidents, losses, obstacles, and transformative life events.',
-      hi: 'चंद्र से 8वें में शनि स्वास्थ्य संकट, दुर्घटनाएं, हानि, बाधाएं और जीवन बदलने वाली घटनाएं लाता है।'
+      en: 'Saturn in the 8th from the Moon is read as a time of delay and change. Take care of your health, avoid debt and keep plans simple.',
+      hi: 'चंद्र से आठवें भाव में शनि को देरी और बदलाव का समय माना जाता है। स्वास्थ्य का ध्यान रखें, कर्ज से बचें और योजनाएँ सरल रखें।'
     }
   }
 ];

@@ -624,14 +624,14 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
         </h2>
 
         <p className="text-gray-700 mb-6 leading-relaxed">
-          Here's how to not just survive Sade Sati, but actually thrive through it. These remedies reduce severity by
-          30-50% and help you align with Saturn's energy.
+          Here's how to not just survive Sade Sati, but actually thrive through it. These remedies are done for
+          steadiness and patience, the qualities Saturn asks for.
         </p>
 
         <BlogImage
           src="/images/blog/sade-sati/remedy.webp"
           alt="Sade Sati Remedies and Survival Strategies"
-          caption="5 proven remedies to navigate Saturn's cycle: Blue Sapphire, Saturn Mantra, Donations, Spiritual Practice, and Professional Support"
+          caption="5 common remedies to navigate Saturn's cycle: Blue Sapphire, Saturn Mantra, Donations, Spiritual Practice, and Professional Support"
         />
 
         {/* Universal Remedies */}
@@ -648,7 +648,6 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How it helps:</strong> Strengthens Saturn, channels energy into wisdom rather than suffering</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> ₹2,000-10,000 (depending on quality)</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How to wear:</strong> Silver/platinum ring on middle finger of right hand, Saturday</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> High (60-70% of wearers)</p>
                   <p className="text-xs text-orange-600 italic mt-2"> Must consult astrologer; can backfire if wrongly placed</p>
                 </div>
               </div>
@@ -666,7 +665,6 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Main Mantra:</strong> Om Sham Shani Shanaischharaya Namah</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">How to chant:</strong> 108 times on Saturday mornings, facing West, meditation posture</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> Moderate to high (regular practice essential)</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> FREE</p>
                 </div>
               </div>
@@ -684,7 +682,6 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">What to donate:</strong> Black mustard seeds, black cloth, iron items, sesame oil</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">How to donate:</strong> Give to temples or needy on Saturdays with gratitude, not desperation</p>
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">Effectiveness:</strong> Moderate (works through karma adjustment)</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">Cost:</strong> Minimal (₹100-500)</p>
                 </div>
               </div>
@@ -704,7 +701,6 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                 </h3>
                 <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-200">
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What to do:</strong> Meditation (30 min daily minimum), Yoga (slow, grounding practices), Journaling (process emotions), Service to others (shift focus outward)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> <span className="font-bold text-deepteal-700">HIGHEST (addresses root cause—mental resilience)</span></p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> FREE</p>
                   <p className="text-xs text-deepteal-600 font-bold mt-2"> Saturn respects discipline and inner work above all</p>
                 </div>
@@ -722,7 +718,6 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                 <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Remedy #5: Professional Support</h3>
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">What helps:</strong> Therapy/counseling (process stress), Mentor/guide (gain perspective), Community (reduce isolation)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> HIGHEST (psychological + practical)</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> Varies</p>
                 </div>
               </div>
@@ -732,8 +727,8 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
         <HighlightBox type="important">
           <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Most Effective Approach:</strong> Remedy (30%) + Spiritual practice (50%) +
-            Practical action (20%). Don't rely solely on gemstones or rituals—Saturn demands inner transformation and
+            <strong className="text-deepteal-700">Most Effective Approach:</strong> Prayer and practice together with
+            practical action. Don't rely solely on gemstones or rituals—Saturn demands inner transformation and
             disciplined action.
           </p>
         </HighlightBox>

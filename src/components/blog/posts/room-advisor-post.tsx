@@ -154,8 +154,8 @@ export default function RoomAdvisorPost({ locale }: RoomAdvisorPostProps) {
       {/* Stats Card */}
       <StatsCard
         stats={[
-          { label: 'Sleep Improvement', value: '30-50%' },
-          { label: 'Productivity Boost', value: '40-60%' },
+          { label: 'Directions', value: '8 + centre' },
+          { label: 'Input', value: 'Room + direction' },
           { label: 'Based On', value: 'Vastu' },
           { label: 'Cost', value: 'FREE' },
         ]}

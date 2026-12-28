@@ -264,7 +264,7 @@ const NUMBER_MEANINGS: Record<number, NumberMeaning> = {
     ],
     challenges: [
       { en: 'Can bring financial ups and downs', hi: 'वित्तीय उतार-चढ़ाव ला सकता है' },
-      { en: 'May attract legal issues', hi: 'कानूनी मुद्दे आकर्षित कर सकता है' },
+      { en: 'Results can come slowly', hi: 'परिणाम धीरे आ सकते हैं' },
       { en: 'Requires discipline and patience', hi: 'अनुशासन और धैर्य चाहिए' },
     ],
     colors: [
@@ -293,7 +293,7 @@ const NUMBER_MEANINGS: Record<number, NumberMeaning> = {
     ],
     challenges: [
       { en: 'Can bring arguments', hi: 'तर्क-वितर्क हो सकते हैं' },
-      { en: 'May attract accidents', hi: 'दुर्घटनाएं आकर्षित कर सकता है' },
+      { en: 'Can feel restless', hi: 'बेचैनी महसूस हो सकती है' },
       { en: 'High energy can be exhausting', hi: 'उच्च ऊर्जा थकाऊ हो सकती है' },
     ],
     colors: [

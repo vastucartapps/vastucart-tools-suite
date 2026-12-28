@@ -102,8 +102,7 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
         'Chant "Om Gram Greem Graum Sah Guravay Namah" 108 times Thursdays',
         'Donate yellow items on Thursdays',
         'Perform Jupiter Puja on Thursdays'
-      ],
-      effectiveness: '80-90%'
+      ]
     },
     {
       number: 2,
@@ -115,8 +114,7 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
         'Strengthen them through gemstones',
         'Perform specific pujas',
         'Donate their associated items'
-      ],
-      effectiveness: '70-80%'
+      ]
     },
     {
       number: 3,
@@ -128,8 +126,7 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
         'Create wealth box with turmeric, rice, coins',
         'Chant Lakshmi mantras daily',
         'Give charity regularly'
-      ],
-      effectiveness: '60-70%'
+      ]
     },
     {
       number: 4,
@@ -141,8 +138,7 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
         'Start businesses during these periods',
         'Make major investments',
         'Negotiate salary increases'
-      ],
-      effectiveness: 'HIGHEST (practical)'
+      ]
     }
   ];
 
@@ -627,7 +623,6 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
                           </li>
                         ))}
                       </ul>
-                      <p className="text-amber-700 font-medium text-sm mt-3">Effectiveness: {remedy.effectiveness}</p>
                     </div>
                   </div>
                 </div>
@@ -674,7 +669,7 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
           <HighlightBox type="tip">
             <p className="font-bold text-deepteal-700 mb-2">Success Formula:</p>
             <p className="text-gray-700">
-              <strong>Remedies (30%) + Effort (70%) = Success</strong><br />
+              <strong>Effort comes first. Remedies are for steadiness.</strong><br />
               Remedies without effort = Nothing<br />
               Effort without timing = Slower results
             </p>

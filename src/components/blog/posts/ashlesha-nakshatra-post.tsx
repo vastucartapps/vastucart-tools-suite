@@ -454,8 +454,7 @@ export default function AshleshaNakshatraPost({ locale }: AshleshaPostProps) {
 
         <StatsCard
           stats={[
-            { label: 'Accuracy', value: '99.9%' },
-            { label: 'Users', value: '45K+' },
+            { label: 'Moon Stays', value: 'About 1 day' },
             { label: 'Based On', value: 'Vedic' },
             { label: 'Cost', value: 'FREE' },
           ]}

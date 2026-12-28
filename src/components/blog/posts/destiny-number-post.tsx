@@ -221,7 +221,7 @@ export default function DestinyNumberPost({ locale }: DestinyNumberPostProps) {
       <SectionDivider />
 
       {/* Section 3: 9 Destiny Numbers */}
-      <section id="nine-destines">
+      <section id="nine-destinies">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Star className="w-5 h-5" />
@@ -401,7 +401,7 @@ export default function DestinyNumberPost({ locale }: DestinyNumberPostProps) {
         <HighlightBox type="tip">
           <p className="text-lg font-bold text-green-800 mb-2">The Power of Alignment</p>
           <p className="text-gray-700">
-            Matching your career to your Destiny Number can increase satisfaction by 80%. Use our calculator to test potential names before committing to changes.
+            Your Destiny Number can suggest work you may enjoy. Weigh it with your skills and experience. Use our calculator to test potential names before committing to changes.
           </p>
         </HighlightBox>
 

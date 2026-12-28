@@ -285,7 +285,7 @@ export default function LoShuGridPost({ locale }: LoShuGridPostProps) {
             <p className="text-xs text-gray-600 mb-2">Top-left (Northwest)</p>
             <div className="text-xs space-y-1">
               <p className="text-green-700"> Strong: Financial stability</p>
-              <p className="text-red-600"> Missing: Financial struggle (35% of people)</p>
+              <p className="text-red-600"> Missing: Money needs planning</p>
             </div>
           </div>
 
@@ -324,7 +324,7 @@ export default function LoShuGridPost({ locale }: LoShuGridPostProps) {
             <p className="text-xs text-gray-600 mb-2">Center-right (Southwest)</p>
             <div className="text-xs space-y-1">
               <p className="text-green-700"> Strong: Artistic talent, joy</p>
-              <p className="text-red-600"> Missing: Blocked creativity (25% of people)</p>
+              <p className="text-red-600"> Missing: Creative work needs practice</p>
             </div>
           </div>
 
@@ -350,7 +350,7 @@ export default function LoShuGridPost({ locale }: LoShuGridPostProps) {
             <p className="text-xs text-gray-600 mb-2">Top-middle (South)</p>
             <div className="text-xs space-y-1">
               <p className="text-green-700"> Strong: Natural charisma, recognition</p>
-              <p className="text-red-600"> Missing: Invisibility (30% of people)</p>
+              <p className="text-red-600"> Missing: Recognition comes slowly</p>
             </div>
           </div>
         </div>

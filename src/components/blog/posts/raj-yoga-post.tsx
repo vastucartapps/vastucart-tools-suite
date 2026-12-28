@@ -257,8 +257,7 @@ export default function RajYogaPost({ locale }: RajYogaPostProps) {
       <HighlightBox type="important">
         <p className="font-bold text-amber-700 mb-2">Critical Truth:</p>
         <p className="text-gray-700">
-          Having Raj Yoga doesn&apos;t mean you&apos;ll sit idle and succeed. It means <strong>your efforts multiply exponentially</strong>.
-          The same work that would give you 10% results without Raj Yoga gives you 100% results WITH it.
+          Having Raj Yoga doesn&apos;t mean you&apos;ll sit idle and succeed. Tradition reads it as <strong>support for the effort you make</strong>, felt most in the periods of the planets that form it.
         </p>
       </HighlightBox>
 

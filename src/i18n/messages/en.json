@@ -928,46 +928,6 @@
         "shortTitle": "Bhagyodaya Year",
         "subtitle": "Calculate your Bhagyodaya (Luck Rise) years using Vedic numerology. Identify the best years for major life changes and success.",
         "description": "When will your luck rise? Calculate your bhagyodaya year free by date of birth. Peak fortune periods, career breakthroughs and financial windows.",
-        "meta": {
-          "title": "Bhagyodaya Year — When Will My Luck Rise? Free | VastuCart",
-          "description": "Find your Bhagyodaya year—luck cycle using numerology. Get yearly forecasts & understand personal year cycles. Free calculator.",
-          "keywords": "bhagyodaya calculator, lucky year, fortune year, numerology predictions, personal year, luck cycle"
-        },
-        "metaDescription": "Bhagyodaya Year Calculator - Find when your luck will rise based on Vedic numerology. Free accurate calculation.",
-        "faqs": [
-          {
-            "question": "What is Bhagyodaya in numerology?",
-            "answer": "Bhagyodaya (भाग्योदय) is a Sanskrit term meaning 'Rise of Fortune'. In Vedic numerology, it refers to specific years in your life when cosmic energies align to support your success, prosperity, and major life achievements."
-          },
-          {
-            "question": "How is my Bhagyodaya year calculated?",
-            "answer": "Your primary Bhagyodaya year is calculated by adding your Life Path Number to your Birth Day Number. We also analyze Pinnacle cycles, Saturn Returns (ages 29, 58), and Jupiter cycles for a comprehensive fortune timeline."
-          },
-          {
-            "question": "What if I've already passed my Bhagyodaya year?",
-            "answer": "Your primary Bhagyodaya is just the first major fortune peak. Life has multiple fortune years at different intensities. Our tool shows upcoming peaks in your Personal Year cycle—every 9 years brings new opportunities."
-          },
-          {
-            "question": "What are Pinnacle and Challenge cycles?",
-            "answer": "Pinnacles are four major life phases, each with unique themes and opportunities. Challenges run parallel and represent karmic lessons. Understanding both helps you maximize favorable periods and navigate difficult ones."
-          },
-          {
-            "question": "How should I prepare for my Bhagyodaya year?",
-            "answer": "Build skills and resources in the years leading up to your fortune peak. Clear karmic debts, strengthen relationships, and position yourself for opportunities. During the Bhagyodaya year, take bold action and make postponed decisions."
-          },
-          {
-            "question": "Is Bhagyodaya different from Personal Year?",
-            "answer": "Yes. Bhagyodaya refers to specific peak fortune years, while Personal Year is your annual numerological cycle (1-9) that influences themes each year. Both work together—a Bhagyodaya year during a favorable Personal Year amplifies results."
-          }
-        ],
-        "educational": {
-          "title": "What is Bhagyodaya Year?",
-          "content": [
-            "Bhagyodaya (भाग्योदय) is a Sanskrit term meaning 'Rise of Fortune' or 'Dawn of Luck'. In Vedic numerology, it refers to specific years in your life when cosmic energies align to support your success and prosperity. Understanding these peak fortune periods helps you time major decisions for maximum impact.",
-            "The tool looks at the traditional age at which the planet of each of your numbers is said to mature, such as 16 for Jupiter or 36 for Saturn. Beside it you see your personal years and the four long phases called pinnacles.",
-            "Enter your birth date above to discover your complete fortune timeline—including your primary Bhagyodaya age, upcoming luck peaks, Pinnacle cycles, and guidance for maximizing each favorable period."
-          ]
-        },
         "relatedTools": [
           {
             "slug": "life-path-number",
@@ -1008,46 +968,6 @@
         "shortTitle": "Hindu Baby Name",
         "subtitle": "Check numerological compatibility for your baby's name using Vedic numerology. Choose a name that brings luck and harmony.",
         "description": "Find the perfect baby name by date of birth free. Nakshatra-based name suggestions, parent compatibility, meaning and numerological alignment.",
-        "meta": {
-          "title": "Baby Name by Date of Birth — Free Numerology | VastuCart",
-          "description": "Find the perfect baby name using numerology. Test baby name compatibility & get lucky name suggestions. Free online calculator.",
-          "keywords": "baby name numerology, child name calculator, numerology baby names, lucky baby name, name compatibility, auspicious name"
-        },
-        "metaDescription": "Child Name Numerology Calculator - Get numerologically harmonious name suggestions for your baby. Free analysis based on parents' birth details.",
-        "faqs": [
-          {
-            "question": "How does baby name numerology work?",
-            "answer": "We analyze both parents' Life Path and Birth Day numbers to find which name numbers create harmony within the family. Names are scored based on how well they align with parents' numbers and your desired personality qualities."
-          },
-          {
-            "question": "Which starting letter is best for my baby's name?",
-            "answer": "Each letter has a numerical value (A=1, B=2, etc.). Starting letters set the initial vibration of a name. Our tool shows which letters correspond to favorable numbers for your family's numerological profile."
-          },
-          {
-            "question": "Can I use a name that's not in the suggestions?",
-            "answer": "Absolutely! Our suggestions are a starting point. Use our Chaldean Numerology or Destiny Number calculator to analyze any name you're considering and check its compatibility with your family's numbers."
-          },
-          {
-            "question": "What if parents have different numerology numbers?",
-            "answer": "Even when parents have different profiles, there are always harmonizing numbers that work well with both. Our algorithm finds these bridges, ensuring the child's name creates balance within the family dynamic."
-          },
-          {
-            "question": "Should I consider Nakshatra for naming?",
-            "answer": "Yes! In Vedic tradition, the baby's Nakshatra (birth star) determines auspicious name syllables. Use our Nakshatra Calculator with exact birth time for traditional naming guidance alongside numerology."
-          },
-          {
-            "question": "How important is name numerology for a baby?",
-            "answer": "A name is a lifelong gift. Numerologically compatible names are believed to create supportive vibrations for the child's growth and success. While not the only factor, choosing with intention adds an extra layer of positive energy."
-          }
-        ],
-        "educational": {
-          "title": "What is Baby Name Numerology?",
-          "content": [
-            "Baby name numerology compares the number of a name with the birth numbers of the family. It is used to choose between names the family already likes.",
-            "The process involves analyzing both parents' Life Path and Birth Day numbers, then identifying which name numbers will create harmony within the family. We also consider your desired qualities for your child—leadership, creativity, wisdom, compassion—and match names that resonate with those attributes.",
-            "Enter both parents' birth dates and preferences above to get personalized name suggestions with compatibility scores and meanings."
-          ]
-        },
         "relatedTools": [
           {
             "slug": "nakshatra",
@@ -2176,7 +2096,7 @@
           },
           {
             "question": "Can Kundli predict the future accurately?",
-            "answer": "Kundli shows tendencies, potentials, and timing of events based on Dasha periods. It indicates probabilities rather than certainties. Free will and karma interact with planetary influences to shape actual outcomes."
+            "answer": "No. It shows tendencies and the periods that tradition calls favourable or difficult. What happens also depends on your choices and circumstances."
           },
           {
             "question": "How do I check Manglik Dosha and Pitra Dosha in my Kundli?",
@@ -2419,15 +2339,15 @@
           },
           {
             "question": "How can I reduce the effects of Sade Sati?",
-            "answer": "Traditional remedies include worshipping Lord Shani or Hanuman, chanting Shani mantras, observing Saturday fasts, donating black items, and wearing blue sapphire (only after proper consultation). Most importantly, maintaining discipline, patience, and karma yoga helps navigate this period."
+            "answer": "The dates do not change. People worship Shani or Hanuman, chant, and give to those in need on Saturdays, for patience and peace of mind. Wear a blue sapphire only if Saturn is good for your rising sign."
           },
           {
             "question": "What are the three phases of Sade Sati?",
-            "answer": "Rising Phase (12th from Moon): Mental stress, confusion. Peak Phase (over Moon): Maximum pressure, transformation. Setting Phase (2nd from Moon): Financial concerns, gradual relief. Each phase lasts about 2.5 years, though the exact length differs because Saturn turns back for part of every year."
+            "answer": "The rising phase is Saturn in the 12th sign from your Moon, the peak is Saturn in the Moon's own sign, and the setting phase is Saturn in the 2nd. Each lasts about 2.5 years, though the exact length differs because Saturn turns back for part of every year."
           },
           {
             "question": "How often does Sade Sati occur?",
-            "answer": "Saturn takes about 29.5 years to complete one zodiac cycle, so most people experience Sade Sati 2-3 times in their lifetime. It typically first occurs in late 20s or early 30s."
+            "answer": "Saturn takes about 29.5 years to go round the zodiac, so most people meet Sade Sati two or three times. Your age at the first one depends on where Saturn stood when you were born."
           },
           {
             "question": "Can Sade Sati be positive?",
@@ -2787,7 +2707,7 @@
         "faqs": [
           {
             "question": "What is Pitra Dosha?",
-            "answer": "Pitra Dosha is an astrological affliction indicating unresolved ancestral karma or debts. It occurs when the Sun (representing father and ancestors) is afflicted by malefic planets like Rahu, Ketu, or Saturn, or when the 9th house (house of father and fortune) is negatively impacted."
+            "answer": "Tradition uses this name when the Sun is with Rahu or Ketu, or Rahu is in the 9th house. The Sun and the 9th house stand for the father and the ancestors."
           },
           {
             "question": "What are the signs of Pitra Dosha in life?",
@@ -2807,7 +2727,7 @@
           },
           {
             "question": "Can Pitra Dosha be completely removed?",
-            "answer": "While the affliction in the birth chart remains, its negative effects can be significantly reduced through sincere remedies and ancestral propitiation. Regular Shradh ceremonies and good karma help pacify ancestral souls and reduce suffering."
+            "answer": "The birth chart does not change, so the sign stays in it. The rites are done to remember the ancestors and for peace of mind. No one can prove that they remove a dosha."
           },
           {
             "question": "How do I check Pitra Dosha in my Kundli without consulting an astrologer?",
@@ -3407,46 +3327,6 @@
         "shortTitle": "Room Vastu",
         "subtitle": "Check if your room placement is Vastu compliant. Get tips for Bedroom, Kitchen, Living Room, and Office.",
         "description": "Free vastu check for any room — bedroom, kitchen, pooja room, office. Get direction, placement, color and element balance advice by classical vastu rules.",
-        "meta": {
-          "title": "Room Vastu Check — Bedroom, Kitchen, Pooja Free | VastuCart",
-          "description": "Check room vastu instantly. Get personalized tips for bedroom, kitchen, living room & office. Free online vastu calculator.",
-          "keywords": "room vastu, vastu tips, bedroom vastu, kitchen vastu, office vastu, living room vastu"
-        },
-        "metaDescription": "Vastu Room Advisor - Get room-by-room Vastu tips for your home. Free analysis with remedies and product suggestions.",
-        "faqs": [
-          {
-            "question": "What is the best direction for bedroom as per Vastu?",
-            "answer": "The Southwest direction is ideal for the master bedroom as it promotes stability and restful sleep. South and West are also good options. Avoid placing the master bedroom in the Northeast as it can cause health issues."
-          },
-          {
-            "question": "Where should the kitchen be located according to Vastu?",
-            "answer": "The Southeast corner (Agneya) is the ideal location for the kitchen as it's governed by the Fire element (Agni). The cooking platform should be placed so you face East while cooking. Avoid placing the kitchen in the Northeast."
-          },
-          {
-            "question": "What is the ideal Vastu for a home office?",
-            "answer": "North or East-facing desks are ideal for concentration and success. The West direction also works well. Sit facing North or East while working. Avoid sitting with your back to the door, and keep the Southwest corner of the room free from electronics."
-          },
-          {
-            "question": "How can I fix Vastu defects without renovation?",
-            "answer": "Simple remedies include: placing mirrors to expand cramped spaces, using colors associated with missing elements, installing brass pyramids or Vastu yantras, adding plants to enhance positive energy, and using curtains/partitions to redirect energy flow."
-          },
-          {
-            "question": "Is Vastu Shastra scientifically valid?",
-            "answer": "Vastu Shastra is based on principles of architecture, geometry, and directional energies developed over thousands of years. While not a modern science, many of its principles align with good design practices regarding light, ventilation, and spatial psychology."
-          },
-          {
-            "question": "What role do colors play in Vastu?",
-            "answer": "Colors affect room energy: Green for East (health), Blue for North (career), Red/Orange for South (fame), Yellow for Southwest (relationships). Bedrooms benefit from soft pastel colors, while kitchens can have warm colors. Avoid dark colors in Northeast corners."
-          }
-        ],
-        "educational": {
-          "title": "What is Room Vastu?",
-          "content": [
-            "Vastu Shastra (literally 'science of architecture') is the ancient Indian system of design and spatial arrangement. It aims to harmonize buildings with natural forces and cosmic energies by aligning rooms and elements with cardinal directions.",
-            "Each direction in Vastu is governed by a specific element and deity: Northeast by Water, Southeast by Fire, Southwest by Earth, Northwest by Air, and Center by Space. Proper room placement harnesses these energies for health, prosperity, and harmony.",
-            "Select a room type above to get specific Vastu recommendations for placement, furniture arrangement, colors, and simple remedies."
-          ]
-        },
         "relatedTools": [
           {
             "slug": "house-number",
@@ -3487,46 +3367,6 @@
         "shortTitle": "House Number",
         "subtitle": "Enter your house number to check its Vastu and Numerology luck. Find compatibility with your birth date.",
         "description": "Is your house number lucky? Free vastu and numerology check for homes, flats and offices. Energy compatibility with residents and remedies.",
-        "meta": {
-          "title": "House Number Vastu Check — Free Numerology | VastuCart",
-          "description": "Check if your house number is lucky by numerology & vastu. Get compatibility with your birth date & remedies. Free calculator.",
-          "keywords": "house number vastu, flat number numerology, lucky house number, vastu remedies, house number calculator"
-        },
-        "metaDescription": "House Number Vastu - Check if your flat number is lucky. Free numerology analysis with Vastu remedies.",
-        "faqs": [
-          {
-            "question": "Which house numbers are lucky in numerology?",
-            "answer": "Numbers 1, 2, 3, 5, 6, and 9 are generally considered lucky. Number 1 brings leadership, 2 harmony, 3 creativity, 5 change and growth, 6 love and family, and 9 completion and wisdom. However, compatibility with your personal numbers matters most."
-          },
-          {
-            "question": "Is house number 4 unlucky?",
-            "answer": "Number 4 is often considered challenging as it represents hard work and limitations. However, it provides stability and is excellent for building foundations. If your Life Path is 4 or 8, a number 4 house can actually be very supportive."
-          },
-          {
-            "question": "How do I calculate my house number in numerology?",
-            "answer": "Add all digits of your house/flat number until you get a single digit (1-9). For example, house 234 = 2+3+4 = 9. For addresses with letters like '12A', assign number values to letters (A=1, B=2, etc.) and add them."
-          },
-          {
-            "question": "What if my house number doesn't match my Life Path?",
-            "answer": "You can use simple remedies: adding a number to your nameplate or door to change the vibration, using the house's color scheme to balance energies, or placing specific crystals and plants associated with harmonizing numbers."
-          },
-          {
-            "question": "Does flat number or building number matter more?",
-            "answer": "Your specific flat/unit number has the most direct influence on your living space. However, the building number and even street number create layers of influence. Start by harmonizing your flat number, then consider other levels."
-          },
-          {
-            "question": "Can I change my house number's energy without moving?",
-            "answer": "Yes! Add a brass number plate with a harmonious digit inside your home, use colors and decor associated with balancing numbers, place specific plants (like bamboo for 4, money plant for 8), and keep the entrance well-lit and clutter-free."
-          }
-        ],
-        "educational": {
-          "title": "What is House Number Numerology?",
-          "content": [
-            "House Number Numerology combines Vastu Shastra principles with numerical vibrations to assess whether a home's energy is compatible with its residents. Every number carries a specific vibration that influences the experiences of people living there.",
-            "The house number is reduced to a single digit (1-9) or master number (11, 22) and analyzed for its inherent qualities. This is then compared with the residents' Life Path numbers to determine compatibility and suggest remedies if needed.",
-            "Enter your house/flat number and birth date above to check compatibility and receive personalized Vastu and numerology recommendations."
-          ]
-        },
         "relatedTools": [
           {
             "slug": "room-advisor",
@@ -3745,8 +3585,8 @@
       "howItWorksDescription": "The tool finds your two numbers and their planets, and from them your two ages. After those, it looks for the years in which your personal year repeats your Life Path or your birth number, which each happen once in nine years. It also shows your pinnacles and challenges, the return of Saturn at about 29 and 59, and the return of Jupiter about every 12 years.",
       "componentsTitle": "Key Components Analyzed",
       "component1": "Bhagyodaya ages: from the planets of your birth number and Life Path",
-      "component2": "Pinnacle Cycles - Four major life phases with unique opportunities",
-      "component3": "Challenge Cycles - Karmic lessons and how to overcome them",
+      "component2": "Pinnacles: four long phases of life, each with a theme",
+      "component3": "Challenges: the quality to work on in each phase",
       "component4": "Saturn returns: at about 29 and 59",
       "component5": "Jupiter returns: about every 12 years"
     },
@@ -3772,7 +3612,7 @@
       },
       {
         "question": "What are Pinnacles and Challenges in numerology?",
-        "answer": "Pinnacles are four major life phases, each with a specific theme and opportunities. They're calculated from your birth date and Life Path Number. Challenges run parallel to Pinnacles and represent karmic lessons you must learn during each phase. Mastering your current challenge accelerates your growth."
+        "answer": "Pinnacles are four long phases of life, worked out from your birth date. Each has a number and a theme. Challenges run beside them and name the quality to work on in that phase."
       },
       {
         "question": "How should I prepare for my Bhagyodaya Year?",
@@ -3874,27 +3714,27 @@
     "faqs": [
       {
         "question": "How important is numerology in choosing a baby name?",
-        "answer": "The letters of a name are added up and reduced to a name number. That number is compared with the Life Path of each parent: up to 2 points each, starting from 1, so 5 is the most. The qualities you choose only decide the order among names with the same rating."
+        "answer": "It is a traditional extra, not a must. Choose a name you love, that is easy to say and has a meaning you are glad of. The number can help you decide between two names. There is no evidence that it shapes a child's future."
       },
       {
         "question": "Can I use a name that's not in the suggestions?",
-        "answer": "In numerology, a letter whose own number suits both parents (A = 1, B = 2 and so on). The tool lists those letters. Families who name by the birth star should take the first letter from the child's nakshatra instead."
-      },
-      {
-        "question": "What if parents have incompatible numbers in numerology?",
         "answer": "Yes, and please do. The list is only a start. Check any name you like with the Destiny Number tool, which uses the same letter values."
       },
       {
-        "question": "Should the starting letter of a baby name match specific numbers?",
+        "question": "What if parents have incompatible numbers in numerology?",
         "answer": "The best number is then the one that sits best with both, even if it does not reach 5. The tool shows the rating with each parent, so you can see where a name is strong and where it is not."
       },
       {
+        "question": "Should the starting letter of a baby name match specific numbers?",
+        "answer": "In numerology, a letter suits when its own number (A = 1, B = 2 and so on) agrees with both parents. The tool lists those letters. Families who name by the birth star take the first letter from the child's nakshatra instead, which our Nakshatra tool finds."
+      },
+      {
         "question": "What is the best name number for a child in numerology?",
-        "answer": "If your family follows that custom, yes. The birth star and its quarter give the first syllable. This tool does not use the birth star. Our Nakshatra tool finds it from the birth date, time and place."
+        "answer": "It depends on the parents. The name number is compared with the Life Path of each, up to 2 points each and starting from 1, so 5 is the most. The tool shows which numbers score highest for you."
       },
       {
         "question": "How do I calculate the numerology number of a baby name?",
-        "answer": "Choose a name you love, that is easy to say and has a meaning you are glad of. The number is a traditional extra, useful for deciding between two names. There is no evidence that it shapes a child's future."
+        "answer": "Give each letter its Pythagorean value (A = 1 to I = 9, then J = 1 again), add them and reduce to one digit. The tool does this for every name."
       }
     ],
     "educational": {
@@ -3984,14 +3824,14 @@
     },
     "info": {
       "title": "About House Number Vastu",
-      "description": "In Vastu Shastra and numerology, your house number carries specific vibrations that influence the energy of your home. Each number from 1-9 has unique characteristics, planetary rulers, and effects on the residents.",
+      "description": "Many families compare a house number with the owner's birth date. Each number from 1 to 9 belongs to a planet, which gives it its traditional theme.",
       "howItWorksTitle": "How House Number Analysis Works",
-      "howItWorksDescription": "We reduce your house number to a single digit (1-9) by adding all digits together. Letters in addresses (like 12A) are converted to their numerical values. The final number reveals the dominant energy of your home and its compatibility with residents.",
+      "howItWorksDescription": "The digits and letters are added until one digit is left. The planet of that number is compared with the planets of your birth number and Life Path, and the result is a rating out of 5 with reasons.",
       "numbersTitle": "Quick Number Guide",
       "number1": "1 (Sun) - Leadership, independence, new beginnings. Best for entrepreneurs.",
       "number2": "2 (Moon) - Harmony, partnership, emotional balance. Ideal for couples.",
       "number3": "3 (Jupiter) - Creativity, joy, social energy. Great for families with children.",
-      "number4": "4 (Rahu) - Stability but challenging. Requires remedies for best results.",
+      "number4": "4 (Rahu) - Order and hard work. Goes well with people born on 4, 5, 6 and 8.",
       "number5": "5 (Mercury) - Change, communication, adventure. Suits dynamic households.",
       "number6": "6 (Venus) - Love, family, beauty. Perfect for nurturers and artists.",
       "number7": "7 (Ketu) - Spirituality, introspection. Best for seekers and researchers.",
@@ -4012,35 +3852,35 @@
     "faqs": [
       {
         "question": "How do I calculate my house number?",
-        "answer": "It depends on the person. A number is good for you when its planet is a friend of your birth number and your Life Path, so 8 can suit one owner and trouble another. The tool rates the number against your birth date."
-      },
-      {
-        "question": "What if my house number is 'challenging'?",
-        "answer": "Not for everyone. 4 belongs to Rahu, which is on good terms with 4, 5, 6 and 8. People born on those numbers often do well in such a house, while 1, 2 and 9 find it harder."
-      },
-      {
-        "question": "Should I change my house because of the number?",
         "answer": "Add the digits until one is left. House 234 is 2+3+4 = 9. Letters count too, A = 1, B = 2 and so on, so 12A is 1+2+1 = 4."
       },
       {
+        "question": "What if my house number is 'challenging'?",
+        "answer": "4 and 8 are called difficult, but not for everyone. They go well with people born on 4, 5, 6 and 8, while 1, 2 and 9 find them harder. If yours does not match, the tool names a letter you can add to the name plate for a better total."
+      },
+      {
+        "question": "Should I change my house because of the number?",
+        "answer": "No. A number is no reason to sell or leave a home. Light, air, safety, price and distance from work matter far more."
+      },
+      {
         "question": "Does owner compatibility matter?",
-        "answer": "You can add a letter to the name plate so that the total suits you better. The tool works out which letter that is for your birth date. Colours and lighting at the entrance are the other usual remedies."
+        "answer": "Yes. The number is compared with your birth number and your Life Path. The same house can suit one owner and not another."
       },
       {
         "question": "Which house numbers are lucky in numerology?",
-        "answer": "Numbers 1, 2, 3, 5, 6, and 9 are generally considered lucky. Number 1 brings leadership, 2 harmony, 3 creativity, 5 change and growth, 6 love and family, and 9 completion and wisdom. However, compatibility with your personal numbers matters most."
+        "answer": "It depends on the person. A number is good for you when its planet is a friend of the planets of your birth number and Life Path, so 8 can suit one owner and not another. The tool rates the number against your birth date."
       },
       {
         "question": "Can I change my house number's energy without moving?",
-        "answer": "Tradition says yes, through the name plate: one added letter gives a new total. Keep the entrance clean and well lit in any case."
+        "answer": "Tradition says yes, through the name plate: one added letter gives a new total. The tool works out which letter. Keep the entrance clean and well lit in any case."
       }
     ],
     "educational": {
       "title": "House Number Numerology Explained",
       "content": [
-        "Your house number is more than just an address - it carries vibrational energy that affects everyone living there. In Vastu Shastra and numerology, each number from 1-9 has distinct characteristics, planetary rulers, and influences.",
+        "In numerology every house number from 1 to 9 belongs to a planet. People compare it with their birth date when they choose a flat or put up a name plate.",
         "The digits and letters of the address are added and reduced to a number from 1 to 9. That number is compared with your birth number and your Life Path, and rated out of 5, with the reason for each point.",
-        "By understanding your house number's energy, you can enhance positive aspects and mitigate challenges through simple Vastu remedies like specific colors, plants, and directional adjustments."
+        "If the number does not suit you, the tool names a letter that can be added to the name plate. This is a custom, and no house is good or bad because of its number alone."
       ]
     }
   },
@@ -4106,7 +3946,7 @@
     },
     "info": {
       "title": "About Vastu Room Placement",
-      "description": "Vastu Shastra provides guidelines for optimal room placement in a home. Each direction has specific energy characteristics that make it suitable for certain activities. By aligning rooms with their ideal directions, you create harmony and positive energy flow.",
+      "description": "Vastu gives each room a direction that suits its use. The tool compares your room with that custom and suggests small changes.",
       "directionsTitle": "Understanding Directions",
       "directionsDescription": "Each direction is governed by a deity and element. North-East (Ishaan) is the most sacred, governed by water. South-East (Agneya) belongs to fire. South-West (Nairitya) is earth element and ideal for heavy items. North-West (Vayavya) represents air element.",
       "elementsTitle": "Five Elements in Vastu",
@@ -4130,35 +3970,35 @@
     "faqs": [
       {
         "question": "What if my room is in the wrong direction?",
-        "answer": "Don't worry! Vastu provides remedies for every situation. Using appropriate colors, placement of items, and specific remedies can significantly balance the energy. Our tool provides customized remedies based on your room's current direction."
+        "answer": "Do not worry, and do not break walls for it. The result suggests small changes for that room, such as the bed position, colours or where to keep heavy things."
       },
       {
         "question": "Which room direction is most important?",
-        "answer": "The master bedroom (South-West) and main entrance (North/East/North-East) are considered most important. Pooja room in North-East and kitchen in South-East also significantly impact the home's energy."
+        "answer": "Tradition gives most weight to the entrance, the kitchen in the south-east, the main bedroom in the south-west and the prayer room in the north-east."
       },
       {
         "question": "Can I make changes without major renovation?",
-        "answer": "Absolutely! Simple changes like furniture rearrangement, color adjustments, adding plants, using mirrors strategically, and placing Vastu items can make significant improvements without construction."
+        "answer": "Yes. Moving furniture, clearing clutter, changing colours and improving light cost little and are where most people start."
       },
       {
         "question": "How do I find the direction of my room?",
-        "answer": "Use a compass app on your phone. Stand in the center of your room and note which direction each wall faces. The direction your room 'opens to' (main window/door) typically determines its orientation."
+        "answer": "Stand at the centre of the home with the compass on your phone and see in which part of the home the room lies. That part, not the way the door faces, is the direction of the room. Keep away from metal, which disturbs a compass."
       },
       {
         "question": "What is the best direction for bedroom as per Vastu?",
-        "answer": "The Southwest direction is ideal for the master bedroom as it promotes stability and restful sleep. South and West are also good options. Avoid placing the master bedroom in the Northeast as it can cause health issues."
+        "answer": "South-west for the main bedroom, with south and west as good second choices. The north-east is usually kept for prayer or study."
       },
       {
         "question": "Is Vastu Shastra scientifically valid?",
-        "answer": "Vastu Shastra is based on principles of architecture, geometry, and directional energies developed over thousands of years. While not a modern science, many of its principles align with good design practices regarding light, ventilation, and spatial psychology."
+        "answer": "It is a tradition of building, not a tested science. Some of its advice also makes practical sense, such as morning light from the east, fresh air and a clear centre."
       }
     ],
     "educational": {
       "title": "Understanding Vastu Room Placement",
       "content": [
-        "Vastu Shastra, the ancient Indian science of architecture, emphasizes the importance of proper room placement for harmonious living. Each direction in your home carries specific energies governed by natural elements and cosmic forces.",
-        "Each direction has unique characteristics - the Northeast (Ishaan) is ideal for prayer rooms due to its sacred water element, while the Southwest suits master bedrooms for its stabilizing earth energy. The Southeast belongs to the fire element, making it perfect for kitchens.",
-        "The Room Advisor tool analyzes your home's layout and provides personalized Vastu recommendations for optimal energy flow, including remedies for rooms that may be in less-than-ideal directions."
+        "Vastu Shastra is the Indian tradition of building. It links each direction with one of the five elements and gives every room a place that suits its use.",
+        "The north-east goes with water and is kept for prayer. The south-east goes with fire and suits the kitchen. The south-west goes with earth and suits the main bedroom.",
+        "Choose a room and its direction above. The tool says how the tradition rates that place and which small changes it suggests when the place is not the usual one."
       ]
     }
   }

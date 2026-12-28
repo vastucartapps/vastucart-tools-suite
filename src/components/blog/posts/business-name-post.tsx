@@ -69,13 +69,13 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
         </div>
         <HighlightBox type="tip">
           <p className="font-bold text-deepteal-800 mb-2">The Power of Business Numerology</p>
-          <p className="text-gray-700">Choosing a lucky business name can increase growth rate by 30-50% and attract aligned customers naturally.</p>
+          <p className="text-gray-700">A good name is easy to say, spell and remember. Numerology adds a check of its total against your birth date.</p>
         </HighlightBox>
       </div>
 
       <StatsCard
         stats={[
-          { label: 'Growth Boost', value: '30-50%' },
+          { label: 'System', value: 'Chaldean' },
           { label: 'Based On', value: 'Vedic' },
           { label: 'Analysis', value: 'Instant' },
           { label: 'Cost', value: 'FREE' },
@@ -682,7 +682,7 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
         </h2>
 
         <p className="text-gray-700 mb-8">
-          If your current business name has a challenging number, here are proven strategies to optimize without completely rebranding.
+          If your current business name has a challenging number, here are common strategies to optimize without completely rebranding.
         </p>
 
         <BlogImage

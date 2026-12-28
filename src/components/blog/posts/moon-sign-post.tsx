@@ -50,7 +50,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
       <StatsCard
         stats={[
           { label: 'Moon Signs', value: '12' },
-          { label: 'Accuracy', value: '95%+' },
+          { label: 'Changes Sign', value: 'About every 2¼ days' },
           { label: 'Based On', value: 'Vedic' },
           { label: 'Cost', value: 'FREE' },
         ]}
@@ -119,7 +119,7 @@ export default function MoonSignPost({ locale }: MoonSignPostProps) {
         <h3 className="text-xl font-bold text-deepteal-700 mt-8 mb-4">Moon Sign vs "Star Sign"</h3>
 
         <p className="leading-relaxed mb-4">
-          Most apps and magazines use <strong>Sun sign</strong> (Western style), not Moon sign. That's why generic horoscopes feel 30–40% accurate at best.
+          Most apps and magazines use <strong>Sun sign</strong> (Western style), not Moon sign. That's why the same horoscope can feel right to one reader and wrong to another.
         </p>
 
         <ComparisonTable

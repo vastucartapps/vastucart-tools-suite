@@ -60,7 +60,7 @@ export default function LagnaPost({ locale }: LagnaPostProps) {
       <StatsCard
         stats={[
           { label: 'Changes Every', value: '2 Hours' },
-          { label: 'Accuracy', value: '98%' },
+          { label: 'Changes Sign', value: 'About every 2 hours' },
           { label: 'Houses', value: '12' },
           { label: 'Cost', value: 'FREE' },
         ]}

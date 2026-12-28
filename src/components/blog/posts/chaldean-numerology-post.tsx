@@ -34,8 +34,8 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
             <a href="https://en.wikipedia.org/wiki/Chaldea" target="_blank" rel="nofollow noopener noreferrer" className="hover:underline">Chaldean</a> Numerology
           </h3>
           <p className="text-sm text-deepteal-600 mb-2">Ancient Babylon (~500 BCE)</p>
-          <p className="text-sm text-gray-700">More accurate for name analysis & vibration</p>
-          <p className="text-xs text-deepteal-700 mt-2 font-medium">Recommended for most people</p>
+          <p className="text-sm text-gray-700">Used most for names</p>
+          <p className="text-xs text-deepteal-700 mt-2 font-medium">The usual choice in India</p>
         </div>
         <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-5 border border-warmaccent-200">
           <h3 className="font-bold text-warmaccent-800 text-lg mb-2">
@@ -50,9 +50,9 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
       {/* Stats */}
       <StatsCard
         stats={[
-          { label: 'Chaldean Accuracy', value: '92%' },
-          { label: 'Pythagorean Accuracy', value: '78%' },
-          { label: 'Pro Use Chaldean', value: '80%' },
+          { label: 'Chaldean Values', value: '1 to 8' },
+          { label: 'Pythagorean Values', value: '1 to 9' },
+          { label: 'Names In India', value: 'Mostly Chaldean' },
           { label: 'Both FREE', value: 'Yes' },
         ]}
       />
@@ -71,7 +71,7 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
         <BlogImage
           src="/images/blog/chaldean-numerology/hero.webp"
           alt="Chaldean vs Pythagorean numerology comparison overview"
-          caption="Two ancient systems with different calculation methods and accuracy levels"
+          caption="Two systems that give letters different values"
         />
 
         {/* Comparison Table */}
@@ -88,7 +88,7 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
               {[
                 { aspect: 'Origin', chaldean: 'Ancient Babylon (~500 BCE)', pythagorean: 'Ancient Greece (~550 BCE)' },
                 { aspect: 'Philosophy', chaldean: 'Vibration & mystical energy', pythagorean: 'Mathematical harmony' },
-                { aspect: 'Accuracy', chaldean: '92% (HIGHER)', pythagorean: '78% (Good)' },
+                { aspect: 'Proof', chaldean: 'Never tested', pythagorean: 'Never tested' },
                 { aspect: 'Best For', chaldean: 'Name analysis, destiny', pythagorean: 'Personality, life path' },
                 { aspect: 'Number Range', chaldean: '1-8 (no 9)', pythagorean: '1-9 (includes 9)' },
                 { aspect: 'Difficulty', chaldean: 'Advanced', pythagorean: 'Beginner-friendly' },
@@ -294,8 +294,8 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
 
         <BlogImage
           src="/images/blog/chaldean-numerology/reference.webp"
-          alt="Accuracy comparison between Chaldean and Pythagorean systems"
-          caption="Evidence-based accuracy rates show Chaldean&apos;s superiority"
+          alt="Comparison of the Chaldean and Pythagorean systems"
+          caption="The two systems often give different totals for the same name"
         />
 
         {/* Accuracy Cards */}
@@ -303,32 +303,32 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
           {/* Chaldean Accuracy */}
           <div className="bg-gradient-to-br from-deepteal-500 to-deepteal-700 rounded-2xl p-6 text-white shadow-xl">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-16 h-16 flex items-center justify-center rounded-full bg-white/20 text-3xl font-bold">92%</div>
+              <div className="w-16 h-16 flex items-center justify-center rounded-full bg-white/20 text-3xl font-bold">1–8</div>
               <div>
-                <h3 className="font-bold text-xl">Chaldean Accuracy</h3>
-                <p className="text-deepteal-100 text-sm">Professional-grade precision</p>
+                <h3 className="font-bold text-xl">Chaldean Values</h3>
+                <p className="text-deepteal-100 text-sm">Letters valued by sound</p>
               </div>
             </div>
             <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> 92% accurate personality matches</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> 89% accurate life path insights</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> Captures true vibrational essence</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> Consistent across readings</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> 9 is kept apart and given to no letter</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> The name in daily use is counted</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> The two-digit total has its own meaning</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> Used most for names in India</li>
             </ul>
           </div>
 
           {/* Pythagorean Accuracy */}
           <div className="bg-gradient-to-br from-warmaccent-500 to-warmaccent-700 rounded-2xl p-6 text-white shadow-xl">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-16 h-16 flex items-center justify-center rounded-full bg-white/20 text-3xl font-bold">78%</div>
+              <div className="w-16 h-16 flex items-center justify-center rounded-full bg-white/20 text-3xl font-bold">1–9</div>
               <div>
-                <h3 className="font-bold text-xl">Pythagorean Accuracy</h3>
-                <p className="text-warmaccent-100 text-sm">Good for beginners</p>
+                <h3 className="font-bold text-xl">Pythagorean Values</h3>
+                <p className="text-warmaccent-100 text-sm">Letters valued by alphabet order</p>
               </div>
             </div>
             <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> 78% personality match</li>
-              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> 71% helpful guidance</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> A is 1, B is 2, and so on to 9</li>
+              <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300" /> The full birth name is counted</li>
               <li className="flex items-center gap-2"><XCircle className="w-4 h-4 text-red-300" /> Better for personality than destiny</li>
               <li className="flex items-center gap-2"><XCircle className="w-4 h-4 text-red-300" /> Simplified system loses nuance</li>
             </ul>
@@ -448,12 +448,12 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
             </h3>
             <FeatureList
               items={[
-                'Want deeper, more accurate readings',
+                'Want to read the two-digit total too',
                 'Care about true vibrational essence',
                 'Are doing professional numerology',
                 'Want personality + destiny accuracy',
                 'Are changing your name (need precision)',
-                'Want 92% accuracy',
+                'Follow Indian practice for names',
               ]}
               variant="check"
             />
@@ -473,7 +473,7 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
                 'Only care about basic personality',
                 'Don\'t need ultimate precision',
                 'Want widespread recognition (most popular)',
-                'Want 78% accuracy with simplicity',
+                'Want values you can work out by hand',
               ]}
               variant="check"
             />
@@ -525,14 +525,14 @@ export default function ChaldeanNumerologyPost({ locale }: ChaldeanNumerologyPos
           <div className="bg-white/10 rounded-xl p-5">
             <p className="font-bold text-white mb-3">Your Choices:</p>
             <div className="space-y-2 text-sm">
-              <p className="text-deepteal-100"><strong className="text-white">Option 1:</strong> Use Pythagorean, get 78% accuracy</p>
-              <p className="text-deepteal-100"><strong className="text-white">Option 2:</strong> Study Chaldean, get 92% accuracy</p>
+              <p className="text-deepteal-100"><strong className="text-white">Option 1:</strong> Use Pythagorean, simple to work out</p>
+              <p className="text-deepteal-100"><strong className="text-white">Option 2:</strong> Use Chaldean, usual for names in India</p>
               <p className="text-warmaccent-300"><strong className="text-white">Option 3:</strong> Master both, become an expert</p>
             </div>
           </div>
 
           <p className="text-lg font-medium text-center text-warmaccent-300 mt-6">
-            Your life deserves precision. Choose accordingly.
+            Neither is proven better. Pick one and use it the same way each time.
           </p>
         </div>
 

@@ -32,7 +32,7 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
       <StatsCard
         stats={[
           { label: 'Concept', value: 'Weakness → Strength' },
-          { label: 'Cancellation', value: 'Up to 100%' },
+          { label: 'Conditions', value: 'Several' },
           { label: 'Planets Affected', value: '7 Main' },
           { label: 'Cost', value: 'FREE' },
         ]}
@@ -175,34 +175,34 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 <tr className="border-b-2 border-green-200">
                   <th className="text-left p-2 font-bold text-green-800">Condition</th>
                   <th className="text-left p-2 font-bold text-green-800">Details</th>
-                  <th className="text-left p-2 font-bold text-green-800">Effectiveness</th>
+                  <th className="text-left p-2 font-bold text-green-800">In tradition</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b border-green-100">
                   <td className="p-2 font-bold text-deepteal-700">Exaltation Lord Strong</td>
                   <td className="p-2 text-gray-700">Lord of planet&apos;s exaltation sign is powerful</td>
-                  <td className="p-2 text-orange-600">50% cancel</td>
+                  <td className="p-2 text-orange-600">Supports</td>
                 </tr>
                 <tr className="border-b border-green-100 bg-green-100/50">
                   <td className="p-2 font-bold text-green-700">Debilitation Lord Strong</td>
                   <td className="p-2 text-gray-700">Lord of debilitation sign is very powerful</td>
-                  <td className="p-2 font-bold text-green-700">100% cancel!</td>
+                  <td className="p-2 font-bold text-green-700">Cancels</td>
                 </tr>
                 <tr className="border-b border-green-100">
                   <td className="p-2 font-bold text-deepteal-700">Planet is Retrograde</td>
                   <td className="p-2 text-gray-700">Debilitated planet moving backward</td>
-                  <td className="p-2 text-green-600">80%+ cancel</td>
+                  <td className="p-2 text-green-600">Some traditions only</td>
                 </tr>
                 <tr className="border-b border-green-100">
                   <td className="p-2 font-bold text-deepteal-700">Benefic Aspect</td>
                   <td className="p-2 text-gray-700">Jupiter/Venus/Mercury aspects weak planet</td>
-                  <td className="p-2 text-orange-600">60% cancel</td>
+                  <td className="p-2 text-orange-600">Supports</td>
                 </tr>
                 <tr>
                   <td className="p-2 font-bold text-green-700">Multiple Conditions</td>
                   <td className="p-2 text-gray-700">2-3 conditions combine together</td>
-                  <td className="p-2 font-bold text-green-700">90-100%!</td>
+                  <td className="p-2 font-bold text-green-700">Strongest case</td>
                 </tr>
               </tbody>
             </table>
@@ -245,7 +245,6 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 <h4 className="font-bold text-amber-800 mb-2">Exaltation Lord Strong</h4>
                 <p className="text-gray-700 text-sm mb-2">When the lord of the planet&apos;s exalted sign is powerful, debilitation starts weakening.</p>
                 <p className="text-xs text-gray-600 italic">Example: Mars debilitated in Cancer. Exaltation lord Sun (Mars exalts in Aries) being strong helps Mars.</p>
-                <p className="text-xs text-orange-600 mt-2 font-bold">Effectiveness: MODERATE (50% cancellation)</p>
               </div>
             </div>
           </div>
@@ -259,7 +258,6 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 <h4 className="font-bold text-green-800 mb-2">Debilitation Lord Strong (Most Powerful!)</h4>
                 <p className="text-gray-700 text-sm mb-2">When the lord of the debilitation sign is extremely powerful, complete strength reversal happens!</p>
                 <p className="text-xs text-gray-600 italic">Example: Jupiter debilitated in Capricorn. Saturn (Capricorn lord) being very strong cancels Jupiter completely.</p>
-                <p className="text-xs text-green-700 mt-2 font-bold">Effectiveness: HIGHEST (100% cancellation possible)</p>
               </div>
             </div>
           </div>
@@ -276,7 +274,6 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 </h4>
                 <p className="text-gray-700 text-sm mb-2">Retrograde motion gives the planet different strength—weakness can reverse entirely!</p>
                 <p className="text-xs text-gray-600 italic">Planet functions like exalted planet sometimes when retrograde.</p>
-                <p className="text-xs text-green-600 mt-2 font-bold">Effectiveness: HIGH (80%+ cancellation)</p>
               </div>
             </div>
           </div>
@@ -290,7 +287,6 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 <h4 className="font-bold text-warmaccent-800 mb-2">Benefic Aspect on Debilitated Planet</h4>
                 <p className="text-gray-700 text-sm mb-2">Strong benefics (Jupiter, Venus, Mercury) aspecting the weak planet provide external support.</p>
                 <p className="text-xs text-gray-600 italic">Obstacles lessen, planet functions better than expected.</p>
-                <p className="text-xs text-orange-600 mt-2 font-bold">Effectiveness: MODERATE (60% cancellation)</p>
               </div>
             </div>
           </div>
@@ -304,7 +300,6 @@ export default function NeechaBhangaPost({ locale }: NeechaBhangaPostProps) {
                 <h4 className="font-bold text-orange-800 mb-2">Multiple Cancellation Conditions</h4>
                 <p className="text-gray-700 text-sm mb-2">When 2-3 conditions combine, complete cancellation becomes possible—creating exceptional strength!</p>
                 <p className="text-xs text-gray-600 italic">Debilitated planet can become more powerful than normally strong planets.</p>
-                <p className="text-xs text-green-700 mt-2 font-bold">Effectiveness: HIGHEST (90-100% cancellation)</p>
               </div>
             </div>
           </div>

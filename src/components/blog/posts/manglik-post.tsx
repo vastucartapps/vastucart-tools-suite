@@ -24,7 +24,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
       <HighlightBox type="warning">
         <h4 className="font-bold text-warmaccent-800 mb-2">The Brutal Truth About Manglik Dosha</h4>
         <p className="text-gray-700 text-sm">
-          99% of what you've heard is myth. Manglik Dosha IS real and affects marriage—but NOT the way you think.
+          Much of what you may have heard is fear, not tradition. Manglik Dosha is one point read in a chart, and the classical texts list many exceptions to it.
           It doesn't mean you're cursed, can't marry, or will cause spouse death. It means you need awareness,
           communication, and compatibility. Thousands of Mangliks have happy marriages. Let's separate fact from fear.
         </p>
@@ -32,9 +32,9 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
 
       <StatsCard
         stats={[
-          { label: 'Affected Population', value: '30-50%' },
-          { label: 'Manglik Houses', value: '5' },
-          { label: 'Dual-Manglik Success', value: '80-90%' },
+          { label: 'Counted From Lagna', value: 'About half of charts' },
+          { label: 'Manglik Houses', value: '1, 2, 4, 7, 8, 12' },
+          { label: 'Checked From', value: 'Lagna, Moon, Venus' },
           { label: 'Cost', value: 'FREE' },
         ]}
       />
@@ -368,7 +368,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 border border-orange-100">
                   <p className="text-sm text-gray-700 mb-2"><strong className="text-orange-700">Reality:</strong> FALSE. Thousands of Mangliks are happily married.</p>
                   <p className="text-xs text-gray-600 italic">
-                    Between 30-50% of people have Manglik Dosha. If none could marry, the world wouldn't exist.
+                    Counted from the Lagna alone, about half of all charts have it. If none could marry, the world wouldn't exist.
                     This is the most damaging myth spread by fear-mongering.
                   </p>
                 </div>
@@ -388,8 +388,8 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700 mb-2"><strong className="text-warmaccent-700">Reality:</strong> PARTIALLY TRUE, but not absolute.</p>
                   <p className="text-xs text-gray-600 italic">
                     Manglik CAN marry non-Manglik successfully if Venus/Moon compatibility is strong, both have emotional maturity,
-                    and communication is prioritized. Dual-Manglik marriages do work better (80-90% success), but mixed marriages
-                    succeed 60-70% of the time with effort.
+                    and communication is prioritized. Tradition prefers two Mangliks together, because the dosha is then taken as cancelled.
+                    No one has measured which marriages last longer.
                   </p>
                 </div>
               </div>
@@ -488,7 +488,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                 <tr className="border-b-2 border-warmaccent-200">
                   <th className="text-left p-2 font-bold text-warmaccent-800">Factor</th>
                   <th className="text-left p-2 font-bold text-warmaccent-800">Impact</th>
-                  <th className="text-left p-2 font-bold text-warmaccent-800">Success Rate / Notes</th>
+                  <th className="text-left p-2 font-bold text-warmaccent-800">Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -505,7 +505,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                 <tr className="border-b border-warmaccent-100">
                   <td className="p-2 font-bold text-deepteal-700">Compatibility</td>
                   <td className="p-2 text-gray-700">Depends on other factors</td>
-                  <td className="p-2 font-bold text-warmaccent-700">60-70% success with effort</td>
+                  <td className="p-2 font-bold text-warmaccent-700">Check the exceptions first</td>
                 </tr>
                 <tr className="border-b border-warmaccent-100">
                   <td className="p-2 font-bold text-deepteal-700">What Works</td>
@@ -547,7 +547,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                 <tr className="border-b-2 border-deepteal-200">
                   <th className="text-left p-2 font-bold text-deepteal-800">Factor</th>
                   <th className="text-left p-2 font-bold text-deepteal-800">Impact</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Success Rate / Notes</th>
+                  <th className="text-left p-2 font-bold text-deepteal-800">Notes</th>
                 </tr>
               </thead>
               <tbody>
@@ -564,7 +564,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                 <tr className="border-b border-deepteal-100 bg-deepteal-100/50">
                   <td className="p-2 font-bold text-deepteal-700">Compatibility</td>
                   <td className="p-2 text-gray-700">Excellent for Mars balance</td>
-                  <td className="p-2 font-bold text-deepteal-700">80-90% success rate </td>
+                  <td className="p-2 font-bold text-deepteal-700">Dosha taken as cancelled</td>
                 </tr>
                 <tr className="border-b border-deepteal-100">
                   <td className="p-2 font-bold text-deepteal-700">What Works</td>
@@ -596,7 +596,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
               </li>
               <li className="flex items-start gap-2">
                 <Star className="w-4 h-4 text-deepteal-600 flex-shrink-0 mt-0.5" />
-                <span>Statistically, dual-Manglik marriages have higher success than mixed</span>
+                <span>Tradition takes the dosha as cancelled when both are Manglik</span>
               </li>
             </ul>
           </div>
@@ -628,7 +628,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
         <BlogImage
           src="/images/blog/manglik/remedy.webp"
           alt="Manglik Dosha Remedies and Solutions"
-          caption="5 proven Manglik remedies: Red Coral, Hanuman Puja, compatibility matching, conscious communication, and charitable actions"
+          caption="5 common Manglik remedies: Red Coral, Hanuman Puja, compatibility matching, conscious communication, and charitable actions"
         />
 
         {/* Top 5 Remedies */}
@@ -645,7 +645,6 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">How it helps:</strong> Strengthens Mars, channels energy constructively</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> ₹500-5,000 (affordable)</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">How to wear:</strong> Copper/gold ring on right hand ring finger, Tuesday, with mantra "Om Kram Kreem Kraum Sah Bhaumaya Namah" (108 times)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> Moderate to high (50-70% of people)</p>
                   <p className="text-xs text-warmaccent-600 italic mt-2"> Consult astrologer before wearing—not suitable for everyone</p>
                 </div>
               </div>
@@ -664,7 +663,6 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">How it helps:</strong> Hanuman is Mars-ruled deity; channels Mars into protection</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">Cost:</strong> FREE (any temple)</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">How to do:</strong> Visit Hanuman temple on Tuesday, light ghee lamp, offer flowers, chant Hanuman Chalisa (40 times)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">Effectiveness:</strong> High (works through devotion + consistency)</p>
                   <p className="text-xs text-amber-600 italic mt-2"> Best practice: Do weekly for 40 days for maximum effect</p>
                 </div>
               </div>
@@ -686,7 +684,6 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How it helps:</strong> Compatibility IS the remedy; shared chart patterns reduce conflict</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> FREE</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What to check:</strong> Partner's Venus/Moon compatibility, <Link href="/tools/marriage-matching" className="text-warmaccent-600 hover:underline">Marriage Matching</Link>, 7th house compatibility</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> HIGHEST (addresses root cause directly)</p>
                   <p className="text-xs text-deepteal-600 font-bold mt-2"> This is the BEST remedy—better than any gemstone or ritual</p>
                 </div>
               </div>
@@ -705,7 +702,6 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">How it helps:</strong> Mars = conflict tendency; awareness prevents manifestation</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> FREE</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">What to practice:</strong> Daily check-ins, express anger before it builds, listen without judgment, use "I feel" statements, weekly relationship reflection</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> HIGHEST (psychological + astrological)</p>
                   <p className="text-xs text-warmaccent-600 italic mt-2"> Awareness + communication fixes Manglik better than expensive rituals</p>
                 </div>
               </div>
@@ -724,7 +720,6 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How it helps:</strong> Donation channels Mars energy toward charity/positive action</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> FREE to minimal</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What to donate:</strong> Red cloth, red flowers, red lentils (masoor dal), turmeric</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> Moderate (works through karma adjustment)</p>
                 </div>
               </div>
             </div>
@@ -759,7 +754,7 @@ export default function ManglikPost({ locale }: ManglikPostProps) {
               "It's NOT a curse or death sentence for your marriage",
               'Thousands of Mangliks have happy, successful marriages',
               'Compatibility, communication, and awareness matter MORE than remedies',
-              'Dual-Manglik marriages often work beautifully (80-90% success)',
+              'When both are Manglik, tradition takes the dosha as cancelled',
               'Simple remedies (Red Coral, Hanuman Puja) help when combined with action',
             ]}
             variant="check"

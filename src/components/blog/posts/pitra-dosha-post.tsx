@@ -540,7 +540,6 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">When:</strong> New moon day (Amavasya) monthly or ancestor's death anniversary</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How:</strong> Invite Brahmin priest, offer food (khichdi, tilkul, black sesame), chant `Om Pitru Devaya Namaha`, feed 3-5 Brahmins</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Why it works:</strong> Directly communicates with ancestors and fulfills incomplete desires</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> <span className="font-bold text-deepteal-700">HIGHEST (95% when done correctly)</span></p>
                   <p className="text-xs text-deepteal-600 font-bold mt-2"> Continue monthly/annually for 1-3 years until dosha resolves</p>
                 </div>
               </div>
@@ -561,7 +560,6 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">When:</strong> On Amavasya (new moon) days</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Intention:</strong> "I donate this in the name of my ancestors"—give with genuine compassion</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Why it works:</strong> Creates positive karma that cancels negative ancestral debt</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> High (75% when combined with Shradh)</p>
                 </div>
               </div>
             </div>
@@ -581,7 +579,6 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">How to wear:</strong> Gold/yellow metal ring on index finger of right hand, Thursday</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">Mantra:</strong> `Om Gram Greem Graum Sah Guravay Namah` (108 times)</p>
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">Why it works:</strong> Strengthens Jupiter, planet of dharma and ancestral duty</p>
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">Effectiveness:</strong> Moderate (60%, works better with Shradh)</p>
                 </div>
               </div>
             </div>
@@ -602,7 +599,6 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Duration:</strong> 40 days minimum, ideally 120 days</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> FREE</p>
                   <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Why it works:</strong> Sun represents father/ancestors/dharma. Strengthens ancestral line and restores paternal blessings</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Effectiveness:</strong> High (70%, perfect complement to Shradh)</p>
                 </div>
               </div>
             </div>
@@ -622,7 +618,6 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Duration:</strong> 3-7 days</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Ritual:</strong> Perform Pind Daan (offering rice balls) for ancestors at sacred sites</p>
                   <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Why it works:</strong> These sites have concentrated spiritual energy for ancestral liberation</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Effectiveness:</strong> HIGHEST (90%+ when combined with Shradh)</p>
                 </div>
               </div>
             </div>

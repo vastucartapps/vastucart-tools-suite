@@ -32,7 +32,7 @@ export default function LifePathNumberPost({ locale }: LifePathNumberPostProps) 
         stats={[
           { label: 'Life Paths', value: '9 Types' },
           { label: 'Calculation', value: 'Birth Date' },
-          { label: 'Accuracy', value: '99%' },
+          { label: 'Method', value: 'Date of birth' },
           { label: 'Cost', value: 'FREE' },
         ]}
       />

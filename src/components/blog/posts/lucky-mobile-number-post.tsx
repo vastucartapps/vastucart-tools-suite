@@ -43,7 +43,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
         </div>
         <div className="bg-white/80 rounded-xl p-4 border border-warmaccent-200">
           <p className="text-warmaccent-700 font-semibold mb-0">
-             Choosing a lucky mobile number can increase business by 20-30% through better communication flow.
+             A phone number does not bring customers by itself. Numerology only shows whether the total agrees with your birth date.
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 1: What is Lucky Mobile Number */}
-      <section className="mb-12">
+      <section id="what-is-lucky" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Smartphone className="w-5 h-5" />
@@ -151,7 +151,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 2: How to Calculate */}
-      <section className="mb-12">
+      <section id="how-to-calculate" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Calculator className="w-5 h-5" />
@@ -240,7 +240,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 3: Luck Scores Explained */}
-      <section className="mb-12">
+      <section id="luck-scores" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Star className="w-5 h-5" />
@@ -449,7 +449,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 4: Business vs Personal */}
-      <section className="mb-12">
+      <section id="business-personal" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Briefcase className="w-5 h-5" />
@@ -553,7 +553,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 5: Career-Specific Numbers */}
-      <section className="mb-12">
+      <section id="career-numbers" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Award className="w-5 h-5" />
@@ -662,7 +662,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       <SectionDivider />
 
       {/* Section 6: Choosing a New Number */}
-      <section className="mb-12">
+      <section id="choosing-new" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Sparkles className="w-5 h-5" />
@@ -765,8 +765,7 @@ export default function LuckyMobileNumberPost({ locale }: LuckyMobileNumberPostP
       {/* Stats Card */}
       <StatsCard
         stats={[
-          { label: 'Accuracy', value: '94%+' },
-          { label: 'Users', value: '30K+' },
+          { label: 'Input', value: 'Number + birth date' },
           { label: 'Based On', value: 'Numerology' },
           { label: 'Cost', value: 'FREE' },
         ]}

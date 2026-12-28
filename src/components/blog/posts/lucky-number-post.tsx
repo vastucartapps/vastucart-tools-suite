@@ -23,12 +23,12 @@ export default function LuckyNumberPost({ locale }: LuckyNumberPostProps) {
       <HighlightBox type="important">
         <p className="text-lg font-bold text-deepteal-800 mb-2">Why Do Some People Seem Naturally Lucky?</p>
         <p className="text-gray-700">
-          One hidden reason: <strong>They know their Lucky Numbers and consciously use them.</strong> Using your Lucky Numbers can increase success probability by 40-60%.
+          Often it is preparation, and noticing chances when they come. <strong>Lucky Numbers are a traditional way to choose</strong> when several dates or options are equally good.
         </p>
       </HighlightBox>
 
       {/* What Lucky People Do */}
-      <InfoCard title="What Lucky People Do Differently" variant="deepteal">
+      <InfoCard title="How People Use Lucky Numbers" variant="deepteal">
         <FeatureList
           items={[
             'Schedule important meetings on lucky dates',
@@ -39,13 +39,13 @@ export default function LuckyNumberPost({ locale }: LuckyNumberPostProps) {
           ]}
           variant="check"
         />
-        <p className="text-sm text-deepteal-700 mt-3 italic">They&apos;re not superstitious. They&apos;re strategic.</p>
+        <p className="text-sm text-deepteal-700 mt-3 italic">It is a tradition, not a guarantee.</p>
       </InfoCard>
 
       {/* Stats */}
       <StatsCard
         stats={[
-          { label: 'Success Boost', value: '40-60%' },
+          { label: 'Input', value: 'Date of birth' },
           { label: 'Lucky Numbers', value: '3' },
           { label: 'Method', value: 'Vedic' },
           { label: 'Cost', value: 'FREE' },
@@ -381,7 +381,7 @@ export default function LuckyNumberPost({ locale }: LuckyNumberPostProps) {
                 <div className="bg-white/80 rounded-lg p-3 space-y-2">
                   <p className="text-sm text-gray-700"><strong>Traditional:</strong> Take first available time</p>
                   <p className="text-sm text-gray-700"><strong>Lucky approach:</strong> Request YOUR lucky date, schedule morning</p>
-                  <p className="text-sm text-green-700 font-medium">Result: 60% higher success rate</p>
+                  <p className="text-sm text-green-700 font-medium">Prepare well either way. That matters most.</p>
                 </div>
               </div>
             </div>
@@ -460,11 +460,11 @@ export default function LuckyNumberPost({ locale }: LuckyNumberPostProps) {
         <div className="bg-gradient-to-br from-deepteal-600 to-deepteal-800 rounded-2xl p-8 text-white shadow-xl">
           <h3 className="text-xl font-bold mb-4">Here&apos;s the Truth About Lucky Numbers</h3>
           <p className="text-deepteal-100 mb-6">
-            They&apos;re not magic. They&apos;re not superstition. They&apos;re <strong className="text-white">mathematics meeting timing</strong>. The universe operates in cycles. Numbers represent those cycles.
+            They&apos;re not magic. They&apos;re <strong className="text-white">a tradition built on your birth date</strong>. They help you choose. They do not decide what happens.
           </p>
 
           <div className="bg-white/10 rounded-xl p-5 mb-6">
-            <p className="font-bold text-white mb-3">People who use Lucky Numbers report 40-60% better outcomes in:</p>
+            <p className="font-bold text-white mb-3">People most often use Lucky Numbers when choosing for:</p>
             <div className="grid grid-cols-2 gap-2">
               {[
                 'Career progression',

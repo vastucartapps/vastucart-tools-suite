@@ -50,7 +50,7 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
       <StatsCard
         stats={[
           { label: 'Nakshatras', value: '27' },
-          { label: 'Accuracy', value: '90%+' },
+          { label: 'Moon Stays', value: 'About 1 day' },
           { label: 'Based On', value: 'Vedic' },
           { label: 'Cost', value: 'FREE' },
         ]}
@@ -99,7 +99,7 @@ export default function NakshatraPost({ locale }: NakshatraPostProps) {
           headers={['Aspect', 'Sun Sign (Western)', 'Nakshatra (Vedic)']}
           rows={[
             ['Frequency', 'Changes once yearly', 'Stays with you for life'],
-            ['Accuracy', '~30% accurate', '~90% accurate'],
+            ['Divisions', '12 signs', '27 nakshatras'],
             ['Revelation', 'General tendencies', 'Specific personality blueprint'],
             ['Timing', 'Broad predictions', 'Precise event timing'],
             ['Remedies', 'Generic', 'Customized to your star'],

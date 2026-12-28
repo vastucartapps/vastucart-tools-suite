@@ -210,7 +210,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Is Nakshatra more accurate than Sun sign?',
-        answer: 'Absolutely yes. Your Sun sign repeats for 12 zodiac divisions making each division cover 30 days. Your Nakshatra divides the zodiac into 27 parts, making it 27 times more specific. Additionally, Nakshatra uses actual star positions (sidereal), not seasonal approximations (tropical). Result: Nakshatra is 90% accurate vs Sun sign\'s 30% accuracy.',
+        answer: 'It is more specific, not proven to be more accurate. There are 27 nakshatras and 12 signs, so a nakshatra describes a smaller group of people. It also needs the Moon\'s position, which changes about once a day.',
       },
       {
         question: 'Can I have multiple Nakshatras?',
@@ -337,7 +337,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What if my birth time is unknown?',
-        answer: 'Lagna becomes unreliable without exact time. You can use noon approximation (60% accuracy), seek time rectification with an astrologer using past events, or focus on Moon and Sun signs until you have correct time.',
+        answer: 'Then the Lagna cannot be known, because it changes about every two hours. Ask at the hospital or check your birth certificate. Until then, use your Moon sign and nakshatra, which usually stay the same for most of the day.',
       },
       {
         question: 'Can my Lagna match my Sun sign?',
@@ -519,11 +519,11 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Is Sade Sati really as bad as people say?',
-        answer: 'It depends on your understanding and preparation. For people who panic and resist Saturn\'s energy, it becomes extremely difficult. For those who understand Saturn\'s lesson and align with discipline, it\'s challenging but manageable. Real truth: Sade Sati is 80% mental, 20% actual external circumstances.',
+        answer: 'For most people, no. Everyone who lives long enough goes through it two or three times. Tradition reads it as a time of more responsibility and slower results. It is usually gentler when Saturn is well placed in the birth chart.',
       },
       {
         question: 'Can I reduce Sade Sati\'s impact through remedies?',
-        answer: 'Yes, but not eliminate it. Remedies reduce severity by 30-50%, help you cope mentally, and channel Saturn\'s energy positively. They don\'t make Sade Sati disappear or prevent all challenges. Most effective approach: Remedy (30%) + spiritual practice (50%) + practical action (20%).',
+        answer: 'The dates do not change. Prayer to Hanuman or Shani, charity on Saturdays and a steady routine are the usual practices, done for patience and peace of mind. Keep up practical steps too, such as saving money and looking after your health.',
       },
       {
         question: 'What\'s the worst that can happen during Sade Sati?',
@@ -655,11 +655,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Can Kalsarp Dosha go away?',
-        answer: 'No, it\'s a permanent chart configuration. But through remedies, its impact reduces significantly (60-70% reduction possible). The dosha remains in your chart, but proper remedies make it manageable.',
+        answer: 'No. It is a pattern in the birth chart, so it does not change. The puja is done for peace of mind. The oldest astrology texts do not mention this dosha, so there is no need to fear it.',
       },
       {
         question: 'Which remedy is most effective?',
-        answer: 'Ranking: 1) Spiritual practice (FREE, HIGHEST - addresses root cause), 2) Kalsarp Puja (Ritual, HIGH 80%), 3) Mantra chanting (FREE, HIGH 70-80%), 4) Gemstones (Cost ₹5K-13K, MODERATE 60-75%). Best approach: Combine all four for maximum impact.',
+        answer: 'No one has measured this. Simple practices such as Shiva worship, the Maha Mrityunjaya mantra and prayer on Nag Panchami cost little and are the best place to start. Be careful of anyone who uses fear to sell a costly ritual.',
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'mahadasha-planetary-periods-guide', 'sade-sati-calculator-saturn-cycle', 'lagna-ascendant-guide'],
@@ -771,7 +771,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Can I really change my destiny by changing my name?',
-        answer: 'Yes, partially. Name changes shift your destiny energy by 40-60%. Your Life Path (birth date) remains fixed. Name change is like changing your job—it shifts your daily activities but doesn\'t change your core personality.',
+        answer: 'No name change can promise that. Your Life Path comes from your birth date and stays the same. A new spelling changes the number of your name, and some people find it gives them confidence or a fresh start.',
       },
       {
         question: 'What if my name has special characters or numbers?',
@@ -824,7 +824,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'If today isn\'t my lucky date, will my action fail?',
-        answer: 'No. Lucky dates increase probability (40-60% boost), but they don\'t guarantee or prevent anything. Interview on lucky date = 70% chance of success. Interview on neutral date = 50% chance. Both are possible.',
+        answer: 'No. A lucky date is a traditional preference, not a rule. Preparation matters far more. If an interview or exam falls on another date, go ahead.',
       },
       {
         question: 'Can two people have the same lucky numbers?',
@@ -832,11 +832,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Do lucky numbers work for gambling/lottery?',
-        answer: 'Partially. Lucky dates improve odds, but gambling isn\'t about luck—it\'s mathematics. Your 40% edge means lottery is still a -99% expected value game. Use lucky numbers for smart decisions (jobs, business, relationships), not gambling.',
+        answer: 'No. A lottery draw is random, and no number has a better chance than another. Please do not spend money because a number is called lucky.',
       },
       {
         question: 'My lucky number doesn\'t feel right. Should I ignore it?',
-        answer: 'Trust the mathematics. Your intuition might not align with your numerical vibration, but the data says otherwise. Test it: Use lucky dates for one month and track your success rate objectively.',
+        answer: 'Yes, if you wish. Lucky numbers are a tradition, not a rule, and nothing goes wrong if you do not use them.',
       },
       {
         question: 'Can I change my lucky numbers?',
@@ -886,7 +886,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Which system should I use for name changes?',
-        answer: 'Chaldean. Always. Name change requires precision. Chaldean\'s 92% accuracy ensures you\'re choosing an aligned name. Pythagorean might miss important vibrational shifts.',
+        answer: 'In India the Chaldean values are the usual choice for names, so our name tools use them. Neither system is proven better. Use one system throughout instead of mixing the two.',
       },
       {
         question: 'Can I use both systems at once?',
@@ -902,7 +902,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Which system do professional numerologists use?',
-        answer: '80% use Chaldean for serious readings (they know it\'s more accurate). 20% use Pythagorean for educational/simplified readings. Professional standard is increasingly Chaldean.',
+        answer: 'It varies. Many in India use Chaldean values for names, while Pythagorean values are common in Western books. There is no reliable count.',
       },
     ],
     relatedPosts: ['destiny-number-calculator-name-power', 'life-path-number-calculator-soul-purpose', 'name-correction-numerology-guide'],
@@ -1182,32 +1182,32 @@ export const blogPosts: BlogPost[] = [
     tableOfContents: [
       { id: 'what-is-lucky', title: 'What is a Lucky Vehicle Number?', level: 2 },
       { id: 'how-to-calculate', title: 'How to Calculate Your Number', level: 2 },
-      { id: 'safe-unsafe', title: 'Safe vs Unsafe Numbers', level: 2 },
-      { id: 'safety-numbers', title: 'Vehicle Safety by Number', level: 2 },
-      { id: 'accident-prone', title: 'Accident-Prone Numbers', level: 2 },
-      { id: 'remedies', title: 'Remedies & Protection', level: 2 },
+      { id: 'safe-unsafe', title: 'Are Some Numbers Unsafe?', level: 2 },
+      { id: 'safety-numbers', title: 'What Each Number Stands For', level: 2 },
+      { id: 'accident-prone', title: 'What Really Prevents Accidents', level: 2 },
+      { id: 'remedies', title: 'Customs for a New Vehicle', level: 2 },
     ],
     content: '', // Content is rendered via component
     faqs: [
       {
         question: 'Is number 9 really that dangerous?',
-        answer: 'Yes. Data shows 9s have 2-3x higher accident rates. If you have 9, use protective remedies immediately and consider changing plate if possible.',
+        answer: 'No. No plate number is dangerous, and we know of no accident record that shows 9 to be worse than any other. In numerology 9 belongs to Mars and stands for energy and courage.',
       },
       {
         question: 'Can I change my vehicle number?',
-        answer: 'Yes. Most regions allow vehicle number changes for a fee (₹500-2000). If your number is 3 or 9, changing might be worth the cost for safety.',
+        answer: 'A registered number usually stays with the vehicle. When you buy a new one, you can often choose or bid for a number at the transport office. There is no need to change a number for safety.',
       },
       {
         question: 'Does the remedy really work?',
-        answer: 'Remedies work by: (1) Energetically shifting vehicle vibration, (2) Psychologically making you more cautious (reducing accidents 60%). Combined effect: 40-60% improvement.',
+        answer: 'No remedy prevents an accident. A puja or a symbol in the car may remind you to drive with care, and that helps. Seat belts, good brakes and safe speed are what protect you.',
       },
       {
         question: 'What if my number is unlucky but I can\'t change it?',
-        answer: 'Use multiple remedies: Dashboard deity + Protective sticker, Numerology plate + Conscious driving, Crystal + Mantra chanting. Layering increases effectiveness significantly.',
+        answer: 'Nothing bad follows from it. Drive with care and keep the vehicle in good condition. If you like, do a vehicle puja, which many families do with any number.',
       },
       {
         question: 'Should I tell my insurance company about the remedy?',
-        answer: 'No need to. Remedies don\'t conflict with insurance. But practicing defensive driving will actually improve your insurance record.',
+        answer: 'No, it makes no difference to them. Do tell them about any change made to the vehicle itself, because that can affect your cover.',
       },
     ],
     relatedPosts: ['lucky-mobile-number-calculator-phone', 'lucky-number-calculator-personal-power', 'lucky-color-numerology-chromotherapy'],
@@ -1241,21 +1241,18 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     tableOfContents: [
-      { id: 'what-is-account-numerology', title: 'What is Account Numerology?', level: 2 },
-      { id: 'why-account-numbers-matter', title: 'Why Account Numbers Matter', level: 2 },
-      { id: 'how-to-calculate', title: 'How to Calculate Your Account Number', level: 2 },
-      { id: 'number-rankings', title: 'Best to Worst Numbers for Wealth', level: 2 },
-      { id: 'account-type-guide', title: 'Best Numbers by Account Type', level: 2 },
-      { id: 'bank-selection', title: 'Choosing the Right Bank', level: 2 },
-      { id: 'remedies', title: 'Remedies for Unlucky Accounts', level: 2 },
-      { id: 'success-stories', title: 'Real Success Stories', level: 2 },
-      { id: 'faqs', title: 'FAQs', level: 2 },
+      { id: 'what-is-account-numerology', title: 'What is a Lucky Bank Account Number?', level: 2 },
+      { id: 'how-to-calculate', title: 'How to Calculate Your Number', level: 2 },
+      { id: 'number-rankings', title: 'Wealth Numbers Explained', level: 2 },
+      { id: 'account-type-guide', title: 'Best Numbers for Financial Growth', level: 2 },
+      { id: 'numbers-to-avoid', title: 'Do Some Numbers Cause Losses?', level: 2 },
+      { id: 'bank-selection', title: 'Account Opening Strategy', level: 2 },
     ],
     content: '', // Content is rendered via component
     faqs: [
       {
         question: 'Can I change my bank account number?',
-        answer: 'Most banks don\'t allow changing existing account numbers. The best approach is to open a new account with a lucky number and gradually transition your transactions.',
+        answer: 'Usually not. The bank assigns it. There is no need to open a new account for the sake of its number.',
       },
       {
         question: 'Does the bank branch number matter?',
@@ -1263,7 +1260,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Which is the luckiest number for bank accounts?',
-        answer: 'Number 8 is considered the most powerful for wealth attraction in bank accounts, followed by 6 for stability and 3 for growth.',
+        answer: 'The one whose planet is a friend of the planets of your birth number and Life Path, so it differs from person to person. Many people like 6 for Venus or 8 for Saturn, but no number brings money by itself.',
       },
       {
         question: 'Can I request a specific account number from my bank?',
@@ -1271,7 +1268,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Should I close my unlucky account immediately?',
-        answer: 'No, don\'t close abruptly. Open a new lucky account first, gradually shift your transactions, and keep the old account as secondary for a few months before closing.',
+        answer: 'No. Do not close an account because of its number. Choose a bank for its safety, charges, interest and service.',
       },
       {
         question: 'Does this work for digital wallets and UPI?',
@@ -1326,7 +1323,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Does the name matter more than product quality?',
-        answer: 'Both matter: Product (60%) must be quality, name vibration (40%) amplifies or limits growth. Great product + lucky name = Explosive growth. Great product + unlucky name = Slow growth.',
+        answer: 'No. The product, the price and the service matter most. A name helps when it is easy to say and remember. Its number is a traditional extra check.',
       },
       {
         question: 'Can I change just the spelling to change luck?',
@@ -1498,9 +1495,9 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     tableOfContents: [
-      { id: 'what-is', title: 'What is Love Compatibility Numerology?', level: 2 },
-      { id: 'how-it-works', title: 'How Does It Work?', level: 2 },
-      { id: 'compatibility-matrix', title: 'Complete Compatibility Matrix', level: 2 },
+      { id: 'what-is-compatibility', title: 'What is Love Compatibility?', level: 2 },
+      { id: 'how-to-calculate', title: 'How to Calculate Compatibility Numbers', level: 2 },
+      { id: 'compatibility-numbers', title: 'Compatibility Number Pairings', level: 2 },
       { id: 'perfect-matches', title: 'Perfect Match Combinations', level: 2 },
       { id: 'challenging-matches', title: 'Challenging Combinations', level: 2 },
       { id: 'strengthen', title: 'How to Strengthen Any Relationship', level: 2 },
@@ -1716,7 +1713,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Does having Raj Yoga mean I\'ll definitely succeed?',
-        answer: 'Raj Yoga gives you advantage, not guarantee. It\'s like having a fast car—you still have to drive it. Success depends on: 75% your effort + 25% Raj Yoga advantage.',
+        answer: 'No. Most charts have at least one Raj Yoga. It is read as support, felt most in the periods of the planets that form it. Your effort, training and circumstances still decide the result.',
       },
       {
         question: 'What if I have multiple Raj Yogas?',
@@ -1783,7 +1780,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Can weak wealth planets be corrected?',
-        answer: 'Yes, through gemstone wearing, mantra chanting, puja and donations, and timing your actions right. Expect 30-50% improvement.',
+        answer: 'The chart does not change. Mantra, charity and worship are done for steadiness. A gemstone should be worn only if its planet rules good houses in your chart. Saving and planning do the practical work.',
       },
       {
         question: 'When will I become wealthy?',
@@ -1795,7 +1792,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Should I follow remedies or hard work?',
-        answer: 'Both. Remedies (30%) + Effort (70%) = Success. Remedies without effort = Nothing. Effort without timing = Slower results.',
+        answer: 'Hard work first. Remedies are a matter of faith and can keep you steady, but they do not replace effort, skill or good money habits.',
       },
     ],
     relatedPosts: ['raj-yoga-calculator-success-luck', 'mahadasha-planetary-periods-guide', 'kundli-birth-chart-guide'],
@@ -2019,16 +2016,12 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     tableOfContents: [
-      { id: 'what-is-parivartan-yoga', title: 'What is Parivartan Yoga?', level: 2 },
-      { id: 'types-of-parivartan-yoga', title: 'Types of Parivartan Yoga', level: 2 },
-      { id: 'maha-parivartan', title: 'Maha Parivartan Yoga', level: 3 },
-      { id: 'khala-parivartan', title: 'Khala Parivartan Yoga', level: 3 },
-      { id: 'dainya-parivartan', title: 'Dainya Parivartan Yoga', level: 3 },
-      { id: 'how-to-identify', title: 'How to Identify Parivartan Yoga', level: 2 },
-      { id: 'results-by-houses', title: 'Results by House Combinations', level: 2 },
-      { id: 'famous-examples', title: 'Famous Personalities with Parivartan Yoga', level: 2 },
-      { id: 'remedies', title: 'Remedies and Enhancements', level: 2 },
-      { id: 'calculator-guide', title: 'Using Our Parivartan Yoga Calculator', level: 2 },
+      { id: 'what-is-parivarthan', title: 'What Is Parivarthan Yoga?', level: 2 },
+      { id: 'how-to-check', title: 'How to Check If You Have Parivarthan', level: 2 },
+      { id: 'exchanges', title: 'Key Planetary Exchanges', level: 2 },
+      { id: 'patterns', title: 'Parivarthan Success Patterns', level: 2 },
+      { id: 'maximizing', title: 'Maximizing Exchange Power', level: 2 },
+      { id: 'conclusion', title: 'Embrace Your Uniqueness', level: 2 },
     ],
     content: '',
     faqs: [
@@ -2046,7 +2039,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'How do I know if I have Parivartan Yoga?',
-        answer: 'Check if any two planets in your chart are in each other&apos;s signs. For example, if Mars is in Cancer (Moon&apos;s sign) and Moon is in Aries or Scorpio (Mars&apos; signs), you have Mars-Moon Parivartan Yoga.',
+        answer: 'Check if any two planets in your chart are in each other’s signs. For example, if Mars is in Cancer (Moon’s sign) and Moon is in Aries or Scorpio (Mars’ signs), you have Mars-Moon Parivartan Yoga.',
       },
       {
         question: 'Can Parivartan Yoga cancel doshas?',
@@ -2096,7 +2089,7 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'What is Ashlesha Nakshatra in Vedic Astrology?',
-        answer: 'Ashlesha is the 9th nakshatra (lunar mansion) spanning 104°20&apos; to 117°20&apos; in Cancer. Ruled by Mercury with the serpent (Ahi) as its deity, it represents intelligence, observation, mystery, and the power of transformation.',
+        answer: 'Ashlesha is the 9th nakshatra (lunar mansion) spanning 104°20’ to 117°20’ in Cancer. Ruled by Mercury with the serpent (Ahi) as its deity, it represents intelligence, observation, mystery, and the power of transformation.',
       },
       {
         question: 'Am I manipulative by nature if I have Ashlesha Nakshatra?',

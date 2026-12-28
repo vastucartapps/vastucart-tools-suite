@@ -32,7 +32,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
         </p>
         <div className="bg-white/80 rounded-xl p-4 border border-warmaccent-200">
           <p className="text-warmaccent-700 font-semibold mb-0">
-             Wearing your lucky color regularly can increase confidence by 30-40% and attract more opportunities.
+             A colour you like and feel right in can lift your mood. Numerology adds a traditional reason for choosing it.
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 1: What is Lucky Color */}
-      <section className="mb-12">
+      <section id="what-is-lucky-color" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Palette className="w-5 h-5" />
@@ -177,7 +177,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 2: Number Colors */}
-      <section className="mb-12">
+      <section id="number-colors" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Sparkles className="w-5 h-5" />
@@ -397,7 +397,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 3: Color Psychology */}
-      <section className="mb-12">
+      <section id="color-vibrations" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Eye className="w-5 h-5" />
@@ -481,7 +481,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 4: How to Wear */}
-      <section className="mb-12">
+      <section id="how-to-wear" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Shirt className="w-5 h-5" />
@@ -625,7 +625,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 5: Weekly Colors */}
-      <section className="mb-12">
+      <section id="weekly-colors" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Calendar className="w-5 h-5" />
@@ -702,7 +702,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       <SectionDivider />
 
       {/* Section 6: Color Combinations */}
-      <section className="mb-12">
+      <section id="combinations" className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
           <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
             <Layers className="w-5 h-5" />
@@ -813,8 +813,7 @@ export default function LuckyColorPost({ locale }: LuckyColorPostProps) {
       {/* Stats Card */}
       <StatsCard
         stats={[
-          { label: 'Accuracy', value: '95%+' },
-          { label: 'Users', value: '25K+' },
+          { label: 'Input', value: 'Date of birth' },
           { label: 'Based On', value: 'Chromotherapy' },
           { label: 'Cost', value: 'FREE' },
         ]}
