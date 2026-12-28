@@ -405,6 +405,23 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
                 </div>
               </div>
 
+              {/* Mulank and Bhagyank beside the square */}
+              <div className="grid sm:grid-cols-2 gap-3 max-w-xl mx-auto mt-6">
+                {([
+                  [locale === 'en' ? 'Mulank' : 'मूलांक', result.core.mulank, result.core.mulankCount],
+                  [locale === 'en' ? 'Bhagyank' : 'भाग्यांक', result.core.bhagyank, result.core.bhagyankCount],
+                ] as [string, number, number][]).map(([name, number, count]) => (
+                  <div key={name} className="rounded-xl border border-deepteal-200 bg-deepteal-50 p-4 text-center">
+                    <div className="font-semibold text-deepteal-800">{name} {number}</div>
+                    <p className="text-sm text-gray-700 mt-1">
+                      {count === 0
+                        ? (locale === 'en' ? 'Not in your square, so its quality has to be practised.' : 'आपके ग्रिड में नहीं है, इसलिए इसका गुण अभ्यास से लाना होगा।')
+                        : (locale === 'en' ? `In your square ${count === 1 ? 'once' : `${count} times`}, so its planet has support.` : `आपके ग्रिड में ${count} बार है, इसलिए इसके ग्रह को सहारा है।`)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
               <div className="flex justify-center mt-6">
                 <ShareResult
                   title="My Lo Shu Grid Analysis"
@@ -640,7 +657,7 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
                                 : 'bg-red-100 text-red-700'
                             )}
                           >
-                            {plane.strength}%
+                            {plane.present.length}/{plane.numbers.length}
                           </span>
                         </div>
                       </div>

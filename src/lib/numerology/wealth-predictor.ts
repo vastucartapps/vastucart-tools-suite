@@ -3,6 +3,10 @@
  * Numerology-based financial destiny analysis based on birth date
  */
 
+import {
+  BHAGYANK, birthNumbers, isMaster, MULANK, personalYearOf, rateCompared, reduce, type Rating, type RatingLevel,
+} from './core';
+
 export interface BilingualText {
   en: string;
   hi: string;
@@ -10,7 +14,6 @@ export interface BilingualText {
 
 export interface WealthPredictionResult {
   // Birth details
-  birthDate: Date;
   lifePathNumber: number;
   isMasterNumber: boolean;
 
@@ -18,9 +21,8 @@ export interface WealthPredictionResult {
   wealthNumber: number; // Destiny/Expression number derived from date
   moneyKarmaNumber: number; // Sum of birth day
 
-  // Wealth potential score (0-100)
-  wealthPotentialScore: number;
-  wealthCategory: 'excellent' | 'very-good' | 'good' | 'moderate' | 'needs-effort';
+  /** How the three money numbers stand with the Mulank and the Life Path, 2 points each. */
+  rating: Rating;
 
   // Financial personality
   financialPersonality: BilingualText;
@@ -64,7 +66,6 @@ const WEALTH_PROFILES: Record<number, {
   challenges: BilingualText[];
   habits: BilingualText[];
   incomeSources: BilingualText[];
-  wealthScore: number;
 }> = {
   1: {
     personality: {
@@ -89,7 +90,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Leadership positions', hi: 'नेतृत्व पद' },
       { en: 'Consulting services', hi: 'परामर्श सेवाएं' },
     ],
-    wealthScore: 80,
   },
   2: {
     personality: {
@@ -114,7 +114,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Collaborative projects', hi: 'सहयोगी परियोजनाएं' },
       { en: 'Support/Service roles', hi: 'समर्थन/सेवा भूमिकाएं' },
     ],
-    wealthScore: 65,
   },
   3: {
     personality: {
@@ -139,7 +138,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Entertainment industry', hi: 'मनोरंजन उद्योग' },
       { en: 'Communication/Media', hi: 'संचार/मीडिया' },
     ],
-    wealthScore: 88,
   },
   4: {
     personality: {
@@ -165,7 +163,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Construction/Manufacturing', hi: 'निर्माण/विनिर्माण' },
       { en: 'Systematic job roles', hi: 'व्यवस्थित नौकरी भूमिकाएं' },
     ],
-    wealthScore: 55,
   },
   5: {
     personality: {
@@ -190,7 +187,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Commission-based work', hi: 'कमीशन-आधारित कार्य' },
       { en: 'Travel/Export-Import', hi: 'यात्रा/आयात-निर्यात' },
     ],
-    wealthScore: 82,
   },
   6: {
     personality: {
@@ -215,7 +211,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Beauty/Fashion industry', hi: 'सौंदर्य/फैशन उद्योग' },
       { en: 'Art and luxury goods', hi: 'कला और लक्जरी सामान' },
     ],
-    wealthScore: 85,
   },
   7: {
     personality: {
@@ -240,7 +235,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Spiritual services', hi: 'आध्यात्मिक सेवाएं' },
       { en: 'Technical analysis', hi: 'तकनीकी विश्लेषण' },
     ],
-    wealthScore: 60,
   },
   8: {
     personality: {
@@ -266,7 +260,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Banking/Finance', hi: 'बैंकिंग/वित्त' },
       { en: 'Large-scale business', hi: 'बड़े पैमाने पर व्यापार' },
     ],
-    wealthScore: 75,
   },
   9: {
     personality: {
@@ -291,7 +284,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'International work', hi: 'अंतरराष्ट्रीय कार्य' },
       { en: 'Legal/Defense services', hi: 'कानूनी/रक्षा सेवाएं' },
     ],
-    wealthScore: 78,
   },
   11: {
     personality: {
@@ -316,7 +308,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Creative arts', hi: 'रचनात्मक कला' },
       { en: 'Motivational speaking', hi: 'प्रेरक वक्तृत्व' },
     ],
-    wealthScore: 85,
   },
   22: {
     personality: {
@@ -341,7 +332,6 @@ const WEALTH_PROFILES: Record<number, {
       { en: 'Real estate development', hi: 'रियल एस्टेट विकास' },
       { en: 'Infrastructure projects', hi: 'बुनियादी ढांचा परियोजनाएं' },
     ],
-    wealthScore: 95,
   },
 };
 
@@ -363,110 +353,6 @@ const LUCKY_ELEMENTS: Record<number, {
   11: { numbers: [11, 29, 2, 7], days: [{ en: 'Monday', hi: 'सोमवार' }], colors: [{ en: 'Silver, White', hi: 'चांदी, सफेद' }] },
   22: { numbers: [22, 4, 13, 31], days: [{ en: 'Saturday', hi: 'शनिवार' }], colors: [{ en: 'Dark Blue, Black', hi: 'गहरा नीला, काला' }] },
 };
-
-/**
- * Calculate Life Path number
- */
-function calculateLifePath(birthDate: Date): { number: number; isMaster: boolean } {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-  const year = birthDate.getFullYear();
-
-  const dateStr = `${day}${month}${year}`;
-  let sum = 0;
-  for (const digit of dateStr) {
-    sum += parseInt(digit);
-  }
-
-  while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
-    let newSum = 0;
-    for (const digit of sum.toString()) {
-      newSum += parseInt(digit);
-    }
-    sum = newSum;
-  }
-
-  return {
-    number: sum === 33 ? 6 : sum,
-    isMaster: sum === 11 || sum === 22 || sum === 33,
-  };
-}
-
-/**
- * Calculate money karma number (day of birth reduced)
- */
-function calculateMoneyKarma(day: number): number {
-  if (day <= 9) return day;
-  if (day === 11 || day === 22) return day;
-
-  let sum = 0;
-  for (const digit of day.toString()) {
-    sum += parseInt(digit);
-  }
-  return sum;
-}
-
-/**
- * Generate favorable years
- */
-function generateFavorableYears(birthDate: Date, lifePathNumber: number): WealthPredictionResult['favorableYears'] {
-  const currentYear = new Date().getFullYear();
-  const birthYear = birthDate.getFullYear();
-  const favorableYears: WealthPredictionResult['favorableYears'] = [];
-
-  // Personal years that match Life Path or are 8 (wealth number)
-  for (let year = currentYear; year <= currentYear + 5; year++) {
-    const personalYear = calculatePersonalYear(birthDate, year);
-
-    if (personalYear === lifePathNumber) {
-      favorableYears.push({
-        year,
-        reason: {
-          en: `Personal Year ${personalYear} aligns with your Life Path - excellent for financial growth`,
-          hi: `व्यक्तिगत वर्ष ${personalYear} आपके मूलांक के साथ संरेखित है - वित्तीय वृद्धि के लिए उत्कृष्ट`
-        }
-      });
-    } else if (personalYear === 8) {
-      favorableYears.push({
-        year,
-        reason: {
-          en: 'Personal Year 8 brings karmic rewards and wealth opportunities',
-          hi: 'व्यक्तिगत वर्ष 8 कर्मिक पुरस्कार और धन के अवसर लाता है'
-        }
-      });
-    } else if (personalYear === 3) {
-      favorableYears.push({
-        year,
-        reason: {
-          en: 'Personal Year 3 brings Jupiter\'s blessings for expansion',
-          hi: 'व्यक्तिगत वर्ष 3 विस्तार के लिए गुरु का आशीर्वाद लाता है'
-        }
-      });
-    }
-  }
-
-  return favorableYears.slice(0, 3);
-}
-
-function calculatePersonalYear(birthDate: Date, year: number): number {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-
-  let sum = day + month;
-  for (const digit of year.toString()) {
-    sum += parseInt(digit);
-  }
-
-  while (sum > 9) {
-    let newSum = 0;
-    for (const digit of sum.toString()) {
-      newSum += parseInt(digit);
-    }
-    sum = newSum;
-  }
-
-  return sum;
-}
 
 /**
  * Generate remedies
@@ -494,72 +380,68 @@ function generateRemedies(lifePathNumber: number): BilingualText[] {
   return [...baseRemedies, ...(numberRemedies[lifePathNumber] || [])];
 }
 
-/**
- * Calculate wealth prediction
- */
-export function calculateWealthPrediction(birthDate: Date): WealthPredictionResult {
-  const lp = calculateLifePath(birthDate);
-  const moneyKarma = calculateMoneyKarma(birthDate.getDate());
-  const wealthNumber = (lp.number + moneyKarma) % 9 || 9;
+/** The numbers tradition ties to money: trade (Mercury), comfort (Venus) and lasting wealth (Saturn). */
+const MONEY_NUMBERS = [5, 6, 8];
 
-  const profile = WEALTH_PROFILES[lp.number] || WEALTH_PROFILES[1];
-  const lucky = LUCKY_ELEMENTS[lp.number] || LUCKY_ELEMENTS[1];
+const YEAR_REASON: Record<'own' | 'saturn' | 'jupiter', (n: number) => BilingualText> = {
+  own: (n) => ({
+    en: `Your personal year is ${n}, the same as your Life Path. It comes once in nine years.`,
+    hi: `आपका व्यक्तिगत वर्ष ${n} है, जो आपके भाग्यांक के समान है। यह नौ वर्षों में एक बार आता है।`,
+  }),
+  saturn: () => ({
+    en: 'Your personal year is 8, the year tradition links with reward for work already done.',
+    hi: 'आपका व्यक्तिगत वर्ष 8 है, जिसे परंपरा किए हुए काम के फल का वर्ष मानती है।',
+  }),
+  jupiter: () => ({
+    en: 'Your personal year is 3, the year tradition links with growth through Jupiter.',
+    hi: 'आपका व्यक्तिगत वर्ष 3 है, जिसे परंपरा गुरु के द्वारा वृद्धि का वर्ष मानती है।',
+  }),
+};
 
-  // Calculate wealth potential score
-  let wealthPotentialScore = profile.wealthScore;
-  if (lp.isMaster) wealthPotentialScore = Math.min(100, wealthPotentialScore + 10);
-  if ([3, 8].includes(moneyKarma)) wealthPotentialScore = Math.min(100, wealthPotentialScore + 5);
+/** The next three favourable years. One full round of nine is looked at, so there are always some. */
+function favourableYears(birthDate: Date, lifePath: number, now: Date): WealthPredictionResult['favorableYears'] {
+  const years: WealthPredictionResult['favorableYears'] = [];
+  for (let year = now.getFullYear(); year < now.getFullYear() + 9; year++) {
+    const personal = personalYearOf(birthDate.getDate(), birthDate.getMonth() + 1, year);
+    const kind = personal === reduce(lifePath) ? 'own' : personal === 8 ? 'saturn' : personal === 3 ? 'jupiter' : null;
+    if (kind) years.push({ year, reason: YEAR_REASON[kind](personal) });
+  }
+  return years.slice(0, 3);
+}
 
-  // Determine category
-  let wealthCategory: WealthPredictionResult['wealthCategory'];
-  if (wealthPotentialScore >= 90) wealthCategory = 'excellent';
-  else if (wealthPotentialScore >= 80) wealthCategory = 'very-good';
-  else if (wealthPotentialScore >= 70) wealthCategory = 'good';
-  else if (wealthPotentialScore >= 55) wealthCategory = 'moderate';
-  else wealthCategory = 'needs-effort';
+const OVERALL: Record<RatingLevel, BilingualText> = {
+  excellent: { en: 'The money numbers stand with you on nearly every count.', hi: 'धन के अंक लगभग हर गिनती में आपके साथ हैं।' },
+  good: { en: 'The money numbers are mostly on your side.', hi: 'धन के अंक अधिकतर आपके पक्ष में हैं।' },
+  average: { en: 'The money numbers are mixed for you: steady work and saving count for more than luck.', hi: 'धन के अंक आपके लिए मिले-जुले हैं: भाग्य से अधिक नियमित काम और बचत काम आएगी।' },
+  challenging: { en: 'The money numbers ask more of you: plan, save first, and avoid quick schemes.', hi: 'धन के अंक आपसे अधिक माँगते हैं: योजना बनाएँ, पहले बचत करें और जल्दी अमीर बनने की योजनाओं से बचें।' },
+};
 
-  const favorableYears = generateFavorableYears(birthDate, lp.number);
-  const remedies = generateRemedies(lp.number);
-
-  // Generate overall prediction
-  const overallPrediction = generateOverallPrediction(lp.number, wealthPotentialScore, wealthCategory, lp.isMaster);
+export function calculateWealthPrediction(birthDate: Date, now = new Date()): WealthPredictionResult {
+  const { mulank, lifePath } = birthNumbers(birthDate);
+  const key = WEALTH_PROFILES[lifePath] ? lifePath : reduce(lifePath);
+  const profile = WEALTH_PROFILES[key];
+  const rating = rateCompared(MONEY_NUMBERS.flatMap((n) => [
+    { n, number: mulank, what: MULANK },
+    { n, number: lifePath, what: BHAGYANK },
+  ]));
 
   return {
-    birthDate,
-    lifePathNumber: lp.number,
-    isMasterNumber: lp.isMaster,
-    wealthNumber,
-    moneyKarmaNumber: moneyKarma,
-    wealthPotentialScore,
-    wealthCategory,
+    lifePathNumber: lifePath,
+    isMasterNumber: isMaster(lifePath),
+    wealthNumber: reduce(reduce(lifePath) + mulank),
+    moneyKarmaNumber: mulank,
+    rating,
     financialPersonality: profile.personality,
     wealthStrengths: profile.strengths,
     financialChallenges: profile.challenges,
     moneyHabits: profile.habits,
     bestIncomeSources: profile.incomeSources,
-    favorableYears,
-    luckyElements: lucky,
-    remedies,
-    overallPrediction,
-  };
-}
-
-function generateOverallPrediction(
-  lifePathNumber: number,
-  score: number,
-  category: WealthPredictionResult['wealthCategory'],
-  isMaster: boolean
-): BilingualText {
-  const categoryText = {
-    excellent: { en: 'excellent', hi: 'उत्कृष्ट' },
-    'very-good': { en: 'very good', hi: 'बहुत अच्छी' },
-    good: { en: 'good', hi: 'अच्छी' },
-    moderate: { en: 'moderate', hi: 'मध्यम' },
-    'needs-effort': { en: 'needs consistent effort', hi: 'लगातार प्रयास की आवश्यकता' },
-  };
-
-  return {
-    en: `With Life Path ${lifePathNumber}${isMaster ? ' (Master Number)' : ''}, your wealth potential is ${categoryText[category].en} at ${score}%. ${category === 'excellent' || category === 'very-good' ? 'You have natural abundance energy - focus on channeling it effectively.' : 'By following the remedies and focusing on your strengths, you can significantly improve your financial destiny.'}`,
-    hi: `मूलांक ${lifePathNumber}${isMaster ? ' (मास्टर नंबर)' : ''} के साथ, आपकी धन क्षमता ${score}% पर ${categoryText[category].hi} है। ${category === 'excellent' || category === 'very-good' ? 'आपके पास प्राकृतिक प्रचुरता ऊर्जा है - इसे प्रभावी ढंग से चैनल करने पर ध्यान दें।' : 'उपायों का पालन करके और अपनी ताकत पर ध्यान केंद्रित करके, आप अपने वित्तीय भाग्य में काफी सुधार कर सकते हैं।'}`
+    favorableYears: favourableYears(birthDate, lifePath, now),
+    luckyElements: LUCKY_ELEMENTS[key],
+    remedies: generateRemedies(key),
+    overallPrediction: {
+      en: `The money numbers 5, 6 and 8 score ${rating.points} out of ${rating.outOf} against your birth number ${mulank} and Life Path ${lifePath}. ${OVERALL[rating.level].en}`,
+      hi: `धन के अंक 5, 6 और 8 को आपके मूलांक ${mulank} और भाग्यांक ${lifePath} के सामने ${rating.outOf} में से ${rating.points} अंक मिलते हैं। ${OVERALL[rating.level].hi}`,
+    },
   };
 }

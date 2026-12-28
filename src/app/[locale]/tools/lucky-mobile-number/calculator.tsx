@@ -8,7 +8,8 @@ import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
-import { CompatibilityBar, ScoreMeter } from '@/components/tools/progress-display';
+import { digitsOf } from '@/lib/numerology/core';
+import { RatingPanel } from '@/components/tools/rating-panel';
 import { NumberDisplay } from '@/components/tools/result-display';
 import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
@@ -40,8 +41,8 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
     setError(null);
 
     // Validate mobile number
-    const cleanNumber = mobileNumber.replace(/[\s\-\+]/g, '');
-    if (cleanNumber.length < 10) {
+    const cleanNumber = digitsOf(mobileNumber);
+    if (/[a-z]/i.test(mobileNumber) || cleanNumber.length < 10 || /^0+$/.test(cleanNumber)) {
       setError(locale === 'en' ? 'Please enter a valid mobile number (at least 10 digits)' : 'कृपया एक वैध मोबाइल नंबर दर्ज करें (कम से कम 10 अंक)');
       return;
     }
@@ -79,26 +80,6 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
   // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
-
-  // Luck category color
-  const getLuckCategoryColor = (category: MobileNumberResult['luckCategory']) => {
-    switch (category) {
-      case 'excellent': return 'text-green-600 bg-green-100';
-      case 'good': return 'text-deepteal-600 bg-deepteal-100';
-      case 'average': return 'text-yellow-600 bg-yellow-100';
-      case 'challenging': return 'text-red-600 bg-red-100';
-    }
-  };
-
-  const getLuckCategoryLabel = (category: MobileNumberResult['luckCategory']) => {
-    const labels = {
-      excellent: { en: 'Excellent', hi: 'उत्कृष्ट' },
-      good: { en: 'Good', hi: 'अच्छा' },
-      average: { en: 'Average', hi: 'औसत' },
-      challenging: { en: 'Challenging', hi: 'चुनौतीपूर्ण' },
-    };
-    return labels[category][locale];
-  };
 
   return (
     <ToolLayout
@@ -176,7 +157,7 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
                 ) : (
                   <Calculator className="w-4 h-4 mr-2" />
                 )}
-                {locale === 'en' ? 'Check Luck Score' : 'भाग्य स्कोर जांचें'}
+                {locale === 'en' ? 'Check My Number' : 'मेरा अंक जाँचें'}
               </Button>
               <Button onClick={handleReset} variant="secondary">
                 <RefreshCw className="w-4 h-4 mr-2" />
@@ -201,9 +182,9 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
           <div className="animate-fade-in-up space-y-6">
             {/* Main Result Card */}
             <Card className={`p-6 ${
-              result.luckCategory === 'excellent' ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-green-200' :
-              result.luckCategory === 'good' ? 'bg-gradient-to-r from-deepteal-50 to-warmaccent-50 border-deepteal-200' :
-              result.luckCategory === 'average' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200' :
+              result.level === 'excellent' ? 'bg-gradient-to-r from-green-50 to-emerald-50 border-green-200' :
+              result.level === 'good' ? 'bg-gradient-to-r from-deepteal-50 to-warmaccent-50 border-deepteal-200' :
+              result.level === 'average' ? 'bg-gradient-to-r from-yellow-50 to-amber-50 border-yellow-200' :
               'bg-gradient-to-r from-red-50 to-orange-50 border-red-200'
             }`}>
               <div className="flex flex-col md:flex-row items-center gap-6">
@@ -224,22 +205,7 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
                   )}
                 </div>
 
-                {/* Score and Category */}
-                <div className="flex-1 text-center md:text-left">
-                  <div className="mb-4">
-                    <ScoreMeter
-                      value={result.luckScore}
-                      max={100}
-                      size="lg"
-                      color="auto"
-                      label={locale === 'en' ? 'Luck Score' : 'भाग्य स्कोर'}
-                      showValue
-                    />
-                  </div>
-                  <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold ${getLuckCategoryColor(result.luckCategory)}`}>
-                    {getLuckCategoryLabel(result.luckCategory)}
-                  </span>
-                </div>
+                <RatingPanel rating={result.rating} level={result.level} locale={locale} />
               </div>
 
               {/* Calculation Steps */}
@@ -260,8 +226,8 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
               </div>
 
               <ShareResult
-                title={locale === 'en' ? 'My Mobile Number Luck Score' : 'मेरा मोबाइल नंबर भाग्य स्कोर'}
-                text={`${locale === 'en' ? `My mobile number score: ${result.luckScore}% (${getLuckCategoryLabel(result.luckCategory)})` : `मेरा मोबाइल नंबर स्कोर: ${result.luckScore}% (${getLuckCategoryLabel(result.luckCategory)})`}`}
+                title={locale === 'en' ? 'My number reading' : 'मेरे अंक का फल'}
+                text={result.verdict[locale]}
                 url={locale === 'en' ? `https://www.vastucart.in/tools/lucky-mobile-number` : `https://www.vastucart.in/${locale}/tools/lucky-mobile-number`}
                 shareLabel={tCommon('share')}
                 copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
@@ -279,33 +245,6 @@ export default function LuckyMobileNumberCalculator({ locale }: LuckyMobileNumbe
               </p>
             </SectionCard>
 
-            {/* Birth Date Compatibility */}
-            {result.birthDateCompatibility && (
-              <Card className={`p-6 ${result.birthDateCompatibility.compatible ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                  {result.birthDateCompatibility.compatible ? (
-                    <Check className="w-5 h-5 text-green-600" />
-                  ) : (
-                    <AlertTriangle className="w-5 h-5 text-amber-600" />
-                  )}
-                  {locale === 'en' ? 'Birth Date Compatibility' : 'जन्म तिथि संगतता'}
-                </h3>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="text-center">
-                    <p className="text-sm text-gray-500">{locale === 'en' ? 'Your Life Path' : 'आपका मूलांक'}</p>
-                    <p className="text-3xl font-bold text-gray-900">{result.birthDateCompatibility.lifePathNumber}</p>
-                  </div>
-                  
-                  <div className="text-center">
-                    <p className="text-sm text-gray-500">{locale === 'en' ? 'Mobile Number' : 'मोबाइल नंबर'}</p>
-                    <p className="text-3xl font-bold text-gray-900">{result.totalNumber}</p>
-                  </div>
-                </div>
-                <p className={`${result.birthDateCompatibility.compatible ? 'text-green-700' : 'text-amber-700'}`}>
-                  {locale === 'hi' ? result.birthDateCompatibility.reason.hi : result.birthDateCompatibility.reason.en}
-                </p>
-              </Card>
-            )}
 
             {/* Positive Aspects */}
             <Card className="p-6 bg-green-50 border-green-200">

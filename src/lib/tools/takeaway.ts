@@ -482,18 +482,18 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     searchedPhrase: 'numerology baby names with date of birth',
     impressions: 962,
     en: {
-      lead: 'Choosing numerology baby names with date of birth means working from the child birth date first and the parents numbers second, then finding names whose value agrees with both. The tool suggests names that fit rather than scoring one you have already chosen, which is the harder half of the job.',
+      lead: 'Choosing numerology baby names with date of birth means comparing the number of a name with the numbers of both parents, and keeping the names that sit well with each. The tool suggests names and shows the reason for every point.',
       facts: [
-        { label: 'You give it', value: 'The child date of birth, and the parents dates where you want them weighed in.' },
-        { label: 'You get back', value: 'Name suggestions with their numerological value, a compatibility score and the meaning of each.' },
+        { label: 'You give it', value: 'The birth dates of both parents, and if you like a first letter and the qualities you hope for.' },
+        { label: 'You get back', value: 'Name suggestions with their number, a rating out of 5 and the meaning of each.' },
         { label: 'Worth knowing', value: 'Many traditions also fix the first syllable from the birth nakshatra, which is a separate question.' },
       ],
     },
     hi: {
-      lead: 'अंक ज्योतिष से शिशु का नाम चुनने का अर्थ है पहले बच्चे की जन्म तिथि देखना, फिर माता पिता के अंक, और फिर ऐसे नाम खोजना जिनका मान दोनों से मेल खाए। यह कैलकुलेटर उपयुक्त नाम सुझाता है, केवल पहले से चुने नाम को अंक नहीं देता, और यही काम का कठिन हिस्सा है।',
+      lead: 'अंक ज्योतिष से शिशु का नाम चुनने का अर्थ है नाम के अंक की तुलना माता और पिता दोनों के अंकों से करना, और वे नाम चुनना जो दोनों से मेल खाएं। यह टूल नाम सुझाता है और हर अंक का कारण भी दिखाता है।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'बच्चे की जन्म तिथि, और माता पिता की तिथियां यदि उन्हें भी जोड़ना हो।' },
-        { label: 'आपको क्या मिलता है', value: 'नाम सुझाव, उनका अंक मान, अनुकूलता स्कोर और हर नाम का अर्थ।' },
+        { label: 'आप क्या भरते हैं', value: 'माता और पिता की जन्म तिथियां, और चाहें तो पहला अक्षर और मनचाहे गुण।' },
+        { label: 'आपको क्या मिलता है', value: 'नाम सुझाव, उनका अंक, 5 में से मेल और हर नाम का अर्थ।' },
         { label: 'ध्यान रखें', value: 'कई परंपराओं में पहला अक्षर जन्म नक्षत्र से तय होता है, जो अलग प्रश्न है।' },
       ],
     },
@@ -560,18 +560,18 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
 
   'life-path-number': {
     en: {
-      lead: 'Your life path number, the mulank, is the day of the month you were born reduced to a single digit, and in Indian numerology it is the number that describes how you act and what you reach for. It is the first number any reading starts from, and it takes nothing but your date of birth to find.',
+      lead: 'Your life path number comes from your whole date of birth and describes the direction your life tends to take. In India it is also called the bhagyank. The mulank, from the day alone, describes how you act. This page works out both, and needs only your date of birth.',
       facts: [
         { label: 'You give it', value: 'Your date of birth. No birth time, no place, no name.' },
-        { label: 'You get back', value: 'Your mulank, the temperament it describes, the work and relationships it suits, and your favourable numbers.' },
+        { label: 'You get back', value: 'Your life path number and your mulank, and for the life path the temperament, work and relationships it describes.' },
         { label: 'Common mix-up', value: 'The mulank comes from the day alone. The bhagyank, from the whole date, is a different number.' },
       ],
     },
     hi: {
-      lead: 'मूलांक आपके जन्म के दिन को एक अंक में लाने से बनता है, और भारतीय अंक ज्योतिष में यही बताता है कि आप कैसे काम करते हैं और किस ओर बढ़ते हैं। हर पाठ इसी अंक से शुरू होता है, और इसे निकालने के लिए केवल जन्म तिथि चाहिए।',
+      lead: 'मूलांक जन्म के दिन से बनता है और बताता है कि आप कैसे काम करते हैं। भाग्यांक, यानी जीवन पथ अंक, पूरी जन्म तिथि से बनता है और जीवन की दिशा बताता है। यह पेज दोनों निकालता है, और इसके लिए केवल जन्म तिथि चाहिए।',
       facts: [
         { label: 'आप क्या भरते हैं', value: 'केवल जन्म तिथि। न समय, न स्थान, न नाम।' },
-        { label: 'आपको क्या मिलता है', value: 'आपका मूलांक, उससे बनने वाला स्वभाव, अनुकूल कार्य और संबंध, और शुभ अंक।' },
+        { label: 'आपको क्या मिलता है', value: 'आपका मूलांक और भाग्यांक, और भाग्यांक से जुड़ा स्वभाव, कार्य और संबंध।' },
         { label: 'आम भ्रम', value: 'मूलांक केवल दिन से बनता है। पूरी तारीख से बनने वाला भाग्यांक अलग अंक है।' },
       ],
     },

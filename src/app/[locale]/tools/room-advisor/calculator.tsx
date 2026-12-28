@@ -115,13 +115,6 @@ export default function RoomAdvisorCalculator({ locale, translations }: Props) {
     }
   };
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return 'text-green-600';
-    if (score >= 60) return 'text-deepteal-600';
-    if (score >= 40) return 'text-amber-600';
-    return 'text-red-600';
-  };
-
   return (
     <div className="space-y-8">
       {/* Calculator Form */}
@@ -228,13 +221,6 @@ export default function RoomAdvisorCalculator({ locale, translations }: Props) {
                       {t.results[result.currentSuitability as keyof typeof t.results]}
                     </span>
                   </div>
-                </div>
-
-                <div className="text-center">
-                  <p className="text-xs text-gray-500">{t.results.overallScore}</p>
-                  <p className={`text-3xl font-bold ${getScoreColor(result.overallScore)}`}>
-                    {result.overallScore}%
-                  </p>
                 </div>
               </div>
             </div>

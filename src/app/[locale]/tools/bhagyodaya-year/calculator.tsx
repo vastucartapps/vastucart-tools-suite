@@ -95,22 +95,12 @@ function FortuneYearCard({
           </span>
           <span className="text-sm opacity-90">{fortune.year}</span>
         </div>
-        <div className="text-sm opacity-90 mt-1">{fortune.type}</div>
+        <div className="text-sm opacity-90 mt-1">{locale === 'hi' ? fortune.typeName.hi : fortune.typeName.en}</div>
       </div>
       <div className="p-4 bg-white">
         <p className="text-sm text-gray-600 mb-3">
           {locale === 'hi' ? fortune.reason.hi : fortune.reason.en}
         </p>
-        <div className="flex flex-wrap gap-1">
-          {fortune.domains.map((domain, i) => (
-            <span
-              key={i}
-              className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full"
-            >
-              {locale === 'hi' ? domain.hi : domain.en}
-            </span>
-          ))}
-        </div>
         {isCurrent && (
           <div className="mt-3 px-2 py-1 bg-amber-50 border border-amber-200 rounded-lg text-amber-700 text-sm text-center font-medium">
             {translations.results.current}
@@ -272,25 +262,6 @@ function FortuneTimeline({
             }`}
           >
             <div className="flex items-center gap-4">
-              {/* Fortune Level Bar */}
-              <div className="w-24 flex-shrink-0">
-                <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${
-                      phase.fortuneLevel >= 8
-                        ? 'bg-gradient-to-r from-warmaccent-400 to-warmaccent-500'
-                        : phase.fortuneLevel >= 6
-                        ? 'bg-gradient-to-r from-deepteal-400 to-emerald-500'
-                        : 'bg-gradient-to-r from-gray-400 to-gray-500'
-                    }`}
-                    style={{ width: `${phase.fortuneLevel * 10}%` }}
-                  />
-                </div>
-                <div className="text-xs text-gray-500 mt-1 text-center">
-                  {phase.fortuneLevel}/10
-                </div>
-              </div>
-
               {/* Phase Info */}
               <div className="flex-grow">
                 <div className="flex items-center gap-2">
@@ -300,7 +271,7 @@ function FortuneTimeline({
                   <span className="text-sm text-gray-500">({phase.ageRange})</span>
                   {isCurrent && (
                     <span className="px-2 py-0.5 bg-deepteal-500 text-white text-xs rounded-full">
-                      Now
+                      {locale === 'hi' ? 'अभी' : 'Now'}
                     </span>
                   )}
                 </div>
@@ -469,29 +440,34 @@ export default function BhagyodayaCalculator({ locale, translations }: Calculato
             <div className="grid grid-cols-2 gap-6">
               <div className="bg-white/25 rounded-xl p-4">
                 <div className="text-sm opacity-90 mb-1">
-                  {locale === 'hi' ? 'भाग्योदय उम्र' : 'Fortune Age'}
+                  {locale === 'hi' ? 'अगली उम्र' : 'Next at age'}
                 </div>
-                <div className="text-4xl font-bold">{result.primaryBhagyodayaAge}</div>
+                <div className="text-4xl font-bold">{result.nextRise.age}</div>
               </div>
               <div className="bg-white/25 rounded-xl p-4">
                 <div className="text-sm opacity-90 mb-1">
-                  {locale === 'hi' ? 'भाग्योदय वर्ष' : 'Fortune Year'}
+                  {locale === 'hi' ? 'अगला वर्ष' : 'Next year'}
                 </div>
-                <div className="text-4xl font-bold">{result.primaryBhagyodayaYear}</div>
+                <div className="text-4xl font-bold">{result.nextRise.year}</div>
               </div>
             </div>
             <p className="mt-4 text-white/90">
               {locale === 'hi'
-                ? result.primaryBhagyodayaReason.hi
-                : result.primaryBhagyodayaReason.en}
+                ? result.nextRise.reason.hi
+                : result.nextRise.reason.en}
             </p>
-            {result.currentAge >= result.primaryBhagyodayaAge && (
-              <div className="mt-4 bg-white/20 rounded-lg p-3 text-center">
-                {locale === 'hi'
-                  ? 'आप अपने प्राथमिक भाग्योदय वर्ष को पार कर चुके हैं!'
-                  : "You've passed your primary Bhagyodaya year!"}
-              </div>
-            )}
+            <div className="mt-4 bg-white/20 rounded-lg p-3">
+              <p className="font-semibold">{locale === 'hi' ? 'आपकी भाग्योदय आयु' : 'Your Bhagyodaya ages'}</p>
+              <ul className="mt-1 space-y-1">
+                {result.ripenings.map((ripening) => (
+                  <li key={ripening.age}>
+                    <strong>{ripening.age} ({ripening.year})</strong>
+                    {ripening.year < new Date().getFullYear() && (locale === 'hi' ? ' · बीत चुकी' : ' · already reached')}
+                    {': '}{locale === 'hi' ? ripening.reason.hi : ripening.reason.en}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Tabs */}
@@ -527,17 +503,20 @@ export default function BhagyodayaCalculator({ locale, translations }: Calculato
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   <div className="text-center p-4 bg-deepteal-50 rounded-xl">
+                    <div className="text-3xl font-bold text-deepteal-700">{result.lifePathNumber}</div>
                     <div className="text-sm text-gray-600 mt-1">
                       {translations.results.lifePathNumber}
                     </div>
                   </div>
                   <div className="text-center p-4 bg-deepteal-50 rounded-xl">
+                    <div className="text-3xl font-bold text-deepteal-700">{result.birthDayNumber}</div>
                     <div className="text-sm text-gray-600 mt-1">
                       {translations.results.birthDayNumber}
                     </div>
                   </div>
                   {result.destinyNumber && (
                     <div className="text-center p-4 bg-amber-50 rounded-xl">
+                      <div className="text-3xl font-bold text-deepteal-700">{result.destinyNumber}</div>
                       <div className="text-sm text-gray-600 mt-1">
                         {translations.results.destinyNumber}
                       </div>
@@ -665,8 +644,8 @@ export default function BhagyodayaCalculator({ locale, translations }: Calculato
                   <div
                     className={`p-4 rounded-xl ${
                       result.saturnReturn.isInSaturnReturn &&
-                      result.currentAge >= 57 &&
-                      result.currentAge <= 60
+                      result.currentAge >= 58 &&
+                      result.currentAge <= 61
                         ? 'bg-amber-100 border-2 border-amber-400'
                         : 'bg-gray-50'
                     }`}

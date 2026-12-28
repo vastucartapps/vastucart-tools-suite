@@ -3,6 +3,8 @@
  * Numerology-based bank account number analysis for wealth attraction
  */
 
+import { digitsOf, type Rating, type RatingLevel } from './core';
+import { readOwnedNumber } from './owned-number';
 export interface BilingualText {
   en: string;
   hi: string;
@@ -21,8 +23,8 @@ export interface BankAccountResult {
   reductionSteps: number[];
 
   // Financial luck rating (0-100)
-  wealthScore: number;
-  wealthCategory: 'excellent' | 'good' | 'average' | 'weak';
+  level: RatingLevel;
+  rating: Rating | null;
 
   // Financial meaning
   financialMeaning: BilingualText;
@@ -43,11 +45,6 @@ export interface BankAccountResult {
   rulingPlanet: BilingualText;
 
   // Compatibility with birth date
-  birthDateCompatibility?: {
-    lifePathNumber: number;
-    compatible: boolean;
-    reason: BilingualText;
-  };
 
   // Overall verdict
   verdict: BilingualText;
@@ -60,6 +57,7 @@ const FINANCIAL_MEANINGS: Record<number, {
   cautions: BilingualText[];
   bestUses: BilingualText[];
   rulingPlanet: BilingualText;
+  /** How well tradition speaks of the number in general, for ranking only. Never shown. */
   wealthScore: number;
 }> = {
   1: {
@@ -339,46 +337,6 @@ function calculateDigitSum(numberStr: string): { sum: number; steps: number[] } 
 }
 
 /**
- * Calculate Life Path number from birth date
- */
-export function calculateLifePathNumber(birthDate: Date): number {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-  const year = birthDate.getFullYear();
-
-  const dateStr = `${day}${month}${year}`;
-  const { sum } = calculateDigitSum(dateStr);
-  return sum;
-}
-
-/**
- * Check if two numbers are compatible
- */
-function areNumbersCompatible(num1: number, num2: number): boolean {
-  // Convert master numbers to their base
-  const base1 = num1 === 11 ? 2 : num1 === 22 ? 4 : num1;
-  const base2 = num2 === 11 ? 2 : num2 === 22 ? 4 : num2;
-
-  // Compatibility groups for wealth
-  const groups = [
-    [1, 5, 7], // Independent numbers
-    [2, 6, 9], // Emotional/caring numbers
-    [3, 5, 6], // Creative/wealth numbers
-    [4, 8], // Material numbers
-    [1, 3, 9], // Leadership numbers
-  ];
-
-  for (const group of groups) {
-    if (group.includes(base1) && group.includes(base2)) {
-      return true;
-    }
-  }
-
-  // Same number is always compatible
-  return base1 === base2;
-}
-
-/**
  * Analyze bank account number
  */
 export function analyzeBankAccountNumber(
@@ -386,7 +344,7 @@ export function analyzeBankAccountNumber(
   birthDate?: Date
 ): BankAccountResult {
   // Clean the number
-  const cleanNumber = accountNumber.replace(/[\s\-]/g, '');
+  const cleanNumber = digitsOf(accountNumber);
 
   // Calculate digit sum
   const { sum, steps } = calculateDigitSum(cleanNumber);
@@ -399,53 +357,8 @@ export function analyzeBankAccountNumber(
   const meaningKey = FINANCIAL_MEANINGS[sum] ? sum : (sum === 33 ? 6 : sum % 9 || 9);
   const financialData = FINANCIAL_MEANINGS[meaningKey] || FINANCIAL_MEANINGS[1];
 
-  // Calculate wealth score
-  let wealthScore = financialData.wealthScore;
-
-  // Adjust for master numbers
-  if (isMasterNumber) {
-    wealthScore = Math.min(wealthScore + 8, 100);
-  }
-
-  // Birth date compatibility
-  let birthDateCompatibility: BankAccountResult['birthDateCompatibility'] | undefined;
-  if (birthDate) {
-    const lifePathNumber = calculateLifePathNumber(birthDate);
-    const compatible = areNumbersCompatible(sum, lifePathNumber);
-    birthDateCompatibility = {
-      lifePathNumber,
-      compatible,
-      reason: compatible
-        ? {
-            en: `Your Life Path ${lifePathNumber} harmonizes well with account number ${sum}. This account supports your financial growth.`,
-            hi: `आपका मूलांक ${lifePathNumber} खाता संख्या ${sum} के साथ अच्छी तरह सामंजस्य करता है। यह खाता आपकी वित्तीय वृद्धि का समर्थन करता है।`
-          }
-        : {
-            en: `Life Path ${lifePathNumber} may face some friction with account number ${sum}. Consider using this account for specific purposes.`,
-            hi: `मूलांक ${lifePathNumber} को खाता संख्या ${sum} के साथ कुछ घर्षण का सामना करना पड़ सकता है। इस खाते को विशिष्ट उद्देश्यों के लिए उपयोग करें।`
-          }
-    };
-
-    // Adjust wealth score based on compatibility
-    if (compatible) {
-      wealthScore = Math.min(wealthScore + 5, 100);
-    } else {
-      wealthScore = Math.max(wealthScore - 10, 30);
-    }
-  }
-
-  // Determine wealth category
-  let wealthCategory: BankAccountResult['wealthCategory'];
-  if (wealthScore >= 85) wealthCategory = 'excellent';
-  else if (wealthScore >= 70) wealthCategory = 'good';
-  else if (wealthScore >= 55) wealthCategory = 'average';
-  else wealthCategory = 'weak';
-
-  // Generate recommendations
-  const recommendations = generateRecommendations(sum, wealthCategory);
-
-  // Generate verdict
-  const verdict = generateVerdict(sum, wealthScore, wealthCategory, isMasterNumber);
+  const { rating, level, verdict } = readOwnedNumber(sum, financialData.wealthScore, { en: 'account number', hi: 'खाता संख्या' }, birthDate);
+  const recommendations = generateRecommendations(sum, level);
 
   return {
     accountNumber: cleanNumber,
@@ -453,23 +366,22 @@ export function analyzeBankAccountNumber(
     isMasterNumber,
     digitSum,
     reductionSteps: steps,
-    wealthScore,
-    wealthCategory,
+    level,
+    rating,
     financialMeaning: financialData.meaning,
     wealthAttractions: financialData.wealthAttractions,
     financialCautions: financialData.cautions,
     recommendations,
     bestUses: financialData.bestUses,
     rulingPlanet: financialData.rulingPlanet,
-    birthDateCompatibility,
     verdict,
   };
 }
 
-function generateRecommendations(totalNumber: number, category: BankAccountResult['wealthCategory']): BilingualText[] {
+function generateRecommendations(totalNumber: number, level: RatingLevel): BilingualText[] {
   const recommendations: BilingualText[] = [];
 
-  if (category === 'excellent' || category === 'good') {
+  if (level === 'excellent' || level === 'good') {
     recommendations.push({
       en: 'This account is excellent for wealth accumulation. Make regular deposits.',
       hi: 'यह खाता धन संचय के लिए उत्कृष्ट है। नियमित जमा करें।'
@@ -490,7 +402,7 @@ function generateRecommendations(totalNumber: number, category: BankAccountResul
     });
   }
 
-  if (category === 'weak') {
+  if (level === 'challenging') {
     recommendations.push({
       en: 'Consider using this account for specific purposes only, and open a luckier number account for savings',
       hi: 'इस खाते का उपयोग केवल विशिष्ट उद्देश्यों के लिए करें, और बचत के लिए अधिक भाग्यशाली अंक वाला खाता खोलें'
@@ -505,42 +417,3 @@ function generateRecommendations(totalNumber: number, category: BankAccountResul
   return recommendations;
 }
 
-function generateVerdict(
-  totalNumber: number,
-  wealthScore: number,
-  category: BankAccountResult['wealthCategory'],
-  isMasterNumber: boolean
-): BilingualText {
-  if (isMasterNumber) {
-    return {
-      en: `Excellent! Your bank account number reduces to Master Number ${totalNumber}. This is highly auspicious for wealth! With ${wealthScore}% financial energy, this account has the potential to manifest large-scale financial success.`,
-      hi: `उत्कृष्ट! आपका बैंक खाता नंबर मास्टर नंबर ${totalNumber} पर आता है। यह धन के लिए अत्यधिक शुभ है! ${wealthScore}% वित्तीय ऊर्जा के साथ, इस खाते में बड़े पैमाने पर वित्तीय सफलता प्राप्त करने की क्षमता है।`
-    };
-  }
-
-  if (category === 'excellent') {
-    return {
-      en: `Great news! Your account number ${totalNumber} has ${wealthScore}% wealth attraction energy. This is one of the best numbers for financial growth and prosperity.`,
-      hi: `शुभ समाचार! आपके खाता संख्या ${totalNumber} में ${wealthScore}% धन आकर्षण ऊर्जा है। यह वित्तीय वृद्धि और समृद्धि के लिए सबसे अच्छे अंकों में से एक है।`
-    };
-  }
-
-  if (category === 'good') {
-    return {
-      en: `Good! Your account number totals ${totalNumber} with ${wealthScore}% wealth energy. This account supports steady financial growth with proper management.`,
-      hi: `अच्छा! आपके खाते का कुल ${totalNumber} है जिसमें ${wealthScore}% धन ऊर्जा है। यह खाता उचित प्रबंधन के साथ स्थिर वित्तीय वृद्धि का समर्थन करता है।`
-    };
-  }
-
-  if (category === 'average') {
-    return {
-      en: `Your account number ${totalNumber} has ${wealthScore}% wealth energy. While not negative, you may benefit from number remedies or maintaining a more favorable secondary account.`,
-      hi: `आपके खाता संख्या ${totalNumber} में ${wealthScore}% धन ऊर्जा है। नकारात्मक नहीं होते हुए भी, आप अंक उपचार या अधिक अनुकूल द्वितीयक खाता रखने से लाभान्वित हो सकते हैं।`
-    };
-  }
-
-  return {
-    en: `Your account number ${totalNumber} has ${wealthScore}% wealth energy. Consider this account for specific purposes and open a new account with number 3, 5, or 6 for better wealth attraction.`,
-    hi: `आपके खाता संख्या ${totalNumber} में ${wealthScore}% धन ऊर्जा है। इस खाते को विशिष्ट उद्देश्यों के लिए रखें और बेहतर धन आकर्षण के लिए अंक 3, 5 या 6 वाला नया खाता खोलें।`
-  };
-}

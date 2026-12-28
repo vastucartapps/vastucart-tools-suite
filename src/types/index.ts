@@ -144,6 +144,8 @@ export interface LoShuRemedy {
 }
 
 export interface LoShuResult {
+  /** The two birth numbers read beside the grid, and how often each stands in it. */
+  core: { mulank: number; bhagyank: number; mulankCount: number; bhagyankCount: number };
   grid: LoShuGrid;
   arrows: {
     present: LoShuArrow[];

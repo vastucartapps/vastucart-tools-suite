@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import {
   calculateLuckyColors,
@@ -228,7 +229,7 @@ export default function LuckyColorCalculator() {
     }
 
     // Convert Date to string in YYYY-MM-DD format
-    const dateString = birthDate.toISOString().split('T')[0];
+    const dateString = toDateText(birthDate);
     const colorResult = calculateLuckyColors(dateString, fullName.trim());
     setResult(colorResult);
   };

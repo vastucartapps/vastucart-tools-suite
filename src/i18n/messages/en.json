@@ -150,7 +150,7 @@
           },
           {
             "question": "How is the Life Path Number calculated?",
-            "answer": "Add all digits of your birth date (day + month + year), then reduce to a single digit. For example, if born on 15/08/1990: 1+5+0+8+1+9+9+0 = 33 → 3+3 = 6. Master numbers (11, 22, 33) are not reduced."
+            "answer": "Reduce the day, the month and the year separately, then add the three and reduce again. For 15/08/1990: the day is 1+5 = 6, the month is 8, and the year is 1+9+9+0 = 19, 1+9 = 10, 1+0 = 1. Then 6+8+1 = 15, and 1+5 = 6, so the Life Path is 6. If 11, 22 or 33 appears on the way, it is kept as a master number and not reduced."
           },
           {
             "question": "What are Master Numbers?",
@@ -162,7 +162,7 @@
           },
           {
             "question": "Which Life Path Numbers are most compatible?",
-            "answer": "Compatibility depends on the specific numbers. Generally, 1 pairs well with 3, 5, 9; 2 with 4, 6, 8; 3 with 1, 5, 9. Master numbers (11, 22, 33) often connect with spiritually-aware partners. Use our Love Compatibility Numerology Calculator for detailed analysis."
+            "answer": "The planets behind the numbers decide it. Life Path 1 is on good terms with 2, 3, 5 and 9; Life Path 2 with 1, 3 and 9; Life Path 3 with 1, 2 and 9. Master numbers are compared through the digit they reduce to: 11 as 2, 22 as 4 and 33 as 6. The Love Compatibility tool compares two people number by number."
           },
           {
             "question": "How does Life Path Number affect career and money?",
@@ -235,11 +235,11 @@
         "faqs": [
           {
             "question": "What is Chaldean Numerology?",
-            "answer": "Chaldean Numerology is one of the oldest numerology systems, originating from ancient Babylon. It assigns numbers 1-8 to letters (9 is considered sacred). It's considered more accurate than the Pythagorean system by many practitioners."
+            "answer": "Chaldean numerology is an old way of reading names, traditionally traced to Babylon. Each letter has a value from 1 to 8, and 9 is not given to any letter. The total of the name is the compound number, and that total reduced to one digit is the name number."
           },
           {
             "question": "How does Chaldean differ from Pythagorean?",
-            "answer": "Chaldean assigns numbers based on sound vibrations, while Pythagorean uses alphabetical sequence. Chaldean uses 1-8 (9 is sacred), while Pythagorean uses 1-9. Chaldean is often considered more mystically accurate."
+            "answer": "The letter values differ. Chaldean gives values by the sound of a letter and uses 1 to 8. Pythagorean follows the alphabet, A = 1, B = 2 and so on, and uses 1 to 9. The same name can therefore have two different numbers, and neither is a mistake."
           },
           {
             "question": "Which name should I use?",
@@ -247,7 +247,7 @@
           },
           {
             "question": "Is Chaldean numerology more accurate than other systems?",
-            "answer": "Many numerologists consider Chaldean more accurate because it's based on sound vibrations rather than alphabetical order. It's the original system used by ancient Babylonian mystics for divination and prophecy."
+            "answer": "There is no proof that one system is more accurate than the other. In India the Chaldean values are used more often for names, and the Pythagorean values more often for the destiny number. Choose one and keep to it when you compare spellings."
           },
           {
             "question": "What if my name number is unlucky?",
@@ -255,7 +255,7 @@
           },
           {
             "question": "Can I use Chaldean numerology for business or brand names?",
-            "answer": "Absolutely! Chaldean numerology is highly effective for analyzing business and brand names. A lucky business name can attract prosperity and success. Use our Business Name Numerology Calculator for comprehensive brand energy analysis with industry-specific guidance."
+            "answer": "Yes. Many people check a brand name this way before registering it. The Business Name tool compares the name with the owner's birth date as well, which matters more than the number alone."
           },
           {
             "question": "How do I use this Chaldean numerology calculator for my name?",
@@ -265,8 +265,8 @@
         "educational": {
           "title": "What is Chaldean Numerology?",
           "content": [
-            "Chaldean Numerology is the oldest form of numerology, developed by the ancient Babylonians over 4,000 years ago. Unlike the more common Pythagorean system, Chaldean numerology assigns values 1-8 to letters based on their sound vibrations, with 9 held sacred and never assigned to a letter.",
-            "This system is considered by many practitioners to be more accurate and mystically profound because it connects letters to their vibrational energy rather than their alphabetical position. The Chaldeans believed that numbers held the key to understanding the universe's hidden patterns.",
+            "Chaldean numerology is a way of reading names that tradition traces to ancient Babylon. It gives each letter a value from 1 to 8 by its sound, and leaves out 9, which was held sacred.",
+            "The total of the letters is called the compound number. It is read first, for the numbers from 10 to 52, and then reduced to a single digit, which is read as the name number. The tool shows both.",
             "Enter your name above to discover your Chaldean Name Number and understand the vibrational energy your name carries every day."
           ]
         },
@@ -367,13 +367,13 @@
               "heading": "What the Lo Shu Grid is and where it comes from",
               "paragraphs": [
                 "The Lo Shu Grid (洛书) is a 3×3 magic square attributed to ancient Chinese cosmology, where every row, column, and diagonal sums to 15. The numbers 1 through 9 occupy fixed positions: 4-9-2 across the top, 3-5-7 in the middle, 8-1-6 along the bottom. Each cell governs a specific life domain — career (1), relationships (2), elders/ancestors (3), creativity (4), spirituality (9), and so on.",
-                "Indian Vedic numerology adopted the same grid as a personality-mapping device, overlaying it with Mulank (the single-digit reduction of your date of birth) and Bhagyank (the single-digit reduction of your full birth date). The combined system reads as both Chinese feng-shui geometry and Vedic mulank logic."
+                "Indian numerology adopted the same square and reads it beside two numbers from the birth date: the Mulank, which is the day of birth reduced to one digit, and the Bhagyank, which is the whole date reduced to one digit. The square shows which digits you have. The two numbers show which planets lead."
               ]
             },
             {
               "heading": "How your grid is filled",
               "paragraphs": [
-                "Your full birth date — for example, 15-08-1987 — is plotted onto the grid one digit at a time. Each digit 1 through 9 that appears in your date is placed in its fixed grid cell; zeros are ignored. Repeated digits accumulate, so 8-15-1987 places three 1s in cell 1, one 5 in cell 5, one 8 in cell 8, two 9s in cell 9, and one 7 in cell 7.",
+                "Your full birth date is placed on the square one digit at a time. Each digit from 1 to 9 goes to its fixed cell, zeros are left out, and a digit that comes twice is written twice. For 15-08-1987 the digits are 1, 5, 8, 1, 9, 8 and 7: two 1s, two 8s, and one each of 5, 7 and 9. The cells of 2, 3, 4 and 6 stay empty.",
                 "The resulting pattern of populated and empty cells, and of repeated digits within cells, is the basis of every Lo Shu reading. The calculator does this plotting instantly and then runs the interpretation rules described below."
               ]
             },
@@ -392,17 +392,17 @@
               ]
             },
             {
-              "heading": "The arrows — three columns, three rows, two diagonals",
+              "heading": "The arrows: three rows, three columns, two diagonals",
               "paragraphs": [
-                "Arrow of Determination (1-5-9, top-left to bottom-right diagonal, all filled) — exceptional willpower and purpose. Arrow of Spirituality (3-5-7, middle row) — natural philosophical/spiritual orientation. Arrow of Memory (3-5-7 reversed direction) — excellent retention and pattern recognition. Arrow of Activity (1-2-3, top row) — initiative and dynamism. Arrow of Planner (1-5-9 reversed) — strong systematic thinking.",
-                "Missing arrows are equally significant: Missing Arrow of Determination (empty 1, 5, AND 9) — chronic indecisiveness; Missing Arrow of Memory — forgetfulness; Missing Arrow of Activity — procrastination tendency. The calculator lists every arrow you have and every arrow that's incomplete or missing."
+                "An arrow is a line of three filled cells. The rows are 4-9-2 (thought), 3-5-7 (will) and 8-1-6 (action). The columns are 4-3-8 (planning), 9-5-1 (spirit) and 2-7-6 (activity). The diagonals are 4-5-6 (determination) and 2-5-8 (prosperity).",
+                "When all three cells of a line are empty, it is read as a missing arrow, a quality to be built by habit. A line with one or two digits is neither. The tool lists every full arrow and every empty one."
               ]
             },
             {
               "heading": "Combined with Mulank and Bhagyank",
               "paragraphs": [
-                "Your Mulank (the single-digit reduction of your birth date, e.g., 15 → 1+5 = 6) and Bhagyank (the reduction of the full date, e.g., 15+08+1987 → 1+5+0+8+1+9+8+7 = 39 → 3+9 = 12 → 1+2 = 3) overlay the Lo Shu reading. A Mulank-1 person whose grid also shows three 1s is doubly Sun-ruled — leadership-strong but with rigidity tendencies. A Bhagyank-9 person whose grid has zero 9s carries a contradictory life-purpose vs grid-energy pattern that classical Indian numerology calls 'jeevan-vyatya' — a developmental challenge transformed by conscious work.",
-                "The calculator runs both layers and surfaces the combinations, so you don't have to compute Mulank/Bhagyank separately and reconcile them manually."
+                "The Mulank is the day of birth reduced to one digit: 15 gives 1+5 = 6. The Bhagyank reduces the day, the month and the year separately and then adds them: for 15-08-1987 that is 6, 8 and 7 (1+9+8+7 = 25, 2+5 = 7), so 6+8+7 = 21 and 2+1 = 3. If your Mulank or Bhagyank also stands in the square, its planet has support there. If it is missing, that quality has to be practised.",
+                "The tool shows both numbers under your square and says how often each one appears in it."
               ]
             },
             {
@@ -578,7 +578,7 @@
           },
           {
             "question": "How should I use my personal lucky numbers?",
-            "answer": "Use your personal lucky numbers when making important decisions—choosing dates, phone numbers, addresses, vehicle plates, or lottery numbers. They can also guide timing for meetings, travel, or starting new projects. Your Personal Year number shows which number is strongest each year."
+            "answer": "Use them where you have a free choice, such as a phone number, a vehicle plate or a date for something small. For a marriage, a journey or a new business, look at the muhurat as well."
           },
           {
             "question": "Why should I avoid certain numbers?",
@@ -586,7 +586,7 @@
           },
           {
             "question": "Can lucky numbers help with lottery or gambling?",
-            "answer": "While personal lucky numbers from numerology align with your vibration, gambling outcomes depend on many factors beyond numerology. Use your numbers as a guide for choosing tickets, but always gamble responsibly and within your means."
+            "answer": "No. Lottery results are random, and no number can improve the odds. Please do not stake money on a lucky number."
           },
           {
             "question": "Do lucky numbers change over time?",
@@ -651,7 +651,7 @@
           "description": "In numerology, your name carries a specific vibration that influences your life. Small changes to spelling can shift this vibration to be more harmonious with your birth numbers, potentially attracting better opportunities and reducing obstacles.",
           "howItWorks": {
             "title": "How Name Correction Works",
-            "description": "We analyze your current name using both Pythagorean (Western) and Chaldean (Ancient) systems. By comparing your name number with your Life Path and Birth Day numbers, we identify compatibility and suggest modifications like adding letters, doubling consonants, or changing vowels to achieve more favorable numbers."
+            "description": "The Chaldean number of your name is compared with your birth number and your Life Path. Friendly planets give 2 points each, neutral ones 1 and unfriendly ones 0, starting from 1, so 5 is the most. Then the tool tries small changes, such as one added or doubled letter, and shows only those that score higher."
           },
           "systems": {
             "title": "Two Numerology Systems",
@@ -669,7 +669,7 @@
           },
           {
             "question": "What if my name is already compatible?",
-            "answer": "If your name number already harmonizes with your birth numbers, you may not need changes. Our tool will show this as an 'Excellent' or 'Good' match. The suggestions provided would be for even stronger alignment if desired."
+            "answer": "Then leave it as it is. The tool only suggests a spelling when it scores higher than the one you have."
           },
           {
             "question": "Can I test a name before using it?",
@@ -677,19 +677,19 @@
           },
           {
             "question": "How long until I see results from a name change?",
-            "answer": "Name vibrations work gradually. Most practitioners suggest consistently using your new spelling for at least 90 days before evaluating changes. The effects are subtle - you may notice shifts in how people perceive you, opportunities that arise, or your own mindset."
+            "answer": "There is no fixed time, and no evidence that a spelling changes events. Treat a new spelling as a personal choice, and only take it up if you like it."
           },
           {
             "question": "Which numerology system is better for name correction?",
-            "answer": "We analyze using both Pythagorean (alphabetical) and Chaldean (vibrational) systems. Pythagorean is more common in the West, while Chaldean is considered more ancient and accurate. Our tool shows results from both so you can make an informed choice."
+            "answer": "Neither is proven to be more accurate. The Chaldean values are used here for the rating, as is usual for names in India, and the Pythagorean number is shown beside it."
           },
           {
             "question": "Do I need an astrologer consultation for name correction or is the free tool enough?",
-            "answer": "For most cases the free numerology tool is enough — it computes your name number, your destiny number, your soul-urge number, and shows compatibility plus 5–8 spelling variations that improve harmony. A paid astrologer consultation adds value only if you want a registered legal name change, want a name aligned to a specific career outcome (acting, business, politics), or have multiple unsuccessful name changes already."
+            "answer": "The free tool shows the number of your name, how it sits with your birth date, and every small spelling change that scores higher. Before you change a name on official papers, speak to your family and check the legal steps."
           },
           {
             "question": "Will name correction work without changing my legal name?",
-            "answer": "Yes, partially. Numerology theory holds that the spelling you \"use\" daily — signature, social media handle, business cards, email — carries most of the energetic weight. A legal change strengthens the effect but is not strictly required. We recommend changing the daily-use spelling for 3–6 months first, observing changes, then deciding on legal change."
+            "answer": "Yes, if you want to try it. Tradition looks at the name you use every day, so many people change only the spelling on their signature or profile. Keep the legal name for bank, passport and other official papers."
           }
         ],
         "educational": {
@@ -697,7 +697,7 @@
           "content": [
             "Name Correction Numerology is the practice of optimizing your name's spelling to achieve a more favorable numerical vibration. Since each letter carries a specific numerical value, small changes—like adding a silent letter or adjusting a vowel—can shift your name number to one that harmonizes better with your birth numbers.",
             "This ancient practice is based on the belief that your name creates a vibration you carry throughout life. When this vibration aligns with your core numbers (Life Path and Birth Day), you experience less resistance and more natural flow in achieving your goals.",
-            "Enter your current name and birth date above to see your current compatibility score and get personalized suggestions for name optimization."
+            "Enter your name and birth date above to see the rating of your present spelling and the changes that score higher, if there are any."
           ]
         },
         "relatedTools": [
@@ -772,7 +772,7 @@
           },
           {
             "question": "Can I analyze multiple name options?",
-            "answer": "Yes! Use the Quick Name Test feature to instantly check any name variation. Compare different options to find the one with the best compatibility score for your birth numbers and chosen industry."
+            "answer": "Yes. Use the Quick Name Test to compare several names against the same birth date. The rating is out of 5."
           },
           {
             "question": "How do brand energy profiles work?",
@@ -784,7 +784,7 @@
           },
           {
             "question": "Do I need a business name astrology consultation if I use this free tool?",
-            "answer": "For pre-launch validation and shortlisting 2–3 names, the free tool is sufficient — it scores numerological harmony, owner compatibility, and brand-vibration. A paid consultation makes sense only when (a) you have already registered the name and want to optimize, (b) you have ₹50L+ at stake, or (c) you need a name aligned to a specific industry archetype (luxury, tech, FMCG)."
+            "answer": "For comparing a few names the free tool is enough. Before you register one, check that the name and the web address are free and that no trademark stands in the way. That matters more than the number."
           }
         ],
         "metaDescription": "Business Name Numerology Calculator - Check if your company name is lucky for you. Free analysis with industry-specific recommendations.",
@@ -850,13 +850,13 @@
           },
           "planetaryColors": {
             "title": "Planetary Color Associations",
-            "description": "Sun (1) rules gold and orange. Moon (2) rules white and silver. Jupiter (3) rules yellow and warmaccent. Rahu (4) rules electric blue and grey. Mercury (5) rules green. Venus (6) rules pink and light blue. Ketu (7) rules violet and lavender. Saturn (8) rules black and dark blue. Mars (9) rules red and coral."
+            "description": "Sun (1) rules gold and orange. Moon (2) rules white and silver. Jupiter (3) rules yellow and gold. Rahu (4) rules electric blue and grey. Mercury (5) rules green. Venus (6) rules pink and light blue. Ketu (7) rules violet and lavender. Saturn (8) rules black and dark blue. Mars (9) rules red and coral."
           }
         },
         "faqs": [
           {
             "question": "How are lucky colors determined?",
-            "answer": "Lucky colors are determined by your Birth Day Number (the day you were born), which reveals your ruling planet. Each planet has specific color vibrations that resonate with it. We also consider your Life Path Number and Name Number for a comprehensive color profile."
+            "answer": "From your birth number, which is the day you were born reduced to one digit. It gives your ruling planet, and each planet has its traditional colours. Your name does not change them."
           },
           {
             "question": "Should I wear my lucky colors every day?",
@@ -884,7 +884,7 @@
           "title": "What are Lucky Colors in Numerology?",
           "content": [
             "In Vedic numerology, colors carry powerful vibrations that can harmonize or clash with your personal energy. Each number from 1-9 is ruled by a specific planet, and each planet has associated colors that resonate with its energy—wearing these colors strengthens favorable planetary influences.",
-            "Your Birth Day Number determines your ruling planet and primary lucky colors. The Sun (1) rules gold and orange, Moon (2) rules white and silver, Jupiter (3) rules yellow and warmaccent, and so on. Secondary colors come from friendly planets, while colors to avoid are from inimical planets.",
+            "Your Birth Day Number determines your ruling planet and primary lucky colors. The Sun (1) rules gold and orange, Moon (2) rules white and silver, Jupiter (3) rules yellow and gold, and so on. Secondary colors come from friendly planets, while colors to avoid are from inimical planets.",
             "Enter your birth date above to discover your complete color profile—including primary colors, secondary colors, colors to avoid, and specific guidance for different life areas like career, relationships, and home."
           ]
         },
@@ -1097,7 +1097,7 @@
         "faqs": [
           {
             "question": "How do I know if my mobile number is lucky?",
-            "answer": "Our calculator sums up the digits of your mobile number and checks its compatibility with your birth date and life path number."
+            "answer": "All the digits are added and reduced to one. That number is compared with your birth number and your Life Path, and rated out of 5, with the reason for each point."
           },
           {
             "question": "Which total is best for a business mobile number?",
@@ -1109,7 +1109,7 @@
           },
           {
             "question": "What numbers should I avoid in my mobile number?",
-            "answer": "Depending on your birth chart, avoiding numbers like 4 or 8 (if they conflict with your chart) is often recommended to reduce obstacles."
+            "answer": "The ones whose planets are unfriendly to yours. 4 and 8 are often named, but they suit people born on a 4, 5, 6 or 8 day. The tool shows which totals suit you."
           },
           {
             "question": "Is it necessary to change my old number?",
@@ -1177,7 +1177,7 @@
         "faqs": [
           {
             "question": "Can a bank account number affect my wealth?",
-            "answer": "Numerology suggests that the vibration of your account number can influence the flow of money, savings, and expenses."
+            "answer": "There is no evidence that it does. Numerology gives each number a character, and some people like their account to agree with theirs. Interest, charges and safety matter far more when you choose an account."
           },
           {
             "question": "What is a lucky total for a bank account?",
@@ -1265,7 +1265,7 @@
           },
           {
             "question": "Which numbers avoid accidents?",
-            "answer": "While no number guarantees safety, avoiding numbers incompatible with your birth chart (often 4 or 8 for some) is a common numerological precaution."
+            "answer": "None. No number prevents accidents. Safe driving, a seat belt and a well-kept vehicle do. Numerology only says which totals agree with your birth date."
           },
           {
             "question": "Does the series (e.g., MH02) matter?",
@@ -1337,15 +1337,15 @@
         "faqs": [
           {
             "question": "How is love compatibility calculated in numerology?",
-            "answer": "We compare your Life Path Numbers, Destiny Numbers, and Soul Urge Numbers to find harmony and friction points."
+            "answer": "Four comparisons are made, worth up to 2 points each: your Life Paths, your birth numbers, your name numbers and your inner numbers (from the vowels of the name). Friendly planets give 2, neutral ones 1 and unfriendly ones 0, so the best total is 8. If a name is not written in English letters, only the two birth-date comparisons are made, and the total is out of 4."
           },
           {
             "question": "Which life path numbers are compatible?",
-            "answer": "Certain pairs like 1 & 5, 3 & 6, or 2 & 8 often have natural harmony. Our tool details your specific match."
+            "answer": "Pairs whose planets are friends: 1 with 2, 3, 5 and 9; 2 with 3 and 9; 3 with 9; 4 with 5, 6 and 8; 5 with 6 and 8; 6 with 7 and 8; 7 with 8 and 9. Two people with the same number also go well together."
           },
           {
             "question": "Can numerology predict a breakup?",
-            "answer": "It highlights potential conflict areas (e.g., a freedom-loving 5 with a stability-loving 4) so you can work on them proactively."
+            "answer": "No. Numbers cannot say whether two people will part. A low score only shows where your habits differ, such as a 5 who likes change beside a 9 who likes to lead, so that you can talk about it."
           },
           {
             "question": "Is name compatibility important for love?",
@@ -1363,9 +1363,9 @@
         "educational": {
           "title": "What is Love Compatibility Numerology?",
           "content": [
-            "Love Compatibility Numerology analyzes the numerical vibrations of two people to determine relationship harmony. By comparing Life Path Numbers, Destiny Numbers, and Soul Urge Numbers, we identify areas of natural connection and potential friction between partners.",
-            "The most important factor is Life Path compatibility—when two Life Paths harmonize, the fundamental life directions align. We also analyze how Destiny Numbers (life purpose) and communication styles interact. Some combinations like 1 & 5, 3 & 6, or 2 & 8 have natural harmony.",
-            "Enter both partners' names and birth dates above to get a comprehensive compatibility analysis with scores across different relationship dimensions."
+            "Love compatibility in numerology compares the numbers of two people through the planets behind them. It uses the Life Path, the birth number, the name number and the inner number of each person.",
+            "Each comparison is worth up to 2 points and is shown separately, so you can see where the two of you agree and where you differ. For example, 1 and 5 are friendly numbers, while 3 and 6 are not.",
+            "Enter both names and birth dates above. Write the names in English letters if you want them counted."
           ]
         },
         "relatedTools": [
@@ -1417,35 +1417,35 @@
         "faqs": [
           {
             "question": "What is my wealth number in numerology?",
-            "answer": "Your wealth number is derived from your birth date and reveals your natural potential for attracting and managing money."
+            "answer": "It is your birth number and your Life Path added together and reduced to one digit. It describes how you tend to deal with money, not how much you will have."
           },
           {
             "question": "Can numerology predict financial success?",
-            "answer": "It identifies your natural strengths (e.g., leadership, saving, investing) and 'Bhagyodaya' years favorable for financial growth."
+            "answer": "No. It can describe habits, such as saving, spending or taking risks, and name the years tradition calls favourable. Income depends on work, skill and circumstances."
           },
           {
             "question": "Which numbers attract money?",
-            "answer": "Numbers 8 (power/money), 6 (luxury), and 5 (trade) are traditionally associated with financial abundance in numerology."
+            "answer": "Tradition ties 5 (Mercury) to trade, 6 (Venus) to comfort and 8 (Saturn) to lasting wealth. The tool compares these three with your own two numbers and gives a total out of 12."
           },
           {
             "question": "Why do I face financial blocks?",
-            "answer": "Karmic debt numbers (like 13, 14, 16, 19) or incompatible name numbers can sometimes indicate lessons to be learned regarding money."
+            "answer": "Numerology cannot tell you the reason. If money is tight, look first at income, spending and debt, and speak to a qualified adviser. The habits listed in your result may help you see where to begin."
           },
           {
             "question": "How can I improve my financial luck?",
-            "answer": "Aligning your business name, bank account, and important dates with your wealth number can help remove energetic blockages."
+            "answer": "Work on the money habits in your result first. If you also want a business name or a number that agrees with yours, the Business Name, Mobile Number and Bank Account tools use the same comparison."
           },
           {
             "question": "When is the best time to invest?",
-            "answer": "Our tool identifies your 'Personal Year' number to suggest whether it's a year for sowing (investing) or reaping (cashing out)."
+            "answer": "This tool does not give investment advice. It lists the years in which your personal year is 3, 8 or your own Life Path number, which tradition calls favourable. Decide on investments with a qualified adviser."
           }
         ],
         "educational": {
           "title": "What is Wealth Numerology?",
           "content": [
-            "Wealth Numerology analyzes your birth date to reveal your natural relationship with money, financial strengths, and optimal timing for wealth accumulation. Your 'Money Number' derived from your birth date indicates your inherent approach to finances—whether you're a natural saver, investor, risk-taker, or earner.",
-            "Numbers 8 (Saturn/Power/Money), 6 (Venus/Luxury), and 5 (Mercury/Trade) are traditionally associated with financial abundance. However, every number has wealth potential when properly understood and activated. Your Bhagyodaya (fortune peak) years are especially favorable for financial growth.",
-            "Enter your birth date above to discover your money number, financial profile, favorable years for wealth, and personalized guidance for maximizing your prosperity potential."
+            "Wealth numerology reads your birth date for the way you tend to earn, save and spend. It describes habits and favourable years. It does not name amounts.",
+            "The numbers 5 (Mercury, trade), 6 (Venus, comfort) and 8 (Saturn, lasting wealth) are the traditional money numbers. The tool compares each of them with your birth number and your Life Path, and shows every comparison.",
+            "Enter your birth date above to see your wealth number, your money habits and the next favourable years."
           ]
         },
         "relatedTools": [
@@ -3738,17 +3738,17 @@
     },
     "info": {
       "title": "About Bhagyodaya (Rise of Fortune)",
-      "description": "Bhagyodaya (भाग्योदय) is a Sanskrit term meaning 'Rise of Fortune' or 'Dawn of Luck'. In Vedic numerology, it refers to specific years in your life when cosmic energies align to support your success and prosperity.",
+      "description": "Bhagyodaya (भाग्योदय) means the rise of fortune. Tradition gives every planet an age at which its results are said to ripen. The planets of your birth number and your Life Path give your own two ages.",
       "whatIsTitle": "What is Bhagyodaya Year?",
-      "whatIsDescription": "Your Bhagyodaya Year is calculated by combining your Birth Day Number with your Life Path Number. This reveals the age at which your fortune is destined to peak. Multiple fortune years occur throughout life, with varying intensities based on personal year cycles, planetary returns, and pinnacle phases.",
+      "whatIsDescription": "The ages are: Jupiter 16, Sun 22, Moon 24, Venus 25, Mars 28, Mercury 32, Saturn 36, Rahu 42 and Ketu 48. The planet of your birth number gives one rise and the planet of your Life Path the other. When both are the same planet, there is one.",
       "howItWorksTitle": "How the Calculation Works",
-      "howItWorksDescription": "We analyze your birth date to determine Life Path, Birth Day, and (optionally) Destiny numbers. The primary Bhagyodaya age is the sum of Birth Day and Life Path numbers. We also calculate Pinnacle cycles, Challenge cycles, Saturn Returns (age 29, 58), Jupiter cycles (every 12 years), and Personal Year patterns to give you a comprehensive fortune map.",
+      "howItWorksDescription": "The tool finds your two numbers and their planets, and from them your two ages. After those, it looks for the years in which your personal year repeats your Life Path or your birth number, which each happen once in nine years. It also shows your pinnacles and challenges, the return of Saturn at about 29 and 59, and the return of Jupiter about every 12 years.",
       "componentsTitle": "Key Components Analyzed",
-      "component1": "Primary Bhagyodaya Age - Your main fortune peak year",
+      "component1": "Bhagyodaya ages: from the planets of your birth number and Life Path",
       "component2": "Pinnacle Cycles - Four major life phases with unique opportunities",
       "component3": "Challenge Cycles - Karmic lessons and how to overcome them",
-      "component4": "Saturn Returns - Major life restructuring periods (ages 29, 58)",
-      "component5": "Jupiter Cycles - Expansion and luck periods every 12 years"
+      "component4": "Saturn returns: at about 29 and 59",
+      "component5": "Jupiter returns: about every 12 years"
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -3764,11 +3764,11 @@
     "faqs": [
       {
         "question": "What if I've already passed my Bhagyodaya Year?",
-        "answer": "Don't worry! Your primary Bhagyodaya is just the first major fortune peak. Life has multiple fortune years at different intensities. Check the Fortune Years tab to see upcoming peaks. Each 9-year cycle brings new opportunities aligned with your personal year number."
+        "answer": "Then the tool shows the next favourable year: the one in which your personal year repeats your Life Path number. It comes once in nine years at any age, so there is always another one ahead."
       },
       {
         "question": "How accurate is Bhagyodaya Year calculation?",
-        "answer": "The calculations are based on traditional Vedic numerology formulas. While numerology provides valuable guidance, it should be used alongside practical planning. Think of fortune years as times when cosmic support is stronger - but action is still required to manifest results."
+        "answer": "The arithmetic is exact, but the meaning is a matter of tradition. The ages come from the old list of planetary maturity. There is no scientific evidence that fortunes change at them, so use the result for reflection and not for fixing plans."
       },
       {
         "question": "What are Pinnacles and Challenges in numerology?",
@@ -3776,15 +3776,15 @@
       },
       {
         "question": "How should I prepare for my Bhagyodaya Year?",
-        "answer": "Build skills and resources in the years leading up to your fortune peak. Clear karmic debts, strengthen relationships, and position yourself for opportunities. During the Bhagyodaya year itself, take bold action, start new ventures, and make major decisions you've been postponing."
+        "answer": "Use the years before it to learn, save and finish old work, as you would before any new beginning. Do not put off a good opportunity because the year is not listed."
       },
       {
         "question": "What is the meaning of Bhagyodaya in numerology?",
-        "answer": "Bhagyodaya (भाग्योदय) is a Sanskrit term meaning 'Rise of Fortune' or 'Dawn of Luck'. In Vedic numerology, it refers to specific years when cosmic energies align to support your success, prosperity, and major life achievements."
+        "answer": "Bhagyodaya (भाग्योदय) joins bhagya, fortune, and udaya, rise. It is the name for the time from which a person's efforts are said to begin to bear fruit."
       },
       {
         "question": "Can I have multiple Bhagyodaya Years?",
-        "answer": "Yes! While there's a primary Bhagyodaya age calculated from your Life Path and Birth Day numbers, life contains multiple fortune peaks. Jupiter cycles every 12 years, Saturn returns at ages 29 and 58, and personal year cycles create additional opportunities for growth and success."
+        "answer": "Yes. Most people have two ages, one from the birth number and one from the Life Path. After them come the years that repeat your own numbers, about two in every nine."
       }
     ]
   },
@@ -3851,14 +3851,14 @@
     },
     "info": {
       "title": "About Child Name Numerology",
-      "description": "In Vedic numerology, a child's name carries vibrations that influence their life path. By choosing a name that harmonizes with both parents' numerological profiles, you create a supportive energy field for your child's growth and success.",
+      "description": "Many families like a child's name to agree with the parents' numbers. This tool compares the two and shows the reason for every point.",
       "howItWorksTitle": "How Name Selection Works",
-      "howItWorksDescription": "We analyze both parents' birth dates to calculate their Life Path and Birth Day numbers. Based on numerological compatibility rules, we identify which name numbers will create harmony within the family. Names are then scored based on how well they align with parents' numbers and your desired qualities.",
+      "howItWorksDescription": "Each parent's birth date gives a Life Path number. The letters of a name give the name number. If the planets of the two numbers are friends the name gets 2 points, if neutral 1, if unfriendly 0.",
       "factorsTitle": "Factors We Consider",
       "factor1": "Father's and Mother's Life Path Numbers for family harmony",
-      "factor2": "Combined family harmony number for overall compatibility",
-      "factor3": "Your selected personality qualities and their associated numbers",
-      "factor4": "Starting letter vibrations based on Pythagorean numerology"
+      "factor2": "The combined number of the two parents, shown for reference",
+      "factor3": "The qualities you choose, to order names with the same rating",
+      "factor4": "The first letter, if you ask for one"
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -3874,35 +3874,35 @@
     "faqs": [
       {
         "question": "How important is numerology in choosing a baby name?",
-        "answer": "While not the only factor, numerology provides a framework for selecting names with harmonious vibrations. Many families find that numerologically compatible names feel more natural and create positive energy. The name is a lifelong gift - choosing one with care adds an extra layer of intention."
+        "answer": "The letters of a name are added up and reduced to a name number. That number is compared with the Life Path of each parent: up to 2 points each, starting from 1, so 5 is the most. The qualities you choose only decide the order among names with the same rating."
       },
       {
         "question": "Can I use a name that's not in the suggestions?",
-        "answer": "Absolutely! Our suggestions are a starting point. You can use our Name Correction tool to analyze any name you're considering. Enter the name to see its numerological value and check compatibility with your family's numbers."
+        "answer": "In numerology, a letter whose own number suits both parents (A = 1, B = 2 and so on). The tool lists those letters. Families who name by the birth star should take the first letter from the child's nakshatra instead."
       },
       {
         "question": "What if parents have incompatible numbers in numerology?",
-        "answer": "Even when parents have different numerological profiles, there are always harmonizing numbers that work well with both. Our algorithm finds these bridges, ensuring the child's name creates balance rather than friction within the family dynamic."
+        "answer": "Yes, and please do. The list is only a start. Check any name you like with the Destiny Number tool, which uses the same letter values."
       },
       {
         "question": "Should the starting letter of a baby name match specific numbers?",
-        "answer": "In Pythagorean numerology, each letter has a numerical value. Starting letters set the initial vibration of a name. While not mandatory, choosing a starting letter that corresponds to a favorable number can enhance the name's positive energy."
+        "answer": "The best number is then the one that sits best with both, even if it does not reach 5. The tool shows the rating with each parent, so you can see where a name is strong and where it is not."
       },
       {
         "question": "What is the best name number for a child in numerology?",
-        "answer": "The ideal name number depends on the parents' Life Path numbers and desired qualities. Generally, names reducing to 1, 3, 5, and 6 are considered universally positive. However, the best number is one that harmonizes with both parents' profiles and supports the child's growth."
+        "answer": "If your family follows that custom, yes. The birth star and its quarter give the first syllable. This tool does not use the birth star. Our Nakshatra tool finds it from the birth date, time and place."
       },
       {
         "question": "How do I calculate the numerology number of a baby name?",
-        "answer": "Assign each letter its Pythagorean value (A=1, B=2... I=9, J=1...), add all letter values together, then reduce to a single digit. For example, 'MAYA' = 4+1+7+1 = 13 = 1+3 = 4. Our calculator does this automatically for all suggested names."
+        "answer": "Choose a name you love, that is easy to say and has a meaning you are glad of. The number is a traditional extra, useful for deciding between two names. There is no evidence that it shapes a child's future."
       }
     ],
     "educational": {
       "title": "The Power of Numerology in Baby Names",
       "content": [
-        "In Vedic numerology, every name carries a unique vibrational frequency that influences a child's personality and destiny. The numbers derived from a name create an energy field that accompanies the child throughout their life journey.",
-        "The numerological value of a name is calculated using the Pythagorean system, where each letter corresponds to a number from 1 to 9. When these values harmonize with the parents' Life Path numbers, they create a supportive family energy dynamic.",
-        "Our Child Name tool suggests names that harmonize with your family's numerological profile, combining ancient Vedic wisdom with personalized analysis for a blessed start in your child's life."
+        "Baby name numerology chooses between names by comparing the number of a name with the numbers of the parents. It is a custom followed by many families, alongside the birth star, the meaning of the name and the wishes of the elders.",
+        "The tool compares each name with the Life Path of the father and of the mother, and rates it out of 5. If you choose qualities such as wisdom or courage, names whose number goes with them come first among equals.",
+        "Enter both birth dates above. You can also choose a first letter. Few Indian names begin with Q or W, and none in our list begins with X."
       ]
     }
   },
@@ -4012,19 +4012,19 @@
     "faqs": [
       {
         "question": "How do I calculate my house number?",
-        "answer": "Add all digits of your house/flat number together until you get a single digit (1-9). For example, flat 42 = 4+2 = 6. For 12A, convert A=1, so 1+2+1 = 4. Our calculator does this automatically."
+        "answer": "It depends on the person. A number is good for you when its planet is a friend of your birth number and your Life Path, so 8 can suit one owner and trouble another. The tool rates the number against your birth date."
       },
       {
         "question": "What if my house number is 'challenging'?",
-        "answer": "Numbers 4 and 8 are considered challenging but not bad. They require more effort and proper Vastu remedies. You can also add elements to your address (like using 4/1 instead of 4) to shift the energy."
+        "answer": "Not for everyone. 4 belongs to Rahu, which is on good terms with 4, 5, 6 and 8. People born on those numbers often do well in such a house, while 1, 2 and 9 find it harder."
       },
       {
         "question": "Should I change my house because of the number?",
-        "answer": "Not necessarily. Vastu remedies can significantly improve the energy of any number. Focus on the remedies provided - adding specific colors, symbols, or items in certain directions can balance challenging numbers."
+        "answer": "Add the digits until one is left. House 234 is 2+3+4 = 9. Letters count too, A = 1, B = 2 and so on, so 12A is 1+2+1 = 4."
       },
       {
         "question": "Does owner compatibility matter?",
-        "answer": "Yes, when your Life Path Number harmonizes with your house number, you experience less friction and more natural flow. If incompatible, simple remedies and awareness can help you work with the energy rather than against it."
+        "answer": "You can add a letter to the name plate so that the total suits you better. The tool works out which letter that is for your birth date. Colours and lighting at the entrance are the other usual remedies."
       },
       {
         "question": "Which house numbers are lucky in numerology?",
@@ -4032,14 +4032,14 @@
       },
       {
         "question": "Can I change my house number's energy without moving?",
-        "answer": "Yes! Add a brass number plate with a harmonious digit inside your home, use colors and decor associated with balancing numbers, place specific plants (like bamboo for 4, money plant for 8), and keep the entrance well-lit and clutter-free."
+        "answer": "Tradition says yes, through the name plate: one added letter gives a new total. Keep the entrance clean and well lit in any case."
       }
     ],
     "educational": {
       "title": "House Number Numerology Explained",
       "content": [
         "Your house number is more than just an address - it carries vibrational energy that affects everyone living there. In Vastu Shastra and numerology, each number from 1-9 has distinct characteristics, planetary rulers, and influences.",
-        "Each number resonates with specific planetary energies. Number 1 (Sun) promotes independence and leadership, while Number 4 (Rahu) brings stability but requires careful attention. Number 8 (Saturn) can bring power with discipline.",
+        "The digits and letters of the address are added and reduced to a number from 1 to 9. That number is compared with your birth number and your Life Path, and rated out of 5, with the reason for each point.",
         "By understanding your house number's energy, you can enhance positive aspects and mitigate challenges through simple Vastu remedies like specific colors, plants, and directional adjustments."
       ]
     }

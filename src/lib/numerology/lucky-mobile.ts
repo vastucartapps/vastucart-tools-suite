@@ -3,6 +3,8 @@
  * Numerology-based mobile number analysis
  */
 
+import { digitsOf, type Rating, type RatingLevel } from './core';
+import { readOwnedNumber } from './owned-number';
 export interface BilingualText {
   en: string;
   hi: string;
@@ -21,8 +23,8 @@ export interface MobileNumberResult {
   reductionSteps: number[];
 
   // Luck rating (0-100)
-  luckScore: number;
-  luckCategory: 'excellent' | 'good' | 'average' | 'challenging';
+  level: RatingLevel;
+  rating: Rating | null;
 
   // Number meaning
   numberMeaning: BilingualText;
@@ -37,14 +39,8 @@ export interface MobileNumberResult {
   bestFor: BilingualText[];
 
   // Compatibility with birth date
-  birthDateCompatibility?: {
-    lifePathNumber: number;
-    compatible: boolean;
-    reason: BilingualText;
-  };
 
   // Suggested lucky numbers to add to phone
-  luckyAdditions: string[];
 
   // Overall verdict
   verdict: BilingualText;
@@ -56,6 +52,7 @@ const NUMBER_MEANINGS: Record<number, {
   positives: BilingualText[];
   challenges: BilingualText[];
   bestFor: BilingualText[];
+  /** How well tradition speaks of the number in general, for ranking only. Never shown. */
   luckScore: number;
 }> = {
   1: {
@@ -323,19 +320,6 @@ function calculateDigitSum(numberStr: string): { sum: number; steps: number[] } 
 }
 
 /**
- * Calculate Life Path number from birth date
- */
-export function calculateLifePathNumber(birthDate: Date): number {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-  const year = birthDate.getFullYear();
-
-  const dateStr = `${day}${month}${year}`;
-  const { sum } = calculateDigitSum(dateStr);
-  return sum;
-}
-
-/**
  * Analyze mobile number
  */
 export function analyzeMobileNumber(
@@ -343,7 +327,7 @@ export function analyzeMobileNumber(
   birthDate?: Date
 ): MobileNumberResult {
   // Clean the number (remove spaces, dashes, country code)
-  const cleanNumber = mobileNumber.replace(/[\s\-\+]/g, '');
+  const cleanNumber = digitsOf(mobileNumber);
   const lastTenDigits = cleanNumber.slice(-10);
 
   // Calculate digit sum
@@ -357,53 +341,7 @@ export function analyzeMobileNumber(
   const meaningKey = NUMBER_MEANINGS[sum] ? sum : (sum === 33 ? 6 : sum % 9 || 9);
   const numberData = NUMBER_MEANINGS[meaningKey] || NUMBER_MEANINGS[1];
 
-  // Calculate luck score
-  let luckScore = numberData.luckScore;
-
-  // Adjust for master numbers
-  if (isMasterNumber) {
-    luckScore = Math.min(luckScore + 10, 100);
-  }
-
-  // Determine luck category
-  let luckCategory: MobileNumberResult['luckCategory'];
-  if (luckScore >= 85) luckCategory = 'excellent';
-  else if (luckScore >= 70) luckCategory = 'good';
-  else if (luckScore >= 55) luckCategory = 'average';
-  else luckCategory = 'challenging';
-
-  // Birth date compatibility
-  let birthDateCompatibility: MobileNumberResult['birthDateCompatibility'] | undefined;
-  if (birthDate) {
-    const lifePathNumber = calculateLifePathNumber(birthDate);
-    const compatible = areNumbersCompatible(sum, lifePathNumber);
-    birthDateCompatibility = {
-      lifePathNumber,
-      compatible,
-      reason: compatible
-        ? {
-            en: `Your Life Path ${lifePathNumber} harmonizes well with mobile number ${sum}`,
-            hi: `आपका मूलांक ${lifePathNumber} मोबाइल नंबर ${sum} के साथ अच्छी तरह सामंजस्य करता है`
-          }
-        : {
-            en: `Life Path ${lifePathNumber} may face some friction with number ${sum}. Consider remedies.`,
-            hi: `मूलांक ${lifePathNumber} को अंक ${sum} के साथ कुछ घर्षण का सामना करना पड़ सकता है। उपाय पर विचार करें।`
-          }
-    };
-
-    // Adjust luck score based on compatibility
-    if (compatible) {
-      luckScore = Math.min(luckScore + 5, 100);
-    } else {
-      luckScore = Math.max(luckScore - 10, 30);
-    }
-  }
-
-  // Generate lucky additions (digits that enhance the number)
-  const luckyAdditions = generateLuckyAdditions(sum);
-
-  // Generate verdict
-  const verdict = generateVerdict(sum, luckScore, luckCategory, isMasterNumber);
+  const { rating, level, verdict } = readOwnedNumber(sum, numberData.luckScore, { en: 'mobile number', hi: 'मोबाइल नंबर' }, birthDate);
 
   return {
     mobileNumber: lastTenDigits,
@@ -411,105 +349,13 @@ export function analyzeMobileNumber(
     isMasterNumber,
     digitSum,
     reductionSteps: steps,
-    luckScore,
-    luckCategory,
+    level,
+    rating,
     numberMeaning: numberData.meaning,
     positiveAspects: numberData.positives,
     challenges: numberData.challenges,
     bestFor: numberData.bestFor,
-    birthDateCompatibility,
-    luckyAdditions,
     verdict,
   };
 }
 
-function areNumbersCompatible(num1: number, num2: number): boolean {
-  // Convert master numbers to their base
-  const base1 = num1 === 11 ? 2 : num1 === 22 ? 4 : num1;
-  const base2 = num2 === 11 ? 2 : num2 === 22 ? 4 : num2;
-
-  // Compatibility groups
-  const groups = [
-    [1, 5, 7], // Independent numbers
-    [2, 6, 9], // Emotional/caring numbers
-    [3, 5, 6], // Creative numbers
-    [4, 8], // Material numbers
-    [1, 3, 9], // Leadership numbers
-  ];
-
-  for (const group of groups) {
-    if (group.includes(base1) && group.includes(base2)) {
-      return true;
-    }
-  }
-
-  // Same number is always compatible
-  return base1 === base2;
-}
-
-function generateLuckyAdditions(totalNumber: number): string[] {
-  const additions: string[] = [];
-
-  // Numbers that complement the total
-  const complementaryNumbers: Record<number, number[]> = {
-    1: [1, 5, 9],
-    2: [2, 6, 7],
-    3: [3, 5, 6, 9],
-    4: [4, 8],
-    5: [1, 5, 6, 9],
-    6: [2, 3, 5, 6, 9],
-    7: [1, 2, 7],
-    8: [4, 5, 8],
-    9: [1, 3, 5, 6, 9],
-    11: [1, 2, 7, 11],
-    22: [4, 8, 22],
-  };
-
-  const lucky = complementaryNumbers[totalNumber] || [1, 5, 9];
-
-  for (const num of lucky.slice(0, 3)) {
-    additions.push(`Add ${num} to contacts or use in shortcuts`);
-  }
-
-  return additions;
-}
-
-function generateVerdict(
-  totalNumber: number,
-  luckScore: number,
-  category: MobileNumberResult['luckCategory'],
-  isMasterNumber: boolean
-): BilingualText {
-  if (isMasterNumber) {
-    return {
-      en: `Your mobile number reduces to Master Number ${totalNumber}, which is highly auspicious! This is a powerful number that brings spiritual energy and exceptional opportunities. Use it wisely.`,
-      hi: `आपका मोबाइल नंबर मास्टर नंबर ${totalNumber} पर आता है, जो अत्यधिक शुभ है! यह एक शक्तिशाली अंक है जो आध्यात्मिक ऊर्जा और असाधारण अवसर लाता है। इसका बुद्धिमानी से उपयोग करें।`
-    };
-  }
-
-  if (category === 'excellent') {
-    return {
-      en: `Excellent! Your mobile number vibrates at ${totalNumber} with ${luckScore}% luck score. This is a highly favorable number that will attract positive energy and opportunities.`,
-      hi: `उत्कृष्ट! आपका मोबाइल नंबर ${totalNumber} पर कंपन करता है जिसका भाग्य स्कोर ${luckScore}% है। यह एक अत्यधिक अनुकूल अंक है जो सकारात्मक ऊर्जा और अवसरों को आकर्षित करेगा।`
-    };
-  }
-
-  if (category === 'good') {
-    return {
-      en: `Good! Your mobile number has a total of ${totalNumber} with ${luckScore}% luck score. This number supports your endeavors and brings generally positive influences.`,
-      hi: `अच्छा! आपके मोबाइल नंबर का योग ${totalNumber} है जिसका भाग्य स्कोर ${luckScore}% है। यह अंक आपके प्रयासों का समर्थन करता है और आम तौर पर सकारात्मक प्रभाव लाता है।`
-    };
-  }
-
-  if (category === 'average') {
-    return {
-      en: `Your mobile number totals ${totalNumber} with ${luckScore}% luck score. While not negative, you may benefit from number remedies or choosing a more compatible number.`,
-      hi: `आपके मोबाइल नंबर का योग ${totalNumber} है जिसका भाग्य स्कोर ${luckScore}% है। नकारात्मक नहीं होते हुए भी, आप अंक उपचार या अधिक अनुकूल नंबर चुनने से लाभान्वित हो सकते हैं।`
-    };
-  }
-
-  return {
-    en: `Your mobile number totals ${totalNumber} with ${luckScore}% luck score. This number may bring some challenges. Consider consulting a numerologist for remedies or consider changing to a more favorable number.`,
-    hi: `आपके मोबाइल नंबर का योग ${totalNumber} है जिसका भाग्य स्कोर ${luckScore}% है। यह अंक कुछ चुनौतियां ला सकता है। उपायों के लिए अंकशास्त्री से परामर्श करें या अधिक अनुकूल नंबर बदलने पर विचार करें।`
-  };
-}

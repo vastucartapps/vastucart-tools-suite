@@ -3,6 +3,8 @@
  * Numerology-based vehicle number analysis for safety and luck
  */
 
+import type { Rating, RatingLevel } from './core';
+import { readOwnedNumber } from './owned-number';
 export interface BilingualText {
   en: string;
   hi: string;
@@ -21,8 +23,8 @@ export interface VehicleNumberResult {
   reductionSteps: number[];
 
   // Safety/luck rating (0-100)
-  safetyScore: number;
-  luckCategory: 'excellent' | 'good' | 'average' | 'caution';
+  level: RatingLevel;
+  rating: Rating | null;
 
   // Vehicle number meaning
   numberMeaning: BilingualText;
@@ -43,11 +45,6 @@ export interface VehicleNumberResult {
   rulingPlanet: BilingualText;
 
   // Compatibility with birth date
-  birthDateCompatibility?: {
-    lifePathNumber: number;
-    compatible: boolean;
-    reason: BilingualText;
-  };
 
   // Overall verdict
   verdict: BilingualText;
@@ -60,6 +57,7 @@ const VEHICLE_MEANINGS: Record<number, {
   cautions: BilingualText[];
   bestVehicleTypes: BilingualText[];
   rulingPlanet: BilingualText;
+  /** How well tradition speaks of the number in general, for ranking only. Never shown. */
   safetyScore: number;
 }> = {
   1: {
@@ -357,58 +355,6 @@ function parseVehicleNumber(vehicleNumber: string): { digits: number[]; letters:
 }
 
 /**
- * Calculate Life Path number from birth date
- */
-export function calculateLifePathNumber(birthDate: Date): number {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-  const year = birthDate.getFullYear();
-
-  let sum = 0;
-  const dateStr = `${day}${month}${year}`;
-  for (const digit of dateStr) {
-    sum += parseInt(digit);
-  }
-
-  while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
-    let newSum = 0;
-    for (const digit of sum.toString()) {
-      newSum += parseInt(digit);
-    }
-    sum = newSum;
-  }
-
-  return sum;
-}
-
-/**
- * Check if two numbers are compatible
- */
-function areNumbersCompatible(num1: number, num2: number): boolean {
-  // Convert master numbers to their base
-  const base1 = num1 === 11 ? 2 : num1 === 22 ? 4 : num1;
-  const base2 = num2 === 11 ? 2 : num2 === 22 ? 4 : num2;
-
-  // Compatibility groups for safety/travel
-  const groups = [
-    [1, 5, 7], // Independent/travel numbers
-    [2, 6, 9], // Family/safety numbers
-    [3, 5, 6], // Auspicious numbers
-    [4, 8], // Karma numbers
-    [1, 3, 9], // Active numbers
-  ];
-
-  for (const group of groups) {
-    if (group.includes(base1) && group.includes(base2)) {
-      return true;
-    }
-  }
-
-  // Same number is always compatible
-  return base1 === base2;
-}
-
-/**
  * Analyze vehicle number
  */
 export function analyzeVehicleNumber(
@@ -429,46 +375,8 @@ export function analyzeVehicleNumber(
   const meaningKey = VEHICLE_MEANINGS[sum] ? sum : (sum === 33 ? 6 : sum % 9 || 9);
   const vehicleData = VEHICLE_MEANINGS[meaningKey] || VEHICLE_MEANINGS[1];
 
-  let safetyScore = vehicleData.safetyScore;
-  if (isMasterNumber) {
-    safetyScore = Math.min(safetyScore + 5, 100);
-  }
-
-  // Birth date compatibility
-  let birthDateCompatibility: VehicleNumberResult['birthDateCompatibility'] | undefined;
-  if (birthDate) {
-    const lifePathNumber = calculateLifePathNumber(birthDate);
-    const compatible = areNumbersCompatible(sum, lifePathNumber);
-    birthDateCompatibility = {
-      lifePathNumber,
-      compatible,
-      reason: compatible
-        ? {
-            en: `Your Life Path ${lifePathNumber} harmonizes well with vehicle number ${sum}. This vehicle brings safe and auspicious journeys for you.`,
-            hi: `आपका मूलांक ${lifePathNumber} वाहन अंक ${sum} के साथ अच्छी तरह सामंजस्य करता है। यह वाहन आपके लिए सुरक्षित और शुभ यात्राएं लाता है।`
-          }
-        : {
-            en: `Life Path ${lifePathNumber} may need extra care with vehicle number ${sum}. Use protective remedies and drive with awareness.`,
-            hi: `मूलांक ${lifePathNumber} को वाहन अंक ${sum} के साथ अतिरिक्त सावधानी की आवश्यकता हो सकती है। सुरक्षात्मक उपाय करें और जागरूकता से गाड़ी चलाएं।`
-          }
-    };
-
-    // Adjust safety score based on compatibility
-    if (compatible) {
-      safetyScore = Math.min(safetyScore + 5, 100);
-    } else {
-      safetyScore = Math.max(safetyScore - 10, 30);
-    }
-  }
-
-  let luckCategory: VehicleNumberResult['luckCategory'];
-  if (safetyScore >= 85) luckCategory = 'excellent';
-  else if (safetyScore >= 70) luckCategory = 'good';
-  else if (safetyScore >= 55) luckCategory = 'average';
-  else luckCategory = 'caution';
-
-  const safetyTips = generateSafetyTips(sum, luckCategory);
-  const verdict = generateVerdict(sum, safetyScore, luckCategory, isMasterNumber);
+  const { rating, level, verdict } = readOwnedNumber(sum, vehicleData.safetyScore, { en: 'vehicle number', hi: 'वाहन नंबर' }, birthDate);
+  const safetyTips = generateSafetyTips(sum, level);
 
   return {
     vehicleNumber: cleanNumber,
@@ -476,20 +384,19 @@ export function analyzeVehicleNumber(
     isMasterNumber,
     digitSum,
     reductionSteps: steps,
-    safetyScore,
-    luckCategory,
+    level,
+    rating,
     numberMeaning: vehicleData.meaning,
     positiveAttributes: vehicleData.positiveAttributes,
     cautions: vehicleData.cautions,
     safetyTips,
     bestVehicleTypes: vehicleData.bestVehicleTypes,
     rulingPlanet: vehicleData.rulingPlanet,
-    birthDateCompatibility,
     verdict,
   };
 }
 
-function generateSafetyTips(totalNumber: number, category: VehicleNumberResult['luckCategory']): BilingualText[] {
+function generateSafetyTips(totalNumber: number, level: RatingLevel): BilingualText[] {
   const tips: BilingualText[] = [
     {
       en: 'Always perform vehicle puja before first use',
@@ -508,7 +415,7 @@ function generateSafetyTips(totalNumber: number, category: VehicleNumberResult['
     });
   }
 
-  if ([3, 5, 6].includes(totalNumber) || category === 'excellent') {
+  if ([3, 5, 6].includes(totalNumber) || level === 'excellent') {
     tips.push({
       en: 'This is an auspicious number - maintain it well',
       hi: 'यह एक शुभ अंक है - इसे अच्छी तरह से बनाए रखें'
@@ -523,42 +430,3 @@ function generateSafetyTips(totalNumber: number, category: VehicleNumberResult['
   return tips;
 }
 
-function generateVerdict(
-  totalNumber: number,
-  safetyScore: number,
-  category: VehicleNumberResult['luckCategory'],
-  isMasterNumber: boolean
-): BilingualText {
-  if (isMasterNumber) {
-    return {
-      en: `Excellent! Your vehicle number reduces to Master Number ${totalNumber} with ${safetyScore}% safety score. This is highly auspicious and brings spiritual protection during travel.`,
-      hi: `उत्कृष्ट! आपका वाहन नंबर मास्टर नंबर ${totalNumber} पर आता है जिसका सुरक्षा स्कोर ${safetyScore}% है। यह अत्यधिक शुभ है और यात्रा के दौरान आध्यात्मिक सुरक्षा लाता है।`
-    };
-  }
-
-  if (category === 'excellent') {
-    return {
-      en: `Great! Your vehicle number ${totalNumber} has ${safetyScore}% safety score. This is one of the best numbers for vehicles, promising safe and prosperous journeys.`,
-      hi: `बढ़िया! आपके वाहन नंबर ${totalNumber} का सुरक्षा स्कोर ${safetyScore}% है। यह वाहनों के लिए सबसे अच्छे अंकों में से एक है, जो सुरक्षित और समृद्ध यात्राओं का वादा करता है।`
-    };
-  }
-
-  if (category === 'good') {
-    return {
-      en: `Good! Your vehicle number totals ${totalNumber} with ${safetyScore}% safety score. With proper care and attention, this vehicle will serve you well.`,
-      hi: `अच्छा! आपके वाहन नंबर का कुल ${totalNumber} है जिसका सुरक्षा स्कोर ${safetyScore}% है। उचित देखभाल और ध्यान के साथ, यह वाहन आपकी अच्छी सेवा करेगा।`
-    };
-  }
-
-  if (category === 'average') {
-    return {
-      en: `Your vehicle number ${totalNumber} has ${safetyScore}% safety score. Consider using protective remedies and always follow traffic rules carefully.`,
-      hi: `आपके वाहन नंबर ${totalNumber} का सुरक्षा स्कोर ${safetyScore}% है। सुरक्षात्मक उपायों का उपयोग करें और हमेशा ट्रैफिक नियमों का सावधानी से पालन करें।`
-    };
-  }
-
-  return {
-    en: `Your vehicle number ${totalNumber} has ${safetyScore}% safety score and requires extra caution. Perform vehicle puja, use protective symbols, and consider number remedies. Always drive carefully.`,
-    hi: `आपके वाहन नंबर ${totalNumber} का सुरक्षा स्कोर ${safetyScore}% है और अतिरिक्त सावधानी की आवश्यकता है। वाहन पूजा करें, सुरक्षात्मक प्रतीकों का उपयोग करें और अंक उपाय पर विचार करें। हमेशा सावधानी से गाड़ी चलाएं।`
-  };
-}

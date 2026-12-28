@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Star, Heart, Sparkles, Users, Baby } from 'lucide-react';
 import { CustomSelect } from '@/components/ui/custom-select';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
+import { ratingLabel } from '@/components/tools/rating-panel';
 import {
   calculateChildNameSuggestions,
   ChildNameResult,
@@ -68,18 +69,6 @@ function NameCard({
 }) {
   const [expanded, setExpanded] = useState(false);
 
-  const getScoreColor = (score: number) => {
-    if (score >= 70) return 'bg-green-500';
-    if (score >= 50) return 'bg-amber-500';
-    return 'bg-gray-400';
-  };
-
-  const getScoreLabel = (score: number) => {
-    if (score >= 70) return locale === 'hi' ? 'उत्कृष्ट' : 'Excellent';
-    if (score >= 50) return locale === 'hi' ? 'अच्छा' : 'Good';
-    return locale === 'hi' ? 'सामान्य' : 'Fair';
-  };
-
   return (
     <div
       className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow cursor-pointer"
@@ -89,7 +78,7 @@ function NameCard({
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="text-xl font-bold text-gray-900">{suggestion.name}</h3>
+              <h3 className="text-xl font-bold text-gray-900">{locale === 'hi' ? `${suggestion.nameHi} (${suggestion.name})` : suggestion.name}</h3>
               <span className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded-full capitalize">
                 {suggestion.gender === 'male'
                   ? locale === 'hi'
@@ -106,19 +95,17 @@ function NameCard({
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            <div
-              className={`px-3 py-1 rounded-full text-white text-sm font-medium ${getScoreColor(suggestion.compatibilityScore)}`}
-            >
-              {suggestion.compatibilityScore}%
+            <div className="px-3 py-1 rounded-full bg-deepteal-100 text-deepteal-800 text-sm font-semibold">
+              {suggestion.rating.points}/{suggestion.rating.outOf}
             </div>
-            <span className="text-xs text-gray-500">{getScoreLabel(suggestion.compatibilityScore)}</span>
+            <span className="text-xs text-gray-700">{ratingLabel(suggestion.rating.level, locale as 'en' | 'hi')}</span>
           </div>
         </div>
 
         <div className="flex items-center gap-3 mt-3">
           <div className="flex items-center gap-1 text-sm">
             <span className="text-gray-500">{translations.numerologyNumber}:</span>
-            <span className="font-bold text-deepteal-600">{suggestion.pythagoreanNumber}</span>
+            <span className="font-bold text-deepteal-600">{suggestion.nameNumber}</span>
           </div>
           <span className="text-gray-500">|</span>
           <span className="text-xs text-gray-500">{suggestion.origin}</span>
@@ -129,9 +116,14 @@ function NameCard({
         <div className="border-t border-gray-100 p-4 bg-gray-50 space-y-3">
           <div>
             <span className="text-xs font-medium text-gray-500 uppercase">{translations.matchReason}</span>
-            <p className="text-sm text-gray-700 mt-1">
-              {locale === 'hi' ? suggestion.matchReason.hi : suggestion.matchReason.en}
-            </p>
+            <ul className="text-sm text-gray-700 mt-1 space-y-1">
+              {suggestion.rating.reasons.map((reason) => (
+                <li key={reason.en}>{locale === 'hi' ? reason.hi : reason.en}</li>
+              ))}
+              {suggestion.matchesQualities && (
+                <li>{locale === 'hi' ? 'इसका अंक आपके चुने हुए गुणों से मेल खाता है' : 'Its number goes with the qualities you chose'}</li>
+              )}
+            </ul>
           </div>
           <div>
             <span className="text-xs font-medium text-gray-500 uppercase">{translations.traits}</span>
@@ -356,7 +348,7 @@ export default function ChildNameCalculator({ locale, translations }: ChildNameC
                 <div className="text-sm text-gray-600 mt-1">{translations.results.harmonyNumber}</div>
               </div>
               <div className="text-center p-4 bg-deepteal-50 rounded-xl">
-                <div className="text-lg font-bold text-deepteal-600">{result.idealNumbers.slice(0, 4).join(', ')}</div>
+                <div className="text-lg font-bold text-deepteal-600">{result.idealNumbers.join(', ')}</div>
                 <div className="text-sm text-gray-600 mt-1">{translations.results.idealNumbers}</div>
               </div>
             </div>
@@ -365,7 +357,7 @@ export default function ChildNameCalculator({ locale, translations }: ChildNameC
             <div className="mt-4 p-4 bg-amber-50 rounded-xl">
               <div className="text-sm font-medium text-gray-700 mb-2">{translations.results.recommendedLetters}</div>
               <div className="flex flex-wrap gap-2">
-                {result.recommendedLetters.slice(0, 10).map((letter) => (
+                {result.recommendedLetters.map((letter) => (
                   <span
                     key={letter}
                     className="w-8 h-8 flex items-center justify-center bg-amber-500 text-white font-bold rounded-lg"

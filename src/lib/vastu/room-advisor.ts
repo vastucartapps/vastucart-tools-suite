@@ -79,7 +79,6 @@ export interface RoomAdvisorResult {
   remedies: Remedy[];
   dosList: BilingualText[];
   dontsList: BilingualText[];
-  overallScore: number; // 0-100
 }
 
 // Direction names in both languages
@@ -113,7 +112,6 @@ interface RoomVastuData {
   idealDirections: Direction[];
   goodDirections: Direction[];
   acceptableDirections: Direction[];
-  avoidDirections: Direction[];
   recommendedColors: Array<{ color: BilingualText; hex: string }>;
   avoidColors: Array<{ color: BilingualText; hex: string }>;
   placementTips: PlacementTip[];
@@ -126,7 +124,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['south-west'],
     goodDirections: ['south', 'west'],
     acceptableDirections: ['north-west'],
-    avoidDirections: ['north-east', 'south-east', 'center'],
     recommendedColors: [
       { color: { en: 'Light Pink', hi: 'हल्का गुलाबी' }, hex: '#FFB6C1' },
       { color: { en: 'Light Blue', hi: 'हल्का नीला' }, hex: '#ADD8E6' },
@@ -172,7 +169,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['south-east'],
     goodDirections: ['north-west'],
     acceptableDirections: ['east', 'south'],
-    avoidDirections: ['north-east', 'south-west', 'north', 'center'],
     recommendedColors: [
       { color: { en: 'Orange', hi: 'नारंगी' }, hex: '#FFA500' },
       { color: { en: 'Yellow', hi: 'पीला' }, hex: '#FFFF00' },
@@ -218,7 +214,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['north', 'east', 'north-east'],
     goodDirections: ['north-west'],
     acceptableDirections: ['west'],
-    avoidDirections: ['south-west', 'south-east'],
     recommendedColors: [
       { color: { en: 'White', hi: 'सफेद' }, hex: '#FFFFFF' },
       { color: { en: 'Light Yellow', hi: 'हल्का पीला' }, hex: '#FFFFE0' },
@@ -263,7 +258,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['north-west'],
     goodDirections: ['west'],
     acceptableDirections: ['south'],
-    avoidDirections: ['north-east', 'south-west', 'center', 'east'],
     recommendedColors: [
       { color: { en: 'White', hi: 'सफेद' }, hex: '#FFFFFF' },
       { color: { en: 'Light Blue', hi: 'हल्का नीला' }, hex: '#ADD8E6' },
@@ -308,7 +302,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['north-east'],
     goodDirections: ['east', 'north'],
     acceptableDirections: ['west'],
-    avoidDirections: ['south', 'south-east', 'south-west', 'center'],
     recommendedColors: [
       { color: { en: 'White', hi: 'सफेद' }, hex: '#FFFFFF' },
       { color: { en: 'Light Yellow', hi: 'हल्का पीला' }, hex: '#FFFFE0' },
@@ -354,7 +347,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['north-east', 'north', 'east'],
     goodDirections: ['west'],
     acceptableDirections: ['north-west'],
-    avoidDirections: ['south', 'south-west', 'south-east'],
     recommendedColors: [
       { color: { en: 'Light Green', hi: 'हल्का हरा' }, hex: '#90EE90' },
       { color: { en: 'Light Yellow', hi: 'हल्का पीला' }, hex: '#FFFFE0' },
@@ -400,7 +392,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['west'],
     goodDirections: ['east', 'north'],
     acceptableDirections: ['south'],
-    avoidDirections: ['south-east', 'south-west', 'center'],
     recommendedColors: [
       { color: { en: 'Light Orange', hi: 'हल्का नारंगी' }, hex: '#FFD580' },
       { color: { en: 'Light Pink', hi: 'हल्का गुलाबी' }, hex: '#FFB6C1' },
@@ -440,7 +431,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['north', 'east', 'north-east'],
     goodDirections: ['north-west', 'west'],
     acceptableDirections: ['south-east'],
-    avoidDirections: ['south', 'south-west'],
     recommendedColors: [
       { color: { en: 'White', hi: 'सफेद' }, hex: '#FFFFFF' },
       { color: { en: 'Light Wood', hi: 'हल्की लकड़ी' }, hex: '#DEB887' },
@@ -485,7 +475,6 @@ const ROOM_VASTU_DATA: Record<RoomType, RoomVastuData> = {
     idealDirections: ['south', 'south-west', 'west'],
     goodDirections: ['south-east', 'north-west'],
     acceptableDirections: ['east'],
-    avoidDirections: ['north-east', 'center', 'north'],
     recommendedColors: [
       { color: { en: 'Light Brown', hi: 'हल्का भूरा' }, hex: '#D2B48C' },
       { color: { en: 'White', hi: 'सफेद' }, hex: '#FFFFFF' },
@@ -568,22 +557,6 @@ function getDirectionSuitability(
 }
 
 /**
- * Calculate overall score based on direction suitability
- */
-function calculateScore(suitability: 'ideal' | 'good' | 'acceptable' | 'avoid'): number {
-  switch (suitability) {
-    case 'ideal':
-      return 95;
-    case 'good':
-      return 75;
-    case 'acceptable':
-      return 55;
-    case 'avoid':
-      return 30;
-  }
-}
-
-/**
  * Main function to get room Vastu advice
  */
 export function getRoomVastuAdvice(input: RoomAdvisorInput): RoomAdvisorResult {
@@ -603,8 +576,10 @@ export function getRoomVastuAdvice(input: RoomAdvisorInput): RoomAdvisorResult {
     ...getDirectionSuitability(roomType, dir),
   }));
 
-  // Build avoid directions list
-  const avoidDirections: DirectionSuitability[] = data.avoidDirections.map((dir) => ({
+  // Every direction that is not listed for the room is one to avoid, so the list and the verdict always agree
+  const avoidDirections: DirectionSuitability[] = (Object.keys(DIRECTION_NAMES) as Direction[])
+    .filter((dir) => getDirectionSuitability(roomType, dir).suitability === 'avoid')
+    .map((dir) => ({
     direction: dir,
     directionName: DIRECTION_NAMES[dir],
     ...getDirectionSuitability(roomType, dir),
@@ -682,7 +657,6 @@ export function getRoomVastuAdvice(input: RoomAdvisorInput): RoomAdvisorResult {
     remedies,
     dosList: data.dos,
     dontsList: data.donts,
-    overallScore: calculateScore(suitability),
   };
 }
 

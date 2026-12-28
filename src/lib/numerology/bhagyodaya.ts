@@ -1,25 +1,15 @@
 /**
- * Bhagyodaya Year Calculator (Rise of Fortune)
+ * Bhagyodaya (rise of fortune).
  *
- * Bhagyodaya (भाग्योदय) means "Rise of Fortune" or "Dawn of Luck" in Sanskrit.
- * This calculator determines the year(s) when a person's fortune is predicted to rise
- * based on their numerological profile.
- *
- * The calculation considers:
- * 1. Life Path Number (Moolank) - Core life purpose
- * 2. Destiny Number (Bhagyank) - From full name
- * 3. Birth Day Number - Day vibration
- * 4. Personal Year cycles - 9-year recurring patterns
- * 5. Pinnacle cycles - Major life phases
- * 6. Challenge cycles - Karmic lessons
- * 7. Saturn Return cycle (ages 29-30, 58-60)
- * 8. Jupiter Return cycle (every 12 years)
- *
- * Reference: Vedic Numerology traditions, Cheiro's principles
+ * Tradition gives every planet an age at which its results ripen: Jupiter 16, Sun 22, Moon 24, Venus 25,
+ * Mars 28, Mercury 32, Saturn 36, Rahu 42, Ketu 48. The planet of the birth number gives the first rise and
+ * the planet of the Life Path the second. After that, a year is called favourable only when the personal
+ * year repeats the person's own Life Path or birth number, which each happen once in nine years.
  */
 
 import { BilingualText } from '@/types';
 import { reduceToSingleDigit, sumDigits } from '@/lib/utils/numbers';
+import { birthNumbersFromText, lettersOf, personalYearOf, PLANET_OF, planetNameOf, PYTHAGOREAN, reduce, sumLetters } from './core';
 
 export interface BhagyodayaResult {
   dateOfBirth: string;
@@ -28,10 +18,10 @@ export interface BhagyodayaResult {
   birthDayNumber: number;
   destinyNumber: number | null; // null if name not provided
 
-  // Primary Bhagyodaya Years
-  primaryBhagyodayaAge: number;
-  primaryBhagyodayaYear: number;
-  primaryBhagyodayaReason: BilingualText;
+  /** The next rise still ahead: a ripening age if one is left, otherwise the next Life Path year. */
+  nextRise: { age: number; year: number; reason: BilingualText };
+  /** The two ripening ages, earlier first. One entry when both numbers have the same planet. */
+  ripenings: FortuneYear[];
 
   // All significant fortune years
   fortuneYears: FortuneYear[];
@@ -59,13 +49,15 @@ export interface BhagyodayaResult {
   fortuneTimeline: TimelinePhase[];
 }
 
+type FortuneType = 'ripening' | 'lifePathYear' | 'birthNumberYear';
+
 export interface FortuneYear {
   age: number;
   year: number;
   intensity: 'major' | 'moderate' | 'minor';
-  type: string;
+  type: FortuneType;
+  typeName: BilingualText;
   reason: BilingualText;
-  domains: BilingualText[]; // Areas of life affected
 }
 
 export interface LifePhase {
@@ -124,41 +116,8 @@ export interface JupiterCycle {
 export interface TimelinePhase {
   ageRange: string;
   phase: BilingualText;
-  fortuneLevel: number; // 1-10
   keyYears: number[];
   focus: BilingualText;
-}
-
-/**
- * Life Path number meanings for fortune calculation
- */
-const LIFE_PATH_FORTUNE_AGES: Record<number, number[]> = {
-  1: [19, 28, 37, 46, 55, 64], // Leadership peaks
-  2: [20, 29, 38, 47, 56, 65], // Partnership harmonies
-  3: [21, 30, 39, 48, 57, 66], // Creative breakthroughs
-  4: [22, 31, 40, 49, 58, 67], // Stability achievements
-  5: [23, 32, 41, 50, 59, 68], // Freedom milestones
-  6: [24, 33, 42, 51, 60, 69], // Family/love blessings
-  7: [25, 34, 43, 52, 61, 70], // Spiritual awakenings
-  8: [26, 35, 44, 53, 62, 71], // Material success peaks
-  9: [27, 36, 45, 54, 63, 72], // Completion/humanitarian heights
-};
-
-/**
- * Primary Bhagyodaya formula
- * The main fortune year is calculated as: Birth Day Number + Life Path Number
- * This gives the first major fortune age
- */
-function calculatePrimaryBhagyodayaAge(birthDayNumber: number, lifePathNumber: number): number {
-  // Traditional formula: sum of birth day and life path
-  let bhagyodayaAge = birthDayNumber + lifePathNumber;
-
-  // If too young (less than 18), add 9 (one full numerology cycle)
-  while (bhagyodayaAge < 18) {
-    bhagyodayaAge += 9;
-  }
-
-  return bhagyodayaAge;
 }
 
 /**
@@ -368,17 +327,16 @@ function calculateSaturnReturn(
   birthYear: number,
   currentAge: number
 ): SaturnReturn {
-  // Saturn return happens approximately every 29.5 years
+  // Saturn takes 29.5 years to come round
   const firstReturnAge = 29;
-  const secondReturnAge = 58;
+  const secondReturnAge = 59;
 
-  const currentYear = new Date().getFullYear();
   const firstReturnYear = birthYear + firstReturnAge;
   const secondReturnYear = birthYear + secondReturnAge;
 
   // Check if currently in Saturn Return (within 2 years)
   const isInFirstReturn = currentAge >= 28 && currentAge <= 31;
-  const isInSecondReturn = currentAge >= 57 && currentAge <= 60;
+  const isInSecondReturn = currentAge >= 58 && currentAge <= 61;
 
   let phase: BilingualText | null = null;
   if (isInFirstReturn) {
@@ -417,7 +375,7 @@ function calculateJupiterCycles(birthYear: number, currentAge: number): JupiterC
   ];
 
   for (let i = 1; i <= 7; i++) {
-    const cycleAge = i * 12;
+    const cycleAge = Math.round(i * 11.86);
     cycles.push({
       age: cycleAge,
       year: birthYear + cycleAge,
@@ -428,181 +386,6 @@ function calculateJupiterCycles(birthYear: number, currentAge: number): JupiterC
   }
 
   return cycles;
-}
-
-/**
- * Calculate all fortune years
- */
-function calculateFortuneYears(
-  day: number,
-  month: number,
-  year: number,
-  lifePathNumber: number,
-  birthDayNumber: number,
-  primaryBhagyodayaAge: number,
-  currentAge: number
-): FortuneYear[] {
-  const fortuneYears: FortuneYear[] = [];
-  const birthYear = year;
-
-  // Add primary Bhagyodaya year
-  fortuneYears.push({
-    age: primaryBhagyodayaAge,
-    year: birthYear + primaryBhagyodayaAge,
-    intensity: 'major',
-    type: 'Primary Bhagyodaya',
-    reason: {
-      en: `Your primary fortune year - the sum of your Birth Day (${birthDayNumber}) and Life Path (${lifePathNumber})`,
-      hi: `आपका प्राथमिक भाग्योदय वर्ष - जन्म दिन (${birthDayNumber}) और जीवन पथ (${lifePathNumber}) का योग`,
-    },
-    domains: [
-      { en: 'Overall life elevation', hi: 'समग्र जीवन उन्नति' },
-      { en: 'New opportunities manifest', hi: 'नए अवसर प्रकट होते हैं' },
-    ],
-  });
-
-  // Add Life Path specific fortune ages
-  const lpFortuneAges = LIFE_PATH_FORTUNE_AGES[lifePathNumber] || [];
-  lpFortuneAges.forEach((age, index) => {
-    if (!fortuneYears.some((f) => f.age === age)) {
-      fortuneYears.push({
-        age,
-        year: birthYear + age,
-        intensity: index < 2 ? 'major' : 'moderate',
-        type: 'Life Path Resonance',
-        reason: {
-          en: `Your Life Path ${lifePathNumber} resonates strongly at age ${age}`,
-          hi: `आपका जीवन पथ ${lifePathNumber} उम्र ${age} पर मजबूती से गूंजता है`,
-        },
-        domains: getDomainsForNumber(lifePathNumber),
-      });
-    }
-  });
-
-  // Add Personal Year peaks (when personal year matches life path or birth day)
-  for (let age = currentAge; age <= currentAge + 20; age++) {
-    const yearToCheck = birthYear + age;
-    const personalYear = calculatePersonalYear(day, month, yearToCheck);
-
-    if (personalYear === lifePathNumber || personalYear === birthDayNumber) {
-      if (!fortuneYears.some((f) => f.age === age)) {
-        fortuneYears.push({
-          age,
-          year: yearToCheck,
-          intensity: 'moderate',
-          type: 'Personal Year Match',
-          reason: {
-            en: `Personal Year ${personalYear} matches your core number`,
-            hi: `व्यक्तिगत वर्ष ${personalYear} आपकी मूल संख्या से मेल खाता है`,
-          },
-          domains: [
-            { en: 'Amplified personal energy', hi: 'प्रवर्धित व्यक्तिगत ऊर्जा' },
-            { en: 'Aligned opportunities', hi: 'संरेखित अवसर' },
-          ],
-        });
-      }
-    }
-
-    // Personal Year 1 (new beginnings) and 8 (achievement) are always significant
-    if (personalYear === 1 || personalYear === 8) {
-      if (!fortuneYears.some((f) => f.age === age)) {
-        fortuneYears.push({
-          age,
-          year: yearToCheck,
-          intensity: 'minor',
-          type: personalYear === 1 ? 'New Cycle Start' : 'Achievement Year',
-          reason: personalYear === 1
-            ? { en: 'Start of a new 9-year cycle', hi: 'नए 9-वर्षीय चक्र की शुरुआत' }
-            : { en: 'Peak achievement energy', hi: 'शिखर उपलब्धि ऊर्जा' },
-          domains: personalYear === 1
-            ? [
-                { en: 'Fresh starts', hi: 'नई शुरुआत' },
-                { en: 'Independence', hi: 'स्वतंत्रता' },
-              ]
-            : [
-                { en: 'Career success', hi: 'करियर सफलता' },
-                { en: 'Financial gains', hi: 'वित्तीय लाभ' },
-              ],
-        });
-      }
-    }
-  }
-
-  // Add Jupiter cycle years
-  [12, 24, 36, 48, 60].forEach((age) => {
-    if (!fortuneYears.some((f) => f.age === age)) {
-      fortuneYears.push({
-        age,
-        year: birthYear + age,
-        intensity: 'moderate',
-        type: 'Jupiter Expansion',
-        reason: {
-          en: `Jupiter returns to birth position - expansion and luck`,
-          hi: `बृहस्पति जन्म स्थिति पर लौटता है - विस्तार और भाग्य`,
-        },
-        domains: [
-          { en: 'Growth opportunities', hi: 'विकास के अवसर' },
-          { en: 'Wisdom and luck', hi: 'ज्ञान और भाग्य' },
-        ],
-      });
-    }
-  });
-
-  // Sort by age
-  fortuneYears.sort((a, b) => a.age - b.age);
-
-  return fortuneYears;
-}
-
-function getDomainsForNumber(num: number): BilingualText[] {
-  const domains: Record<number, BilingualText[]> = {
-    1: [
-      { en: 'Leadership', hi: 'नेतृत्व' },
-      { en: 'New ventures', hi: 'नए उद्यम' },
-    ],
-    2: [
-      { en: 'Partnerships', hi: 'साझेदारी' },
-      { en: 'Relationships', hi: 'संबंध' },
-    ],
-    3: [
-      { en: 'Creativity', hi: 'रचनात्मकता' },
-      { en: 'Communication', hi: 'संचार' },
-    ],
-    4: [
-      { en: 'Stability', hi: 'स्थिरता' },
-      { en: 'Property', hi: 'संपत्ति' },
-    ],
-    5: [
-      { en: 'Travel', hi: 'यात्रा' },
-      { en: 'Freedom', hi: 'स्वतंत्रता' },
-    ],
-    6: [
-      { en: 'Family', hi: 'परिवार' },
-      { en: 'Love', hi: 'प्रेम' },
-    ],
-    7: [
-      { en: 'Spirituality', hi: 'आध्यात्मिकता' },
-      { en: 'Research', hi: 'शोध' },
-    ],
-    8: [
-      { en: 'Wealth', hi: 'धन' },
-      { en: 'Power', hi: 'शक्ति' },
-    ],
-    9: [
-      { en: 'Completion', hi: 'पूर्णता' },
-      { en: 'Philanthropy', hi: 'परोपकार' },
-    ],
-  };
-  return domains[num] || domains[1];
-}
-
-/**
- * Calculate personal year number
- */
-function calculatePersonalYear(birthDay: number, birthMonth: number, targetYear: number): number {
-  const sum = sumDigits(birthDay) + sumDigits(birthMonth) + sumDigits(targetYear);
-  const reduced = reduceToSingleDigit(sum);
-  return reduced.finalNumber > 9 ? sumDigits(reduced.finalNumber) : reduced.finalNumber;
 }
 
 /**
@@ -731,7 +514,7 @@ function getUpcomingPeaks(
     .map((f) => ({
       age: f.age,
       year: f.year,
-      type: { en: f.type, hi: translateType(f.type) },
+      type: f.typeName,
       description: f.reason,
       preparationTips: getPreparationTips(f.type),
     }));
@@ -739,47 +522,23 @@ function getUpcomingPeaks(
   return upcoming;
 }
 
-function translateType(type: string): string {
-  const translations: Record<string, string> = {
-    'Primary Bhagyodaya': 'प्राथमिक भाग्योदय',
-    'Life Path Resonance': 'जीवन पथ अनुनाद',
-    'Personal Year Match': 'व्यक्तिगत वर्ष मिलान',
-    'New Cycle Start': 'नया चक्र शुरू',
-    'Achievement Year': 'उपलब्धि वर्ष',
-    'Jupiter Expansion': 'बृहस्पति विस्तार',
-  };
-  return translations[type] || type;
-}
-
-function getPreparationTips(type: string): BilingualText[] {
-  const tips: Record<string, BilingualText[]> = {
-    'Primary Bhagyodaya': [
+function getPreparationTips(type: FortuneType): BilingualText[] {
+  const tips: Record<FortuneType, BilingualText[]> = {
+    ripening: [
       { en: 'Save and invest wisely before this year', hi: 'इस वर्ष से पहले बुद्धिमानी से बचत और निवेश करें' },
       { en: 'Build skills that will be valuable', hi: 'मूल्यवान कौशल बनाएं' },
       { en: 'Strengthen your network', hi: 'अपने नेटवर्क को मजबूत करें' },
     ],
-    'Life Path Resonance': [
-      { en: 'Align actions with your life purpose', hi: 'अपने जीवन उद्देश्य के साथ कार्यों को संरेखित करें' },
-      { en: 'Take bold steps in your true direction', hi: 'अपनी सच्ची दिशा में साहसिक कदम उठाएं' },
-    ],
-    'Personal Year Match': [
+    lifePathYear: [
       { en: 'Be ready for amplified energy', hi: 'प्रवर्धित ऊर्जा के लिए तैयार रहें' },
       { en: 'Start projects that matter', hi: 'महत्वपूर्ण परियोजनाएं शुरू करें' },
     ],
-    'New Cycle Start': [
-      { en: 'Clear old baggage before this year', hi: 'इस वर्ष से पहले पुराना बोझ साफ करें' },
-      { en: 'Plan major initiatives', hi: 'प्रमुख पहलों की योजना बनाएं' },
-    ],
-    'Achievement Year': [
-      { en: 'Position yourself for recognition', hi: 'मान्यता के लिए खुद को स्थापित करें' },
-      { en: 'Take on leadership roles', hi: 'नेतृत्व भूमिकाएं लें' },
-    ],
-    'Jupiter Expansion': [
-      { en: 'Be open to new opportunities', hi: 'नए अवसरों के लिए खुले रहें' },
-      { en: 'Expand your horizons', hi: 'अपने क्षितिज का विस्तार करें' },
+    birthNumberYear: [
+      { en: 'Align actions with your life purpose', hi: 'अपने जीवन उद्देश्य के साथ कार्यों को संरेखित करें' },
+      { en: 'Take bold steps in your true direction', hi: 'अपनी सच्ची दिशा में साहसिक कदम उठाएं' },
     ],
   };
-  return tips[type] || tips['Primary Bhagyodaya'];
+  return tips[type];
 }
 
 /**
@@ -922,18 +681,9 @@ function generateFortuneTimeline(
 
   ageRanges.forEach(([start, end], index) => {
     const yearsInRange = fortuneYears.filter((f) => f.age >= start && f.age <= end);
-    const majorYears = yearsInRange.filter((f) => f.intensity === 'major');
-
-    // Calculate fortune level based on number of significant years
-    let fortuneLevel = 5; // base
-    fortuneLevel += majorYears.length * 2;
-    fortuneLevel += yearsInRange.filter((f) => f.intensity === 'moderate').length;
-    fortuneLevel = Math.min(10, fortuneLevel);
-
     phases.push({
       ageRange: `${start}-${end}`,
       phase: phaseNames[index] || phaseNames[7],
-      fortuneLevel,
       keyYears: yearsInRange.map((y) => y.age),
       focus: focusAreas[index] || focusAreas[7],
     });
@@ -942,117 +692,93 @@ function generateFortuneTimeline(
   return phases;
 }
 
-/**
- * Calculate Destiny Number from name (optional)
- */
-function calculateDestinyFromName(name: string): number | null {
-  if (!name || name.trim().length === 0) return null;
+/** The age at which each planet's results are said to ripen. */
+const RIPENS_AT: Record<string, number> = {
+  jupiter: 16, sun: 22, moon: 24, venus: 25, mars: 28, mercury: 32, saturn: 36, rahu: 42, ketu: 48,
+};
 
-  const pythagoreanMap: Record<string, number> = {
-    a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8, i: 9,
-    j: 1, k: 2, l: 3, m: 4, n: 5, o: 6, p: 7, q: 8, r: 9,
-    s: 1, t: 2, u: 3, v: 4, w: 5, x: 6, y: 7, z: 8,
+const TYPE_NAME: Record<FortuneType, BilingualText> = {
+  ripening: { en: 'Bhagyodaya age', hi: 'भाग्योदय आयु' },
+  lifePathYear: { en: 'Life Path year', hi: 'भाग्यांक वर्ष' },
+  birthNumberYear: { en: 'Birth number year', hi: 'मूलांक वर्ष' },
+};
+
+function ripeningAge(n: number, what: BilingualText, birthYear: number): FortuneYear {
+  const age = RIPENS_AT[PLANET_OF[reduce(n)]];
+  const planet = planetNameOf(n);
+  return {
+    age,
+    year: birthYear + age,
+    intensity: 'major',
+    type: 'ripening',
+    typeName: TYPE_NAME.ripening,
+    reason: {
+      en: `${planet.en} rules your ${what.en} ${n}, and its results are said to ripen at age ${age}.`,
+      hi: `आपके ${what.hi} ${n} के स्वामी ${planet.hi} हैं, जिनका फल ${age} वर्ष की आयु में पकता माना जाता है।`,
+    },
   };
-
-  const cleanName = name.toLowerCase().replace(/[^a-z]/g, '');
-  let sum = 0;
-  for (const char of cleanName) {
-    sum += pythagoreanMap[char] || 0;
-  }
-
-  const reduced = reduceToSingleDigit(sum);
-  return reduced.finalNumber > 9 ? sumDigits(reduced.finalNumber) : reduced.finalNumber;
 }
 
-/**
- * Main calculation function
- */
-export function calculateBhagyodaya(
-  day: number,
-  month: number,
-  year: number,
-  name?: string
-): BhagyodayaResult {
-  // Current date for age calculation
-  const today = new Date();
-  const currentYear = today.getFullYear();
-  const birthDate = new Date(year, month - 1, day);
-  let currentAge = currentYear - year;
-  if (today < new Date(currentYear, month - 1, day)) {
-    currentAge--;
+/** The years in the next two rounds of nine in which the personal year repeats one of the person's own numbers. */
+function repeatingYears(day: number, month: number, birthYear: number, mulank: number, lifePath: number, now: Date): FortuneYear[] {
+  const years: FortuneYear[] = [];
+  for (let year = now.getFullYear(); year < now.getFullYear() + 18; year++) {
+    const personal = personalYearOf(day, month, year);
+    const type: FortuneType | null = personal === lifePath ? 'lifePathYear' : personal === mulank ? 'birthNumberYear' : null;
+    if (!type) continue;
+    const own = type === 'lifePathYear' ? { en: 'Life Path', hi: 'भाग्यांक' } : { en: 'birth number', hi: 'मूलांक' };
+    years.push({
+      age: year - birthYear,
+      year,
+      intensity: type === 'lifePathYear' ? 'moderate' : 'minor',
+      type,
+      typeName: TYPE_NAME[type],
+      reason: {
+        en: `Your personal year is ${personal}, the same as your ${own.en}. It comes once in nine years.`,
+        hi: `आपका व्यक्तिगत वर्ष ${personal} है, जो आपके ${own.hi} के समान है। यह नौ वर्षों में एक बार आता है।`,
+      },
+    });
   }
+  return years;
+}
 
-  // Calculate core numbers
-  const lifePathSum = sumDigits(day) + sumDigits(month) + sumDigits(year);
-  const lifePathReduction = reduceToSingleDigit(lifePathSum);
-  const lifePathNumber = lifePathReduction.finalNumber > 9
-    ? sumDigits(lifePathReduction.finalNumber)
-    : lifePathReduction.finalNumber;
+export function calculateBhagyodaya(day: number, month: number, year: number, name?: string, now = new Date()): BhagyodayaResult {
+  const birthdayPassed = now >= new Date(now.getFullYear(), month - 1, day);
+  const currentAge = now.getFullYear() - year - (birthdayPassed ? 0 : 1);
+  const numbers = birthNumbersFromText(`${year}-${month}-${day}`);
+  const birthDayNumber = numbers.mulank;
+  const lifePathNumber = reduce(numbers.lifePath);
 
-  const birthDayReduction = reduceToSingleDigit(day);
-  const birthDayNumber = birthDayReduction.finalNumber > 9
-    ? sumDigits(birthDayReduction.finalNumber)
-    : birthDayReduction.finalNumber;
+  const first = ripeningAge(birthDayNumber, { en: 'birth number', hi: 'मूलांक' }, year);
+  const second = ripeningAge(lifePathNumber, { en: 'Life Path', hi: 'भाग्यांक' }, year);
+  const ripenings = (first.age === second.age ? [first] : [first, second]).sort((a, b) => a.age - b.age);
+  const fortuneYears = [
+    ...ripenings,
+    ...repeatingYears(day, month, year, birthDayNumber, lifePathNumber, now).filter((f) => !ripenings.some((r) => r.year === f.year)),
+  ].sort((a, b) => a.year - b.year);
+  const next = ripenings.find((r) => r.year >= now.getFullYear())
+    ?? fortuneYears.find((f) => f.type === 'lifePathYear' && f.year >= now.getFullYear())!;
 
-  const destinyNumber = name ? calculateDestinyFromName(name) : null;
-
-  // Calculate primary Bhagyodaya
-  const primaryBhagyodayaAge = calculatePrimaryBhagyodayaAge(birthDayNumber, lifePathNumber);
-  const primaryBhagyodayaYear = year + primaryBhagyodayaAge;
-
-  // Calculate all fortune years
-  const fortuneYears = calculateFortuneYears(
-    day,
-    month,
-    year,
-    lifePathNumber,
-    birthDayNumber,
-    primaryBhagyodayaAge,
-    currentAge
-  );
-
-  // Pinnacles and Challenges
-  const pinnacles = calculatePinnacles(day, month, year, lifePathNumber, currentAge);
-  const challenges = calculateChallenges(day, month, year, lifePathNumber, currentAge);
-
-  // Planetary cycles
-  const saturnReturn = calculateSaturnReturn(year, currentAge);
-  const jupiterCycles = calculateJupiterCycles(year, currentAge);
-
-  // Current year analysis
-  const currentYearNumber = calculatePersonalYear(day, month, currentYear);
-
-  // Life phase
-  const currentLifePhase = getCurrentLifePhase(currentAge, lifePathNumber);
-
-  // Upcoming peaks
-  const upcomingPeaks = getUpcomingPeaks(fortuneYears, currentAge);
-
-  // Timeline
-  const fortuneTimeline = generateFortuneTimeline(fortuneYears, currentAge, lifePathNumber);
+  const currentYearNumber = personalYearOf(day, month, now.getFullYear());
 
   return {
     dateOfBirth: `${day}/${month}/${year}`,
     currentAge,
     lifePathNumber,
     birthDayNumber,
-    destinyNumber,
-    primaryBhagyodayaAge,
-    primaryBhagyodayaYear,
-    primaryBhagyodayaReason: {
-      en: `Your primary fortune rises at age ${primaryBhagyodayaAge} (year ${primaryBhagyodayaYear}), calculated from Birth Day ${birthDayNumber} + Life Path ${lifePathNumber}`,
-      hi: `आपका प्राथमिक भाग्योदय उम्र ${primaryBhagyodayaAge} (वर्ष ${primaryBhagyodayaYear}) पर होता है, जन्म दिन ${birthDayNumber} + जीवन पथ ${lifePathNumber} से गणना`,
-    },
+    destinyNumber: name && lettersOf(name) ? reduce(sumLetters(name, PYTHAGOREAN)) : null,
+    nextRise: { age: next.age, year: next.year, reason: next.reason },
+    ripenings,
     fortuneYears,
-    currentLifePhase,
-    upcomingPeaks,
-    pinnacles,
-    challenges,
-    saturnReturn,
-    jupiterCycles,
+    currentLifePhase: getCurrentLifePhase(currentAge, lifePathNumber),
+    upcomingPeaks: getUpcomingPeaks(fortuneYears, currentAge),
+    pinnacles: calculatePinnacles(day, month, year, lifePathNumber, currentAge),
+    challenges: calculateChallenges(day, month, year, lifePathNumber, currentAge),
+    saturnReturn: calculateSaturnReturn(year, currentAge),
+    jupiterCycles: calculateJupiterCycles(year, currentAge),
     currentYearNumber,
     currentYearFortune: getCurrentYearFortune(currentYearNumber),
     currentYearTips: getCurrentYearTips(currentYearNumber),
-    fortuneTimeline,
+    fortuneTimeline: generateFortuneTimeline(fortuneYears, currentAge, lifePathNumber),
   };
 }

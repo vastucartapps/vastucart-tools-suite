@@ -14,6 +14,12 @@
 // Types
 // ============================================================================
 
+import {
+  birthNumbersFromText, CHALDEAN, lettersOf, PYTHAGOREAN, rateForPerson, reduce, suitedNumbers, sumLetters,
+  type BirthNumbers, type Rating,
+} from './core';
+import { spellingChanges, type SpellingChange } from './spelling-changes';
+
 export interface BilingualText {
   en: string;
   hi: string;
@@ -32,7 +38,7 @@ export interface GeneratedName {
   name: string;
   pythagoreanNumber: number;
   chaldeanNumber: number;
-  compatibilityScore: number;
+  rating: Rating;
   category: 'english' | 'distortion' | 'sanskrit' | 'hindi' | 'fusion' | 'acronym';
   meaning: BilingualText;
   reasoning: BilingualText;
@@ -72,42 +78,18 @@ export interface BusinessNameResult {
   brandEnergyProfiles: Record<number, BrandEnergyProfile>;
 }
 
-export interface AnalysisResult {
+export interface NameAnalysis {
   name: string;
   pythagoreanNumber: number;
   chaldeanNumber: number;
-  compatibilityScore: number;
-  rating: 'excellent' | 'good' | 'moderate' | 'challenging';
+  rating: Rating;
+  /** Whether the number is among those tradition links with this line of business. */
+  suitsIndustry: boolean;
   brandEnergy: BrandEnergyProfile;
-  ownerLifePathNumber: number;
-  ownerBirthDayNumber: number;
+  person: BirthNumbers;
+  changes: SpellingChange[];
 }
 
-// Letter suggestion for existing business name optimization
-export interface BusinessLetterSuggestion {
-  letter: string;
-  operation: 'add' | 'remove' | 'double';
-  currentNumber: number;
-  newNumber: number;
-  alignmentChange: number; // positive = improvement
-  whyThisWorks: BilingualText;
-  letterValue: number;
-}
-
-export interface ExistingNameAnalysis {
-  name: string;
-  pythagoreanNumber: number;
-  chaldeanNumber: number;
-  currentAlignment: number;
-  targetNumbers: number[];
-  rating: 'excellent' | 'good' | 'moderate' | 'needs_optimization';
-  brandEnergy: BrandEnergyProfile;
-  letterSuggestions: BusinessLetterSuggestion[];
-  ownerLifePathNumber: number;
-  ownerBirthDayNumber: number;
-}
-
-// Letter pair for DIY name building
 export interface LetterPair {
   letters: string;
   pythagoreanValue: number;
@@ -115,22 +97,6 @@ export interface LetterPair {
   energy: BilingualText;
   goodFor: string[];
 }
-
-// ============================================================================
-// Constants - Letter Values
-// ============================================================================
-
-const PYTHAGOREAN_VALUES: Record<string, number> = {
-  A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, I: 9,
-  J: 1, K: 2, L: 3, M: 4, N: 5, O: 6, P: 7, Q: 8, R: 9,
-  S: 1, T: 2, U: 3, V: 4, W: 5, X: 6, Y: 7, Z: 8,
-};
-
-const CHALDEAN_VALUES: Record<string, number> = {
-  A: 1, B: 2, C: 3, D: 4, E: 5, F: 8, G: 3, H: 5, I: 1,
-  J: 1, K: 2, L: 3, M: 4, N: 5, O: 7, P: 8, Q: 1, R: 2,
-  S: 3, T: 4, U: 6, V: 6, W: 6, X: 5, Y: 1, Z: 7,
-};
 
 // ============================================================================
 // Industries Database
@@ -577,22 +543,6 @@ const BRAND_ENERGY_PROFILES: Record<number, BrandEnergyProfile> = {
 };
 
 // ============================================================================
-// Number Friendships (for compatibility)
-// ============================================================================
-
-const NUMBER_FRIENDSHIPS: Record<number, { friendly: number[]; neutral: number[]; unfriendly: number[] }> = {
-  1: { friendly: [1, 2, 3, 9], neutral: [5, 6], unfriendly: [4, 7, 8] },
-  2: { friendly: [1, 2, 7, 9], neutral: [3, 4], unfriendly: [5, 6, 8] },
-  3: { friendly: [1, 3, 6, 9], neutral: [2, 5], unfriendly: [4, 7, 8] },
-  4: { friendly: [4, 5, 6, 7], neutral: [2, 8], unfriendly: [1, 3, 9] },
-  5: { friendly: [1, 4, 5, 6, 7], neutral: [3, 9], unfriendly: [2, 8] },
-  6: { friendly: [3, 4, 5, 6, 9], neutral: [1, 8], unfriendly: [2, 7] },
-  7: { friendly: [2, 4, 5, 7], neutral: [8, 9], unfriendly: [1, 3, 6] },
-  8: { friendly: [4, 5, 6, 8], neutral: [2, 7], unfriendly: [1, 3, 9] },
-  9: { friendly: [1, 2, 3, 6, 9], neutral: [5, 7], unfriendly: [4, 8] },
-};
-
-// ============================================================================
 // Sanskrit/Hindi Business Name Roots
 // ============================================================================
 
@@ -901,129 +851,11 @@ export const FAVORABLE_LETTER_PAIRS: LetterPair[] = [
 ];
 
 // ============================================================================
-// Utility Functions
-// ============================================================================
-
-// Fisher-Yates shuffle for randomization
-function shuffleArray<T>(array: T[]): T[] {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
-
-// ============================================================================
-// Calculation Functions
-// ============================================================================
-
-function reduceToSingleDigit(num: number, preserveMaster = false): number {
-  if (preserveMaster && [11, 22, 33].includes(num)) {
-    return num;
-  }
-  while (num > 9) {
-    num = String(num)
-      .split('')
-      .reduce((sum, digit) => sum + parseInt(digit), 0);
-  }
-  return num;
-}
-
-function calculatePythagoreanNumber(name: string): number {
-  const cleanName = name.toUpperCase().replace(/[^A-Z]/g, '');
-  let sum = 0;
-  for (const letter of cleanName) {
-    sum += PYTHAGOREAN_VALUES[letter] || 0;
-  }
-  return reduceToSingleDigit(sum);
-}
-
-function calculateChaldeanNumber(name: string): number {
-  const cleanName = name.toUpperCase().replace(/[^A-Z]/g, '');
-  let sum = 0;
-  for (const letter of cleanName) {
-    sum += CHALDEAN_VALUES[letter] || 0;
-  }
-  return reduceToSingleDigit(sum);
-}
-
-function calculateLifePathNumber(dateOfBirth: string): number {
-  const [year, month, day] = dateOfBirth.split('-').map(Number);
-  const sum = reduceToSingleDigit(day) + reduceToSingleDigit(month) + reduceToSingleDigit(year);
-  return reduceToSingleDigit(sum);
-}
-
-function calculateBirthDayNumber(dateOfBirth: string): number {
-  const day = parseInt(dateOfBirth.split('-')[2]);
-  return reduceToSingleDigit(day);
-}
-
-function calculateCompatibilityScore(
-  nameNumber: number,
-  birthDayNumber: number,
-  lifePathNumber: number,
-  industryFavorable: number[]
-): number {
-  let score = 50;
-  const friendships = NUMBER_FRIENDSHIPS[nameNumber];
-
-  if (friendships) {
-    if (friendships.friendly.includes(birthDayNumber)) score += 20;
-    else if (friendships.unfriendly.includes(birthDayNumber)) score -= 15;
-
-    if (friendships.friendly.includes(lifePathNumber)) score += 15;
-    else if (friendships.unfriendly.includes(lifePathNumber)) score -= 10;
-  }
-
-  if (industryFavorable.includes(nameNumber)) score += 20;
-
-  if (nameNumber === birthDayNumber) score += 10;
-  if (nameNumber === lifePathNumber) score += 10;
-
-  return Math.min(100, Math.max(0, score));
-}
-
-function getTargetNumbers(birthDayNumber: number, lifePathNumber: number): number[] {
-  const targets = new Set<number>();
-  const birthFriends = NUMBER_FRIENDSHIPS[birthDayNumber];
-  const lifeFriends = NUMBER_FRIENDSHIPS[lifePathNumber];
-
-  // Add friendly numbers (high priority)
-  if (birthFriends) birthFriends.friendly.forEach((n) => targets.add(n));
-  if (lifeFriends) lifeFriends.friendly.forEach((n) => targets.add(n));
-
-  // Add neutral numbers (medium priority) - EXPANDED for more results
-  if (birthFriends) birthFriends.neutral.forEach((n) => targets.add(n));
-  if (lifeFriends) lifeFriends.neutral.forEach((n) => targets.add(n));
-
-  targets.add(birthDayNumber);
-  targets.add(lifePathNumber);
-
-  return Array.from(targets);
-}
-
-// Extended target numbers including all non-unfriendly numbers
-function getExtendedTargetNumbers(birthDayNumber: number, lifePathNumber: number): number[] {
-  const targets = new Set<number>();
-  const birthFriends = NUMBER_FRIENDSHIPS[birthDayNumber];
-  const lifeFriends = NUMBER_FRIENDSHIPS[lifePathNumber];
-
-  // Add all numbers except unfriendly ones
-  for (let i = 1; i <= 9; i++) {
-    const isUnfriendly =
-      (birthFriends?.unfriendly.includes(i) && lifeFriends?.unfriendly.includes(i));
-    if (!isUnfriendly) {
-      targets.add(i);
-    }
-  }
-
-  return Array.from(targets);
-}
-
-// ============================================================================
 // Name Generation Functions
 // ============================================================================
+
+const nameNumber = (name: string) => reduce(sumLetters(name, PYTHAGOREAN));
+const chaldeanNumber = (name: string) => reduce(sumLetters(name, CHALDEAN), true);
 
 function capitalizeFirst(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
@@ -1044,15 +876,13 @@ function generateEnglishNames(
   keywords: string[],
   targetNumbers: number[],
   characterLengths: number[],
-  industryFavorable: number[],
-  birthDayNumber: number,
-  lifePathNumber: number
+  person: BirthNumbers
 ): GeneratedName[] {
   const names: GeneratedName[] = [];
 
   for (const keyword of keywords) {
     const name = capitalizeFirst(keyword);
-    const pythNum = calculatePythagoreanNumber(name);
+    const pythNum = nameNumber(name);
 
     if (
       targetNumbers.includes(pythNum) &&
@@ -1061,8 +891,8 @@ function generateEnglishNames(
       names.push({
         name,
         pythagoreanNumber: pythNum,
-        chaldeanNumber: calculateChaldeanNumber(name),
-        compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+        chaldeanNumber: chaldeanNumber(name),
+        rating: rateForPerson(pythNum, person),
         category: 'english',
         meaning: { en: `Modern English business name`, hi: `आधुनिक अंग्रेजी व्यापार नाम` },
         reasoning: {
@@ -1080,16 +910,14 @@ function generateDistortedNames(
   keywords: string[],
   targetNumbers: number[],
   characterLengths: number[],
-  industryFavorable: number[],
-  birthDayNumber: number,
-  lifePathNumber: number
+  person: BirthNumbers
 ): GeneratedName[] {
   const names: GeneratedName[] = [];
 
   for (const keyword of keywords) {
     const distortions = applyDistortion(keyword);
     for (const distorted of distortions) {
-      const pythNum = calculatePythagoreanNumber(distorted);
+      const pythNum = nameNumber(distorted);
 
       if (
         targetNumbers.includes(pythNum) &&
@@ -1098,8 +926,8 @@ function generateDistortedNames(
         names.push({
           name: distorted,
           pythagoreanNumber: pythNum,
-          chaldeanNumber: calculateChaldeanNumber(distorted),
-          compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+          chaldeanNumber: chaldeanNumber(distorted),
+          rating: rateForPerson(pythNum, person),
           category: 'distortion',
           meaning: {
             en: `Creative spelling variation of "${keyword}"`,
@@ -1121,18 +949,13 @@ function generateSanskritNames(
   industryId: string,
   targetNumbers: number[],
   characterLengths: number[],
-  industryFavorable: number[],
-  birthDayNumber: number,
-  lifePathNumber: number
+  person: BirthNumbers
 ): GeneratedName[] {
   const names: GeneratedName[] = [];
-  // Filter and shuffle roots for variety
-  const relevantRoots = shuffleArray(
-    SANSKRIT_ROOTS.filter((root) => root.goodFor.includes(industryId) || industryId === 'other')
-  );
+  const relevantRoots = SANSKRIT_ROOTS.filter((root) => root.goodFor.includes(industryId) || industryId === 'other');
 
   for (const root of relevantRoots) {
-    const pythNum = calculatePythagoreanNumber(root.word);
+    const pythNum = nameNumber(root.word);
 
     if (
       targetNumbers.includes(pythNum) &&
@@ -1141,8 +964,8 @@ function generateSanskritNames(
       names.push({
         name: root.word,
         pythagoreanNumber: pythNum,
-        chaldeanNumber: calculateChaldeanNumber(root.word),
-        compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+        chaldeanNumber: chaldeanNumber(root.word),
+        rating: rateForPerson(pythNum, person),
         category: 'sanskrit',
         meaning: root.meaning,
         reasoning: {
@@ -1156,7 +979,7 @@ function generateSanskritNames(
     const suffixes = ['a', 'i', 'an', 'ya', 'ika'];
     for (const suffix of suffixes) {
       const combined = root.word + suffix;
-      const combPythNum = calculatePythagoreanNumber(combined);
+      const combPythNum = nameNumber(combined);
 
       if (
         targetNumbers.includes(combPythNum) &&
@@ -1165,8 +988,8 @@ function generateSanskritNames(
         names.push({
           name: capitalizeFirst(combined),
           pythagoreanNumber: combPythNum,
-          chaldeanNumber: calculateChaldeanNumber(combined),
-          compatibilityScore: calculateCompatibilityScore(combPythNum, birthDayNumber, lifePathNumber, industryFavorable),
+          chaldeanNumber: chaldeanNumber(combined),
+          rating: rateForPerson(combPythNum, person),
           category: 'sanskrit',
           meaning: {
             en: `Derived from "${root.meaning.en}"`,
@@ -1189,25 +1012,19 @@ function generateFusionNames(
   industryId: string,
   targetNumbers: number[],
   characterLengths: number[],
-  industryFavorable: number[],
-  birthDayNumber: number,
-  lifePathNumber: number
+  person: BirthNumbers
 ): GeneratedName[] {
   const names: GeneratedName[] = [];
-  // Shuffle roots for variety
-  const relevantRoots = shuffleArray(
-    SANSKRIT_ROOTS.filter((root) => root.goodFor.includes(industryId) || industryId === 'other')
-  );
-  // Shuffle suffixes for variety
-  const shuffledSuffixes = shuffleArray([...PORTMANTEAU_SUFFIXES]);
+  const relevantRoots = SANSKRIT_ROOTS.filter((root) => root.goodFor.includes(industryId) || industryId === 'other');
+  const suffixes = PORTMANTEAU_SUFFIXES;
 
   // 1. Portmanteau-style names (like Decocracy, Healthify) - INCREASED from 8 to 25
   for (const keyword of keywords.slice(0, 25)) {
-    for (const suffix of shuffledSuffixes) {
+    for (const suffix of suffixes) {
       // Take first N letters of keyword + suffix (where N = suffix.blendPoint)
-      const baseLen = Math.min(keyword.length, 4 + Math.floor(Math.random() * 2));
+      const baseLen = Math.min(keyword.length, 5);
       const portmanteau = capitalizeFirst(keyword.slice(0, baseLen) + suffix.suffix);
-      const pythNum = calculatePythagoreanNumber(portmanteau);
+      const pythNum = nameNumber(portmanteau);
 
       if (
         targetNumbers.includes(pythNum) &&
@@ -1218,8 +1035,8 @@ function generateFusionNames(
         names.push({
           name: portmanteau,
           pythagoreanNumber: pythNum,
-          chaldeanNumber: calculateChaldeanNumber(portmanteau),
-          compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+          chaldeanNumber: chaldeanNumber(portmanteau),
+          rating: rateForPerson(pythNum, person),
           category: 'fusion',
           meaning: {
             en: `${capitalizeFirst(keyword)} + ${suffix.meaning.en}`,
@@ -1235,16 +1052,16 @@ function generateFusionNames(
   }
 
   // 2. Word + Word fusion (like VastuCart, CloudNest) - EXPANDED list and more keywords
-  const fuseWords = shuffleArray([
+  const fuseWords = [
     'cart', 'hub', 'nest', 'mint', 'wave', 'flow', 'spark', 'zone', 'core', 'edge',
     'peak', 'labs', 'box', 'link', 'sync', 'mart', 'path', 'gate', 'deck', 'bay',
     'pier', 'dock', 'port', 'node', 'grid', 'mesh', 'web', 'net', 'tap', 'pod',
     'bit', 'byte', 'spot', 'mark', 'sign', 'point', 'base', 'stack', 'vault', 'keep'
-  ]);
+  ];
   for (const keyword of keywords.slice(0, 20)) {
     for (const fuse of fuseWords) {
       const combo = capitalizeFirst(keyword) + capitalizeFirst(fuse);
-      const pythNum = calculatePythagoreanNumber(combo);
+      const pythNum = nameNumber(combo);
 
       if (
         targetNumbers.includes(pythNum) &&
@@ -1255,8 +1072,8 @@ function generateFusionNames(
         names.push({
           name: combo,
           pythagoreanNumber: pythNum,
-          chaldeanNumber: calculateChaldeanNumber(combo),
-          compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+          chaldeanNumber: chaldeanNumber(combo),
+          rating: rateForPerson(pythNum, person),
           category: 'fusion',
           meaning: {
             en: `${capitalizeFirst(keyword)} + ${capitalizeFirst(fuse)} fusion`,
@@ -1274,7 +1091,7 @@ function generateFusionNames(
   // 3. Creative blends from predefined patterns (like Appming)
   for (const blend of CREATIVE_BLENDS) {
     const name = capitalizeFirst(blend.base + blend.blend);
-    const pythNum = calculatePythagoreanNumber(name);
+    const pythNum = nameNumber(name);
 
     if (
       targetNumbers.includes(pythNum) &&
@@ -1283,8 +1100,8 @@ function generateFusionNames(
       names.push({
         name,
         pythagoreanNumber: pythNum,
-        chaldeanNumber: calculateChaldeanNumber(name),
-        compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+        chaldeanNumber: chaldeanNumber(name),
+        rating: rateForPerson(pythNum, person),
         category: 'fusion',
         meaning: blend.meaning,
         reasoning: {
@@ -1307,7 +1124,7 @@ function generateFusionNames(
       ];
 
       for (const fusion of fusions) {
-        const pythNum = calculatePythagoreanNumber(fusion);
+        const pythNum = nameNumber(fusion);
 
         if (
           targetNumbers.includes(pythNum) &&
@@ -1318,8 +1135,8 @@ function generateFusionNames(
           names.push({
             name: fusion,
             pythagoreanNumber: pythNum,
-            chaldeanNumber: calculateChaldeanNumber(fusion),
-            compatibilityScore: calculateCompatibilityScore(pythNum, birthDayNumber, lifePathNumber, industryFavorable),
+            chaldeanNumber: chaldeanNumber(fusion),
+            rating: rateForPerson(pythNum, person),
             category: 'fusion',
             meaning: {
               en: `Blend of ${root.meaning.en} + modern`,
@@ -1342,296 +1159,71 @@ function generateFusionNames(
 // Main Functions
 // ============================================================================
 
+const ANY_INDUSTRY = [1, 5, 6, 8, 9];
+
 export function generateBusinessNames(options: NameGenerationOptions): BusinessNameResult {
-  const {
-    ownerDOB,
-    industry,
-    customIndustry,
-    characterLengths,
-    includeEnglish,
-    includeDistortions,
-    includeSanskrit,
-    includeFusion,
-    baseKeywords = [],
-  } = options;
-
-  const lifePathNumber = calculateLifePathNumber(ownerDOB);
-  const birthDayNumber = calculateBirthDayNumber(ownerDOB);
-  const targetNumbers = getTargetNumbers(birthDayNumber, lifePathNumber);
-  const extendedTargets = getExtendedTargetNumbers(birthDayNumber, lifePathNumber);
-
+  const { ownerDOB, industry, customIndustry, characterLengths, baseKeywords = [] } = options;
+  const person = birthNumbersFromText(ownerDOB);
+  const targetNumbers = suitedNumbers(person);
   const selectedIndustry = INDUSTRIES.find((i) => i.id === industry) || null;
-  const industryFavorable = selectedIndustry?.favorableNumbers || [1, 5, 6, 8, 9];
+  const industryNumbers = selectedIndustry?.favorableNumbers ?? ANY_INDUSTRY;
 
-  // Combine industry keywords with user-provided keywords
-  let keywords = [...(selectedIndustry?.keywords || []), ...baseKeywords];
-  if (customIndustry) {
-    // Add custom industry terms as keywords
-    keywords = [...keywords, ...customIndustry.toLowerCase().split(/\s+/)];
-  }
-  keywords = [...new Set(keywords)]; // Remove duplicates
+  // The owner's own words come first, then the words of the trade.
+  const keywords = [...new Set([
+    ...baseKeywords,
+    ...(customIndustry ? customIndustry.toLowerCase().split(/\s+/) : []),
+    ...(selectedIndustry?.keywords || []),
+  ])].filter((word) => lettersOf(word).length > 0);
 
-  // SHUFFLE keywords for randomization - different results each time
-  keywords = shuffleArray(keywords);
+  // Only numbers that suit the owner are ever offered, and each kind of name keeps its own best-first list.
+  const lists = [
+    options.includeEnglish ? generateEnglishNames(keywords, targetNumbers, characterLengths, person) : [],
+    options.includeSanskrit ? generateSanskritNames(industry, targetNumbers, characterLengths, person) : [],
+    options.includeFusion ? generateFusionNames(keywords, industry, targetNumbers, characterLengths, person) : [],
+    options.includeDistortions ? generateDistortedNames(keywords, targetNumbers, characterLengths, person) : [],
+  ].map((list) => list
+    .map((name, order) => ({ name, order, trade: industryNumbers.includes(name.pythagoreanNumber) ? 1 : 0 }))
+    .sort((a, b) => b.name.rating.points - a.name.rating.points || b.trade - a.trade || a.order - b.order)
+    .map(({ name }) => name));
 
-  const allNames: GeneratedName[] = [];
-
-  // Generate names using EXTENDED targets from the start for more variety
-  // Extended targets include all numbers except doubly-unfriendly ones
-  // The compatibility score will properly rank better matches higher
-  if (includeEnglish) {
-    allNames.push(
-      ...generateEnglishNames(keywords, extendedTargets, characterLengths, industryFavorable, birthDayNumber, lifePathNumber)
-    );
-  }
-
-  if (includeDistortions) {
-    allNames.push(
-      ...generateDistortedNames(keywords, extendedTargets, characterLengths, industryFavorable, birthDayNumber, lifePathNumber)
-    );
-  }
-
-  if (includeSanskrit) {
-    allNames.push(
-      ...generateSanskritNames(industry, extendedTargets, characterLengths, industryFavorable, birthDayNumber, lifePathNumber)
-    );
-  }
-
-  if (includeFusion) {
-    allNames.push(
-      ...generateFusionNames(keywords, industry, extendedTargets, characterLengths, industryFavorable, birthDayNumber, lifePathNumber)
-    );
-  }
-
-  // Sort by compatibility score and remove duplicates
+  // One of each kind in turn, so no kind crowds out the others. The same details always give the same list.
   const seen = new Set<string>();
-  const uniqueNames = allNames
-    .filter((name) => {
-      const key = name.name.toUpperCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .sort((a, b) => b.compatibilityScore - a.compatibilityScore)
-    .slice(0, 150); // Increased from 50 to 150
+  const generatedNames: GeneratedName[] = [];
+  for (let i = 0; generatedNames.length < 150 && lists.some((list) => i < list.length); i++) {
+    for (const list of lists) {
+      const name = list[i];
+      if (!name || seen.has(name.name.toUpperCase()) || generatedNames.length >= 150) continue;
+      seen.add(name.name.toUpperCase());
+      generatedNames.push(name);
+    }
+  }
+  generatedNames.sort((a, b) => b.rating.points - a.rating.points);
 
   return {
-    generatedNames: uniqueNames,
-    ownerLifePathNumber: lifePathNumber,
-    ownerBirthDayNumber: birthDayNumber,
+    generatedNames,
+    ownerLifePathNumber: person.lifePath,
+    ownerBirthDayNumber: person.mulank,
     targetNumbers,
     selectedIndustry,
     brandEnergyProfiles: BRAND_ENERGY_PROFILES,
   };
 }
 
-export function analyzeBusinessName(name: string, ownerDOB: string, industryId?: string): AnalysisResult {
-  const lifePathNumber = calculateLifePathNumber(ownerDOB);
-  const birthDayNumber = calculateBirthDayNumber(ownerDOB);
-  const pythagoreanNumber = calculatePythagoreanNumber(name);
-  const chaldeanNumber = calculateChaldeanNumber(name);
-
-  const selectedIndustry = industryId ? INDUSTRIES.find((i) => i.id === industryId) : null;
-  const industryFavorable = selectedIndustry?.favorableNumbers || [1, 5, 6, 8, 9];
-
-  const compatibilityScore = calculateCompatibilityScore(
-    pythagoreanNumber,
-    birthDayNumber,
-    lifePathNumber,
-    industryFavorable
-  );
-
-  let rating: 'excellent' | 'good' | 'moderate' | 'challenging';
-  if (compatibilityScore >= 85) rating = 'excellent';
-  else if (compatibilityScore >= 70) rating = 'good';
-  else if (compatibilityScore >= 55) rating = 'moderate';
-  else rating = 'challenging';
-
+/** Null when the name has no English letters to count. */
+export function analyzeBusinessName(name: string, ownerDOB: string, industryId?: string): NameAnalysis | null {
+  if (!lettersOf(name)) return null;
+  const person = birthNumbersFromText(ownerDOB);
+  const number = nameNumber(name);
+  const industry = INDUSTRIES.find((i) => i.id === industryId);
   return {
     name,
-    pythagoreanNumber,
-    chaldeanNumber,
-    compatibilityScore,
-    rating,
-    brandEnergy: BRAND_ENERGY_PROFILES[pythagoreanNumber],
-    ownerLifePathNumber: lifePathNumber,
-    ownerBirthDayNumber: birthDayNumber,
-  };
-}
-
-// ============================================================================
-// Existing Business Name Validation with Letter Suggestions
-// ============================================================================
-
-function getPlanetForNumber(num: number): BilingualText {
-  const planets: Record<number, BilingualText> = {
-    1: { en: 'Sun', hi: 'सूर्य' },
-    2: { en: 'Moon', hi: 'चंद्र' },
-    3: { en: 'Jupiter', hi: 'बृहस्पति' },
-    4: { en: 'Rahu', hi: 'राहु' },
-    5: { en: 'Mercury', hi: 'बुध' },
-    6: { en: 'Venus', hi: 'शुक्र' },
-    7: { en: 'Ketu', hi: 'केतु' },
-    8: { en: 'Saturn', hi: 'शनि' },
-    9: { en: 'Mars', hi: 'मंगल' },
-  };
-  return planets[num] || { en: 'Unknown', hi: 'अज्ञात' };
-}
-
-function generateBusinessLetterSuggestions(
-  name: string,
-  currentNumber: number,
-  targetNumbers: number[],
-  industryFavorable: number[],
-  birthDayNumber: number,
-  lifePathNumber: number
-): BusinessLetterSuggestion[] {
-  const suggestions: BusinessLetterSuggestion[] = [];
-  const cleanName = name.toUpperCase().replace(/[^A-Z]/g, '');
-
-  // Calculate current alignment
-  const currentAlignment = calculateCompatibilityScore(currentNumber, birthDayNumber, lifePathNumber, industryFavorable);
-
-  // Get letters sorted by their value (prioritize single-digit outcomes)
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-
-  // Strategy 1: Add a letter to reach target number
-  for (const letter of letters) {
-    const letterValue = PYTHAGOREAN_VALUES[letter];
-    const newSum = cleanName.split('').reduce((sum, l) => sum + (PYTHAGOREAN_VALUES[l] || 0), 0) + letterValue;
-    const newNumber = reduceToSingleDigit(newSum);
-
-    if (targetNumbers.includes(newNumber) && newNumber !== currentNumber) {
-      const newAlignment = calculateCompatibilityScore(newNumber, birthDayNumber, lifePathNumber, industryFavorable);
-      const alignmentChange = newAlignment - currentAlignment;
-
-      if (alignmentChange > 0) {
-        suggestions.push({
-          letter,
-          operation: 'add',
-          currentNumber,
-          newNumber,
-          alignmentChange,
-          letterValue,
-          whyThisWorks: {
-            en: `Adding "${letter}" (value ${letterValue}) shifts energy from ${getPlanetForNumber(currentNumber).en} to ${getPlanetForNumber(newNumber).en}, improving alignment by ${alignmentChange}%`,
-            hi: `"${letter}" (मान ${letterValue}) जोड़ने से ऊर्जा ${getPlanetForNumber(currentNumber).hi} से ${getPlanetForNumber(newNumber).hi} में बदलती है, संरेखण ${alignmentChange}% बेहतर होता है`,
-          },
-        });
-      }
-    }
-  }
-
-  // Strategy 2: Double an existing letter
-  const uniqueLetters = [...new Set(cleanName.split(''))];
-  for (const letter of uniqueLetters) {
-    const letterValue = PYTHAGOREAN_VALUES[letter];
-    const newSum = cleanName.split('').reduce((sum, l) => sum + (PYTHAGOREAN_VALUES[l] || 0), 0) + letterValue;
-    const newNumber = reduceToSingleDigit(newSum);
-
-    if (targetNumbers.includes(newNumber) && newNumber !== currentNumber) {
-      const newAlignment = calculateCompatibilityScore(newNumber, birthDayNumber, lifePathNumber, industryFavorable);
-      const alignmentChange = newAlignment - currentAlignment;
-
-      if (alignmentChange > 0) {
-        suggestions.push({
-          letter,
-          operation: 'double',
-          currentNumber,
-          newNumber,
-          alignmentChange,
-          letterValue,
-          whyThisWorks: {
-            en: `Doubling "${letter}" (e.g., ${letter}${letter}) adds ${letterValue} to total, shifting to lucky number ${newNumber}`,
-            hi: `"${letter}" को दोगुना करने से (जैसे ${letter}${letter}) कुल में ${letterValue} जुड़ता है, शुभ अंक ${newNumber} पर जाता है`,
-          },
-        });
-      }
-    }
-  }
-
-  // Strategy 3: Remove a letter (if name has enough letters)
-  if (cleanName.length > 3) {
-    for (const letter of uniqueLetters) {
-      const letterValue = PYTHAGOREAN_VALUES[letter];
-      const newSum = cleanName.split('').reduce((sum, l) => sum + (PYTHAGOREAN_VALUES[l] || 0), 0) - letterValue;
-      const newNumber = reduceToSingleDigit(newSum);
-
-      if (targetNumbers.includes(newNumber) && newNumber !== currentNumber && newSum > 0) {
-        const newAlignment = calculateCompatibilityScore(newNumber, birthDayNumber, lifePathNumber, industryFavorable);
-        const alignmentChange = newAlignment - currentAlignment;
-
-        if (alignmentChange > 0) {
-          suggestions.push({
-            letter,
-            operation: 'remove',
-            currentNumber,
-            newNumber,
-            alignmentChange,
-            letterValue,
-            whyThisWorks: {
-              en: `Removing one "${letter}" (value ${letterValue}) reduces total, achieving favorable number ${newNumber}`,
-              hi: `एक "${letter}" (मान ${letterValue}) हटाने से कुल घटता है, अनुकूल अंक ${newNumber} प्राप्त होता है`,
-            },
-          });
-        }
-      }
-    }
-  }
-
-  // Sort by alignment change (highest first) and take top 8
-  return suggestions
-    .sort((a, b) => b.alignmentChange - a.alignmentChange)
-    .slice(0, 8);
-}
-
-export function analyzeExistingBusinessName(
-  name: string,
-  ownerDOB: string,
-  industryId?: string
-): ExistingNameAnalysis {
-  const lifePathNumber = calculateLifePathNumber(ownerDOB);
-  const birthDayNumber = calculateBirthDayNumber(ownerDOB);
-  const pythagoreanNumber = calculatePythagoreanNumber(name);
-  const chaldeanNumber = calculateChaldeanNumber(name);
-  const targetNumbers = getTargetNumbers(birthDayNumber, lifePathNumber);
-
-  const selectedIndustry = industryId ? INDUSTRIES.find((i) => i.id === industryId) : null;
-  const industryFavorable = selectedIndustry?.favorableNumbers || [1, 5, 6, 8, 9];
-
-  const currentAlignment = calculateCompatibilityScore(
-    pythagoreanNumber,
-    birthDayNumber,
-    lifePathNumber,
-    industryFavorable
-  );
-
-  let rating: 'excellent' | 'good' | 'moderate' | 'needs_optimization';
-  if (currentAlignment >= 85) rating = 'excellent';
-  else if (currentAlignment >= 70) rating = 'good';
-  else if (currentAlignment >= 55) rating = 'moderate';
-  else rating = 'needs_optimization';
-
-  const letterSuggestions = generateBusinessLetterSuggestions(
-    name,
-    pythagoreanNumber,
-    targetNumbers,
-    industryFavorable,
-    birthDayNumber,
-    lifePathNumber
-  );
-
-  return {
-    name,
-    pythagoreanNumber,
-    chaldeanNumber,
-    currentAlignment,
-    targetNumbers,
-    rating,
-    brandEnergy: BRAND_ENERGY_PROFILES[pythagoreanNumber],
-    letterSuggestions,
-    ownerLifePathNumber: lifePathNumber,
-    ownerBirthDayNumber: birthDayNumber,
+    pythagoreanNumber: number,
+    chaldeanNumber: chaldeanNumber(name),
+    rating: rateForPerson(number, person),
+    suitsIndustry: (industry?.favorableNumbers ?? ANY_INDUSTRY).includes(number),
+    brandEnergy: BRAND_ENERGY_PROFILES[number],
+    person,
+    changes: spellingChanges(name, person),
   };
 }
 

@@ -24,8 +24,8 @@ import {
 } from '@/lib/numerology/lucky-number';
 import { getCelebritiesByMulank, getCelebritiesByLifePath } from '@/lib/data/celebrities';
 
-// Fixed year for SSR to avoid hydration mismatch
-const CURRENT_YEAR = 2025;
+// Read only after the visitor presses Calculate, so the server and the browser never disagree.
+const currentYear = () => new Date().getFullYear();
 
 interface LuckyNumberCalculatorProps {
   locale: string;
@@ -220,8 +220,8 @@ export function LuckyNumberCalculator({ locale }: LuckyNumberCalculatorProps) {
               <div className="p-3 bg-deepteal-50 rounded-lg border border-deepteal-200 mb-4">
                 <p className="text-sm text-deepteal-800">
                   {locale === 'en'
-                    ? `Use these numbers for important dates, phone numbers, addresses, vehicle plates, and significant purchases. Your Personal Year number (#${result.personalYearNumber}) indicates which primary number is strongest in ${CURRENT_YEAR}.`
-                    : `इन अंकों का उपयोग महत्वपूर्ण तिथियों, फोन नंबरों, पतों, वाहन प्लेटों और महत्वपूर्ण खरीदारी के लिए करें। आपका व्यक्तिगत वर्ष अंक (#${result.personalYearNumber}) बताता है कि ${CURRENT_YEAR} में कौन सा प्राथमिक अंक सबसे मजबूत है।`}
+                    ? `Use these numbers for important dates, phone numbers, addresses, vehicle plates, and significant purchases. Your Personal Year number (#${result.personalYearNumber}) indicates which primary number is strongest in ${currentYear()}.`
+                    : `इन अंकों का उपयोग महत्वपूर्ण तिथियों, फोन नंबरों, पतों, वाहन प्लेटों और महत्वपूर्ण खरीदारी के लिए करें। आपका व्यक्तिगत वर्ष अंक (#${result.personalYearNumber}) बताता है कि ${currentYear()} में कौन सा प्राथमिक अंक सबसे मजबूत है।`}
                 </p>
               </div>
 
@@ -480,7 +480,7 @@ export function LuckyNumberCalculator({ locale }: LuckyNumberCalculatorProps) {
 
             {/* Personal Year Focus */}
             <SectionCard
-              title={`${t('results.personalYear')} ${CURRENT_YEAR}: #${result.personalYearNumber}`}
+              title={`${t('results.personalYear')} ${currentYear()}: #${result.personalYearNumber}`}
               accentBorder="warmaccent"
               className="mb-6"
             >
@@ -492,8 +492,8 @@ export function LuckyNumberCalculator({ locale }: LuckyNumberCalculatorProps) {
               <div className="mt-3 p-3 bg-white/60 rounded-lg">
                 <p className="text-sm text-warmaccent-800 font-medium">
                   {locale === 'en'
-                    ? ` Apply lucky number ${result.personalYearNumber} (${getNumberMeaning(result.personalYearNumber)?.planet.en || ''}) to important decisions, meetings, and launches during ${CURRENT_YEAR} for maximum alignment.`
-                    : ` अधिकतम संरेखण के लिए ${CURRENT_YEAR} के दौरान महत्वपूर्ण निर्णयों, बैठकों और शुरुआत में भाग्यशाली अंक ${result.personalYearNumber} (${getNumberMeaning(result.personalYearNumber)?.planet.hi || ''}) लागू करें।`}
+                    ? ` Apply lucky number ${result.personalYearNumber} (${getNumberMeaning(result.personalYearNumber)?.planet.en || ''}) to important decisions, meetings, and launches during ${currentYear()} for maximum alignment.`
+                    : ` अधिकतम संरेखण के लिए ${currentYear()} के दौरान महत्वपूर्ण निर्णयों, बैठकों और शुरुआत में भाग्यशाली अंक ${result.personalYearNumber} (${getNumberMeaning(result.personalYearNumber)?.planet.hi || ''}) लागू करें।`}
                 </p>
               </div>
 

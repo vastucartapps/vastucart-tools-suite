@@ -10,22 +10,13 @@
 
 import { BilingualText } from '@/types';
 import { reduceToSingleDigit } from '@/lib/utils/numbers';
+import { PYTHAGOREAN, lettersOf } from './core';
 
 /**
  * Pythagorean letter-to-number mapping
  * Based on alphabetical position (A=1, B=2, ... I=9, J=1, etc.)
  */
-export const PYTHAGOREAN_VALUES: Record<string, number> = {
-  A: 1, J: 1, S: 1,
-  B: 2, K: 2, T: 2,
-  C: 3, L: 3, U: 3,
-  D: 4, M: 4, V: 4,
-  E: 5, N: 5, W: 5,
-  F: 6, O: 6, X: 6,
-  G: 7, P: 7, Y: 7,
-  H: 8, Q: 8, Z: 8,
-  I: 9, R: 9,
-};
+export const PYTHAGOREAN_VALUES: Record<string, number> = PYTHAGOREAN;
 
 export interface DestinyResult {
   name: string;
@@ -56,7 +47,7 @@ export interface DestinyMeaning {
  */
 export function calculateDestiny(name: string): DestinyResult {
   // Clean the name: uppercase and remove non-alphabetic characters
-  const cleanName = name.toUpperCase().replace(/[^A-Z]/g, '');
+  const cleanName = lettersOf(name);
 
   if (cleanName.length === 0) {
     return {

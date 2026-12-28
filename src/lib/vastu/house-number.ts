@@ -5,6 +5,8 @@
  * and provides Vastu-based remedies.
  */
 
+import { digitsOf, lifePathOf, mulankOf, rateForPerson, reduce, type BirthNumbers, type Rating, type RatingLevel } from '../numerology/core';
+
 interface BilingualText {
   en: string;
   hi: string;
@@ -36,11 +38,8 @@ export interface HouseNumberResult {
   reducedNumber: number;
   reductionSteps: string[];
   meaning: NumberMeaning;
-  compatibility: {
-    score: number; // 0-100
-    level: 'excellent' | 'good' | 'neutral' | 'challenging';
-    description: BilingualText;
-  } | null;
+  /** Null until the owner's birth date is given. */
+  rating: Rating | null;
   remedies: BilingualText[];
   enhancements: BilingualText[];
   luckyDays: BilingualText[];
@@ -307,18 +306,6 @@ const NUMBER_MEANINGS: Record<number, NumberMeaning> = {
 };
 
 // Compatible numbers for each Life Path
-const COMPATIBLE_NUMBERS: Record<number, number[]> = {
-  1: [1, 3, 5, 9],
-  2: [2, 4, 6, 8],
-  3: [1, 3, 5, 6, 9],
-  4: [2, 4, 6, 8],
-  5: [1, 3, 5, 7, 9],
-  6: [2, 3, 6, 9],
-  7: [5, 7],
-  8: [2, 4, 6, 8],
-  9: [1, 3, 5, 6, 9],
-};
-
 // Remedies for challenging numbers
 const REMEDIES: Record<number, BilingualText[]> = {
   4: [
@@ -326,7 +313,6 @@ const REMEDIES: Record<number, BilingualText[]> = {
     { en: 'Use more blue and grey colors in decor', hi: 'सजावट में नीले और धूसर रंग का अधिक उपयोग करें' },
     { en: 'Keep the South-West corner heavy with furniture', hi: 'दक्षिण-पश्चिम कोने में भारी फर्नीचर रखें' },
     { en: 'Light a lamp every evening', hi: 'हर शाम दीपक जलाएं' },
-    { en: 'Add number 1 or 6 to the address (e.g., use 4A or 4/1)', hi: 'पते में संख्या 1 या 6 जोड़ें (जैसे 4A या 4/1)' },
   ],
   7: [
     { en: 'Maintain a meditation or prayer room', hi: 'ध्यान या पूजा कक्ष बनाए रखें' },
@@ -364,7 +350,7 @@ const ENHANCEMENTS: Record<number, BilingualText[]> = {
   ],
   5: [
     { en: 'Keep the entrance vibrant and welcoming', hi: 'प्रवेश द्वार जीवंत और स्वागत योग्य रखें' },
-    { en: 'Use green and deepteal colors', hi: 'हरे और फ़िरोज़ा रंगों का उपयोग करें' },
+    { en: 'Use green and turquoise colors', hi: 'हरे और फ़िरोज़ा रंगों का उपयोग करें' },
     { en: 'Install a wind chime at the entrance', hi: 'प्रवेश द्वार पर विंड चाइम लगाएं' },
   ],
   6: [
@@ -378,68 +364,6 @@ const ENHANCEMENTS: Record<number, BilingualText[]> = {
     { en: 'Keep the house energetic with plants', hi: 'पौधों से घर को ऊर्जावान रखें' },
   ],
 };
-
-/**
- * Calculate the reduced single-digit number from house number
- */
-function reduceToSingleDigit(numStr: string): { result: number; steps: string[] } {
-  // Extract only digits and letters that have numeric values
-  const cleaned = numStr.toUpperCase().replace(/[^0-9A-Z]/g, '');
-  const steps: string[] = [];
-
-  // Convert letters to numbers (A=1, B=2, ..., Z=26, then reduce)
-  let total = 0;
-  const letterValues: string[] = [];
-
-  for (const char of cleaned) {
-    if (/[0-9]/.test(char)) {
-      total += parseInt(char);
-      letterValues.push(char);
-    } else {
-      // Letter: A=1, B=2, etc.
-      const value = char.charCodeAt(0) - 64;
-      total += value;
-      letterValues.push(`${char}=${value}`);
-    }
-  }
-
-  steps.push(`${numStr} → ${letterValues.join(' + ')} = ${total}`);
-
-  // Reduce to single digit
-  while (total > 9) {
-    const digits = total.toString().split('').map(Number);
-    const newTotal = digits.reduce((a, b) => a + b, 0);
-    steps.push(`${digits.join(' + ')} = ${newTotal}`);
-    total = newTotal;
-  }
-
-  return { result: total, steps };
-}
-
-/**
- * Calculate Life Path Number from date of birth
- */
-function calculateLifePath(day: number, month: number, year: number): number {
-  const sum = day + month + year
-    .toString()
-    .split('')
-    .reduce((a, b) => a + parseInt(b), 0);
-
-  let result = sum;
-  while (result > 9 && result !== 11 && result !== 22 && result !== 33) {
-    result = result
-      .toString()
-      .split('')
-      .reduce((a, b) => a + parseInt(b), 0);
-  }
-
-  // For compatibility, reduce master numbers too
-  if (result === 11) return 2;
-  if (result === 22) return 4;
-  if (result === 33) return 6;
-
-  return result;
-}
 
 /**
  * Get lucky days based on house number
@@ -459,105 +383,81 @@ function getLuckyDays(number: number): BilingualText[] {
   return dayMapping[number] || [];
 }
 
-/**
- * Main function to analyze house number
- */
-export function analyzeHouseNumber(input: HouseNumberInput): HouseNumberResult {
+/** The digits and letters of a house number, added up. A letter counts by its place: A is 1, B is 2, Z is 26. */
+function addUp(houseNumber: string): { total: number; steps: string[] } {
+  const parts: { text: string; value: number }[] = [];
+  for (const char of houseNumber.normalize('NFKC').toUpperCase()) {
+    if (/[0-9०-९]/.test(char)) parts.push({ text: digitsOf(char), value: Number(digitsOf(char)) });
+    else if (/[A-Z]/.test(char)) parts.push({ text: `${char}=${char.charCodeAt(0) - 64}`, value: char.charCodeAt(0) - 64 });
+  }
+  let total = parts.reduce((sum, part) => sum + part.value, 0);
+  const steps = [`${houseNumber} → ${parts.map((part) => part.text).join(' + ')} = ${total}`];
+  while (total > 9) {
+    const digits = [...String(total)].map(Number);
+    total = digits.reduce((sum, d) => sum + d, 0);
+    steps.push(`${digits.join(' + ')} = ${total}`);
+  }
+  return { total, steps };
+}
+
+const VERDICT: Record<RatingLevel, BilingualText> = {
+  excellent: { en: 'It is friendly to both your birth number and your Life Path.', hi: 'यह आपके मूलांक और भाग्यांक दोनों का मित्र है।' },
+  good: { en: 'It suits you well.', hi: 'यह आपके लिए अच्छा है।' },
+  average: { en: 'It is acceptable for you: it neither helps much nor harms.', hi: 'यह आपके लिए स्वीकार्य है: न विशेष लाभ, न हानि।' },
+  challenging: { en: 'It does not get on with your own numbers. The traditional remedies below are meant for this.', hi: 'यह आपके अपने अंकों से मेल नहीं खाता। नीचे दिए पारंपरिक उपाय इसी के लिए हैं।' },
+};
+
+/** Null when there is nothing to add up: no digit from 1 to 9 and no letter. */
+export function analyzeHouseNumber(input: HouseNumberInput): HouseNumberResult | null {
   const { houseNumber, ownerDob } = input;
+  const { total, steps } = addUp(houseNumber);
+  if (total === 0) return null;
+  const meaning = NUMBER_MEANINGS[total];
+  const owner = ownerDob
+    ? { mulank: mulankOf(ownerDob.day), lifePath: lifePathOf(ownerDob.day, ownerDob.month, ownerDob.year) }
+    : null;
+  const rating = owner ? rateForPerson(total, owner) : null;
 
-  // Calculate reduced number
-  const { result: reducedNumber, steps } = reduceToSingleDigit(houseNumber);
-
-  // Get meaning
-  const meaning = NUMBER_MEANINGS[reducedNumber];
-
-  // Calculate compatibility if DOB provided
-  let compatibility: HouseNumberResult['compatibility'] = null;
-  if (ownerDob) {
-    const lifePath = calculateLifePath(ownerDob.day, ownerDob.month, ownerDob.year);
-    const isCompatible = COMPATIBLE_NUMBERS[lifePath]?.includes(reducedNumber);
-    const isSameNumber = lifePath === reducedNumber;
-
-    let score: number;
-    let level: 'excellent' | 'good' | 'neutral' | 'challenging';
-    let description: BilingualText;
-
-    if (isSameNumber) {
-      score = 95;
-      level = 'excellent';
-      description = {
-        en: `Perfect match! Your Life Path ${lifePath} resonates perfectly with house number ${reducedNumber}.`,
-        hi: `उत्तम मेल! आपका जीवन पथ ${lifePath} घर नंबर ${reducedNumber} के साथ पूरी तरह से मेल खाता है।`,
+  // One verdict, written from the rating when there is an owner and from the number's own name when there is not.
+  const needsCare = rating ? rating.level === 'challenging' : meaning.energy === 'challenging';
+  const words = { en: meaning.keywords.map((k) => k.en.toLowerCase()).join(', '), hi: meaning.keywords.map((k) => k.hi).join(', ') };
+  const overallVerdict: BilingualText = rating
+    ? {
+        en: `House number ${total} scores ${rating.points} out of ${rating.outOf} for you. ${VERDICT[rating.level].en} The number itself stands for ${words.en}.`,
+        hi: `घर का अंक ${total} आपके लिए ${rating.outOf} में से ${rating.points} अंक पाता है। ${VERDICT[rating.level].hi} यह अंक स्वयं ${words.hi} का प्रतीक है।`,
+      }
+    : {
+        en: `House number ${total} stands for ${words.en}. ${needsCare ? 'Tradition finds it demanding, and gives the remedies below.' : 'Tradition speaks well of it.'} Add the owner's birth date to see whether it suits them.`,
+        hi: `घर का अंक ${total} ${words.hi} का प्रतीक है। ${needsCare ? 'परंपरा इसे कठिन मानती है और नीचे के उपाय बताती है।' : 'परंपरा इसे अच्छा मानती है।'} यह स्वामी के लिए उपयुक्त है या नहीं, यह जानने के लिए उनकी जन्म तिथि जोड़ें।`,
       };
-    } else if (isCompatible) {
-      score = 80;
-      level = 'good';
-      description = {
-        en: `Good compatibility. Your Life Path ${lifePath} harmonizes well with house number ${reducedNumber}.`,
-        hi: `अच्छी अनुकूलता। आपका जीवन पथ ${lifePath} घर नंबर ${reducedNumber} के साथ अच्छी तरह मेल खाता है।`,
-      };
-    } else if (meaning.energy === 'challenging') {
-      score = 40;
-      level = 'challenging';
-      description = {
-        en: `Challenging combination. Your Life Path ${lifePath} may face friction with house number ${reducedNumber}. Use remedies below.`,
-        hi: `चुनौतीपूर्ण संयोजन। आपका जीवन पथ ${lifePath} घर नंबर ${reducedNumber} के साथ कठिनाई का सामना कर सकता है। नीचे दिए गए उपाय अपनाएं।`,
-      };
-    } else {
-      score = 60;
-      level = 'neutral';
-      description = {
-        en: `Neutral compatibility. Your Life Path ${lifePath} can adapt to house number ${reducedNumber} with some adjustments.`,
-        hi: `तटस्थ अनुकूलता। आपका जीवन पथ ${lifePath} कुछ समायोजन के साथ घर नंबर ${reducedNumber} के अनुकूल हो सकता है।`,
-      };
-    }
-
-    compatibility = { score, level, description };
-  }
-
-  // Get remedies or enhancements
-  const remedies = meaning.energy === 'challenging'
-    ? (REMEDIES[reducedNumber] || [])
-    : [];
-
-  const enhancements = meaning.energy !== 'challenging'
-    ? (ENHANCEMENTS[reducedNumber] || [])
-    : [];
-
-  // Lucky days
-  const luckyDays = getLuckyDays(reducedNumber);
-
-  // Overall verdict
-  let overallVerdict: BilingualText;
-  if (meaning.energy === 'positive') {
-    overallVerdict = {
-      en: `House number ${reducedNumber} is generally auspicious. It brings ${meaning.keywords.map(k => k.en.toLowerCase()).join(', ')} energy to your home.`,
-      hi: `घर नंबर ${reducedNumber} आम तौर पर शुभ है। यह आपके घर में ${meaning.keywords.map(k => k.hi).join(', ')} ऊर्जा लाता है।`,
-    };
-  } else if (meaning.energy === 'neutral') {
-    overallVerdict = {
-      en: `House number ${reducedNumber} is spiritually inclined. Best for those seeking ${meaning.keywords.map(k => k.en.toLowerCase()).join(', ')}.`,
-      hi: `घर नंबर ${reducedNumber} आध्यात्मिक रूप से झुका हुआ है। ${meaning.keywords.map(k => k.hi).join(', ')} चाहने वालों के लिए सर्वोत्तम।`,
-    };
-  } else {
-    overallVerdict = {
-      en: `House number ${reducedNumber} requires attention. While it can bring ${meaning.keywords[0].en.toLowerCase()}, it needs proper Vastu remedies for best results.`,
-      hi: `घर नंबर ${reducedNumber} को ध्यान देने की आवश्यकता है। हालांकि यह ${meaning.keywords[0].hi} ला सकता है, सर्वोत्तम परिणामों के लिए उचित वास्तु उपाय चाहिए।`,
-    };
-  }
 
   return {
     originalNumber: houseNumber,
-    reducedNumber,
+    reducedNumber: total,
     reductionSteps: steps,
     meaning,
-    compatibility,
-    remedies,
-    enhancements,
-    luckyDays,
+    rating,
+    remedies: needsCare ? [...(owner ? [letterRemedy(total, owner)] : []), ...(REMEDIES[total] ?? GENERAL_REMEDIES)] : [],
+    enhancements: needsCare ? [] : ENHANCEMENTS[total] ?? [],
+    luckyDays: getLuckyDays(total),
     overallVerdict,
   };
 }
+
+/** The letter from A to I that turns this total into the best one for the owner. */
+function letterRemedy(total: number, owner: BirthNumbers): BilingualText {
+  const best = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .map((add) => ({ letter: String.fromCharCode(64 + add), to: reduce(total + add), rating: rateForPerson(total + add, owner) }))
+    .reduce((a, b) => (b.rating.points > a.rating.points ? b : a));
+  return {
+    en: `Add the letter ${best.letter} to the name plate: the total becomes ${best.to}, which scores ${best.rating.points} out of ${best.rating.outOf} for you`,
+    hi: `नाम पट्टिका में अक्षर ${best.letter} जोड़ें: योग ${best.to} हो जाता है, जो आपके लिए ${best.rating.outOf} में से ${best.rating.points} अंक पाता है`,
+  };
+}
+
+const GENERAL_REMEDIES: BilingualText[] = [
+  { en: 'Keep the entrance clean, bright and free of clutter', hi: 'प्रवेश द्वार साफ, उजला और अव्यवस्था मुक्त रखें' },
+];
 
 /**
  * Get all number meanings for reference

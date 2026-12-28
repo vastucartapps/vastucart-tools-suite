@@ -15,6 +15,7 @@
  * Arrows form when three numbers in a row/column/diagonal are all present or all missing.
  */
 
+import { birthNumbers, reduce } from './core';
 import { LoShuResult, LoShuGrid, LoShuArrow, LoShuPlane, LoShuRemedy, BilingualText } from '@/types';
 import { getDateDigits, countDigitOccurrences } from '@/lib/utils/numbers';
 
@@ -296,7 +297,16 @@ export function calculateLoShuGrid(dateOfBirth: Date): LoShuResult {
   // Generate remedies for missing numbers
   const remedies = missingNumbers.map((num) => NUMBER_REMEDIES[num]).filter(Boolean);
 
+  const { mulank, lifePath } = birthNumbers(dateOfBirth);
+  const bhagyank = reduce(lifePath);
+
   return {
+    core: {
+      mulank,
+      bhagyank,
+      mulankCount: digitCounts[mulank],
+      bhagyankCount: digitCounts[bhagyank],
+    },
     grid: {
       grid,
       dateDigits,

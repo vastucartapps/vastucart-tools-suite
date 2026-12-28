@@ -4,18 +4,16 @@ import { PenLine } from 'lucide-react';
 
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { toDateText } from '@/lib/numerology/core';
 import {
   generateBusinessNames,
   analyzeBusinessName,
-  analyzeExistingBusinessName,
   getLetterPairsForIndustry,
   INDUSTRIES,
   FAVORABLE_LETTER_PAIRS,
   BusinessNameResult,
   GeneratedName,
-  AnalysisResult,
-  ExistingNameAnalysis,
-  BusinessLetterSuggestion,
+  NameAnalysis,
   LetterPair,
   BRAND_ENERGY_PROFILES,
 } from '@/lib/numerology/business-name';
@@ -360,8 +358,8 @@ function NameCard({
   };
 
   const config = categoryConfig[name.category] || categoryConfig.english;
-  const scoreColor = name.compatibilityScore >= 85 ? 'border-green-400' : name.compatibilityScore >= 70 ? 'border-deepteal-400' : 'border-amber-400';
-  const scoreTextColor = name.compatibilityScore >= 85 ? 'text-green-600' : name.compatibilityScore >= 70 ? 'text-deepteal-600' : 'text-amber-600';
+  const scoreColor = name.rating.level === 'excellent' ? 'border-green-400' : name.rating.level === 'good' ? 'border-deepteal-400' : 'border-amber-400';
+  const scoreTextColor = name.rating.level === 'excellent' ? 'text-green-600' : name.rating.level === 'good' ? 'text-deepteal-600' : 'text-amber-600';
 
   return (
     <div className="animate-fade-in-up">
@@ -383,7 +381,7 @@ function NameCard({
             </div>
             <div className="flex flex-col items-center">
               <div className={`w-14 h-14 rounded-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center border-4 ${scoreColor}`}>
-                <span className={`text-lg font-bold ${scoreTextColor}`}>{name.compatibilityScore}%</span>
+                <span className={`text-lg font-bold ${scoreTextColor}`}>{name.rating.points}/{name.rating.outOf}</span>
               </div>
             </div>
           </div>
@@ -454,19 +452,21 @@ function QuickAnalysis({
   locale: 'en' | 'hi';
 }) {
   const [testName, setTestName] = useState('');
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [result, setResult] = useState<NameAnalysis | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
 
   const handleAnalyze = () => {
     if (testName.trim() && ownerDOB) {
       const analysis = analyzeBusinessName(testName.trim(), ownerDOB, industryId);
       setResult(analysis);
+      setUnreadable(!analysis);
     }
   };
 
   const ratingColors: Record<string, string> = {
     excellent: 'bg-green-50 text-green-700 border-green-200',
     good: 'bg-deepteal-50 text-deepteal-700 border-deepteal-200',
-    moderate: 'bg-amber-50 text-amber-700 border-amber-200',
+    average: 'bg-amber-50 text-amber-700 border-amber-200',
     challenging: 'bg-red-50 text-red-700 border-red-200',
   };
 
@@ -498,6 +498,12 @@ function QuickAnalysis({
         </button>
       </div>
 
+        {unreadable && (
+          <p className="mt-3 text-sm text-amber-800">
+            {locale === 'en' ? 'Please write the name in English letters, so each letter can be counted.' : 'कृपया नाम अंग्रेज़ी अक्षरों में लिखें, ताकि हर अक्षर गिना जा सके।'}
+          </p>
+        )}
+
         {result && (
           <div
             className="mt-4 p-4 bg-white rounded-xl border border-deepteal-100 animate-fade-in-up"
@@ -511,8 +517,8 @@ function QuickAnalysis({
                 </div>
                 <p className="text-sm text-gray-600">{result.brandEnergy?.name[locale]}</p>
               </div>
-              <div className={`px-4 py-2 rounded-xl font-semibold border-2 ${ratingColors[result.rating]}`}>
-                {result.compatibilityScore}%
+              <div className={`px-4 py-2 rounded-xl font-semibold border-2 ${ratingColors[result.rating.level]}`}>
+                {result.rating.points}/{result.rating.outOf}
               </div>
             </div>
           </div>
@@ -576,20 +582,22 @@ function ExistingNameValidator({
   locale: 'en' | 'hi';
 }) {
   const [existingName, setExistingName] = useState('');
-  const [analysis, setAnalysis] = useState<ExistingNameAnalysis | null>(null);
+  const [analysis, setAnalysis] = useState<NameAnalysis | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
 
   const handleValidate = () => {
     if (existingName.trim() && ownerDOB) {
-      const result = analyzeExistingBusinessName(existingName.trim(), ownerDOB, industryId);
+      const result = analyzeBusinessName(existingName.trim(), ownerDOB, industryId);
       setAnalysis(result);
+      setUnreadable(!result);
     }
   };
 
   const ratingConfig: Record<string, { color: string; icon: string; label: { en: string; hi: string } }> = {
     excellent: { color: 'bg-green-100 text-green-700 border-green-300', icon: '', label: { en: 'Excellent Alignment', hi: 'उत्कृष्ट संरेखण' } },
     good: { color: 'bg-deepteal-100 text-deepteal-700 border-deepteal-300', icon: '', label: { en: 'Good Alignment', hi: 'अच्छा संरेखण' } },
-    moderate: { color: 'bg-amber-100 text-amber-700 border-amber-300', icon: '', label: { en: 'Moderate Alignment', hi: 'मध्यम संरेखण' } },
-    needs_optimization: { color: 'bg-red-100 text-red-700 border-red-300', icon: '', label: { en: 'Needs Optimization', hi: 'अनुकूलन आवश्यक' } },
+    average: { color: 'bg-amber-100 text-amber-700 border-amber-300', icon: '', label: { en: 'Moderate Alignment', hi: 'मध्यम संरेखण' } },
+    challenging: { color: 'bg-red-100 text-red-700 border-red-300', icon: '', label: { en: 'Not a good fit', hi: 'उपयुक्त नहीं' } },
   };
 
   const operationConfig: Record<string, { icon: string; color: string; label: { en: string; hi: string } }> = {
@@ -633,6 +641,12 @@ function ExistingNameValidator({
         </p>
       )}
 
+      {unreadable && (
+          <p className="mt-3 text-sm text-amber-800">
+            {locale === 'en' ? 'Please write the name in English letters, so each letter can be counted.' : 'कृपया नाम अंग्रेज़ी अक्षरों में लिखें, ताकि हर अक्षर गिना जा सके।'}
+          </p>
+        )}
+
       {analysis && (
         <div className="space-y-4 animate-fade-in-up">
           {/* Current Analysis */}
@@ -644,14 +658,14 @@ function ExistingNameValidator({
                 </p>
                 <p className="text-2xl font-bold text-gray-800">{analysis.name}</p>
               </div>
-              <div className={`px-4 py-2 rounded-xl font-bold text-lg border-2 ${ratingConfig[analysis.rating].color}`}>
-                {analysis.currentAlignment}%
+              <div className={`px-4 py-2 rounded-xl font-bold text-lg border-2 ${ratingConfig[analysis.rating.level].color}`}>
+                {analysis.rating.points}/{analysis.rating.outOf}
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 mb-4">
-              <span className={`px-3 py-1.5 rounded-full text-sm font-medium border ${ratingConfig[analysis.rating].color}`}>
-                {ratingConfig[analysis.rating].icon} {ratingConfig[analysis.rating].label[locale]}
+              <span className={`px-3 py-1.5 rounded-full text-sm font-medium border ${ratingConfig[analysis.rating.level].color}`}>
+                {ratingConfig[analysis.rating.level].icon} {ratingConfig[analysis.rating.level].label[locale]}
               </span>
               <span className="px-3 py-1.5 rounded-full text-sm font-medium bg-gray-100 text-gray-600">
                 Pyth: {analysis.pythagoreanNumber}
@@ -660,6 +674,17 @@ function ExistingNameValidator({
                 Chal: {analysis.chaldeanNumber}
               </span>
             </div>
+
+            <ul className="mb-4 space-y-1 text-sm text-gray-700">
+              {analysis.rating.reasons.map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
+              {industryId && (
+                <li>
+                  {analysis.suitsIndustry
+                    ? (locale === 'en' ? `${analysis.pythagoreanNumber} is also a favoured number for your industry` : `${analysis.pythagoreanNumber} आपके उद्योग के लिए भी अनुकूल अंक है`)
+                    : (locale === 'en' ? `${analysis.pythagoreanNumber} is not among the favoured numbers for your industry` : `${analysis.pythagoreanNumber} आपके उद्योग के अनुकूल अंकों में नहीं है`)}
+                </li>
+              )}
+            </ul>
 
             <div className="p-3 bg-gray-50 rounded-lg">
               <p className="text-sm text-gray-600">
@@ -670,7 +695,7 @@ function ExistingNameValidator({
           </div>
 
           {/* Letter Suggestions */}
-          {analysis.letterSuggestions.length > 0 && analysis.rating !== 'excellent' && (
+          {analysis.changes.length > 0 && analysis.rating.level !== 'excellent' && (
             <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm">
               <h4 className="font-bold text-gray-800 mb-3 flex items-center gap-2">
                 
@@ -678,12 +703,12 @@ function ExistingNameValidator({
               </h4>
               <p className="text-sm text-gray-500 mb-4">
                 {locale === 'en'
-                  ? 'Small spelling adjustments to improve numerological alignment. Place letters anywhere in the name.'
-                  : 'अंकशास्त्रीय संरेखण सुधारने के लिए छोटे वर्तनी समायोजन। अक्षरों को नाम में कहीं भी रखें।'}
+                  ? 'Small spelling changes that score higher for you. Each one is shown written out.'
+                  : 'वर्तनी के छोटे बदलाव जो आपके लिए अधिक अंक पाते हैं। हर बदलाव पूरा लिखकर दिखाया गया है।'}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {analysis.letterSuggestions.map((suggestion, idx) => (
+                {analysis.changes.map((suggestion, idx) => (
                   <div
                     key={idx}
                     className="p-4 bg-gradient-to-r from-gray-50 to-slate-50 rounded-xl border border-gray-100 hover:border-deepteal-200 transition-all"
@@ -700,26 +725,26 @@ function ExistingNameValidator({
                           {operationConfig[suggestion.operation].label[locale]} "{suggestion.letter}"
                         </p>
                         <p className="text-xs text-gray-500">
-                          {locale === 'en' ? `Value: ${suggestion.letterValue}` : `मान: ${suggestion.letterValue}`}
+                          {suggestion.spelling}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 mb-2">
                       <span className="px-2 py-1 bg-gray-200 text-gray-700 rounded text-sm font-mono">
-                        {suggestion.currentNumber}
+                        {suggestion.fromNumber}
                       </span>
                       <span className="text-gray-500">→</span>
                       <span className="px-2 py-1 bg-green-100 text-green-700 rounded text-sm font-mono font-bold">
-                        {suggestion.newNumber}
+                        {suggestion.toNumber}
                       </span>
                       <span className="ml-auto text-green-600 font-bold text-sm">
-                        +{suggestion.alignmentChange}%
+                        {suggestion.from.points}/5 → {suggestion.to.points}/5
                       </span>
                     </div>
 
                     <p className="text-xs text-gray-600 leading-relaxed">
-                      {suggestion.whyThisWorks[locale]}
+                      {suggestion.to.reasons.map((reason) => reason[locale]).join('. ')}
                     </p>
                   </div>
                 ))}
@@ -729,14 +754,14 @@ function ExistingNameValidator({
                 <p className="text-sm text-deepteal-700">
                   <span className="font-semibold"> {locale === 'en' ? 'Tip:' : 'सुझाव:'}</span>{' '}
                   {locale === 'en'
-                    ? 'You can add the suggested letter anywhere in your name - beginning, middle, or end. The numerological value remains the same.'
-                    : 'आप सुझाए गए अक्षर को अपने नाम में कहीं भी जोड़ सकते हैं - शुरुआत, बीच या अंत में। अंकशास्त्रीय मान समान रहता है।'}
+                    ? 'A letter counts the same wherever it stands, so you can place it where the name reads best.'
+                    : 'अक्षर कहीं भी हो, उसका मान वही रहता है, इसलिए उसे वहाँ रखें जहाँ नाम सबसे अच्छा पढ़ा जाए।'}
                 </p>
               </div>
             </div>
           )}
 
-          {analysis.rating === 'excellent' && (
+          {analysis.rating.level === 'excellent' && (
             <div className="bg-green-50 rounded-xl p-4 border border-green-200">
               <p className="text-green-700 font-medium flex items-center gap-2">
                 
@@ -889,7 +914,7 @@ export default function BusinessNameCalculator() {
   );
 
   // Convert Date to string format for the API
-  const ownerDOBString = ownerDOB ? ownerDOB.toISOString().split('T')[0] : '';
+  const ownerDOBString = ownerDOB ? toDateText(ownerDOB) : '';
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();

@@ -3,6 +3,11 @@
  * Analyzes relationship compatibility based on Life Path numbers
  */
 
+import {
+  birthNumbers, isMaster, lettersOf, levelOf, planetNameOf, POINTS, PYTHAGOREAN, reduce, relationOfNumbers, sumLetters,
+  type RatingLevel,
+} from './core';
+
 export interface BilingualText {
   en: string;
   hi: string;
@@ -10,200 +15,153 @@ export interface BilingualText {
 
 export interface PartnerInfo {
   name: string;
-  birthDate: Date;
   lifePathNumber: number;
   isMasterNumber: boolean;
+  mulank: number;
+  /** From the name. Null when it is not written in English letters. */
+  destiny: number | null;
+  soulUrge: number | null;
+}
+
+export interface LoveArea {
+  area: BilingualText;
+  points: 0 | 1 | 2;
+  numbers: BilingualText;
+  description: BilingualText;
 }
 
 export interface LoveCompatibilityResult {
-  // Partner details
   partner1: PartnerInfo;
   partner2: PartnerInfo;
-
-  // Compatibility score (0-100)
-  compatibilityScore: number;
-  compatibilityLevel: 'soulmate' | 'excellent' | 'good' | 'moderate' | 'challenging';
-
-  // Combined number (sum of life paths reduced)
+  /** The sum of the areas below, 2 points each. */
+  points: number;
+  outOf: number;
+  level: RatingLevel;
   combinedNumber: number;
   combinedMeaning: BilingualText;
-
-  // Relationship strengths
   strengths: BilingualText[];
-
-  // Challenges to work on
   challenges: BilingualText[];
-
-  // Advice for the relationship
   advice: BilingualText[];
-
-  // Areas of compatibility
-  compatibilityAreas: {
-    area: BilingualText;
-    score: number;
-    description: BilingualText;
-  }[];
-
-  // Overall verdict
+  areas: LoveArea[];
+  /** True when a name could not be read, so only the birth dates were compared. */
+  namesLeftOut: boolean;
   verdict: BilingualText;
 }
 
-// Compatibility matrix (1-9 and master numbers)
-const COMPATIBILITY_SCORES: Record<string, number> = {
-  // Number 1 compatibilities
-  '1-1': 65, '1-2': 60, '1-3': 85, '1-4': 50, '1-5': 90, '1-6': 70, '1-7': 75, '1-8': 55, '1-9': 80,
-  // Number 2 compatibilities
-  '2-2': 70, '2-3': 75, '2-4': 65, '2-5': 55, '2-6': 90, '2-7': 80, '2-8': 85, '2-9': 75,
-  // Number 3 compatibilities
-  '3-3': 70, '3-4': 50, '3-5': 85, '3-6': 95, '3-7': 55, '3-8': 60, '3-9': 90,
-  // Number 4 compatibilities
-  '4-4': 75, '4-5': 55, '4-6': 70, '4-7': 65, '4-8': 85, '4-9': 60,
-  // Number 5 compatibilities
-  '5-5': 80, '5-6': 75, '5-7': 90, '5-8': 55, '5-9': 85,
-  // Number 6 compatibilities
-  '6-6': 85, '6-7': 60, '6-8': 70, '6-9': 95,
-  // Number 7 compatibilities
-  '7-7': 80, '7-8': 50, '7-9': 65,
-  // Number 8 compatibilities
-  '8-8': 75, '8-9': 60,
-  // Number 9 compatibilities
-  '9-9': 85,
-  // Master numbers add bonus
-  '11-11': 95, '11-22': 90, '22-22': 95,
-};
+type Key = 'lifePathNumber' | 'mulank' | 'destiny' | 'soulUrge';
 
-// Life Path number meanings for love
-const LOVE_MEANINGS: Record<number, {
-  traits: BilingualText;
-  loveStyle: BilingualText;
-}> = {
-  1: {
-    traits: { en: 'Independent, ambitious, leader', hi: 'स्वतंत्र, महत्वाकांक्षी, नेता' },
-    loveStyle: { en: 'Needs space and admiration', hi: 'स्थान और प्रशंसा की आवश्यकता' },
+const AREAS: { key: Key; area: BilingualText; number: BilingualText; say: Record<0 | 1 | 2, BilingualText> }[] = [
+  {
+    key: 'lifePathNumber', area: { en: 'Direction in life', hi: 'जीवन की दिशा' }, number: { en: 'Life Paths', hi: 'भाग्यांक' },
+    say: {
+      2: { en: 'You tend to want the same kind of life, so the big decisions come more easily.', hi: 'आप दोनों एक जैसा जीवन चाहते हैं, इसलिए बड़े निर्णय आसानी से होते हैं।' },
+      1: { en: 'Your aims differ without clashing. Talk early about home, money and children.', hi: 'आपके लक्ष्य अलग हैं पर टकराते नहीं। घर, धन और संतान पर पहले ही बात कर लें।' },
+      0: { en: 'You are drawn towards different lives. Agree on the big things before you promise them.', hi: 'आप दोनों अलग जीवन की ओर खिंचते हैं। बड़े विषयों पर वचन देने से पहले सहमति बनाएँ।' },
+    },
   },
-  2: {
-    traits: { en: 'Sensitive, diplomatic, nurturing', hi: 'संवेदनशील, कूटनीतिक, पोषणकारी' },
-    loveStyle: { en: 'Seeks harmony and partnership', hi: 'सामंजस्य और साझेदारी चाहता है' },
+  {
+    key: 'mulank', area: { en: 'Everyday nature', hi: 'रोज़ का स्वभाव' }, number: { en: 'birth numbers', hi: 'मूलांक' },
+    say: {
+      2: { en: 'Your daily habits and moods sit well together.', hi: 'आपकी दिनचर्या और मन का मिज़ाज आपस में मेल खाता है।' },
+      1: { en: 'Day to day you are different but workable. Small courtesies go a long way.', hi: 'रोज़ के जीवन में आप अलग हैं, पर निभ जाता है। छोटी-छोटी बातों का ध्यान बहुत काम आता है।' },
+      0: { en: 'Small daily things can rub. Give each other room, and settle quarrels the same day.', hi: 'रोज़ की छोटी बातें खटक सकती हैं। एक-दूसरे को जगह दें और मनमुटाव उसी दिन सुलझाएँ।' },
+    },
   },
-  3: {
-    traits: { en: 'Creative, expressive, joyful', hi: 'रचनात्मक, अभिव्यक्तिपूर्ण, आनंदमय' },
-    loveStyle: { en: 'Loves fun and romance', hi: 'मज़े और रोमांस को पसंद करता है' },
+  {
+    key: 'destiny', area: { en: 'Working together', hi: 'साथ काम करना' }, number: { en: 'name numbers', hi: 'नामांक' },
+    say: {
+      2: { en: 'You make a good team when there is something to build or run.', hi: 'कुछ बनाना या चलाना हो तो आप एक अच्छी जोड़ी हैं।' },
+      1: { en: 'You work side by side well when each has a clear part.', hi: 'जब दोनों का काम तय हो तब आप साथ अच्छा करते हैं।' },
+      0: { en: 'You go about things in opposite ways. Divide the work instead of sharing every task.', hi: 'आपके काम करने के ढंग उलटे हैं। हर काम साथ करने के बजाय बाँट लें।' },
+    },
   },
-  4: {
-    traits: { en: 'Stable, practical, loyal', hi: 'स्थिर, व्यावहारिक, वफादार' },
-    loveStyle: { en: 'Values security and commitment', hi: 'सुरक्षा और प्रतिबद्धता को महत्व देता है' },
+  {
+    key: 'soulUrge', area: { en: 'What the heart wants', hi: 'मन की चाह' }, number: { en: 'inner numbers (the vowels of the name)', hi: 'आंतरिक अंक (नाम के स्वर)' },
+    say: {
+      2: { en: 'You are moved by the same things, so feelings are easily understood.', hi: 'आपको एक जैसी बातें छूती हैं, इसलिए भावनाएँ आसानी से समझ आती हैं।' },
+      1: { en: 'You show love in different ways. Say what you need, rather than waiting for it to be guessed.', hi: 'आप प्रेम अलग ढंग से जताते हैं। जो चाहिए उसे कहें, अनुमान पर न छोड़ें।' },
+      0: { en: 'What comforts one can leave the other cold. Ask often, and do not take it as a lack of love.', hi: 'जो एक को सुकून देता है वह दूसरे को छूता नहीं। पूछते रहें, और इसे प्रेम की कमी न समझें।' },
+    },
   },
-  5: {
-    traits: { en: 'Adventurous, freedom-loving, dynamic', hi: 'साहसिक, स्वतंत्रता-प्रेमी, गतिशील' },
-    loveStyle: { en: 'Needs excitement and variety', hi: 'उत्साह और विविधता की आवश्यकता' },
-  },
-  6: {
-    traits: { en: 'Nurturing, responsible, family-oriented', hi: 'पोषणकारी, जिम्मेदार, परिवार-उन्मुख' },
-    loveStyle: { en: 'Devoted and caring partner', hi: 'समर्पित और देखभाल करने वाला साथी' },
-  },
-  7: {
-    traits: { en: 'Introspective, spiritual, analytical', hi: 'आत्मनिरीक्षक, आध्यात्मिक, विश्लेषणात्मक' },
-    loveStyle: { en: 'Needs deep mental connection', hi: 'गहरे मानसिक संबंध की आवश्यकता' },
-  },
-  8: {
-    traits: { en: 'Ambitious, powerful, material', hi: 'महत्वाकांक्षी, शक्तिशाली, भौतिक' },
-    loveStyle: { en: 'Seeks respect and success together', hi: 'साथ में सम्मान और सफलता चाहता है' },
-  },
-  9: {
-    traits: { en: 'Compassionate, humanitarian, wise', hi: 'दयालु, मानवतावादी, बुद्धिमान' },
-    loveStyle: { en: 'Loves unconditionally', hi: 'बिना शर्त प्यार करता है' },
-  },
-  11: {
-    traits: { en: 'Intuitive, inspiring, visionary', hi: 'सहज, प्रेरणादायक, दूरदर्शी' },
-    loveStyle: { en: 'Spiritual and deep connection', hi: 'आध्यात्मिक और गहरा संबंध' },
-  },
-  22: {
-    traits: { en: 'Master builder, practical dreamer', hi: 'मास्टर बिल्डर, व्यावहारिक स्वप्नद्रष्टा' },
-    loveStyle: { en: 'Builds lasting partnerships', hi: 'स्थायी साझेदारी बनाता है' },
-  },
-};
+];
 
-// Compatibility descriptions
-const COMPATIBILITY_DESCRIPTIONS: Record<string, BilingualText> = {
-  '1-3': {
-    en: 'A dynamic and exciting match! 1 provides leadership while 3 brings creativity and joy.',
-    hi: 'एक गतिशील और रोमांचक जोड़ी! 1 नेतृत्व प्रदान करता है जबकि 3 रचनात्मकता और खुशी लाता है।'
-  },
-  '1-5': {
-    en: 'Adventurous and energetic duo! Both love freedom and excitement.',
-    hi: 'साहसिक और ऊर्जावान जोड़ी! दोनों स्वतंत्रता और उत्साह को पसंद करते हैं।'
-  },
-  '2-6': {
-    en: 'A nurturing and harmonious match! Both value family and emotional connection.',
-    hi: 'एक पोषणकारी और सामंजस्यपूर्ण जोड़ी! दोनों परिवार और भावनात्मक संबंध को महत्व देते हैं।'
-  },
-  '3-6': {
-    en: 'Perfect romantic match! 3 brings fun and 6 brings devotion and care.',
-    hi: 'परिपूर्ण रोमांटिक जोड़ी! 3 मज़ा लाता है और 6 समर्पण और देखभाल लाता है।'
-  },
-  '3-9': {
-    en: 'Creative and compassionate pairing! Both are expressive and generous.',
-    hi: 'रचनात्मक और दयालु जोड़ी! दोनों अभिव्यक्तिपूर्ण और उदार हैं।'
-  },
-  '5-7': {
-    en: 'Intellectually stimulating match! Both seek deeper meaning in life.',
-    hi: 'बौद्धिक रूप से उत्तेजक जोड़ी! दोनों जीवन में गहरा अर्थ खोजते हैं।'
-  },
-  '6-9': {
-    en: 'Beautiful and caring match! Both are devoted to love and service.',
-    hi: 'सुंदर और देखभाल करने वाली जोड़ी! दोनों प्रेम और सेवा के प्रति समर्पित हैं।'
-  },
-  '4-8': {
-    en: 'Power couple! Both are practical and focused on building together.',
-    hi: 'पावर कपल! दोनों व्यावहारिक हैं और साथ मिलकर निर्माण पर केंद्रित हैं।'
-  },
-};
+const VOWELS = 'AEIOU';
 
-/**
- * Calculate Life Path number
- */
-function calculateLifePath(birthDate: Date): { number: number; isMaster: boolean } {
-  const day = birthDate.getDate();
-  const month = birthDate.getMonth() + 1;
-  const year = birthDate.getFullYear();
-
-  // Sum all digits
-  const dateStr = `${day}${month}${year}`;
-  let sum = 0;
-  for (const digit of dateStr) {
-    sum += parseInt(digit);
-  }
-
-  // Reduce to single digit or master number
-  while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
-    let newSum = 0;
-    for (const digit of sum.toString()) {
-      newSum += parseInt(digit);
-    }
-    sum = newSum;
-  }
-
+function partner(name: string, birthDate: Date): PartnerInfo {
+  const { mulank, lifePath } = birthNumbers(birthDate);
+  const letters = lettersOf(name);
+  const vowels = [...letters].filter((letter) => VOWELS.includes(letter)).join('');
   return {
-    number: sum === 33 ? 6 : sum,
-    isMaster: sum === 11 || sum === 22 || sum === 33,
+    name: name.trim(),
+    lifePathNumber: lifePath,
+    isMasterNumber: isMaster(lifePath),
+    mulank,
+    destiny: letters ? reduce(sumLetters(letters, PYTHAGOREAN), true) : null,
+    soulUrge: vowels ? reduce(sumLetters(vowels, PYTHAGOREAN), true) : null,
   };
 }
 
-/**
- * Get compatibility score between two numbers
- */
-function getCompatibilityScore(num1: number, num2: number): number {
-  const key = num1 <= num2 ? `${num1}-${num2}` : `${num2}-${num1}`;
-  return COMPATIBILITY_SCORES[key] || 60;
+const VERDICT: Record<RatingLevel, BilingualText> = {
+  excellent: { en: 'The numbers agree on nearly everything.', hi: 'अंक लगभग हर बात पर सहमत हैं।' },
+  good: { en: 'The numbers agree on most things.', hi: 'अंक अधिकतर बातों पर सहमत हैं।' },
+  average: { en: 'The numbers agree on some things and ask for patience on others.', hi: 'अंक कुछ बातों पर सहमत हैं और कुछ में धैर्य माँगते हैं।' },
+  challenging: { en: 'The numbers pull in different directions. That is a call for patience, not a verdict on the two of you.', hi: 'अंक अलग दिशाओं में खींचते हैं। यह धैर्य का संकेत है, आप दोनों पर फ़ैसला नहीं।' },
+};
+
+export function analyzeLoveCompatibility(name1: string, birthDate1: Date, name2: string, birthDate2: Date): LoveCompatibilityResult {
+  const partner1 = partner(name1, birthDate1);
+  const partner2 = partner(name2, birthDate2);
+
+  const areas = AREAS.flatMap(({ key, area, number, say }): LoveArea[] => {
+    const a = partner1[key];
+    const b = partner2[key];
+    if (a === null || b === null) return [];
+    const points = POINTS[relationOfNumbers(a, b)] as 0 | 1 | 2;
+    return [{
+      area,
+      points,
+      numbers: {
+        en: `Your ${number.en} are ${a} (${planetNameOf(a).en}) and ${b} (${planetNameOf(b).en})`,
+        hi: `आपके ${number.hi} ${a} (${planetNameOf(a).hi}) और ${b} (${planetNameOf(b).hi}) हैं`,
+      },
+      description: say[points],
+    }];
+  });
+
+  const points = areas.reduce((sum, area) => sum + area.points, 0);
+  const outOf = 2 * areas.length;
+  const level = levelOf(points, outOf);
+  const lp1 = reduce(partner1.lifePathNumber);
+  const lp2 = reduce(partner2.lifePathNumber);
+  const combinedNumber = reduce(lp1 + lp2);
+
+  return {
+    partner1,
+    partner2,
+    points,
+    outOf,
+    level,
+    combinedNumber,
+    combinedMeaning: getCombinedMeaning(combinedNumber),
+    strengths: generateStrengths(lp1, lp2, level),
+    challenges: generateChallenges(lp1, lp2, level),
+    advice: generateAdvice(lp1, lp2, level),
+    areas,
+    namesLeftOut: areas.length < AREAS.length,
+    verdict: {
+      en: `${partner1.name} and ${partner2.name} score ${points} out of ${outOf}. ${VERDICT[level].en}`,
+      hi: `${partner1.name} और ${partner2.name} को ${outOf} में से ${points} अंक मिले। ${VERDICT[level].hi}`,
+    },
+  };
 }
 
 /**
  * Generate strengths based on numbers
  */
-function generateStrengths(num1: number, num2: number, score: number): BilingualText[] {
+function generateStrengths(num1: number, num2: number, level: RatingLevel): BilingualText[] {
   const strengths: BilingualText[] = [];
 
-  if (score >= 85) {
+  if (level === 'excellent') {
     strengths.push({
       en: 'You share a natural understanding and harmony that makes your relationship feel effortless. This intuitive connection allows you to anticipate each other\'s needs and communicate without words.',
       hi: 'आप एक स्वाभाविक समझ और सामंजस्य साझा करते हैं जो आपके रिश्ते को सहज बनाता है। यह सहज संबंध आपको एक दूसरे की जरूरतों का अनुमान लगाने और बिना शब्दों के संवाद करने की अनुमति देता है।'
@@ -234,7 +192,7 @@ function generateStrengths(num1: number, num2: number, score: number): Bilingual
   if (num1 === num2) {
     strengths.push({
       en: 'Sharing the same Life Path number creates a mirror effect - you deeply understand each other\'s motivations, fears, and dreams. This can create an incredibly intimate bond where you feel truly seen and understood.',
-      hi: 'एक ही मूलांक साझा करने से दर्पण प्रभाव बनता है - आप एक दूसरे की प्रेरणाओं, डर और सपनों को गहराई से समझते हैं। यह एक अविश्वसनीय रूप से अंतरंग बंधन बना सकता है जहां आप वास्तव में देखे और समझे जाते हैं।'
+      hi: 'एक ही भाग्यांक साझा करने से दर्पण प्रभाव बनता है - आप एक दूसरे की प्रेरणाओं, डर और सपनों को गहराई से समझते हैं। यह एक अविश्वसनीय रूप से अंतरंग बंधन बना सकता है जहां आप वास्तव में देखे और समझे जाते हैं।'
     });
   }
 
@@ -257,10 +215,10 @@ function generateStrengths(num1: number, num2: number, score: number): Bilingual
 /**
  * Generate challenges based on numbers
  */
-function generateChallenges(num1: number, num2: number, score: number): BilingualText[] {
+function generateChallenges(num1: number, num2: number, level: RatingLevel): BilingualText[] {
   const challenges: BilingualText[] = [];
 
-  if (score < 60) {
+  if (level === 'challenging') {
     challenges.push({
       en: 'Your different approaches to life may require extra patience and understanding. The key is to view these differences as opportunities to learn from each other rather than sources of conflict.',
       hi: 'जीवन के प्रति आपके अलग-अलग दृष्टिकोणों के लिए अतिरिक्त धैर्य और समझ की आवश्यकता हो सकती है। इन भिन्नताओं को संघर्ष के स्रोत के बजाय एक-दूसरे से सीखने के अवसर के रूप में देखना महत्वपूर्ण है।'
@@ -284,7 +242,7 @@ function generateChallenges(num1: number, num2: number, score: number): Bilingua
   if (num1 === 7 || num2 === 7) {
     challenges.push({
       en: 'The introspective nature of Life Path 7 may sometimes create emotional distance. Consciously make effort to share inner thoughts and feelings, even when it feels uncomfortable.',
-      hi: 'मूलांक 7 की आत्मनिरीक्षक प्रकृति कभी-कभी भावनात्मक दूरी बना सकती है। आंतरिक विचारों और भावनाओं को साझा करने का सचेत प्रयास करें, भले ही यह असहज महसूस हो।'
+      hi: 'भाग्यांक 7 की आत्मनिरीक्षक प्रकृति कभी-कभी भावनात्मक दूरी बना सकती है। आंतरिक विचारों और भावनाओं को साझा करने का सचेत प्रयास करें, भले ही यह असहज महसूस हो।'
     });
   }
 
@@ -308,7 +266,7 @@ function generateChallenges(num1: number, num2: number, score: number): Bilingua
 /**
  * Generate advice
  */
-function generateAdvice(num1: number, num2: number, score: number): BilingualText[] {
+function generateAdvice(num1: number, num2: number, level: RatingLevel): BilingualText[] {
   const advice: BilingualText[] = [];
 
   advice.push({
@@ -316,7 +274,7 @@ function generateAdvice(num1: number, num2: number, score: number): BilingualTex
     hi: 'अपनी भिन्नताओं को अनूठे उपहारों के रूप में स्वीकार करें जो एक-दूसरे के पूरक हैं। जो घर्षण जैसा लगता है वह जिज्ञासा और प्रेम के साथ आने पर आपके रिश्ते को जीवंत और बढ़ता रख सकता है।'
   });
 
-  if (score >= 80) {
+  if (level === 'excellent' || level === 'good') {
     advice.push({
       en: 'Your natural compatibility is a blessing - nurture it through regular date nights, meaningful conversations, and shared adventures. Never take this beautiful connection for granted.',
       hi: 'आपकी स्वाभाविक संगतता एक वरदान है - नियमित डेट नाइट्स, सार्थक बातचीत और साझा रोमांच के माध्यम से इसे पोषित करें। इस सुंदर संबंध को कभी भी हल्के में न लें।'
@@ -344,71 +302,6 @@ function generateAdvice(num1: number, num2: number, score: number): BilingualTex
 }
 
 /**
- * Generate compatibility areas
- */
-function generateCompatibilityAreas(num1: number, num2: number, baseScore: number): LoveCompatibilityResult['compatibilityAreas'] {
-  const areas: LoveCompatibilityResult['compatibilityAreas'] = [];
-
-  // Emotional compatibility
-  let emotionalScore = baseScore;
-  if ([2, 3, 6, 9].includes(num1) || [2, 3, 6, 9].includes(num2)) emotionalScore += 10;
-  if ([4, 8].includes(num1) && [4, 8].includes(num2)) emotionalScore -= 10;
-  emotionalScore = Math.min(100, Math.max(30, emotionalScore));
-
-  areas.push({
-    area: { en: 'Emotional Connection', hi: 'भावनात्मक संबंध' },
-    score: emotionalScore,
-    description: emotionalScore >= 80
-      ? { en: 'Your hearts naturally understand each other. You share a deep emotional bond where feelings flow freely and both partners feel safe being vulnerable.', hi: 'आपके दिल स्वाभाविक रूप से एक-दूसरे को समझते हैं। आप एक गहरा भावनात्मक बंधन साझा करते हैं जहां भावनाएं स्वतंत्र रूप से बहती हैं और दोनों साथी कमजोर होने में सुरक्षित महसूस करते हैं।' }
-      : { en: 'Focus on creating safe spaces for emotional expression. Small gestures like asking about each other\'s day and actively listening can significantly deepen your bond.', hi: 'भावनात्मक अभिव्यक्ति के लिए सुरक्षित स्थान बनाने पर ध्यान दें। एक-दूसरे के दिन के बारे में पूछने और सक्रिय रूप से सुनने जैसे छोटे इशारे आपके बंधन को काफी गहरा कर सकते हैं।' }
-  });
-
-  // Communication
-  let communicationScore = baseScore;
-  if ([3, 5].includes(num1) || [3, 5].includes(num2)) communicationScore += 10;
-  if (num1 === 7 || num2 === 7) communicationScore -= 5;
-  communicationScore = Math.min(100, Math.max(30, communicationScore));
-
-  areas.push({
-    area: { en: 'Communication', hi: 'संचार' },
-    score: communicationScore,
-    description: communicationScore >= 80
-      ? { en: 'Conversations between you flow easily and naturally. You\'re able to discuss both light topics and deeper issues with mutual respect and understanding.', hi: 'आपके बीच बातचीत आसानी से और स्वाभाविक रूप से बहती है। आप पारस्परिक सम्मान और समझ के साथ हल्के विषयों और गहरे मुद्दों दोनों पर चर्चा करने में सक्षम हैं।' }
-      : { en: 'Practice active listening without interrupting or planning your response. Try setting aside dedicated time each day for uninterrupted conversation.', hi: 'बिना बाधा डाले या अपनी प्रतिक्रिया की योजना बनाए सक्रिय रूप से सुनने का अभ्यास करें। निर्बाध बातचीत के लिए हर दिन समर्पित समय निर्धारित करने का प्रयास करें।' }
-  });
-
-  // Trust & Loyalty
-  let trustScore = baseScore;
-  if ([4, 6, 8].includes(num1) && [4, 6, 8].includes(num2)) trustScore += 15;
-  if (num1 === 5 || num2 === 5) trustScore -= 5;
-  trustScore = Math.min(100, Math.max(30, trustScore));
-
-  areas.push({
-    area: { en: 'Trust & Loyalty', hi: 'विश्वास और वफादारी' },
-    score: trustScore,
-    description: trustScore >= 80
-      ? { en: 'A strong foundation of trust exists between you. Both partners feel secure in the relationship and confident in each other\'s commitment.', hi: 'आपके बीच विश्वास की मजबूत नींव मौजूद है। दोनों साथी रिश्ते में सुरक्षित और एक-दूसरे की प्रतिबद्धता में आश्वस्त महसूस करते हैं।' }
-      : { en: 'Build trust through consistent actions that match your words. Be reliable in small things, and trust in larger matters will naturally follow.', hi: 'अपने शब्दों से मेल खाने वाले सुसंगत कार्यों के माध्यम से विश्वास बनाएं। छोटी चीजों में विश्वसनीय बनें, और बड़े मामलों में विश्वास स्वाभाविक रूप से आएगा।' }
-  });
-
-  // Romance & Passion
-  let romanceScore = baseScore;
-  if ([3, 5, 6, 9].includes(num1) || [3, 5, 6, 9].includes(num2)) romanceScore += 10;
-  if ([4, 7].includes(num1) && [4, 7].includes(num2)) romanceScore -= 5;
-  romanceScore = Math.min(100, Math.max(30, romanceScore));
-
-  areas.push({
-    area: { en: 'Romance & Passion', hi: 'रोमांस और जुनून' },
-    score: romanceScore,
-    description: romanceScore >= 80
-      ? { en: 'Sparks fly naturally between you two! The chemistry is undeniable, and you both know how to keep the flame of passion burning bright.', hi: 'आप दोनों के बीच स्वाभाविक रूप से जादू है! केमिस्ट्री निर्विवाद है, और आप दोनों जानते हैं कि जुनून की लौ को कैसे जलाए रखना है।' }
-      : { en: 'Keep romance alive through surprise dates, thoughtful gestures, and regular expressions of affection. Physical touch and words of affirmation go a long way.', hi: 'आश्चर्यजनक डेट्स, विचारशील इशारों और स्नेह की नियमित अभिव्यक्ति के माध्यम से रोमांस को जीवित रखें। शारीरिक स्पर्श और पुष्टि के शब्द बहुत काम आते हैं।' }
-  });
-
-  return areas;
-}
-
-/**
  * Calculate combined number meaning
  */
 function getCombinedMeaning(combinedNum: number): BilingualText {
@@ -422,106 +315,7 @@ function getCombinedMeaning(combinedNum: number): BilingualText {
     7: { en: 'A deeply spiritual and introspective connection defines your relationship. You seek meaning together, appreciate quiet moments, and support each other\'s inner journey. Wisdom and understanding grow between you.', hi: 'एक गहरा आध्यात्मिक और आत्मनिरीक्षक संबंध आपके रिश्ते को परिभाषित करता है। आप साथ में अर्थ खोजते हैं, शांत क्षणों की सराहना करते हैं, और एक-दूसरे की आंतरिक यात्रा का समर्थन करते हैं। ज्ञान और समझ आपके बीच बढ़ती है।' },
     8: { en: 'Power, success, and material achievement drive your partnership. Together, you can build empires and achieve great things. Balance worldly ambition with emotional connection for lasting happiness.', hi: 'शक्ति, सफलता और भौतिक उपलब्धि आपकी साझेदारी को प्रेरित करती है। साथ मिलकर, आप साम्राज्य बना सकते हैं और महान चीजें हासिल कर सकते हैं। स्थायी खुशी के लिए सांसारिक महत्वाकांक्षा को भावनात्मक संबंध के साथ संतुलित करें।' },
     9: { en: 'Compassion, wisdom, and universal love characterize your bond. You inspire each other to be better humans and may together contribute to making the world a better place through your shared ideals.', hi: 'करुणा, ज्ञान और सार्वभौमिक प्रेम आपके बंधन की विशेषता है। आप एक-दूसरे को बेहतर इंसान बनने के लिए प्रेरित करते हैं और अपने साझा आदर्शों के माध्यम से दुनिया को एक बेहतर जगह बनाने में योगदान दे सकते हैं।' },
-    11: { en: 'A master number relationship bringing spiritual enlightenment and inspiration. You are here to uplift each other and potentially many others through your elevated vibration and shared vision.', hi: 'आध्यात्मिक ज्ञान और प्रेरणा लाने वाला एक मास्टर नंबर रिश्ता। आप अपने उन्नत कंपन और साझा दृष्टि के माध्यम से एक-दूसरे को और संभावित रूप से कई अन्य लोगों को ऊपर उठाने के लिए यहां हैं।' },
-    22: { en: 'The ultimate master builder couple - together you have the potential to create something truly magnificent that lasts beyond your lifetime. Your combined practical vision can manifest great dreams into reality.', hi: 'अंतिम मास्टर बिल्डर जोड़ी - साथ में आपके पास कुछ वास्तव में शानदार बनाने की क्षमता है जो आपके जीवनकाल से परे रहता है। आपकी संयुक्त व्यावहारिक दृष्टि महान सपनों को हकीकत में बदल सकती है।' },
   };
   return meanings[combinedNum] || meanings[9];
 }
 
-/**
- * Analyze love compatibility
- */
-export function analyzeLoveCompatibility(
-  name1: string,
-  birthDate1: Date,
-  name2: string,
-  birthDate2: Date
-): LoveCompatibilityResult {
-  const lp1 = calculateLifePath(birthDate1);
-  const lp2 = calculateLifePath(birthDate2);
-
-  const partner1: PartnerInfo = {
-    name: name1,
-    birthDate: birthDate1,
-    lifePathNumber: lp1.number,
-    isMasterNumber: lp1.isMaster,
-  };
-
-  const partner2: PartnerInfo = {
-    name: name2,
-    birthDate: birthDate2,
-    lifePathNumber: lp2.number,
-    isMasterNumber: lp2.isMaster,
-  };
-
-  // Calculate base compatibility score
-  let compatibilityScore = getCompatibilityScore(lp1.number, lp2.number);
-
-  // Bonus for master numbers
-  if (lp1.isMaster || lp2.isMaster) {
-    compatibilityScore = Math.min(100, compatibilityScore + 5);
-  }
-  if (lp1.isMaster && lp2.isMaster) {
-    compatibilityScore = Math.min(100, compatibilityScore + 5);
-  }
-
-  // Determine compatibility level
-  let compatibilityLevel: LoveCompatibilityResult['compatibilityLevel'];
-  if (compatibilityScore >= 90) compatibilityLevel = 'soulmate';
-  else if (compatibilityScore >= 80) compatibilityLevel = 'excellent';
-  else if (compatibilityScore >= 65) compatibilityLevel = 'good';
-  else if (compatibilityScore >= 50) compatibilityLevel = 'moderate';
-  else compatibilityLevel = 'challenging';
-
-  // Calculate combined number
-  let combined = lp1.number + lp2.number;
-  while (combined > 9 && combined !== 11 && combined !== 22) {
-    let newSum = 0;
-    for (const digit of combined.toString()) {
-      newSum += parseInt(digit);
-    }
-    combined = newSum;
-  }
-
-  const strengths = generateStrengths(lp1.number, lp2.number, compatibilityScore);
-  const challenges = generateChallenges(lp1.number, lp2.number, compatibilityScore);
-  const advice = generateAdvice(lp1.number, lp2.number, compatibilityScore);
-  const compatibilityAreas = generateCompatibilityAreas(lp1.number, lp2.number, compatibilityScore);
-
-  // Generate verdict
-  const verdict = generateVerdict(partner1, partner2, compatibilityScore, compatibilityLevel);
-
-  return {
-    partner1,
-    partner2,
-    compatibilityScore,
-    compatibilityLevel,
-    combinedNumber: combined,
-    combinedMeaning: getCombinedMeaning(combined),
-    strengths,
-    challenges,
-    advice,
-    compatibilityAreas,
-    verdict,
-  };
-}
-
-function generateVerdict(
-  p1: PartnerInfo,
-  p2: PartnerInfo,
-  score: number,
-  level: LoveCompatibilityResult['compatibilityLevel']
-): BilingualText {
-  const levelText = {
-    soulmate: { en: 'Soulmate connection', hi: 'आत्मिक संबंध' },
-    excellent: { en: 'Excellent match', hi: 'उत्कृष्ट मेल' },
-    good: { en: 'Good compatibility', hi: 'अच्छी संगतता' },
-    moderate: { en: 'Moderate match', hi: 'मध्यम मेल' },
-    challenging: { en: 'Challenging but possible', hi: 'चुनौतीपूर्ण लेकिन संभव' },
-  };
-
-  return {
-    en: `${p1.name} (Life Path ${p1.lifePathNumber}) and ${p2.name} (Life Path ${p2.lifePathNumber}) have ${score}% compatibility - ${levelText[level].en}! ${level === 'soulmate' || level === 'excellent' ? 'This is a beautiful match with natural harmony.' : level === 'good' ? 'With love and understanding, this relationship can flourish.' : 'With effort and patience, you can build a strong relationship.'}`,
-    hi: `${p1.name} (मूलांक ${p1.lifePathNumber}) और ${p2.name} (मूलांक ${p2.lifePathNumber}) की ${score}% संगतता है - ${levelText[level].hi}! ${level === 'soulmate' || level === 'excellent' ? 'यह स्वाभाविक सामंजस्य के साथ एक सुंदर जोड़ी है।' : level === 'good' ? 'प्यार और समझ के साथ, यह रिश्ता फल-फूल सकता है।' : 'प्रयास और धैर्य के साथ, आप एक मजबूत रिश्ता बना सकते हैं।'}`
-  };
-}

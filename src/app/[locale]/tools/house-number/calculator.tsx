@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Home, Calculator, RefreshCw, Star, AlertTriangle, CheckCircle } from 'lucide-react';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
+import { RatingPanel } from '@/components/tools/rating-panel';
 import { analyzeHouseNumber, HouseNumberResult } from '@/lib/vastu/house-number';
 
 interface Translations {
@@ -54,6 +55,7 @@ export default function HouseNumberCalculator({ locale, translations }: Props) {
   const [ownerDob, setOwnerDob] = useState<Date | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [result, setResult] = useState<HouseNumberResult | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
 
   const t = translations;
   const isHindi = locale === 'hi';
@@ -78,6 +80,7 @@ export default function HouseNumberCalculator({ locale, translations }: Props) {
       });
 
       setResult(analysisResult);
+      setUnreadable(!analysisResult);
       setIsCalculating(false);
     }, 500);
   };
@@ -97,21 +100,6 @@ export default function HouseNumberCalculator({ locale, translations }: Props) {
         return <AlertTriangle className="w-5 h-5 text-amber-500" />;
       default:
         return <Star className="w-5 h-5 text-deepteal-500" />;
-    }
-  };
-
-  const getCompatibilityColor = (level: string) => {
-    switch (level) {
-      case 'excellent':
-        return 'bg-green-100 text-green-800 border-green-200';
-      case 'good':
-        return 'bg-deepteal-100 text-deepteal-800 border-deepteal-200';
-      case 'neutral':
-        return 'bg-gray-100 text-gray-800 border-gray-200';
-      case 'challenging':
-        return 'bg-amber-100 text-amber-800 border-amber-200';
-      default:
-        return 'bg-gray-100 text-gray-800';
     }
   };
 
@@ -147,6 +135,12 @@ export default function HouseNumberCalculator({ locale, translations }: Props) {
                 : 'Examples: 42, 12A, 301, B-15'}
             </p>
           </div>
+
+          {unreadable && (
+            <p role="alert" className="text-sm text-red-700">
+              {isHindi ? 'कृपया कम से कम एक अंक (1-9) या अंग्रेज़ी अक्षर लिखें।' : 'Please type at least one digit from 1 to 9 or an English letter.'}
+            </p>
+          )}
 
           {/* Include Owner DOB Toggle */}
           <div className="flex items-center gap-3">
@@ -346,38 +340,10 @@ export default function HouseNumberCalculator({ locale, translations }: Props) {
           </div>
 
           {/* Compatibility Card (if DOB provided) */}
-          {result.compatibility && (
+          {result.rating && (
             <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8">
               <h3 className="text-xl font-bold text-gray-900 mb-4">{t.results.compatibility}</h3>
-
-              <div className={`rounded-xl p-4 border ${getCompatibilityColor(result.compatibility.level)}`}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-semibold">
-                    {t.results[result.compatibility.level as keyof typeof t.results]}
-                  </span>
-                  <span className="text-2xl font-bold">{result.compatibility.score}%</span>
-                </div>
-                <p className="text-sm">
-                  {isHindi
-                    ? result.compatibility.description.hi
-                    : result.compatibility.description.en}
-                </p>
-              </div>
-
-              {/* Score Bar */}
-              <div className="mt-4">
-                <p className="text-sm text-gray-500 mb-2">{t.results.compatibilityScore}</p>
-                <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      result.compatibility.score >= 80 ? 'bg-green-500' :
-                      result.compatibility.score >= 60 ? 'bg-deepteal-500' :
-                      result.compatibility.score >= 40 ? 'bg-amber-500' : 'bg-red-500'
-                    }`}
-                    style={{ width: `${result.compatibility.score}%` }}
-                  />
-                </div>
-              </div>
+              <RatingPanel rating={result.rating} level={result.rating.level} locale={isHindi ? 'hi' : 'en'} />
             </div>
           )}
 

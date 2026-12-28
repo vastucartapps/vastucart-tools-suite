@@ -18,7 +18,8 @@
  */
 
 import { BilingualText } from '@/types';
-import { reduceToSingleDigit, sumDigits } from '@/lib/utils/numbers';
+import { sumDigits } from '@/lib/utils/numbers';
+import { enemiesOf, friendsOf, lifePathOf, mulankOf, personalYearOf, reduce, relationOfNumbers } from './core';
 
 export interface LuckyNumberResult {
   dateOfBirth: string;
@@ -284,37 +285,6 @@ const PLANETARY_RULERSHIP: Record<number, {
 };
 
 /**
- * Number compatibility matrix based on planetary friendships
- * This is derived from Vedic astrology planetary relationships
- */
-const NUMBER_COMPATIBILITY: Record<number, number[]> = {
-  1: [1, 2, 3, 9],      // Sun friends: Moon, Jupiter, Mars
-  2: [1, 2, 3, 5],      // Moon friends: Sun, Jupiter, Mercury
-  3: [1, 2, 3, 9],      // Jupiter friends: Sun, Moon, Mars
-  4: [5, 6, 7, 8],      // Rahu friends: Mercury, Venus, Saturn
-  5: [4, 5, 6, 8],      // Mercury friends: Venus, Saturn
-  6: [4, 5, 6, 8],      // Venus friends: Mercury, Saturn
-  7: [4, 5, 6, 7, 8],   // Ketu similar to Rahu in relationships
-  8: [4, 5, 6, 7, 8],   // Saturn friends: Mercury, Venus
-  9: [1, 2, 3, 9],      // Mars friends: Sun, Moon, Jupiter
-};
-
-/**
- * Numbers to avoid based on planetary enmity
- */
-const NUMBERS_TO_AVOID: Record<number, number[]> = {
-  1: [4, 8],            // Sun enemies: Rahu, Saturn
-  2: [4, 7],            // Moon enemies: Rahu, Ketu
-  3: [5, 6],            // Jupiter enemies: Mercury, Venus
-  4: [1, 2, 9],         // Rahu enemies: Sun, Moon, Mars
-  5: [2],               // Mercury enemies: Moon
-  6: [1, 2],            // Venus enemies: Sun, Moon
-  7: [1, 2, 9],         // Ketu enemies: Sun, Moon, Mars
-  8: [1, 2, 9],         // Saturn enemies: Sun, Moon, Mars
-  9: [4, 5, 7],         // Mars enemies: Rahu, Mercury, Ketu
-};
-
-/**
  * Personal Year meanings - what to focus on each year
  */
 const PERSONAL_YEAR_MEANINGS: Record<number, BilingualText> = {
@@ -468,27 +438,6 @@ export const NUMBER_MEANINGS: Record<number, LuckyNumberMeaning> = {
 };
 
 /**
- * Calculate personal year number
- */
-function calculatePersonalYear(birthDay: number, birthMonth: number, currentYear: number): number {
-  // Personal Year = Birth Day + Birth Month + Current Year (all reduced)
-  const dayReduced = sumDigits(birthDay);
-  const monthReduced = sumDigits(birthMonth);
-  const yearReduced = sumDigits(currentYear);
-  const sum = dayReduced + monthReduced + yearReduced;
-  const reduction = reduceToSingleDigit(sum);
-  return reduction.finalNumber > 9 ? sumDigits(reduction.finalNumber) : reduction.finalNumber;
-}
-
-/**
- * Calculate personal month number
- */
-function calculatePersonalMonth(personalYear: number, currentMonth: number): number {
-  const sum = personalYear + currentMonth;
-  return sum > 9 ? sumDigits(sum) : sum;
-}
-
-/**
  * Generate lucky dates based on primary numbers
  */
 function generateLuckyDates(primaryNumbers: number[], secondaryNumbers: number[]): number[] {
@@ -522,46 +471,28 @@ function generateLuckyDates(primaryNumbers: number[], secondaryNumbers: number[]
 export function calculateLuckyNumbers(
   day: number,
   month: number,
-  year: number
+  year: number,
+  now: Date = new Date()
 ): LuckyNumberResult {
-  // Calculate Life Path Number (most important)
-  const lifePathSum = sumDigits(day) + sumDigits(month) + sumDigits(year);
-  const lifePathReduction = reduceToSingleDigit(lifePathSum);
-  const lifePathNumber = lifePathReduction.finalNumber > 9
-    ? sumDigits(lifePathReduction.finalNumber)
-    : lifePathReduction.finalNumber;
+  // One digit each: a lucky number is always 1 to 9.
+  const lifePathNumber = reduce(lifePathOf(day, month, year));
+  const birthDayNumber = mulankOf(day);
 
-  // Calculate Birth Day Number (innate talents)
-  const birthDayReduction = reduceToSingleDigit(day);
-  const birthDayNumber = birthDayReduction.finalNumber > 9
-    ? sumDigits(birthDayReduction.finalNumber)
-    : birthDayReduction.finalNumber;
-
-  // Current year calculations (using 2025 for SSR stability)
-  const currentYear = 2025;
-  const currentMonth = 1; // January for default
-  const personalYearNumber = calculatePersonalYear(day, month, currentYear);
-  const personalMonthNumber = calculatePersonalMonth(personalYearNumber, currentMonth);
+  const personalYearNumber = personalYearOf(day, month, now.getFullYear());
+  const personalMonthNumber = reduce(personalYearNumber + now.getMonth() + 1);
 
   // Get planetary rulership data based on Birth Day Number
   const planetaryData = PLANETARY_RULERSHIP[birthDayNumber] || PLANETARY_RULERSHIP[1];
 
-  // Primary lucky numbers: Life Path, Birth Day, and their combination
-  const primarySet = new Set([lifePathNumber, birthDayNumber]);
-  // Add the sum of both if it's different
-  const combinedSum = lifePathNumber + birthDayNumber;
-  const combinedReduced = combinedSum > 9 ? sumDigits(combinedSum) : combinedSum;
-  if (combinedReduced !== lifePathNumber && combinedReduced !== birthDayNumber) {
-    primarySet.add(combinedReduced);
-  }
-  const primaryLuckyNumbers = Array.from(primarySet).sort((a, b) => a - b);
+  // Your own two numbers come first, whatever they think of each other.
+  const primaryLuckyNumbers = [...new Set([birthDayNumber, lifePathNumber])].sort((a, b) => a - b);
+  const others = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => !primaryLuckyNumbers.includes(n));
+  const enemyOf = (n: number) => primaryLuckyNumbers.filter((own) => relationOfNumbers(n, own) === 'enemy').length;
+  const friendOf = (n: number) => primaryLuckyNumbers.filter((own) => relationOfNumbers(n, own) === 'friend').length;
 
-  // Secondary lucky numbers from compatibility
-  const compatibleWithLifePath = NUMBER_COMPATIBILITY[lifePathNumber] || [];
-  const compatibleWithBirthDay = NUMBER_COMPATIBILITY[birthDayNumber] || [];
-  const secondarySet = new Set([...compatibleWithLifePath, ...compatibleWithBirthDay]);
-  primaryLuckyNumbers.forEach((n) => secondarySet.delete(n));
-  const secondaryLuckyNumbers = Array.from(secondarySet).sort((a, b) => a - b);
+  // A number is lucky or to be avoided, never both: a friend of one that is an enemy of the other is left out.
+  const secondaryLuckyNumbers = others.filter((n) => friendOf(n) > 0 && enemyOf(n) === 0);
+  const avoidNumbers = others.filter((n) => enemyOf(n) > 0 && friendOf(n) === 0);
 
   // Lucky dates (dates that resonate)
   const luckyDates = generateLuckyDates(primaryLuckyNumbers, secondaryLuckyNumbers);
@@ -574,13 +505,6 @@ export function calculateLuckyNumbers(
       luckyMonths.push({ month: m, name: MONTH_NAMES[m] });
     }
   }
-
-  // Numbers to avoid
-  const avoidSet = new Set([
-    ...(NUMBERS_TO_AVOID[lifePathNumber] || []),
-    ...(NUMBERS_TO_AVOID[birthDayNumber] || []),
-  ]);
-  const avoidNumbers = Array.from(avoidSet).sort((a, b) => a - b);
 
   return {
     dateOfBirth: `${day}/${month}/${year}`,
@@ -622,8 +546,8 @@ export function getNumberCompatibility(
   baseNumber: number,
   checkNumber: number
 ): { status: 'harmonious' | 'neutral' | 'challenging'; description: { en: string; hi: string } } {
-  const compatible = NUMBER_COMPATIBILITY[baseNumber] || [];
-  const avoid = NUMBERS_TO_AVOID[baseNumber] || [];
+  const compatible = friendsOf(baseNumber);
+  const avoid = enemiesOf(baseNumber);
 
   if (compatible.includes(checkNumber)) {
     return {

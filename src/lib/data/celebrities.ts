@@ -5,6 +5,8 @@
  * Used to show "Famous people with same [result]" in calculator tools.
  */
 
+import { birthNumbersFromText, PYTHAGOREAN, reduce, sumLetters } from '../numerology/core';
+
 export interface Celebrity {
   name: string;
   nameHi: string;
@@ -20,37 +22,6 @@ export interface Celebrity {
   sunSign: number;          // 0-11 (Aries-Pisces, Western)
   moonSign?: number;        // 0-11 (requires birth time for accuracy)
   nakshatra?: number;       // 0-26 (requires birth time for accuracy)
-}
-
-// Helper to reduce a number to single digit or master number
-function reduceToDigit(num: number): number {
-  while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
-    num = num.toString().split('').map(Number).reduce((a, b) => a + b, 0);
-  }
-  return num;
-}
-
-// Helper to calculate life path number (correct method: reduce day, month, year separately first)
-function calculateLifePath(date: string): number {
-  const [year, month, day] = date.split('-').map(Number);
-
-  // Reduce each component separately
-  const dayReduced = reduceToDigit(day);
-  const monthReduced = reduceToDigit(month);
-  const yearReduced = reduceToDigit(year);
-
-  // Sum and reduce final result
-  const total = dayReduced + monthReduced + yearReduced;
-  return reduceToDigit(total);
-}
-
-// Helper to calculate mulank (day of birth reduced)
-function calculateMulank(day: number): number {
-  let sum = day;
-  while (sum > 9) {
-    sum = sum.toString().split('').map(Number).reduce((a, b) => a + b, 0);
-  }
-  return sum;
 }
 
 // Helper to get sun sign from date (Western astrology)
@@ -84,7 +55,7 @@ function getSunSign(month: number, day: number): number {
  * Celebrity Database
  * Birth dates verified from public records/Wikipedia
  */
-export const CELEBRITIES: Celebrity[] = [
+const PEOPLE: Omit<Celebrity, 'lifePathNumber' | 'destinyNumber' | 'mulank' | 'bhagyank'>[] = [
   // POLITICIANS & LEADERS
   {
     name: 'Narendra Modi',
@@ -92,10 +63,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1950-09-17',
     profession: 'Prime Minister',
     professionHi: 'प्रधानमंत्री',
-    lifePathNumber: calculateLifePath('1950-09-17'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(17), // 8
-    bhagyank: 4,
     sunSign: getSunSign(9, 17), // Virgo (5)
   },
   {
@@ -104,10 +71,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1931-10-15',
     profession: 'Scientist & President',
     professionHi: 'वैज्ञानिक और राष्ट्रपति',
-    lifePathNumber: calculateLifePath('1931-10-15'), // 2
-    destinyNumber: 2,
-    mulank: calculateMulank(15), // 6
-    bhagyank: 2,
     sunSign: getSunSign(10, 15), // Libra (6)
   },
   {
@@ -116,10 +79,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1869-10-02',
     profession: 'Freedom Fighter',
     professionHi: 'स्वतंत्रता सेनानी',
-    lifePathNumber: calculateLifePath('1869-10-02'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(2), // 2
-    bhagyank: 9,
     sunSign: getSunSign(10, 2), // Libra (6)
   },
   {
@@ -128,10 +87,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1889-11-14',
     profession: 'First Prime Minister',
     professionHi: 'प्रथम प्रधानमंत्री',
-    lifePathNumber: calculateLifePath('1889-11-14'), // 6
-    destinyNumber: 6,
-    mulank: calculateMulank(14), // 5
-    bhagyank: 6,
     sunSign: getSunSign(11, 14), // Scorpio (7)
   },
   {
@@ -140,10 +95,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1917-11-19',
     profession: 'Prime Minister',
     professionHi: 'प्रधानमंत्री',
-    lifePathNumber: calculateLifePath('1917-11-19'), // 2
-    destinyNumber: 2,
-    mulank: calculateMulank(19), // 1
-    bhagyank: 2,
     sunSign: getSunSign(11, 19), // Scorpio (7)
   },
   {
@@ -152,10 +103,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1875-10-31',
     profession: 'Freedom Fighter',
     professionHi: 'स्वतंत्रता सेनानी',
-    lifePathNumber: calculateLifePath('1875-10-31'), // 7
-    destinyNumber: 7,
-    mulank: calculateMulank(31), // 4
-    bhagyank: 7,
     sunSign: getSunSign(10, 31), // Scorpio (7)
   },
   {
@@ -164,10 +111,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1897-01-23',
     profession: 'Freedom Fighter',
     professionHi: 'स्वतंत्रता सेनानी',
-    lifePathNumber: calculateLifePath('1897-01-23'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(23), // 5
-    bhagyank: 4,
     sunSign: getSunSign(1, 23), // Aquarius (10)
   },
 
@@ -178,10 +121,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1942-10-11',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1942-10-11'), // 1
-    destinyNumber: 1,
-    mulank: calculateMulank(11), // 2
-    bhagyank: 1,
     sunSign: getSunSign(10, 11), // Libra (6)
   },
   {
@@ -190,10 +129,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1965-11-02',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1965-11-02'), // 7
-    destinyNumber: 7,
-    mulank: calculateMulank(2), // 2
-    bhagyank: 7,
     sunSign: getSunSign(11, 2), // Scorpio (7)
   },
   {
@@ -202,10 +137,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1965-12-27',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1965-12-27'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(27), // 9
-    bhagyank: 5,
     sunSign: getSunSign(12, 27), // Capricorn (9)
   },
   {
@@ -214,10 +145,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1965-03-14',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1965-03-14'), // 2
-    destinyNumber: 2,
-    mulank: calculateMulank(14), // 5
-    bhagyank: 2,
     sunSign: getSunSign(3, 14), // Pisces (11)
   },
   {
@@ -226,10 +153,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1950-12-12',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1950-12-12'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(12), // 3
-    bhagyank: 3,
     sunSign: getSunSign(12, 12), // Sagittarius (8)
   },
   {
@@ -238,10 +161,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1986-01-05',
     profession: 'Actress',
     professionHi: 'अभिनेत्री',
-    lifePathNumber: calculateLifePath('1986-01-05'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(5), // 5
-    bhagyank: 3,
     sunSign: getSunSign(1, 5), // Capricorn (9)
   },
   {
@@ -250,10 +169,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1982-07-18',
     profession: 'Actress',
     professionHi: 'अभिनेत्री',
-    lifePathNumber: calculateLifePath('1982-07-18'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(18), // 9
-    bhagyank: 9,
     sunSign: getSunSign(7, 18), // Cancer (3)
   },
   {
@@ -262,10 +177,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1973-11-01',
     profession: 'Actress',
     professionHi: 'अभिनेत्री',
-    lifePathNumber: calculateLifePath('1973-11-01'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(1), // 1
-    bhagyank: 5,
     sunSign: getSunSign(11, 1), // Scorpio (7)
   },
   {
@@ -274,10 +185,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1967-09-09',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1967-09-09'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(9), // 9
-    bhagyank: 5,
     sunSign: getSunSign(9, 9), // Virgo (5)
   },
   {
@@ -286,10 +193,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1974-01-10',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1974-01-10'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(10), // 1
-    bhagyank: 5,
     sunSign: getSunSign(1, 10), // Capricorn (9)
   },
   {
@@ -298,10 +201,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1980-09-21',
     profession: 'Actress',
     professionHi: 'अभिनेत्री',
-    lifePathNumber: calculateLifePath('1980-09-21'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(21), // 3
-    bhagyank: 3,
     sunSign: getSunSign(9, 21), // Virgo (5)
   },
   {
@@ -310,10 +209,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1985-07-06',
     profession: 'Actor',
     professionHi: 'अभिनेता',
-    lifePathNumber: calculateLifePath('1985-07-06'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(6), // 6
-    bhagyank: 9,
     sunSign: getSunSign(7, 6), // Cancer (3)
   },
   {
@@ -322,10 +217,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1993-03-15',
     profession: 'Actress',
     professionHi: 'अभिनेत्री',
-    lifePathNumber: calculateLifePath('1993-03-15'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(15), // 6
-    bhagyank: 4,
     sunSign: getSunSign(3, 15), // Pisces (11)
   },
 
@@ -336,10 +227,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1973-04-24',
     profession: 'Cricketer',
     professionHi: 'क्रिकेटर',
-    lifePathNumber: calculateLifePath('1973-04-24'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(24), // 6
-    bhagyank: 3,
     sunSign: getSunSign(4, 24), // Taurus (1)
   },
   {
@@ -348,10 +235,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1981-07-07',
     profession: 'Cricketer',
     professionHi: 'क्रिकेटर',
-    lifePathNumber: calculateLifePath('1981-07-07'), // 6
-    destinyNumber: 6,
-    mulank: calculateMulank(7), // 7
-    bhagyank: 6,
     sunSign: getSunSign(7, 7), // Cancer (3)
   },
   {
@@ -360,10 +243,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1988-11-05',
     profession: 'Cricketer',
     professionHi: 'क्रिकेटर',
-    lifePathNumber: calculateLifePath('1988-11-05'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(5), // 5
-    bhagyank: 5,
     sunSign: getSunSign(11, 5), // Scorpio (7)
   },
   {
@@ -372,10 +251,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1959-01-06',
     profession: 'Cricketer',
     professionHi: 'क्रिकेटर',
-    lifePathNumber: calculateLifePath('1959-01-06'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(6), // 6
-    bhagyank: 4,
     sunSign: getSunSign(1, 6), // Capricorn (9)
   },
   {
@@ -384,10 +259,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1987-04-30',
     profession: 'Cricketer',
     professionHi: 'क्रिकेटर',
-    lifePathNumber: calculateLifePath('1987-04-30'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(30), // 3
-    bhagyank: 5,
     sunSign: getSunSign(4, 30), // Taurus (1)
   },
   {
@@ -396,10 +267,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1995-07-05',
     profession: 'Badminton Player',
     professionHi: 'बैडमिंटन खिलाड़ी',
-    lifePathNumber: calculateLifePath('1995-07-05'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(5), // 5
-    bhagyank: 9,
     sunSign: getSunSign(7, 5), // Cancer (3)
   },
   {
@@ -408,10 +275,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1990-03-17',
     profession: 'Badminton Player',
     professionHi: 'बैडमिंटन खिलाड़ी',
-    lifePathNumber: calculateLifePath('1990-03-17'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(17), // 8
-    bhagyank: 3,
     sunSign: getSunSign(3, 17), // Pisces (11)
   },
   {
@@ -420,10 +283,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1983-03-01',
     profession: 'Boxer',
     professionHi: 'मुक्केबाज',
-    lifePathNumber: calculateLifePath('1983-03-01'), // 7
-    destinyNumber: 7,
-    mulank: calculateMulank(1), // 1
-    bhagyank: 7,
     sunSign: getSunSign(3, 1), // Pisces (11)
   },
   {
@@ -432,10 +291,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1997-12-24',
     profession: 'Javelin Thrower',
     professionHi: 'भाला फेंक खिलाड़ी',
-    lifePathNumber: calculateLifePath('1997-12-24'), // 7
-    destinyNumber: 7,
-    mulank: calculateMulank(24), // 6
-    bhagyank: 7,
     sunSign: getSunSign(12, 24), // Capricorn (9)
   },
 
@@ -446,10 +301,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1957-04-19',
     profession: 'Business Tycoon',
     professionHi: 'उद्योगपति',
-    lifePathNumber: calculateLifePath('1957-04-19'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(19), // 1
-    bhagyank: 9,
     sunSign: getSunSign(4, 19), // Aries (0)
   },
   {
@@ -458,10 +309,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1937-12-28',
     profession: 'Industrialist',
     professionHi: 'उद्योगपति',
-    lifePathNumber: calculateLifePath('1937-12-28'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(28), // 1
-    bhagyank: 5,
     sunSign: getSunSign(12, 28), // Capricorn (9)
   },
   {
@@ -470,10 +317,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1972-06-10',
     profession: 'CEO Google',
     professionHi: 'गूगल सीईओ',
-    lifePathNumber: calculateLifePath('1972-06-10'), // 8
-    destinyNumber: 8,
-    mulank: calculateMulank(10), // 1
-    bhagyank: 8,
     sunSign: getSunSign(6, 10), // Gemini (2)
   },
   {
@@ -482,10 +325,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1967-08-19',
     profession: 'CEO Microsoft',
     professionHi: 'माइक्रोसॉफ्ट सीईओ',
-    lifePathNumber: calculateLifePath('1967-08-19'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(19), // 1
-    bhagyank: 5,
     sunSign: getSunSign(8, 19), // Leo (4)
   },
   {
@@ -494,10 +333,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1932-12-28',
     profession: 'Industrialist',
     professionHi: 'उद्योगपति',
-    lifePathNumber: calculateLifePath('1932-12-28'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(28), // 1
-    bhagyank: 9,
     sunSign: getSunSign(12, 28), // Capricorn (9)
   },
 
@@ -508,10 +343,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1863-01-12',
     profession: 'Spiritual Leader',
     professionHi: 'आध्यात्मिक नेता',
-    lifePathNumber: calculateLifePath('1863-01-12'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(12), // 3
-    bhagyank: 4,
     sunSign: getSunSign(1, 12), // Capricorn (9)
   },
   {
@@ -520,10 +351,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1861-05-07',
     profession: 'Poet & Nobel Laureate',
     professionHi: 'कवि और नोबेल पुरस्कार विजेता',
-    lifePathNumber: calculateLifePath('1861-05-07'), // 1
-    destinyNumber: 1,
-    mulank: calculateMulank(7), // 7
-    bhagyank: 1,
     sunSign: getSunSign(5, 7), // Taurus (1)
   },
   {
@@ -532,10 +359,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1907-09-28',
     profession: 'Freedom Fighter',
     professionHi: 'स्वतंत्रता सेनानी',
-    lifePathNumber: calculateLifePath('1907-09-28'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(28), // 1
-    bhagyank: 9,
     sunSign: getSunSign(9, 28), // Libra (6)
   },
   {
@@ -544,10 +367,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1879-02-13',
     profession: 'Poet & Freedom Fighter',
     professionHi: 'कवयित्री और स्वतंत्रता सेनानी',
-    lifePathNumber: calculateLifePath('1879-02-13'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(13), // 4
-    bhagyank: 4,
     sunSign: getSunSign(2, 13), // Aquarius (10)
   },
   {
@@ -556,10 +375,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1910-08-26',
     profession: 'Humanitarian',
     professionHi: 'मानवतावादी',
-    lifePathNumber: calculateLifePath('1910-08-26'), // 9
-    destinyNumber: 9,
-    mulank: calculateMulank(26), // 8
-    bhagyank: 9,
     sunSign: getSunSign(8, 26), // Virgo (5)
   },
 
@@ -570,10 +385,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1888-11-07',
     profession: 'Physicist & Nobel Laureate',
     professionHi: 'भौतिक विज्ञानी',
-    lifePathNumber: calculateLifePath('1888-11-07'), // 6
-    destinyNumber: 6,
-    mulank: calculateMulank(7), // 7
-    bhagyank: 6,
     sunSign: getSunSign(11, 7), // Scorpio (7)
   },
   {
@@ -582,10 +393,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1909-10-30',
     profession: 'Nuclear Physicist',
     professionHi: 'परमाणु भौतिक विज्ञानी',
-    lifePathNumber: calculateLifePath('1909-10-30'), // 5
-    destinyNumber: 5,
-    mulank: calculateMulank(30), // 3
-    bhagyank: 5,
     sunSign: getSunSign(10, 30), // Scorpio (7)
   },
   {
@@ -594,10 +401,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1919-08-12',
     profession: 'Space Scientist',
     professionHi: 'अंतरिक्ष वैज्ञानिक',
-    lifePathNumber: calculateLifePath('1919-08-12'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(12), // 3
-    bhagyank: 4,
     sunSign: getSunSign(8, 12), // Leo (4)
   },
 
@@ -608,10 +411,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1929-09-28',
     profession: 'Singer',
     professionHi: 'गायिका',
-    lifePathNumber: calculateLifePath('1929-09-28'), // 4
-    destinyNumber: 4,
-    mulank: calculateMulank(28), // 1
-    bhagyank: 4,
     sunSign: getSunSign(9, 28), // Libra (6)
   },
   {
@@ -620,10 +419,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1967-01-06',
     profession: 'Music Composer',
     professionHi: 'संगीतकार',
-    lifePathNumber: calculateLifePath('1967-01-06'), // 3
-    destinyNumber: 3,
-    mulank: calculateMulank(6), // 6
-    bhagyank: 3,
     sunSign: getSunSign(1, 6), // Capricorn (9)
   },
   {
@@ -632,10 +427,6 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1929-08-04',
     profession: 'Singer & Actor',
     professionHi: 'गायक और अभिनेता',
-    lifePathNumber: calculateLifePath('1929-08-04'), // 6
-    destinyNumber: 6,
-    mulank: calculateMulank(4), // 4
-    bhagyank: 6,
     sunSign: getSunSign(8, 4), // Leo (4)
   },
   {
@@ -644,13 +435,21 @@ export const CELEBRITIES: Celebrity[] = [
     birthDate: '1924-12-24',
     profession: 'Singer',
     professionHi: 'गायक',
-    lifePathNumber: calculateLifePath('1924-12-24'), // 7
-    destinyNumber: 7,
-    mulank: calculateMulank(24), // 6
-    bhagyank: 7,
     sunSign: getSunSign(12, 24), // Capricorn (9)
   },
 ];
+
+/** Every number is worked out from the birth date and the name, the same way the calculators do it. */
+export const CELEBRITIES: Celebrity[] = PEOPLE.map((person) => {
+  const { mulank, lifePath } = birthNumbersFromText(person.birthDate);
+  return {
+    ...person,
+    lifePathNumber: lifePath,
+    destinyNumber: reduce(sumLetters(person.name, PYTHAGOREAN), true),
+    mulank,
+    bhagyank: reduce(lifePath),
+  };
+});
 
 /**
  * Get celebrities by Life Path Number

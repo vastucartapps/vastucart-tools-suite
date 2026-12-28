@@ -16,6 +16,7 @@ import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
+import { ratingLabel } from '@/components/tools/rating-panel';
 import { analyzeLoveCompatibility, type LoveCompatibilityResult } from '@/lib/numerology/love-compatibility';
 
 interface LoveCompatibilityCalculatorProps {
@@ -85,28 +86,6 @@ export default function LoveCompatibilityCalculator({ locale }: LoveCompatibilit
   // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
-
-  // Compatibility level color
-  const getLevelColor = (level: LoveCompatibilityResult['compatibilityLevel']) => {
-    switch (level) {
-      case 'soulmate': return 'text-pink-600 bg-pink-100';
-      case 'excellent': return 'text-green-600 bg-green-100';
-      case 'good': return 'text-deepteal-600 bg-deepteal-100';
-      case 'moderate': return 'text-yellow-600 bg-yellow-100';
-      case 'challenging': return 'text-orange-600 bg-orange-100';
-    }
-  };
-
-  const getLevelLabel = (level: LoveCompatibilityResult['compatibilityLevel']) => {
-    const labels = {
-      soulmate: { en: ' Soulmate Match', hi: ' आत्मिक साथी' },
-      excellent: { en: ' Excellent Match', hi: ' उत्कृष्ट मेल' },
-      good: { en: ' Good Match', hi: ' अच्छा मेल' },
-      moderate: { en: ' Moderate Match', hi: ' मध्यम मेल' },
-      challenging: { en: ' Needs Work', hi: ' प्रयास की आवश्यकता' },
-    };
-    return labels[level][locale];
-  };
 
   return (
     <ToolLayout
@@ -222,7 +201,7 @@ export default function LoveCompatibilityCalculator({ locale }: LoveCompatibilit
                     <p className="text-sm text-gray-600 mb-2">{result.partner1.name}</p>
                     <NumberDisplay
                       number={result.partner1.lifePathNumber}
-                      label={locale === 'en' ? 'Life Path' : 'मूलांक'}
+                      label={locale === 'en' ? 'Life Path' : 'भाग्यांक'}
                       isMasterNumber={result.partner1.isMasterNumber}
                       size="md"
                     />
@@ -234,34 +213,34 @@ export default function LoveCompatibilityCalculator({ locale }: LoveCompatibilit
                     <p className="text-sm text-gray-600 mb-2">{result.partner2.name}</p>
                     <NumberDisplay
                       number={result.partner2.lifePathNumber}
-                      label={locale === 'en' ? 'Life Path' : 'मूलांक'}
+                      label={locale === 'en' ? 'Life Path' : 'भाग्यांक'}
                       isMasterNumber={result.partner2.isMasterNumber}
                       size="md"
                     />
                   </div>
                 </div>
 
-                {/* Compatibility Score */}
-                <div className="w-full max-w-[200px] mx-auto overflow-hidden relative">
-                  <ScoreMeter
-                    value={result.compatibilityScore}
-                    max={100}
-                    size="lg"
-                    color="warmaccent"
-                    label={locale === 'en' ? 'Compatibility' : 'संगतता'}
-                    showValue
-                  />
-                </div>
-
-                {/* Compatibility Level */}
-                <span className={`inline-block px-6 py-3 rounded-full text-lg font-semibold ${getLevelColor(result.compatibilityLevel)}`}>
-                  {getLevelLabel(result.compatibilityLevel)}
+                <ScoreMeter
+                  value={result.points}
+                  max={result.outOf}
+                  size="lg"
+                  color="warmaccent"
+                  label={locale === 'en' ? `out of ${result.outOf}` : `${result.outOf} में से`}
+                  showValue
+                />
+                <span className="inline-block px-6 py-3 rounded-full text-lg font-semibold text-deepteal-800 bg-deepteal-100">
+                  {ratingLabel(result.level, locale)}
                 </span>
+                {result.namesLeftOut && (
+                  <p className="text-sm text-gray-700 text-center">
+                    {locale === 'en' ? 'Only the birth dates were compared. Write both names in English letters to count them too.' : 'केवल जन्म तिथियों की तुलना की गई। नाम भी गिनने के लिए दोनों नाम अंग्रेज़ी अक्षरों में लिखें।'}
+                  </p>
+                )}
               </div>
 
               <ShareResult
                 title={locale === 'en' ? 'Our Love Compatibility' : 'हमारी प्रेम संगतता'}
-                text={`${locale === 'en' ? `${result.partner1.name} & ${result.partner2.name}: ${result.compatibilityScore}% compatible!` : `${result.partner1.name} और ${result.partner2.name}: ${result.compatibilityScore}% संगत!`}`}
+                text={result.verdict[locale]}
                 url={locale === 'en' ? `https://www.vastucart.in/tools/love-compatibility-numerology` : `https://www.vastucart.in/${locale}/tools/love-compatibility-numerology`}
                 shareLabel={tCommon('share')}
                 copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
@@ -292,23 +271,10 @@ export default function LoveCompatibilityCalculator({ locale }: LoveCompatibilit
                 {locale === 'en' ? 'Compatibility Areas' : 'संगतता क्षेत्र'}
               </h3>
               <div className="space-y-4">
-                {result.compatibilityAreas.map((area, idx) => (
-                  <div key={idx}>
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="font-medium text-gray-700">
-                        {locale === 'hi' ? area.area.hi : area.area.en}
-                      </span>
-                      <span className="text-sm text-gray-500">{area.score}%</span>
-                    </div>
-                    <CompatibilityBar
-                      score={area.score}
-                      maxScore={100}
-                      label={locale === 'hi' ? area.area.hi : area.area.en}
-                      size="sm"
-                    />
-                    <p className="text-sm text-gray-600 mt-1">
-                      {locale === 'hi' ? area.description.hi : area.description.en}
-                    </p>
+                {result.areas.map((area) => (
+                  <div key={area.area.en}>
+                    <CompatibilityBar score={area.points} maxScore={2} label={area.area[locale]} size="sm" />
+                    <p className="text-sm text-gray-700 mt-1">{area.numbers[locale]}. {area.description[locale]}</p>
                   </div>
                 ))}
               </div>

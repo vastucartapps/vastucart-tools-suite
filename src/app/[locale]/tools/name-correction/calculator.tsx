@@ -7,11 +7,11 @@ import { useLocale, useTranslations } from 'next-intl';
 import { CustomSelect } from '@/components/ui/custom-select';
 import {
   calculateNameCorrection,
-  analyzeNameCompatibility,
   NameCorrectionResult,
-  NameSuggestion,
-  LetterSuggestion,
 } from '@/lib/numerology/name-correction';
+import { isRealDate, planetNameOf, type Rating } from '@/lib/numerology/core';
+import type { SpellingChange } from '@/lib/numerology/spelling-changes';
+import { ratingLabel } from '@/components/tools/rating-panel';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
@@ -168,181 +168,24 @@ function AnimatedNumber({
 }
 
 // ============================================================================
-// Compatibility Meter
+// Rating Meter
 // ============================================================================
-function CompatibilityMeter({
-  score,
-  compatibility,
-  locale,
-}: {
-  score: number;
-  compatibility: 'excellent' | 'good' | 'neutral' | 'challenging';
-  locale: 'en' | 'hi';
-}) {
+function RatingMeter({ rating, locale }: { rating: Rating; locale: 'en' | 'hi' }) {
   const colors = {
     excellent: { bg: 'bg-green-500', ring: 'ring-green-200' },
     good: { bg: 'bg-deepteal-500', ring: 'ring-deepteal-200' },
-    neutral: { bg: 'bg-yellow-500', ring: 'ring-yellow-200' },
+    average: { bg: 'bg-yellow-500', ring: 'ring-yellow-200' },
     challenging: { bg: 'bg-red-500', ring: 'ring-red-200' },
-  };
-
-  const labels = {
-    excellent: { en: 'Excellent', hi: 'उत्कृष्ट' },
-    good: { en: 'Good', hi: 'अच्छा' },
-    neutral: { en: 'Neutral', hi: 'तटस्थ' },
-    challenging: { en: 'Challenging', hi: 'चुनौतीपूर्ण' },
-  };
+  }[rating.level];
 
   return (
-    <div className="relative">
-      <div className={`w-32 h-32 rounded-full ring-8 ${colors[compatibility].ring} p-2`}>
-        <div className="w-full h-full rounded-full bg-gray-100 relative overflow-hidden">
-          <div
-            style={{ height: `${score}%` }}
-            className={`absolute bottom-0 left-0 right-0 ${colors[compatibility].bg}`}
-          />
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-3xl font-bold text-gray-800">{score}%</span>
-            <span className="text-xs text-gray-600">{labels[compatibility][locale]}</span>
-          </div>
+    <div className={`w-32 h-32 rounded-full ring-8 ${colors.ring} p-2`}>
+      <div className="w-full h-full rounded-full bg-gray-100 relative overflow-hidden">
+        <div style={{ height: `${(rating.points / rating.outOf) * 100}%` }} className={`absolute bottom-0 left-0 right-0 ${colors.bg}`} />
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-3xl font-bold text-gray-900">{rating.points}/{rating.outOf}</span>
+          <span className="text-xs text-gray-900">{ratingLabel(rating.level, locale)}</span>
         </div>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// Suggestion Card - Enhanced
-// ============================================================================
-function SuggestionCard({
-  suggestion,
-  locale,
-  index,
-  onCompare,
-}: {
-  suggestion: NameSuggestion;
-  locale: 'en' | 'hi';
-  index: number;
-  onCompare: (name: string) => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-
-  const changeTypeConfig = {
-    addition: {
-      color: 'from-deepteal-500 to-cyan-500',
-      bg: 'bg-deepteal-50',
-      text: 'text-deepteal-700',
-      icon: '+',
-      label: { en: 'Addition', hi: 'जोड़' },
-    },
-    removal: {
-      color: 'from-red-500 to-rose-500',
-      bg: 'bg-red-50',
-      text: 'text-red-700',
-      icon: '-',
-      label: { en: 'Removal', hi: 'हटाव' },
-    },
-    replacement: {
-      color: 'from-deepteal-500 to-warmaccent-500',
-      bg: 'bg-deepteal-50',
-      text: 'text-deepteal-700',
-      icon: '',
-      label: { en: 'Replace', hi: 'बदलें' },
-    },
-    spelling: {
-      color: 'from-emerald-500 to-green-500',
-      bg: 'bg-green-50',
-      text: 'text-green-700',
-      icon: '',
-      label: { en: 'Spelling', hi: 'वर्तनी' },
-    },
-  };
-
-  const config = changeTypeConfig[suggestion.changeType];
-  const scoreColor = suggestion.compatibilityScore >= 80 ? 'text-green-600' : suggestion.compatibilityScore >= 60 ? 'text-deepteal-600' : 'text-amber-600';
-
-  return (
-    <div
-      className="group animate-fade-in-up"
-    >
-      <div
-        onClick={() => setExpanded(!expanded)}
-        className={`relative bg-white rounded-2xl border-2 ${expanded ? 'border-deepteal-400' : 'border-gray-100'} shadow-md hover:shadow-xl transition-all cursor-pointer overflow-hidden`}
-      >
-        {/* Rank Badge */}
-        <div className={`absolute top-0 left-0 w-10 h-10 bg-gradient-to-br ${config.color} rounded-br-2xl flex items-center justify-center text-white font-bold shadow`}>
-          {index + 1}
-        </div>
-
-        <div className="p-5 pl-14">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex-1">
-              {/* Change Type Badge */}
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`${config.bg} ${config.text} px-2 py-0.5 rounded-lg text-xs font-semibold flex items-center gap-1`}>
-                  <span>{config.icon}</span>
-                  {config.label[locale]}
-                </span>
-              </div>
-
-              {/* Suggested Name */}
-              <h3 className="text-2xl font-bold text-gray-800 mb-1 tracking-wide">
-                {suggestion.name}
-              </h3>
-
-              {/* Change Description */}
-              <p className="text-sm text-gray-500">
-                {suggestion.changeDescription[locale]}
-              </p>
-
-              {/* Number badges */}
-              <div className="flex items-center gap-4 mt-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-7 h-7 rounded-full bg-deepteal-100 flex items-center justify-center text-deepteal-700 font-bold text-sm">
-                    {suggestion.pythagoreanNumber}
-                  </span>
-                  <span className="text-xs text-gray-500">Pyth.</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-7 h-7 rounded-full bg-deepteal-100 flex items-center justify-center text-deepteal-700 font-bold text-sm">
-                    {suggestion.chaldeanNumber}
-                  </span>
-                  <span className="text-xs text-gray-500">Chal.</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Score Circle */}
-            <div className="flex flex-col items-center">
-              <div className={`w-16 h-16 rounded-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center border-4 ${suggestion.compatibilityScore >= 80 ? 'border-green-400' : suggestion.compatibilityScore >= 60 ? 'border-deepteal-400' : 'border-amber-400'}`}>
-                <span className={`text-xl font-bold ${scoreColor}`}>{suggestion.compatibilityScore}%</span>
-              </div>
-              <span className="text-xs text-gray-500 mt-1">
-                {locale === 'en' ? 'Match' : 'मेल'}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Expanded Details */}
-          {expanded && (
-            <div
-              className="border-t border-gray-100 bg-gradient-to-r from-gray-50 to-slate-50 animate-fade-in-up"
-            >
-              <div className="p-5">
-                <p className="text-gray-700 mb-4">{suggestion.reasoning[locale]}</p>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onCompare(suggestion.name);
-                  }}
-                  className="px-4 py-2 bg-deepteal-500 text-white rounded-lg text-sm font-medium hover:bg-deepteal-600 transition-colors"
-                >
-                  {locale === 'en' ? 'Compare with Original' : 'मूल से तुलना करें'}
-                </button>
-              </div>
-            </div>
-          )}
       </div>
     </div>
   );
@@ -356,7 +199,7 @@ function LetterSuggestionCard({
   locale,
   index,
 }: {
-  suggestion: LetterSuggestion;
+  suggestion: SpellingChange;
   locale: 'en' | 'hi';
   index: number;
 }) {
@@ -390,8 +233,8 @@ function LetterSuggestionCard({
   };
 
   const config = operationConfig[suggestion.operation];
-  const scoreColor = suggestion.alignmentScore >= 80 ? 'text-green-600 border-green-400' :
-                     suggestion.alignmentScore >= 60 ? 'text-deepteal-600 border-deepteal-400' :
+  const scoreColor = suggestion.to.level === 'excellent' ? 'text-green-600 border-green-400' :
+                     suggestion.to.level === 'good' ? 'text-deepteal-600 border-deepteal-400' :
                      'text-amber-600 border-amber-400';
 
   return (
@@ -421,23 +264,18 @@ function LetterSuggestionCard({
                 {suggestion.letter}
               </span>
               <div>
-                <p className="text-sm text-gray-500">
-                  {locale === 'en' ? 'Pythagorean value:' : 'पाइथागोरियन मान:'} {suggestion.letterValue.pythagorean}
-                </p>
-                <p className="text-sm text-gray-500">
-                  {locale === 'en' ? 'Chaldean value:' : 'कैल्डियन मान:'} {suggestion.letterValue.chaldean}
-                </p>
+                <p className="text-lg font-semibold text-gray-900">{suggestion.spelling}</p>
               </div>
             </div>
 
             {/* Vibrational Shift */}
             <div className="flex items-center gap-2 text-sm">
               <span className="px-2 py-1 bg-gray-100 rounded font-medium">
-                {suggestion.vibrationalShift.fromPlanet[locale]} ({suggestion.vibrationalShift.fromNumber})
+                {planetNameOf(suggestion.fromNumber)[locale]} ({suggestion.fromNumber})
               </span>
               <span className="text-gray-400">→</span>
               <span className={`px-2 py-1 ${config.bg} ${config.text} rounded font-medium`}>
-                {suggestion.vibrationalShift.toPlanet[locale]} ({suggestion.vibrationalShift.toNumber})
+                {planetNameOf(suggestion.toNumber)[locale]} ({suggestion.toNumber})
               </span>
             </div>
           </div>
@@ -445,10 +283,10 @@ function LetterSuggestionCard({
           {/* Alignment Score */}
           <div className="flex flex-col items-center">
             <div className={`w-16 h-16 rounded-full bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center border-4 ${scoreColor}`}>
-              <span className={`text-xl font-bold ${scoreColor.split(' ')[0]}`}>{suggestion.alignmentScore}%</span>
+              <span className={`text-xl font-bold ${scoreColor.split(' ')[0]}`}>{suggestion.to.points}/{suggestion.to.outOf}</span>
             </div>
             <span className="text-xs text-gray-500 mt-1">
-              {locale === 'en' ? 'Alignment' : 'संरेखण'}
+              {locale === 'en' ? `now ${suggestion.from.points}/${suggestion.from.outOf}` : `अभी ${suggestion.from.points}/${suggestion.from.outOf}`}
             </span>
           </div>
         </div>
@@ -462,42 +300,11 @@ function LetterSuggestionCard({
             <div>
               <h4 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
                 <span></span>
-                {locale === 'en' ? 'Why This Works' : 'यह क्यों काम करता है'}
+                {locale === 'en' ? 'Why it scores higher' : 'अधिक अंक क्यों'}
               </h4>
-              <p className="text-gray-700 text-sm leading-relaxed">
-                {suggestion.whyThisWorks[locale]}
-              </p>
-            </div>
-
-            {/* Example Placements */}
-            <div>
-              <h4 className="font-semibold text-gray-800 mb-1 flex items-center gap-2">
-                <span></span>
-                {locale === 'en' ? 'Place Anywhere You Like' : 'जहां चाहें वहां रखें'}
-              </h4>
-              <p className="text-gray-600 text-sm">
-                {suggestion.examplePlacements[locale]}
-              </p>
-              <p className="text-xs text-gray-500 mt-1 italic">
-                {locale === 'en'
-                  ? 'You decide the exact placement—beginning, middle, or end works!'
-                  : 'आप सटीक स्थान तय करें—शुरुआत, मध्य, या अंत सभी काम करता है!'}
-              </p>
-            </div>
-
-            {/* Activation Time */}
-            <div className="flex items-center gap-2 p-3 bg-white/60 rounded-lg border border-gray-200">
-              
-              <div>
-                <p className="text-sm font-medium text-gray-800">
-                  {locale === 'en' ? 'Activation Time: 43–90 days' : 'सक्रियण समय: 43–90 दिन'}
-                </p>
-                <p className="text-xs text-gray-500">
-                  {locale === 'en'
-                    ? 'Use consistently in signatures, social media, and official documents.'
-                    : 'हस्ताक्षर, सोशल मीडिया और आधिकारिक दस्तावेजों में लगातार उपयोग करें।'}
-                </p>
-              </div>
+              <ul className="text-gray-700 text-sm leading-relaxed space-y-1">
+                {suggestion.to.reasons.map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
+              </ul>
             </div>
           </div>
         </div>
@@ -517,25 +324,22 @@ function QuickTest({
   locale: 'en' | 'hi';
 }) {
   const [testName, setTestName] = useState('');
-  const [testResult, setTestResult] = useState<{
-    pythagoreanNumber: number;
-    chaldeanNumber: number;
-    compatibility: 'excellent' | 'good' | 'neutral' | 'challenging';
-    score: number;
-  } | null>(null);
+  const [testResult, setTestResult] = useState<NameCorrectionResult | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
 
   const handleTest = () => {
     if (testName.trim() && dateOfBirth) {
-      const result = analyzeNameCompatibility(testName.trim(), dateOfBirth);
+      const result = calculateNameCorrection(testName.trim(), dateOfBirth);
       setTestResult(result);
+      setUnreadable(!result);
     }
   };
 
-  const compatColors = {
-    excellent: 'text-green-600 bg-green-50',
-    good: 'text-deepteal-600 bg-deepteal-50',
-    neutral: 'text-amber-600 bg-amber-50',
-    challenging: 'text-red-600 bg-red-50',
+  const colors = {
+    excellent: 'text-green-800 bg-green-50',
+    good: 'text-deepteal-800 bg-deepteal-50',
+    average: 'text-amber-900 bg-amber-50',
+    challenging: 'text-red-800 bg-red-50',
   };
 
   return (
@@ -565,20 +369,21 @@ function QuickTest({
         </button>
       </div>
 
+        {unreadable && <p className="mt-3 text-sm text-amber-800">{WRITE_IN_ENGLISH[locale]}</p>}
         {testResult && (
           <div
             className="mt-4 p-4 bg-white rounded-xl border border-deepteal-100 animate-fade-in-up"
           >
             <div className="flex items-center justify-between">
               <div className="space-y-1">
-                <p className="text-lg font-semibold text-gray-800">{testName}</p>
+                <p className="text-lg font-semibold text-gray-800">{testResult.originalName}</p>
                 <div className="flex gap-4 text-sm">
                   <span className="text-deepteal-600">Pythagorean: {testResult.pythagoreanNumber}</span>
                   <span className="text-deepteal-600">Chaldean: {testResult.chaldeanNumber}</span>
                 </div>
               </div>
-              <div className={`px-4 py-2 rounded-xl font-semibold ${compatColors[testResult.compatibility]}`}>
-                {testResult.score}% {locale === 'en' ? 'Match' : 'मेल'}
+              <div className={`px-4 py-2 rounded-xl font-semibold ${colors[testResult.rating.level]}`}>
+                {testResult.rating.points}/{testResult.rating.outOf}
               </div>
             </div>
           </div>
@@ -586,6 +391,12 @@ function QuickTest({
     </div>
   );
 }
+
+const WRITE_IN_ENGLISH = {
+  en: 'Please write the name in English letters, so each letter can be counted.',
+  hi: 'कृपया नाम अंग्रेज़ी अक्षरों में लिखें, ताकि हर अक्षर गिना जा सके।',
+};
+const NOT_A_DATE = { en: 'That date is not in the calendar. Please check it.', hi: 'यह तिथि कैलेंडर में नहीं है। कृपया जाँचें।' };
 
 // ============================================================================
 // Main Component
@@ -596,7 +407,7 @@ export default function NameCorrectionCalculator() {
   const [fullName, setFullName] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
   const [result, setResult] = useState<NameCorrectionResult | null>(null);
-  const [compareMode, setCompareMode] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
@@ -609,7 +420,7 @@ export default function NameCorrectionCalculator() {
       placeholder: locale === 'en' ? 'Enter your full name as you write it' : 'जैसा आप लिखते हैं अपना पूरा नाम दर्ज करें',
       currentAnalysis: locale === 'en' ? 'Your Current Name Analysis' : 'आपका वर्तमान नाम विश्लेषण',
       coreNumbers: locale === 'en' ? 'Core Numbers' : 'मूल अंक',
-      lifePathNum: locale === 'en' ? 'Life Path' : 'मूलांक',
+      lifePathNum: locale === 'en' ? 'Life Path' : 'भाग्यांक',
       birthDayNum: locale === 'en' ? 'Birth Day' : 'जन्म दिन',
       pythagorean: locale === 'en' ? 'Pythagorean' : 'पाइथागोरियन',
       chaldean: locale === 'en' ? 'Chaldean' : 'कैल्डियन',
@@ -636,13 +447,10 @@ export default function NameCorrectionCalculator() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (fullName.trim() && dateOfBirth) {
-      const correctionResult = calculateNameCorrection(fullName.trim(), dateOfBirth);
-      setResult(correctionResult);
+      const correction = isRealDate(dateOfBirth) ? calculateNameCorrection(fullName.trim(), dateOfBirth) : null;
+      setResult(correction);
+      setError(correction ? null : (isRealDate(dateOfBirth) ? WRITE_IN_ENGLISH : NOT_A_DATE)[locale]);
     }
-  };
-
-  const handleCompare = (name: string) => {
-    setCompareMode(name);
   };
 
   return (
@@ -685,6 +493,8 @@ export default function NameCorrectionCalculator() {
             locale={locale}
           />
 
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+
           {/* Submit Button */}
           <button
             type="submit"
@@ -719,15 +529,7 @@ export default function NameCorrectionCalculator() {
               <div className="flex flex-col lg:flex-row items-center gap-8">
                 {/* Compatibility Meter */}
                 <div className="flex-shrink-0">
-                  <CompatibilityMeter
-                    score={
-                      result.currentAnalysis.compatibility === 'excellent' ? 95 :
-                      result.currentAnalysis.compatibility === 'good' ? 75 :
-                      result.currentAnalysis.compatibility === 'neutral' ? 50 : 25
-                    }
-                    compatibility={result.currentAnalysis.compatibility}
-                    locale={locale}
-                  />
+                  <RatingMeter rating={result.rating} locale={locale} />
                 </div>
 
                 {/* Name Display */}
@@ -735,7 +537,7 @@ export default function NameCorrectionCalculator() {
                   <p className="text-sm text-gray-400 mb-2">{labels.currentAnalysis}</p>
                   <h2 className="text-4xl font-bold mb-4 tracking-wide">&ldquo;{result.originalName}&rdquo;</h2>
                   <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-                    {result.currentAnalysis.traits.map((trait, idx) => (
+                    {result.traits.map((trait, idx) => (
                       <span
                         key={idx}
                         className="px-4 py-1.5 bg-white/10 backdrop-blur rounded-full text-sm font-medium"
@@ -750,7 +552,7 @@ export default function NameCorrectionCalculator() {
                 <div className="flex-shrink-0 text-center">
                   <div className="w-20 h-20 rounded-full bg-gradient-to-br from-warmaccent-400 to-warmaccent-500 flex items-center justify-center mb-2 mx-auto shadow-lg"><Sparkles className="w-10 h-10" aria-hidden="true" /></div>
                   <p className="text-xs text-gray-400">{labels.rulingPlanet}</p>
-                  <p className="font-semibold">{result.currentAnalysis.planet[locale]}</p>
+                  <p className="font-semibold">{result.planet[locale]}</p>
                 </div>
               </div>
 
@@ -765,19 +567,19 @@ export default function NameCorrectionCalculator() {
                   <p className="text-xs text-gray-400 mt-2">{labels.birthDayNum}</p>
                 </div>
                 <div className="text-center">
-                  <AnimatedNumber value={result.currentPythagoreanNumber} size="md" color="purple" />
+                  <AnimatedNumber value={result.pythagoreanNumber} size="md" color="purple" />
                   <p className="text-xs text-gray-400 mt-2">{labels.pythagorean}</p>
                 </div>
                 <div className="text-center">
-                  <AnimatedNumber value={result.currentChaldeanNumber} size="md" color="indigo" />
+                  <AnimatedNumber value={result.chaldeanNumber} size="md" color="indigo" />
                   <p className="text-xs text-gray-400 mt-2">{labels.chaldean}</p>
                 </div>
                 <div className="text-center">
-                  <AnimatedNumber value={result.vowelAnalysis.soulUrge} size="md" color="pink" />
+                  <AnimatedNumber value={result.soulUrge} size="md" color="pink" />
                   <p className="text-xs text-gray-400 mt-2">{labels.soulUrge}</p>
                 </div>
                 <div className="text-center">
-                  <AnimatedNumber value={result.consonantAnalysis.personality} size="md" color="amber" />
+                  <AnimatedNumber value={result.personality} size="md" color="amber" />
                   <p className="text-xs text-gray-400 mt-2">{labels.personality}</p>
                 </div>
               </div>
@@ -789,7 +591,12 @@ export default function NameCorrectionCalculator() {
             >
               <div className="flex items-start gap-4">
                 <div className="text-3xl"></div>
-                <p className="text-amber-800 leading-relaxed">{result.generalGuidance[locale]}</p>
+                <div className="text-amber-900 leading-relaxed space-y-2">
+                  <p>{result.guidance[locale]}</p>
+                  <ul className="text-sm">
+                    {result.rating.reasons.map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -827,27 +634,14 @@ export default function NameCorrectionCalculator() {
                 </div>
               </div>
 
-              {result.letterSuggestions && result.letterSuggestions.length > 0 ? (
+              {result.changes.length > 0 ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {result.letterSuggestions.map((suggestion, idx) => (
+                  {result.changes.map((suggestion, idx) => (
                     <LetterSuggestionCard
                       key={idx}
                       suggestion={suggestion}
                       locale={locale}
                       index={idx}
-                    />
-                  ))}
-                </div>
-              ) : result.suggestions.length > 0 ? (
-                // Fallback to legacy suggestions if no letter suggestions
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  {result.suggestions.slice(0, 5).map((suggestion, idx) => (
-                    <SuggestionCard
-                      key={idx}
-                      suggestion={suggestion}
-                      locale={locale}
-                      index={idx}
-                      onCompare={handleCompare}
                     />
                   ))}
                 </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { reduce } from '@/lib/numerology/core';
 import { Calculator, RefreshCw } from 'lucide-react';
 
 import { LIFE_PATH_NUMBERS } from '@/lib/numerology/life-path-pages';
@@ -187,6 +188,12 @@ export function LifePathCalculator({ locale }: LifePathCalculatorProps) {
                     {locale === 'en' ? 'Master Number' : 'मास्टर नंबर'}
                   </p>
                 )}
+                <p className="text-white font-semibold">
+                  {locale === 'hi' ? `भाग्यांक ${result.lifePathNumber} (पूरी जन्म तिथि से)` : `Life Path ${result.lifePathNumber}, from the whole date`}
+                </p>
+                <p className="text-white mt-1">
+                  {locale === 'hi' ? `मूलांक ${reduce(result.dayNumber)} (जन्म के दिन से)` : `Mulank ${reduce(result.dayNumber)}, from the day of birth alone`}
+                </p>
               </div>
 
               <div className="flex justify-center">

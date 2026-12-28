@@ -10,6 +10,8 @@
  * Based on authentic Vedic numerology and color therapy principles
  */
 
+import { birthNumbersFromText, personalYearOf, PYTHAGOREAN, reduce, relationOfNumbers, sumLetters } from './core';
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -760,35 +762,6 @@ const PERSONAL_YEAR_COLORS: Record<number, ColorInfo> = {
 // Pythagorean Letter Values for Name Calculation
 // ============================================================================
 
-const PYTHAGOREAN_VALUES: Record<string, number> = {
-  A: 1,
-  B: 2,
-  C: 3,
-  D: 4,
-  E: 5,
-  F: 6,
-  G: 7,
-  H: 8,
-  I: 9,
-  J: 1,
-  K: 2,
-  L: 3,
-  M: 4,
-  N: 5,
-  O: 6,
-  P: 7,
-  Q: 8,
-  R: 9,
-  S: 1,
-  T: 2,
-  U: 3,
-  V: 4,
-  W: 5,
-  X: 6,
-  Y: 7,
-  Z: 8,
-};
-
 // ============================================================================
 // Personal Guidance based on dominant number
 // ============================================================================
@@ -803,7 +776,7 @@ const PERSONAL_GUIDANCE: Record<number, BilingualText> = {
     hi: 'आपकी चंद्र संवेदनशीलता नरम, हल्के रंगों के साथ फलती-फूलती है। सफेद और चांदी आपके अंतर्ज्ञान को बढ़ाते हैं। कठोर लाल और काले रंगों से बचें। सफेद पहनने के लिए सोमवार आपका शक्ति दिवस है।',
   },
   3: {
-    en: 'Jupiter blesses you with optimism that shines through yellow and warmaccent. These colors attract wisdom and prosperity. Purple enhances your spiritual side. Thursdays are auspicious for yellow.',
+    en: 'Jupiter blesses you with optimism that shines through yellow and gold. These colors attract wisdom and prosperity. Purple enhances your spiritual side. Thursdays are auspicious for yellow.',
     hi: 'बृहस्पति आपको आशावाद से आशीर्वाद देते हैं जो पीले और केसरिया रंग के माध्यम से चमकता है। ये रंग ज्ञान और समृद्धि को आकर्षित करते हैं। बैंगनी आपके आध्यात्मिक पक्ष को बढ़ाता है। गुरुवार पीले रंग के लिए शुभ है।',
   },
   4: {
@@ -837,99 +810,10 @@ const PERSONAL_GUIDANCE: Record<number, BilingualText> = {
 // ============================================================================
 
 /**
- * Reduce a number to a single digit (1-9)
- */
-function reduceToSingleDigit(num: number): number {
-  while (num > 9) {
-    num = String(num)
-      .split('')
-      .reduce((sum, digit) => sum + parseInt(digit), 0);
-  }
-  return num;
-}
-
-/**
- * Calculate Life Path Number from date of birth
- */
-function calculateLifePathNumber(dateOfBirth: string): number {
-  const [year, month, day] = dateOfBirth.split('-').map(Number);
-
-  // Reduce each component
-  const dayReduced = reduceToSingleDigit(day);
-  const monthReduced = reduceToSingleDigit(month);
-  const yearReduced = reduceToSingleDigit(year);
-
-  // Sum and reduce
-  return reduceToSingleDigit(dayReduced + monthReduced + yearReduced);
-}
-
-/**
- * Calculate Birth Day Number (Moolank)
- */
-function calculateBirthDayNumber(dateOfBirth: string): number {
-  const day = parseInt(dateOfBirth.split('-')[2]);
-  return reduceToSingleDigit(day);
-}
-
-/**
  * Calculate Name Number using Pythagorean system
  */
 function calculateNameNumber(fullName: string): number {
-  const cleanName = fullName.toUpperCase().replace(/[^A-Z]/g, '');
-
-  let sum = 0;
-  for (const letter of cleanName) {
-    sum += PYTHAGOREAN_VALUES[letter] || 0;
-  }
-
-  return reduceToSingleDigit(sum);
-}
-
-/**
- * Calculate Personal Year Number
- */
-function calculatePersonalYear(dateOfBirth: string): number {
-  const [, month, day] = dateOfBirth.split('-').map(Number);
-  const currentYear = new Date().getFullYear();
-
-  const dayReduced = reduceToSingleDigit(day);
-  const monthReduced = reduceToSingleDigit(month);
-  const yearReduced = reduceToSingleDigit(currentYear);
-
-  return reduceToSingleDigit(dayReduced + monthReduced + yearReduced);
-}
-
-/**
- * Get dominant number (most influential) from the three numbers
- */
-function getDominantNumber(
-  birthDay: number,
-  lifePath: number,
-  name: number
-): number {
-  // Birth Day Number is considered the most personal/psychic number
-  // Life Path is the destiny, Name is the expression
-  // We prioritize Birth Day for color selection as it represents core personality
-  return birthDay;
-}
-
-/**
- * Check if two planets are friendly based on Vedic astrology
- */
-function arePlanetsFriendly(planet1: number, planet2: number): boolean {
-  const friendships: Record<number, number[]> = {
-    1: [2, 3, 9], // Sun friends: Moon, Jupiter, Mars
-    2: [1, 5], // Moon friends: Sun, Mercury
-    3: [1, 2, 9], // Jupiter friends: Sun, Moon, Mars
-    4: [5, 6, 7], // Rahu: Mercury, Venus, Ketu (neutral-friendly)
-    5: [1, 6], // Mercury friends: Sun, Venus
-    6: [5, 8], // Venus friends: Mercury, Saturn
-    7: [4, 5, 6], // Ketu: Rahu, Mercury, Venus (neutral-friendly)
-    8: [5, 6, 7], // Saturn friends: Mercury, Venus, Ketu
-    9: [1, 2, 3], // Mars friends: Sun, Moon, Jupiter
-  };
-
-  return friendships[planet1]?.includes(planet2) || false;
+  return reduce(sumLetters(fullName, PYTHAGOREAN));
 }
 
 // ============================================================================
@@ -943,23 +827,19 @@ export function calculateLuckyColors(
   dateOfBirth: string,
   fullName: string
 ): LuckyColorResult {
-  const birthDayNumber = calculateBirthDayNumber(dateOfBirth);
-  const lifePathNumber = calculateLifePathNumber(dateOfBirth);
+  const { mulank: birthDayNumber, lifePath } = birthNumbersFromText(dateOfBirth);
+  const lifePathNumber = reduce(lifePath);
   const nameNumber = calculateNameNumber(fullName);
-  const personalYear = calculatePersonalYear(dateOfBirth);
-  const dominantNumber = getDominantNumber(
-    birthDayNumber,
-    lifePathNumber,
-    nameNumber
-  );
+  const [, month, day] = dateOfBirth.split('-').map(Number);
+  const personalYear = personalYearOf(day, month, new Date().getFullYear());
 
-  const profile = PLANETARY_COLOR_PROFILES[dominantNumber];
+  const profile = PLANETARY_COLOR_PROFILES[birthDayNumber];
 
   // Calculate weekday colors with auspiciousness
   const weekdayColors = WEEKDAY_COLORS.map((weekday) => ({
     day: weekday.day,
     color: weekday.color,
-    isAuspicious: arePlanetsFriendly(dominantNumber, weekday.planet),
+    isAuspicious: relationOfNumbers(birthDayNumber, weekday.planet) === 'friend',
   }));
 
   // Home decor - blend of primary and harmonious colors
@@ -968,13 +848,13 @@ export function calculateLuckyColors(
     ...profile.secondaryColors.slice(0, 2),
   ];
 
-  // Workwear - professional versions of lucky colors
+  // Workwear - professional versions of lucky colors, never one that is to be avoided
   const workwearColors = [
     ...profile.primaryColors.slice(0, 1),
     COLORS.royalBlue,
     COLORS.grey,
     ...profile.secondaryColors.slice(0, 1),
-  ];
+  ].filter((color) => !profile.colorsToAvoid.includes(color));
 
   return {
     dateOfBirth,
@@ -985,17 +865,17 @@ export function calculateLuckyColors(
     rulingPlanet: profile.planet,
     primaryLuckyColors: profile.primaryColors,
     secondaryLuckyColors: profile.secondaryColors,
-    colorsForSuccess: COLORS_FOR_SUCCESS[dominantNumber],
-    colorsForHealth: COLORS_FOR_HEALTH[dominantNumber],
-    colorsForWealth: COLORS_FOR_WEALTH[dominantNumber],
-    colorsForRelationships: COLORS_FOR_RELATIONSHIPS[dominantNumber],
+    colorsForSuccess: COLORS_FOR_SUCCESS[birthDayNumber],
+    colorsForHealth: COLORS_FOR_HEALTH[birthDayNumber],
+    colorsForWealth: COLORS_FOR_WEALTH[birthDayNumber],
+    colorsForRelationships: COLORS_FOR_RELATIONSHIPS[birthDayNumber],
     colorsToAvoid: profile.colorsToAvoid,
     weekdayColors,
     seasonalColors: SEASONAL_COLORS,
     homeDecorColors,
     workwearColors,
     currentYearColor: PERSONAL_YEAR_COLORS[personalYear],
-    personalGuidance: PERSONAL_GUIDANCE[dominantNumber],
+    personalGuidance: PERSONAL_GUIDANCE[birthDayNumber],
   };
 }
 

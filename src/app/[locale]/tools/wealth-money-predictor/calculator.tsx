@@ -17,6 +17,7 @@ import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-too
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 
+import { ratingLabel } from '@/components/tools/rating-panel';
 import { calculateWealthPrediction, type WealthPredictionResult } from '@/lib/numerology/wealth-predictor';
 
 interface WealthMoneyCalculatorProps {
@@ -66,28 +67,6 @@ export default function WealthMoneyCalculator({ locale }: WealthMoneyCalculatorP
   // Get educational content
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
-
-  // Category color
-  const getCategoryColor = (category: WealthPredictionResult['wealthCategory']) => {
-    switch (category) {
-      case 'excellent': return 'text-green-600 bg-green-100';
-      case 'very-good': return 'text-deepteal-600 bg-deepteal-100';
-      case 'good': return 'text-deepteal-600 bg-deepteal-100';
-      case 'moderate': return 'text-yellow-600 bg-yellow-100';
-      case 'needs-effort': return 'text-orange-600 bg-orange-100';
-    }
-  };
-
-  const getCategoryLabel = (category: WealthPredictionResult['wealthCategory']) => {
-    const labels = {
-      excellent: { en: ' Excellent Wealth Potential', hi: ' उत्कृष्ट धन क्षमता' },
-      'very-good': { en: ' Very Good Potential', hi: ' बहुत अच्छी क्षमता' },
-      good: { en: ' Good Potential', hi: ' अच्छी क्षमता' },
-      moderate: { en: ' Moderate Potential', hi: ' मध्यम क्षमता' },
-      'needs-effort': { en: ' Effort Brings Rewards', hi: ' प्रयास से फल मिलता है' },
-    };
-    return labels[category][locale];
-  };
 
   return (
     <ToolLayout
@@ -151,44 +130,48 @@ export default function WealthMoneyCalculator({ locale }: WealthMoneyCalculatorP
           <div className="animate-fade-in-up space-y-6">
             {/* Main Result Card */}
             <HeroResultCard
-              title={getCategoryLabel(result.wealthCategory)}
+              title={locale === 'en' ? 'Your money numbers' : 'आपके धन अंक'}
               subtitle={locale === 'en' ? 'Based on Numerological Analysis' : 'अंक शास्त्रीय विश्लेषण के आधार पर'}
               icon={<DollarSign className="w-6 h-6 text-white" />}
-              colorScheme={['excellent', 'very-good', 'good'].includes(result.wealthCategory) ? 'warmaccent' : 'deepteal'}
+              colorScheme={['excellent', 'good'].includes(result.rating.level) ? 'warmaccent' : 'deepteal'}
             >
               <div className="grid grid-cols-3 gap-3 mb-4">
                 <HeroStatCard
-                  label={locale === 'en' ? 'Life Path' : 'मूलांक'}
+                  label={locale === 'en' ? 'Life Path' : 'भाग्यांक'}
                   value={result.lifePathNumber}
                   subValue={result.isMasterNumber ? (locale === 'en' ? 'Master' : 'मास्टर') : undefined}
-                  colorScheme={['excellent', 'very-good', 'good'].includes(result.wealthCategory) ? 'warmaccent' : 'deepteal'}
+                  colorScheme={['excellent', 'good'].includes(result.rating.level) ? 'warmaccent' : 'deepteal'}
                 />
                 <HeroStatCard
                   label={locale === 'en' ? 'Wealth Number' : 'धन अंक'}
                   value={result.wealthNumber}
-                  colorScheme={['excellent', 'very-good', 'good'].includes(result.wealthCategory) ? 'warmaccent' : 'deepteal'}
+                  colorScheme={['excellent', 'good'].includes(result.rating.level) ? 'warmaccent' : 'deepteal'}
                 />
                 <HeroStatCard
-                  label={locale === 'en' ? 'Money Karma' : 'धन कर्म'}
+                  label={locale === 'en' ? 'Birth Number' : 'मूलांक'}
                   value={result.moneyKarmaNumber}
-                  colorScheme={['excellent', 'very-good', 'good'].includes(result.wealthCategory) ? 'warmaccent' : 'deepteal'}
+                  colorScheme={['excellent', 'good'].includes(result.rating.level) ? 'warmaccent' : 'deepteal'}
                 />
               </div>
 
               {/* Wealth Potential Score */}
               <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 mb-4">
                 <p className="text-white/80 text-sm text-center mb-2">
-                  {locale === 'en' ? 'Wealth Potential Score' : 'धन क्षमता स्कोर'}
+                  {locale === 'en' ? 'How the money numbers stand with you' : 'धन के अंक आपके साथ कैसे हैं'}
                 </p>
                 <div className="flex items-center justify-center">
-                  <span className="text-4xl font-bold text-white">{result.wealthPotentialScore}%</span>
+                  <span className="text-4xl font-bold text-white">{result.rating.points}/{result.rating.outOf}</span>
                 </div>
+                <p className="text-white text-center mt-1">{ratingLabel(result.rating.level, locale)}</p>
+                <ul className="mt-3 space-y-1 text-sm text-white">
+                  {result.rating.reasons.map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
+                </ul>
               </div>
 
               <div className="flex justify-center">
                 <ShareResult
                   title={locale === 'en' ? 'My Wealth Prediction' : 'मेरी धन भविष्यवाणी'}
-                  text={`${locale === 'en' ? `My wealth potential is ${result.wealthPotentialScore}% with Life Path ${result.lifePathNumber}!` : `मेरी धन क्षमता मूलांक ${result.lifePathNumber} के साथ ${result.wealthPotentialScore}% है!`}`}
+                  text={result.overallPrediction[locale]}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/wealth-money-predictor` : `https://www.vastucart.in/${locale}/tools/wealth-money-predictor`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}

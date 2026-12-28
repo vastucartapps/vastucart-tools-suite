@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { compoundSense } from '@/lib/numerology/chaldean-compound';
 import { Calculator, RefreshCw, Sparkles } from 'lucide-react';
 
 import { ToolLayout } from '@/components/tools/tool-layout';
@@ -33,7 +34,7 @@ function getLuckVerdict(number: number): { verdict: 'very_lucky' | 'balanced' | 
   if (veryLuckyNumbers.includes(number)) {
     return { verdict: 'very_lucky', label: { en: 'Very Lucky', hi: 'बहुत भाग्यशाली' } };
   } else if (needsCorrectionNumbers.includes(number)) {
-    return { verdict: 'needs_correction', label: { en: 'Needs Correction', hi: 'सुधार आवश्यक' } };
+    return { verdict: 'needs_correction', label: { en: 'Depends on your birth date', hi: 'आपकी जन्म तिथि पर निर्भर' } };
   } else {
     return { verdict: 'balanced', label: { en: 'Balanced', hi: 'संतुलित' } };
   }
@@ -241,10 +242,10 @@ export function ChaldeanCalculator({ locale }: ChaldeanCalculatorProps) {
                     {verdict.verdict === 'needs_correction' && (
                       <p className="text-sm text-white/70 mt-2">
                         {locale === 'en'
-                          ? 'Consider a small spelling adjustment for better vibrations. '
-                          : 'बेहतर कंपन के लिए छोटे वर्तनी समायोजन पर विचार करें। '}
+                          ? '4 and 8 suit some people and not others. '
+                          : '4 और 8 कुछ लोगों के अनुकूल होते हैं, कुछ के नहीं। '}
                         <Link href="/tools/name-correction" className="text-white/90 hover:underline font-medium">
-                          {locale === 'en' ? 'Try Name Correction →' : 'नाम सुधार आज़माएं →'}
+                          {locale === 'en' ? 'Check it with your birth date →' : 'जन्म तिथि के साथ जाँचें →'}
                         </Link>
                       </p>
                     )}
@@ -284,6 +285,13 @@ export function ChaldeanCalculator({ locale }: ChaldeanCalculatorProps) {
                 </div>
               )}
             </SectionCard>
+
+            {/* Compound number */}
+            {compoundSense(result.totalSum) && (
+              <ResultCard title={locale === 'en' ? `Compound number ${result.totalSum}` : `संयुक्त अंक ${result.totalSum}`} className="mb-6">
+                <p className="text-gray-700 leading-relaxed">{compoundSense(result.totalSum)![locale as 'en' | 'hi']}</p>
+              </ResultCard>
+            )}
 
             {/* Meaning */}
             <ResultCard title={t('results.meaning')} className="mb-6">
