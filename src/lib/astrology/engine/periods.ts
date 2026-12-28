@@ -113,3 +113,7 @@ export function strongest(periods: ActivePeriod[]): ActivePeriod | null {
   return periods.reduce<ActivePeriod | null>((best, p) =>
     !best || rank[p.level] > rank[best.level] || (rank[p.level] === rank[best.level] && p.score > best.score) ? p : best, null);
 }
+
+/** The month and year as a reader sees them. */
+export const monthYear = (d: Date, lang: 'en' | 'hi') =>
+  d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });

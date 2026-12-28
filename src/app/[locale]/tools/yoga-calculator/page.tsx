@@ -11,7 +11,7 @@ const YOGA_FAQS_EN: Array<{ question: string; answer: string }> = [
   {
     question: 'What yogas does this calculator check?',
     answer:
-      'This calculator checks Raj Yogas (Gaja Kesari, Panch Mahapurusha, Budhaditya, Lakshmi, Dhana, Viparita, Neech Bhang), Challenging Yogas (Guru Chandal, Angarak), and Exchange Yogas (Maha Parivartan, Khala Parivartan, Dainya Parivartan).',
+      'This calculator checks Raj Yogas (Kendra Trikona, Gaja Kesari, Adhi, Panch Mahapurusha, Budhaditya, Lakshmi, Dhana, Viparita, Neech Bhang), Challenging Yogas (Guru Chandal, Angarak), and Exchange Yogas (Maha Parivartan, Khala Parivartan, Dainya Parivartan).',
   },
   {
     question: 'What is Guru Chandal Yoga?',
@@ -21,12 +21,12 @@ const YOGA_FAQS_EN: Array<{ question: string; answer: string }> = [
   {
     question: 'What is Angarak Yoga?',
     answer:
-      'Angarak Yoga forms when Mars is conjunct with Rahu or Ketu. It can cause aggression, accidents, and impulsive decisions, but also gives courage and ability to overcome enemies.',
+      'Angarak Yoga forms when Mars is conjunct with Rahu or Ketu. Tradition reads it as a quick temper and hurried decisions, and also as courage under pressure.',
   },
   {
     question: 'What is Parivartan Yoga?',
     answer:
-      'Parivartan Yoga occurs when two planets exchange signs (each planet is in the other\'s sign). Maha Parivartan between Kendra/Trikona lords is highly auspicious, while Dainya Parivartan involving dusthana houses is challenging.',
+      'Parivartan Yoga occurs when two planets exchange signs (each planet is in the other\'s sign). Maha Parivartan joins two good houses and helps both. Khala Parivartan involves the 3rd house and gives mixed results. Dainya Parivartan involves the 6th, 8th or 12th and asks for patience.',
   },
   {
     question: 'Can challenging yogas be remedied?',
@@ -51,7 +51,7 @@ const YOGA_FAQS_EN: Array<{ question: string; answer: string }> = [
   {
     question: 'What is Neecha Bhanga Raj Yoga?',
     answer:
-      "Neecha Bhanga Raj Yoga is a 'cancellation of debilitation' that turns a weakened planet into a source of rising fortune. The native often experiences hardship early in life and then rises significantly — the classic rags-to-riches chart signature.",
+      "Neecha Bhanga Raj Yoga is a 'cancellation of debilitation' that turns a weakened planet into a source of rising fortune. Here it counts when the ruler of the sign where the planet is debilitated stands in a kendra from the ascendant or the Moon. Tradition reads it as an early weakness that becomes a skill.",
   },
 ];
 
@@ -59,7 +59,7 @@ const YOGA_FAQS_HI: Array<{ question: string; answer: string }> = [
   {
     question: 'यह कैलकुलेटर कौन से योग जांचता है?',
     answer:
-      'यह कैलकुलेटर राजयोग (गजकेसरी, पंच महापुरुष, बुधादित्य, लक्ष्मी, धन, विपरीत, नीच भंग), चुनौतीपूर्ण योग (गुरु चांडाल, अंगारक), और परिवर्तन योग (महा परिवर्तन, खल परिवर्तन, दैन्य परिवर्तन) जांचता है।',
+      'यह कैलकुलेटर राजयोग (केंद्र त्रिकोण, गजकेसरी, अधि, पंच महापुरुष, बुधादित्य, लक्ष्मी, धन, विपरीत, नीच भंग), चुनौतीपूर्ण योग (गुरु चांडाल, अंगारक), और परिवर्तन योग (महा परिवर्तन, खल परिवर्तन, दैन्य परिवर्तन) जांचता है।',
   },
   {
     question: 'गुरु चांडाल योग क्या है?',
@@ -69,12 +69,12 @@ const YOGA_FAQS_HI: Array<{ question: string; answer: string }> = [
   {
     question: 'अंगारक योग क्या है?',
     answer:
-      'अंगारक योग तब बनता है जब मंगल राहु या केतु के साथ युति में होता है। यह आक्रामकता, दुर्घटनाएं और आवेगी निर्णय दे सकता है, लेकिन साहस और शत्रुओं पर विजय की क्षमता भी देता है।',
+      'अंगारक योग तब बनता है जब मंगल राहु या केतु के साथ युति में होता है। परंपरा इसे जल्दी गुस्सा और जल्दबाज़ी के निर्णयों का, और दबाव में साहस का संकेत मानती है।',
   },
   {
     question: 'परिवर्तन योग क्या है?',
     answer:
-      'परिवर्तन योग तब होता है जब दो ग्रह राशियों का आदान-प्रदान करते हैं। केंद्र/त्रिकोण स्वामियों के बीच महा परिवर्तन अत्यंत शुभ है, जबकि दुस्थान भावों का दैन्य परिवर्तन चुनौतीपूर्ण है।',
+      'परिवर्तन योग तब होता है जब दो ग्रह राशियों का आदान-प्रदान करते हैं। महा परिवर्तन दो अच्छे भावों को जोड़ता है और दोनों की मदद करता है। खल परिवर्तन में तीसरा भाव होता है और फल मिश्रित रहते हैं। दैन्य परिवर्तन में छठा, आठवाँ या बारहवाँ भाव होता है और धैर्य चाहिए।',
   },
   {
     question: 'क्या चुनौतीपूर्ण योगों का उपाय हो सकता है?',
@@ -99,7 +99,7 @@ const YOGA_FAQS_HI: Array<{ question: string; answer: string }> = [
   {
     question: 'नीच भंग राजयोग क्या है?',
     answer:
-      'नीच भंग राजयोग नीच ग्रह के दोष को रद्द कर उसे उदय का स्रोत बना देता है। जातक जीवन की शुरुआत में कठिनाई झेलता है और बाद में उच्च स्थान प्राप्त करता है — शास्त्रीय साधारण-से-असाधारण कुंडली का संकेत।',
+      'नीच भंग राजयोग नीच ग्रह के दोष को रद्द कर उसे उदय का स्रोत बना देता है। यहाँ यह तब गिना जाता है जब नीच ग्रह की राशि का स्वामी लग्न या चंद्र से केंद्र में हो। परंपरा इसे शुरुआती कमज़ोरी का कौशल बनना मानती है।',
   },
 ];
 

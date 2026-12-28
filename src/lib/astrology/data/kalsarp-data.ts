@@ -1,10 +1,4 @@
-/**
- * Kalsarp Dosha (Serpent Affliction) Data
- *
- * Kalsarp Dosha occurs when all seven planets (Sun, Moon, Mars, Mercury,
- * Jupiter, Venus, Saturn) are hemmed between Rahu and Ketu.
- * There are 12 types based on Rahu's house position.
- */
+/** The twelve Kaal Sarp types, named by the house of Rahu, and the traditional remedies. The rule is in ../doshas. */
 
 export type KalsarpType =
   | 'anant' | 'kulik' | 'vasuki' | 'shankhpal'
@@ -28,8 +22,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 1,
     ketuHouse: 7,
     effects: {
-      en: 'Health issues, marital problems, and obstacles in personal growth. May face issues with partnerships and enemies.',
-      hi: 'स्वास्थ्य समस्याएं, वैवाहिक समस्याएं और व्यक्तिगत विकास में बाधाएं। साझेदारी और शत्रुओं से समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with health and self-confidence, and on the other side with marriage and partnership.',
+      hi: 'परंपरा इस प्रकार को स्वास्थ्य और आत्मविश्वास से, और दूसरी ओर विवाह और साझेदारी से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -39,8 +33,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 2,
     ketuHouse: 8,
     effects: {
-      en: 'Financial instability, family disputes, speech problems. May face sudden losses and inheritance issues.',
-      hi: 'वित्तीय अस्थिरता, पारिवारिक विवाद, वाणी समस्याएं। अचानक हानि और विरासत समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with family and savings, and on the other side with sudden change and shared money.',
+      hi: 'परंपरा इस प्रकार को परिवार और बचत से, और दूसरी ओर अचानक बदलाव और साझा धन से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -50,8 +44,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 3,
     ketuHouse: 9,
     effects: {
-      en: 'Sibling issues, communication problems, short travel obstacles. May face challenges with father or spiritual growth.',
-      hi: 'भाई-बहन समस्याएं, संवाद समस्याएं, छोटी यात्रा बाधाएं। पिता या आध्यात्मिक विकास में चुनौतियां हो सकती हैं।'
+      en: 'Tradition links this type with brothers, sisters and courage, and on the other side with father, faith and fortune.',
+      hi: 'परंपरा इस प्रकार को भाई-बहन और साहस से, और दूसरी ओर पिता, आस्था और भाग्य से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -61,8 +55,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 4,
     ketuHouse: 10,
     effects: {
-      en: 'Mother\'s health issues, property problems, domestic unrest. Career obstacles and public image challenges.',
-      hi: 'माता के स्वास्थ्य समस्याएं, संपत्ति समस्याएं, घरेलू अशांति। करियर बाधाएं और सार्वजनिक छवि चुनौतियां।'
+      en: 'Tradition links this type with mother, home and property, and on the other side with work and reputation.',
+      hi: 'परंपरा इस प्रकार को माता, घर और संपत्ति से, और दूसरी ओर काम और प्रतिष्ठा से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -72,8 +66,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 5,
     ketuHouse: 11,
     effects: {
-      en: 'Children-related problems, speculation losses, education hurdles. May face issues with gains and elder siblings.',
-      hi: 'संतान संबंधी समस्याएं, सट्टा हानि, शिक्षा बाधाएं। लाभ और बड़े भाई-बहन से समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with children and studies, and on the other side with income and friends.',
+      hi: 'परंपरा इस प्रकार को संतान और पढ़ाई से, और दूसरी ओर आय और मित्र से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -83,8 +77,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 6,
     ketuHouse: 12,
     effects: {
-      en: 'Health issues, enemies, debts. May face losses, hospitalization, or foreign settlement challenges.',
-      hi: 'स्वास्थ्य समस्याएं, शत्रु, ऋण। हानि, अस्पताल या विदेश बसावट चुनौतियां हो सकती हैं।'
+      en: 'Tradition links this type with debts, rivals and daily work, and on the other side with expenses, sleep and foreign places.',
+      hi: 'परंपरा इस प्रकार को ऋण, विरोधी और रोज़ का काम से, और दूसरी ओर खर्च, नींद और विदेश से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -94,8 +88,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 7,
     ketuHouse: 1,
     effects: {
-      en: 'Marriage delays, partnership problems, spouse\'s health issues. May face self-identity and health challenges.',
-      hi: 'विवाह विलंब, साझेदारी समस्याएं, जीवनसाथी के स्वास्थ्य समस्याएं। आत्म-पहचान और स्वास्थ्य चुनौतियां हो सकती हैं।'
+      en: 'Tradition links this type with marriage and partnership, and on the other side with health and self-confidence.',
+      hi: 'परंपरा इस प्रकार को विवाह और साझेदारी से, और दूसरी ओर स्वास्थ्य और आत्मविश्वास से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -105,8 +99,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 8,
     ketuHouse: 2,
     effects: {
-      en: 'Sudden transformations, inheritance issues, accidents. May face family and financial instability.',
-      hi: 'अचानक परिवर्तन, विरासत समस्याएं, दुर्घटनाएं। परिवार और वित्तीय अस्थिरता हो सकती है।'
+      en: 'Tradition links this type with sudden change and shared money, and on the other side with family and savings.',
+      hi: 'परंपरा इस प्रकार को अचानक बदलाव और साझा धन से, और दूसरी ओर परिवार और बचत से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -116,8 +110,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 9,
     ketuHouse: 3,
     effects: {
-      en: 'Father\'s problems, luck obstacles, religious conflicts. May face communication and sibling issues.',
-      hi: 'पिता समस्याएं, भाग्य बाधाएं, धार्मिक विवाद। संवाद और भाई-बहन समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with father, faith and fortune, and on the other side with brothers, sisters and courage.',
+      hi: 'परंपरा इस प्रकार को पिता, आस्था और भाग्य से, और दूसरी ओर भाई-बहन और साहस से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -127,8 +121,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 10,
     ketuHouse: 4,
     effects: {
-      en: 'Career instability, professional setbacks, reputation damage. May face domestic peace and mother\'s health issues.',
-      hi: 'करियर अस्थिरता, व्यावसायिक असफलता, प्रतिष्ठा हानि। घरेलू शांति और माता के स्वास्थ्य समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with work and reputation, and on the other side with mother, home and property.',
+      hi: 'परंपरा इस प्रकार को काम और प्रतिष्ठा से, और दूसरी ओर माता, घर और संपत्ति से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -138,8 +132,8 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 11,
     ketuHouse: 5,
     effects: {
-      en: 'Income fluctuations, elder sibling issues, unfulfilled desires. May face children and education problems.',
-      hi: 'आय उतार-चढ़ाव, बड़े भाई-बहन समस्याएं, अधूरी इच्छाएं। संतान और शिक्षा समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with income and friends, and on the other side with children and studies.',
+      hi: 'परंपरा इस प्रकार को आय और मित्र से, और दूसरी ओर संतान और पढ़ाई से जोड़ती है।'
     },
     intensity: 'mild'
   },
@@ -149,76 +143,11 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     rahuHouse: 12,
     ketuHouse: 6,
     effects: {
-      en: 'Expenditure issues, sleep problems, foreign travel obstacles. May face health, enemies, and debt issues.',
-      hi: 'खर्च समस्याएं, नींद समस्याएं, विदेश यात्रा बाधाएं। स्वास्थ्य, शत्रु और ऋण समस्याएं हो सकती हैं।'
+      en: 'Tradition links this type with expenses, sleep and foreign places, and on the other side with debts, rivals and daily work.',
+      hi: 'परंपरा इस प्रकार को खर्च, नींद और विदेश से, और दूसरी ओर ऋण, विरोधी और रोज़ का काम से जोड़ती है।'
     },
     intensity: 'mild'
   }
-};
-
-// Direction of Kalsarp
-export type KalsarpDirection = 'ascending' | 'descending';
-
-export interface DirectionInfo {
-  name: { en: string; hi: string };
-  description: { en: string; hi: string };
-}
-
-export const DIRECTION_INFO: Record<KalsarpDirection, DirectionInfo> = {
-  ascending: {
-    name: { en: 'Ascending (Udit)', hi: 'उदित (आरोही)' },
-    description: {
-      en: 'Planets move from Rahu towards Ketu. Effects are more prominent in the first half of life and gradually reduce.',
-      hi: 'ग्रह राहु से केतु की ओर बढ़ते हैं। प्रभाव जीवन के पहले भाग में अधिक प्रमुख होते हैं और धीरे-धीरे कम होते हैं।'
-    }
-  },
-  descending: {
-    name: { en: 'Descending (Anudita)', hi: 'अनुदित (अवरोही)' },
-    description: {
-      en: 'Planets move from Ketu towards Rahu. Effects intensify in the second half of life.',
-      hi: 'ग्रह केतु से राहु की ओर बढ़ते हैं। प्रभाव जीवन के दूसरे भाग में तीव्र होते हैं।'
-    }
-  }
-};
-
-// General effects of Kalsarp
-export const GENERAL_EFFECTS = {
-  positive: [
-    {
-      en: 'Strong spiritual inclination and potential for liberation',
-      hi: 'मजबूत आध्यात्मिक झुकाव और मोक्ष की संभावना'
-    },
-    {
-      en: 'Exceptional focus and determination once goals are set',
-      hi: 'लक्ष्य निर्धारित होने पर असाधारण एकाग्रता और दृढ़ संकल्प'
-    },
-    {
-      en: 'Ability to overcome obstacles through perseverance',
-      hi: 'दृढ़ता से बाधाओं को पार करने की क्षमता'
-    },
-    {
-      en: 'Deep insight and intuitive abilities',
-      hi: 'गहन अंतर्दृष्टि और सहज ज्ञान संबंधी क्षमताएं'
-    }
-  ],
-  negative: [
-    {
-      en: 'Delays and obstacles in important life matters',
-      hi: 'महत्वपूर्ण जीवन मामलों में विलंब और बाधाएं'
-    },
-    {
-      en: 'Sudden ups and downs in fortune',
-      hi: 'भाग्य में अचानक उतार-चढ़ाव'
-    },
-    {
-      en: 'Relationship and family conflicts',
-      hi: 'रिश्ते और पारिवारिक विवाद'
-    },
-    {
-      en: 'Mental stress and anxiety',
-      hi: 'मानसिक तनाव और चिंता'
-    }
-  ]
 };
 
 // Remedies
@@ -226,7 +155,7 @@ export interface Remedy {
   id: string;
   name: { en: string; hi: string };
   description: { en: string; hi: string };
-  type: 'puja' | 'mantra' | 'donation' | 'lifestyle' | 'gemstone';
+  type: 'puja' | 'mantra' | 'donation' | 'lifestyle';
 }
 
 export const REMEDIES: Remedy[] = [
@@ -234,8 +163,8 @@ export const REMEDIES: Remedy[] = [
     id: 'kalsarp_puja',
     name: { en: 'Kalsarp Shanti Puja', hi: 'कालसर्प शांति पूजा' },
     description: {
-      en: 'Perform Kalsarp Shanti Puja at Trimbakeshwar (Nasik) or any Shiva temple. This is the most effective remedy.',
-      hi: 'त्र्यंबकेश्वर (नासिक) या किसी भी शिव मंदिर में कालसर्प शांति पूजा करें। यह सबसे प्रभावी उपाय है।'
+      en: 'Perform Kalsarp Shanti Puja at Trimbakeshwar (Nasik) or any Shiva temple. This is the rite most often advised.',
+      hi: 'त्र्यंबकेश्वर (नासिक) या किसी भी शिव मंदिर में कालसर्प शांति पूजा करें। यह सबसे अधिक बताया जाने वाला अनुष्ठान है।'
     },
     type: 'puja'
   },
@@ -279,8 +208,8 @@ export const REMEDIES: Remedy[] = [
     id: 'silver_nag',
     name: { en: 'Silver Nag Donation', hi: 'चांदी का नाग दान' },
     description: {
-      en: 'Donate a silver snake statue to a temple or flow in running water.',
-      hi: 'चांदी की नाग प्रतिमा मंदिर में दान करें या बहते पानी में प्रवाहित करें।'
+      en: 'Give a small silver snake to a Shiva temple.',
+      hi: 'शिव मंदिर में चाँदी का छोटा नाग दान करें।'
     },
     type: 'donation'
   },
@@ -292,116 +221,5 @@ export const REMEDIES: Remedy[] = [
       hi: 'नियमित रूप से पक्षियों (विशेषकर कौओं) को खिलाएं और चींटियों को भोजन दें।'
     },
     type: 'lifestyle'
-  },
-  {
-    id: 'gomed',
-    name: { en: 'Hessonite (Gomed) Gemstone', hi: 'गोमेद रत्न' },
-    description: {
-      en: 'Wear Hessonite (Gomed) for Rahu and Cat\'s Eye (Lehsunia) for Ketu after proper consultation.',
-      hi: 'उचित परामर्श के बाद राहु के लिए गोमेद और केतु के लिए लहसुनिया धारण करें।'
-    },
-    type: 'gemstone'
   }
 ];
-
-// Partial Kalsarp info
-export const PARTIAL_KALSARP = {
-  name: { en: 'Partial Kalsarp Dosha', hi: 'आंशिक कालसर्प दोष' },
-  description: {
-    en: 'When most planets are hemmed between Rahu-Ketu but one or two planets are outside. Effects are reduced but still present.',
-    hi: 'जब अधिकांश ग्रह राहु-केतु के बीच हों लेकिन एक या दो ग्रह बाहर हों। प्रभाव कम होते हैं लेकिन फिर भी मौजूद हैं।'
-  }
-};
-
-// No Kalsarp info
-export const NO_KALSARP = {
-  name: { en: 'No Kalsarp Dosha', hi: 'कालसर्प दोष नहीं' },
-  description: {
-    en: 'All planets are not hemmed between Rahu and Ketu. You do not have Kalsarp Dosha.',
-    hi: 'सभी ग्रह राहु और केतु के बीच नहीं हैं। आपको कालसर्प दोष नहीं है।'
-  }
-};
-
-/**
- * Check if all planets are between Rahu and Ketu
- * @param planetHouses - Object with house positions of all planets
- * @returns {isKalsarp, direction, outsidePlanets}
- */
-export function checkKalsarp(planetHouses: {
-  sun: number;
-  moon: number;
-  mars: number;
-  mercury: number;
-  jupiter: number;
-  venus: number;
-  saturn: number;
-  rahu: number;
-  ketu: number;
-}): {
-  isKalsarp: boolean;
-  isPartial: boolean;
-  direction: KalsarpDirection | null;
-  outsidePlanets: string[];
-  kalsarpType: KalsarpInfo | null;
-} {
-  const { rahu, ketu, ...otherPlanets } = planetHouses;
-
-  // Calculate the arc from Rahu to Ketu (ascending direction)
-  // If Rahu is at house 1 and Ketu at house 7, the ascending arc covers houses 1-7
-  const ascendingArc: number[] = [];
-  let house = rahu;
-  while (house !== ketu) {
-    ascendingArc.push(house);
-    house = house === 12 ? 1 : house + 1;
-  }
-  ascendingArc.push(ketu);
-
-  // Descending arc is the remaining houses
-  const descendingArc: number[] = [];
-  house = ketu;
-  while (house !== rahu) {
-    if (house !== ketu) descendingArc.push(house);
-    house = house === 12 ? 1 : house + 1;
-  }
-
-  // Check which planets are in ascending vs descending arc
-  const planetsInAscending: string[] = [];
-  const planetsInDescending: string[] = [];
-  const planetNames = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'] as const;
-
-  for (const planet of planetNames) {
-    const planetHouse = otherPlanets[planet];
-    if (ascendingArc.includes(planetHouse)) {
-      planetsInAscending.push(planet);
-    } else {
-      planetsInDescending.push(planet);
-    }
-  }
-
-  // Kalsarp occurs when ALL 7 planets are on one side
-  const isFullKalsarp = planetsInAscending.length === 7 || planetsInDescending.length === 7;
-
-  // Partial Kalsarp when 5 or 6 planets are on one side
-  const isPartialKalsarp = !isFullKalsarp &&
-    (planetsInAscending.length >= 5 || planetsInDescending.length >= 5);
-
-  // Determine direction
-  let direction: KalsarpDirection | null = null;
-  if (isFullKalsarp || isPartialKalsarp) {
-    direction = planetsInAscending.length >= planetsInDescending.length ? 'ascending' : 'descending';
-  }
-
-  // Planets outside the main group
-  const outsidePlanets = direction === 'ascending' ? planetsInDescending : planetsInAscending;
-
-  // Get Kalsarp type based on Rahu's house
-  const kalsarpType = isFullKalsarp ? KALSARP_TYPES[rahu] : null;
-
-  return {
-    isKalsarp: isFullKalsarp,
-    isPartial: isPartialKalsarp,
-    direction,
-    outsidePlanets,
-    kalsarpType
-  };
-}

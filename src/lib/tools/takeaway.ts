@@ -278,7 +278,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     searchedPhrase: 'pitra dosha calculator',
     impressions: 2846,
     en: {
-      lead: 'Pitra dosha is read when the Sun, Rahu or Ketu afflict the ninth house of a chart, the house of father and forebears. A pitra dosha calculator checks for those placements, says how strong the affliction is, and names the areas of life the classical texts connect it to.',
+      lead: 'Pitra dosha is read when the Sun stands with Rahu or Ketu, or when Rahu is in the ninth house, the house of father and forebears. A pitra dosha calculator checks for those placements, says how strong the affliction is, and names the areas of life the classical texts connect it to.',
       facts: [
         { label: 'You give it', value: 'Date, time and place of birth, since the ninth house depends on the rising sign.' },
         { label: 'You get back', value: 'Whether the dosha is present, its severity, the life areas affected, and the remedies including shradh guidance.' },
@@ -286,7 +286,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
       ],
     },
     hi: {
-      lead: 'पितृ दोष तब देखा जाता है जब सूर्य, राहु या केतु कुंडली के नवम भाव को प्रभावित करें, जो पिता और पूर्वजों का भाव है। पितृ दोष कैलकुलेटर इन स्थितियों की जांच करता है, दोष की तीव्रता बताता है, और शास्त्रों में इससे जुड़े जीवन क्षेत्रों का उल्लेख करता है।',
+      lead: 'पितृ दोष तब देखा जाता है जब सूर्य राहु या केतु के साथ हो, या राहु नवम भाव में हो, जो पिता और पूर्वजों का भाव है। पितृ दोष कैलकुलेटर इन स्थितियों की जांच करता है, दोष की तीव्रता बताता है, और शास्त्रों में इससे जुड़े जीवन क्षेत्रों का उल्लेख करता है।',
       facts: [
         { label: 'आप क्या भरते हैं', value: 'जन्म की तारीख, समय और स्थान, क्योंकि नवम भाव लग्न पर निर्भर करता है।' },
         { label: 'आपको क्या मिलता है', value: 'दोष है या नहीं, उसकी तीव्रता, प्रभावित जीवन क्षेत्र, और श्राद्ध सहित उपाय।' },

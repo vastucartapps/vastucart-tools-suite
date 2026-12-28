@@ -8,7 +8,7 @@
 
 import { calculateFullChart, type BirthDetails, type FullChartData } from './index';
 import { ZODIAC_SIGNS } from './constants';
-import { birthInstant, findActivePeriods, strongest, YEAR_MS, type ActivePeriod } from './engine/periods';
+import { birthInstant, findActivePeriods, monthYear, strongest, YEAR_MS, type ActivePeriod } from './engine/periods';
 import {
   aspectsSign, dignityOf, GRAHA_NAMES, isCombust, lordOfHouse, planetsInHouse, SIGN_LORDS, signOf, signOfHouse, strengthOf, together,
   type Graha, type Strength,
@@ -263,8 +263,6 @@ function describePartner(chart: FullChartData): BilingualText[] {
   return list;
 }
 
-const monthYear = (d: Date, lang: 'en' | 'hi') =>
-  d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
 /** The dates a period is shown by: the months when everything agrees, or the whole sub-period. */
 export const shownSpan = (p: ActivePeriod) => p.peak ?? { start: p.start, end: p.end };

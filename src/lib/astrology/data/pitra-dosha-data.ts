@@ -1,118 +1,55 @@
-/**
- * Pitra Dosha (Ancestral Karma) Data
- *
- * Pitra Dosha occurs due to unfulfilled obligations to ancestors
- * or negative karma inherited from previous generations.
- * It is primarily indicated by affliction to Sun, 9th house, or 9th lord.
- */
+/** Texts of the Pitra dosha page. The rules are in ../doshas. */
 
-export type PitraDoshaType = 'sun_rahu' | 'sun_ketu' | 'sun_saturn' | 'ninth_house' | 'ninth_lord' | 'none';
-export type Severity = 'none' | 'mild' | 'moderate' | 'severe';
+interface Text { en: string; hi: string }
 
-// Malefic planets for Pitra Dosha
-export const MALEFICS = ['saturn', 'rahu', 'ketu'];
+export type PitraSignId = 'sun_rahu' | 'sun_ketu' | 'rahu_ninth' | 'sun_saturn' | 'ketu_ninth' | 'sun_ninth' | 'ninth_lord';
 
-export interface DoshaIndicator {
-  type: PitraDoshaType;
-  name: { en: string; hi: string };
-  description: { en: string; hi: string };
-  severity: Severity;
+export interface PitraSign {
+  id: PitraSignId;
+  main: boolean;
+  name: Text;
+  description: Text;
 }
 
-export const DOSHA_TYPES: Record<PitraDoshaType, DoshaIndicator> = {
-  sun_rahu: {
-    type: 'sun_rahu',
-    name: { en: 'Sun-Rahu Affliction', hi: 'सूर्य-राहु पीड़ा' },
-    description: {
-      en: 'Sun conjunct or aspected by Rahu. Indicates ancestral displeasure, father\'s health issues, and obstacles from authorities.',
-      hi: 'सूर्य राहु से युक्त या दृष्ट। पूर्वजों की नाराजगी, पिता के स्वास्थ्य समस्याएं और अधिकारियों से बाधाएं।'
-    },
-    severity: 'severe'
-  },
-  sun_ketu: {
-    type: 'sun_ketu',
-    name: { en: 'Sun-Ketu Affliction', hi: 'सूर्य-केतु पीड़ा' },
-    description: {
-      en: 'Sun conjunct or aspected by Ketu. Indicates disconnection from father, spiritual karmic debt, and lack of recognition.',
-      hi: 'सूर्य केतु से युक्त या दृष्ट। पिता से विच्छेद, आध्यात्मिक कार्मिक ऋण और मान्यता की कमी।'
-    },
-    severity: 'moderate'
-  },
-  sun_saturn: {
-    type: 'sun_saturn',
-    name: { en: 'Sun-Saturn Affliction', hi: 'सूर्य-शनि पीड़ा' },
-    description: {
-      en: 'Sun conjunct or aspected by Saturn. Indicates father\'s struggles, delayed success, and heavy ancestral karma.',
-      hi: 'सूर्य शनि से युक्त या दृष्ट। पिता की कठिनाइयां, विलंबित सफलता और भारी पितृ कर्म।'
-    },
-    severity: 'moderate'
-  },
-  ninth_house: {
-    type: 'ninth_house',
-    name: { en: '9th House Affliction', hi: 'नवम भाव पीड़ा' },
-    description: {
-      en: 'Malefic planets in 9th house (house of father and fortune). Indicates ancestral property disputes and luck obstacles.',
-      hi: 'नवम भाव (पिता और भाग्य का भाव) में पाप ग्रह। पैतृक संपत्ति विवाद और भाग्य बाधाएं।'
-    },
-    severity: 'moderate'
-  },
-  ninth_lord: {
-    type: 'ninth_lord',
-    name: { en: '9th Lord Afflicted', hi: 'नवमेश पीड़ित' },
-    description: {
-      en: 'Lord of 9th house is afflicted by malefics. Indicates weak fortune and reduced ancestral blessings.',
-      hi: 'नवम भाव का स्वामी पाप ग्रहों से पीड़ित। कमजोर भाग्य और कम पितृ आशीर्वाद।'
-    },
-    severity: 'mild'
-  },
-  none: {
-    type: 'none',
-    name: { en: 'No Pitra Dosha', hi: 'पितृ दोष नहीं' },
-    description: {
-      en: 'No significant Pitra Dosha indicators found. Ancestral blessings are favorable.',
-      hi: 'कोई महत्वपूर्ण पितृ दोष संकेत नहीं मिला। पितृ आशीर्वाद अनुकूल हैं।'
-    },
-    severity: 'none'
-  }
+const sign = (id: PitraSignId, main: boolean, name: Text, description: Text): PitraSign => ({ id, main, name, description });
+
+export const PITRA_SIGNS: Record<PitraSignId, PitraSign> = {
+  sun_rahu: sign('sun_rahu', true, { en: 'Sun with Rahu', hi: 'सूर्य के साथ राहु' }, {
+    en: 'The Sun stands for the father and the forefathers. Rahu in the same sign is the sign of Pitra dosha named most often.',
+    hi: 'सूर्य पिता और पूर्वजों का कारक है। उसी राशि में राहु का होना पितृ दोष का सबसे अधिक बताया जाने वाला संकेत है।',
+  }),
+  sun_ketu: sign('sun_ketu', true, { en: 'Sun with Ketu', hi: 'सूर्य के साथ केतु' }, {
+    en: 'Ketu in the same sign as the Sun is read as distance from the father or from family tradition.',
+    hi: 'सूर्य की राशि में केतु को पिता या कुल परंपरा से दूरी का संकेत माना जाता है।',
+  }),
+  rahu_ninth: sign('rahu_ninth', true, { en: 'Rahu in the 9th house', hi: 'नौवें भाव में राहु' }, {
+    en: 'The 9th house belongs to the father, forefathers and fortune. Rahu there is read as a duty to them left unfinished.',
+    hi: 'नौवाँ भाव पिता, पूर्वज और भाग्य का है। वहाँ राहु को उनके प्रति अधूरे कर्तव्य का संकेत माना जाता है।',
+  }),
+  sun_saturn: sign('sun_saturn', false, { en: 'Sun with Saturn', hi: 'सूर्य के साथ शनि' }, {
+    en: 'Read as a strict or distant bond with the father. By itself it is not called Pitra dosha.',
+    hi: 'इसे पिता से कठोर या दूरी वाले संबंध का संकेत माना जाता है। अकेले इसे पितृ दोष नहीं कहते।',
+  }),
+  ketu_ninth: sign('ketu_ninth', false, { en: 'Ketu in the 9th house', hi: 'नौवें भाव में केतु' }, {
+    en: 'Read as a private, inward faith. It adds weight only beside a main sign.',
+    hi: 'इसे निजी और अंतर्मुखी आस्था का संकेत माना जाता है। मुख्य संकेत के साथ ही इसका महत्व बढ़ता है।',
+  }),
+  sun_ninth: sign('sun_ninth', false, { en: 'Sun in the 9th house, seen by Saturn', hi: 'नौवें भाव में सूर्य पर शनि की दृष्टि' }, {
+    en: 'The Sun is in the house of the father and Saturn looks at it.',
+    hi: 'सूर्य पिता के भाव में है और शनि की दृष्टि उस पर है।',
+  }),
+  ninth_lord: sign('ninth_lord', false, { en: 'Lord of the 9th house under pressure', hi: 'नौवें भाव का स्वामी पीड़ित' }, {
+    en: 'It stands in the 6th, 8th or 12th house together with Saturn, Rahu or Ketu.',
+    hi: 'वह छठे, आठवें या बारहवें भाव में शनि, राहु या केतु के साथ है।',
+  }),
 };
 
-// Effects of Pitra Dosha
-export const EFFECTS = [
-  {
-    area: { en: 'Children', hi: 'संतान' },
-    effect: {
-      en: 'Delay or problems in having children, children\'s health issues, or strained relationships with children.',
-      hi: 'संतान प्राप्ति में विलंब या समस्या, बच्चों के स्वास्थ्य समस्याएं, या बच्चों से तनावपूर्ण संबंध।'
-    }
-  },
-  {
-    area: { en: 'Career', hi: 'करियर' },
-    effect: {
-      en: 'Unexpected obstacles in career, lack of recognition despite hard work, and unstable professional life.',
-      hi: 'करियर में अप्रत्याशित बाधाएं, कड़ी मेहनत के बावजूद मान्यता की कमी, और अस्थिर व्यावसायिक जीवन।'
-    }
-  },
-  {
-    area: { en: 'Finance', hi: 'वित्त' },
-    effect: {
-      en: 'Financial instability, inability to save money, property disputes, and unexpected losses.',
-      hi: 'वित्तीय अस्थिरता, पैसे बचाने में असमर्थता, संपत्ति विवाद, और अप्रत्याशित हानि।'
-    }
-  },
-  {
-    area: { en: 'Health', hi: 'स्वास्थ्य' },
-    effect: {
-      en: 'Chronic health issues that don\'t respond to treatment, especially bone-related or nervous system problems.',
-      hi: 'पुरानी स्वास्थ्य समस्याएं जो उपचार से ठीक नहीं होतीं, विशेषकर हड्डियों या तंत्रिका तंत्र की समस्याएं।'
-    }
-  },
-  {
-    area: { en: 'Mental Peace', hi: 'मानसिक शांति' },
-    effect: {
-      en: 'Constant anxiety, disturbed sleep, nightmares about deceased relatives, and feeling of being cursed.',
-      hi: 'निरंतर चिंता, अशांत नींद, मृत रिश्तेदारों के बारे में बुरे सपने, और अभिशप्त होने की भावना।'
-    }
-  }
+/** What tradition connects with the dosha. It is belief, and the page says so. */
+export const EFFECTS: { area: Text; effect: Text }[] = [
+  { area: { en: 'Father and elders', hi: 'पिता और बड़े' }, effect: { en: 'Distance, or matters left unsaid, with the father or the elders of the family.', hi: 'पिता या परिवार के बड़ों से दूरी, या अनकही बातें।' } },
+  { area: { en: 'Marriage and children', hi: 'विवाह और संतान' }, effect: { en: 'Plans for marriage or children that take longer than hoped.', hi: 'विवाह या संतान की योजना में अपेक्षा से अधिक समय।' } },
+  { area: { en: 'Work and fortune', hi: 'काम और भाग्य' }, effect: { en: 'Effort that is recognised late.', hi: 'मेहनत को देर से पहचान मिलना।' } },
+  { area: { en: 'Family property', hi: 'पारिवारिक संपत्ति' }, effect: { en: 'Unsettled questions over inheritance.', hi: 'विरासत के अनसुलझे प्रश्न।' } },
 ];
 
 // Remedies for Pitra Dosha
@@ -139,8 +76,8 @@ export const REMEDIES: Remedy[] = [
     id: 'pind_daan',
     name: { en: 'Pind Daan at Gaya', hi: 'गया में पिंडदान' },
     description: {
-      en: 'Perform Pind Daan at Gaya (Bihar) for ancestors\' liberation. This is the most powerful remedy.',
-      hi: 'पूर्वजों की मुक्ति के लिए गया (बिहार) में पिंडदान करें। यह सबसे शक्तिशाली उपाय है।'
+      en: 'Perform Pind Daan at Gaya (Bihar) for ancestors\' liberation. Tradition holds this rite in the highest regard.',
+      hi: 'पूर्वजों की मुक्ति के लिए गया (बिहार) में पिंडदान करें। परंपरा में इस कर्म को सर्वोच्च माना गया है।'
     },
     type: 'puja'
   },
@@ -209,172 +146,3 @@ export const REMEDIES: Remedy[] = [
     type: 'lifestyle'
   }
 ];
-
-// Signs and their lords
-export const SIGN_LORDS: Record<number, string> = {
-  0: 'mars',     // Aries
-  1: 'venus',    // Taurus
-  2: 'mercury',  // Gemini
-  3: 'moon',     // Cancer
-  4: 'sun',      // Leo
-  5: 'mercury',  // Virgo
-  6: 'venus',    // Libra
-  7: 'mars',     // Scorpio (using Mars, not Ketu)
-  8: 'jupiter',  // Sagittarius
-  9: 'saturn',   // Capricorn
-  10: 'saturn',  // Aquarius
-  11: 'jupiter'  // Pisces
-};
-
-/**
- * Get the 9th house sign from ascendant sign
- */
-export function getNinthHouseSign(ascendantSign: number): number {
-  return (ascendantSign + 8) % 12; // 9th from 1st
-}
-
-/**
- * Get the lord of 9th house
- */
-export function getNinthLord(ascendantSign: number): string {
-  const ninthSign = getNinthHouseSign(ascendantSign);
-  return SIGN_LORDS[ninthSign];
-}
-
-/**
- * Check if two planets are conjunct (within same house or close degrees)
- */
-export function areConjunct(planet1House: number, planet2House: number): boolean {
-  return planet1House === planet2House;
-}
-
-/**
- * Check if a planet aspects another (simplified - using Vedic aspects)
- * Saturn aspects 3rd, 7th, and 10th from its position
- * Rahu/Ketu aspect 5th, 7th, and 9th from their position
- */
-export function doesAspect(aspectingPlanet: string, aspectingHouse: number, targetHouse: number): boolean {
-  let aspects: number[] = [];
-
-  if (aspectingPlanet === 'saturn') {
-    aspects = [3, 7, 10];
-  } else if (aspectingPlanet === 'rahu' || aspectingPlanet === 'ketu') {
-    aspects = [5, 7, 9];
-  } else {
-    // All planets have 7th aspect
-    aspects = [7];
-  }
-
-  for (const aspect of aspects) {
-    const aspectedHouse = ((aspectingHouse - 1 + aspect) % 12) + 1;
-    if (aspectedHouse === targetHouse) return true;
-  }
-
-  return false;
-}
-
-/**
- * Check for Pitra Dosha indicators
- */
-export function checkPitraDosha(planetHouses: {
-  sun: number;
-  moon: number;
-  mars: number;
-  mercury: number;
-  jupiter: number;
-  venus: number;
-  saturn: number;
-  rahu: number;
-  ketu: number;
-  ascendantSign: number;
-}): {
-  hasPitraDosha: boolean;
-  indicators: DoshaIndicator[];
-  severity: Severity;
-  ninthHouseDetails: {
-    sign: number;
-    lord: string;
-    planetsIn9th: string[];
-  };
-} {
-  const indicators: DoshaIndicator[] = [];
-  const sunHouse = planetHouses.sun;
-
-  // Check Sun-Rahu conjunction or aspect
-  if (areConjunct(sunHouse, planetHouses.rahu) ||
-      doesAspect('rahu', planetHouses.rahu, sunHouse)) {
-    indicators.push(DOSHA_TYPES.sun_rahu);
-  }
-
-  // Check Sun-Ketu conjunction or aspect
-  if (areConjunct(sunHouse, planetHouses.ketu) ||
-      doesAspect('ketu', planetHouses.ketu, sunHouse)) {
-    indicators.push(DOSHA_TYPES.sun_ketu);
-  }
-
-  // Check Sun-Saturn conjunction or aspect
-  if (areConjunct(sunHouse, planetHouses.saturn) ||
-      doesAspect('saturn', planetHouses.saturn, sunHouse)) {
-    indicators.push(DOSHA_TYPES.sun_saturn);
-  }
-
-  // Check 9th house for malefics
-  const ninthHouse = 9; // House number
-  const planetsIn9th: string[] = [];
-  const planetList = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const;
-
-  for (const planet of planetList) {
-    if (planetHouses[planet] === ninthHouse) {
-      planetsIn9th.push(planet);
-    }
-  }
-
-  // If malefics are in 9th house
-  const maleficsIn9th = planetsIn9th.filter(p => MALEFICS.includes(p));
-  if (maleficsIn9th.length > 0) {
-    indicators.push(DOSHA_TYPES.ninth_house);
-  }
-
-  // Check 9th lord affliction
-  const ninthSign = getNinthHouseSign(planetHouses.ascendantSign);
-  const ninthLord = getNinthLord(planetHouses.ascendantSign);
-
-  // Get 9th lord's house
-  const ninthLordHouse = planetHouses[ninthLord as keyof typeof planetHouses] as number;
-
-  // Check if 9th lord is afflicted by malefics
-  const isNinthLordAfflicted =
-    areConjunct(ninthLordHouse, planetHouses.saturn) ||
-    areConjunct(ninthLordHouse, planetHouses.rahu) ||
-    areConjunct(ninthLordHouse, planetHouses.ketu) ||
-    doesAspect('saturn', planetHouses.saturn, ninthLordHouse) ||
-    doesAspect('rahu', planetHouses.rahu, ninthLordHouse);
-
-  if (isNinthLordAfflicted && !indicators.some(i => i.type === 'sun_rahu' || i.type === 'sun_saturn')) {
-    indicators.push(DOSHA_TYPES.ninth_lord);
-  }
-
-  // Determine overall severity
-  let severity: Severity = 'none';
-  if (indicators.length > 0) {
-    const severities = indicators.map(i => i.severity);
-    if (severities.includes('severe')) {
-      severity = 'severe';
-    } else if (severities.includes('moderate')) {
-      severity = 'moderate';
-    } else {
-      severity = 'mild';
-    }
-  }
-
-  return {
-    hasPitraDosha: indicators.length > 0,
-    indicators: indicators.length > 0 ? indicators : [DOSHA_TYPES.none],
-    severity,
-    ninthHouseDetails: {
-      sign: ninthSign,
-      lord: ninthLord,
-      planetsIn9th
-    }
-  };
-}

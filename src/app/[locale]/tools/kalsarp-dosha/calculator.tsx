@@ -21,53 +21,19 @@ import {
   type Place,
 } from '@/lib/astrology';
 
-import {
-  checkKalsarp,
-  DIRECTION_INFO,
-  GENERAL_EFFECTS,
-  REMEDIES,
-  PARTIAL_KALSARP,
-  NO_KALSARP,
-  type KalsarpInfo,
-  type KalsarpDirection,
-} from '@/lib/astrology/data/kalsarp-data';
+import { REMEDIES } from '@/lib/astrology/data/kalsarp-data';
+import { kalsarpOf, type Grade, type KalsarpResult } from '@/lib/astrology/doshas';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
+
+const GRADE_NAMES: Record<Grade, { en: string; hi: string }> = {
+  mild: { en: 'Mild', hi: 'हल्का' },
+  moderate: { en: 'Moderate', hi: 'मध्यम' },
+  severe: { en: 'Strong', hi: 'प्रबल' },
+};
 
 interface KalsarpCalculatorProps {
   locale: 'en' | 'hi';
 }
-
-interface KalsarpResult {
-  isKalsarp: boolean;
-  isPartial: boolean;
-  direction: KalsarpDirection | null;
-  outsidePlanets: string[];
-  kalsarpType: KalsarpInfo | null;
-  rahuHouse: number;
-  ketuHouse: number;
-  planetHouses: {
-    sun: number;
-    moon: number;
-    mars: number;
-    mercury: number;
-    jupiter: number;
-    venus: number;
-    saturn: number;
-    rahu: number;
-    ketu: number;
-  };
-}
-
-const PLANET_NAMES: Record<string, { en: string; hi: string }> = {
-  sun: { en: 'Sun', hi: 'सूर्य' },
-  moon: { en: 'Moon', hi: 'चंद्र' },
-  mars: { en: 'Mars', hi: 'मंगल' },
-  mercury: { en: 'Mercury', hi: 'बुध' },
-  jupiter: { en: 'Jupiter', hi: 'गुरु' },
-  venus: { en: 'Venus', hi: 'शुक्र' },
-  saturn: { en: 'Saturn', hi: 'शनि' },
-  rahu: { en: 'Rahu', hi: 'राहु' },
-  ketu: { en: 'Ketu', hi: 'केतु' },
-};
 
 export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
   const t = useTranslations('tools.astrology.kalsarp');
@@ -81,6 +47,7 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
 
   // Result state
   const [result, setResult] = useState<KalsarpResult | null>(null);
+  const [houses, setHouses] = useState<Record<string, number>>({});
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -117,28 +84,8 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
           timezone,
         });
 
-        // Extract planet houses
-        const planetHouses = {
-          sun: chart.planets.sun.house,
-          moon: chart.planets.moon.house,
-          mars: chart.planets.mars.house,
-          mercury: chart.planets.mercury.house,
-          jupiter: chart.planets.jupiter.house,
-          venus: chart.planets.venus.house,
-          saturn: chart.planets.saturn.house,
-          rahu: chart.planets.rahu.house,
-          ketu: chart.planets.ketu.house,
-        };
-
-        // Check for Kalsarp
-        const kalsarpResult = checkKalsarp(planetHouses);
-
-        setResult({
-          ...kalsarpResult,
-          rahuHouse: planetHouses.rahu,
-          ketuHouse: planetHouses.ketu,
-          planetHouses,
-        });
+        setHouses(Object.fromEntries(Object.entries(chart.planets).map(([planet, { house }]) => [planet, house])));
+        setResult(kalsarpOf(chart));
       } catch (err) {
         setError(locale === 'en' ? 'Error calculating Kalsarp Dosha' : 'कालसर्प दोष गणना में त्रुटि');
       } finally {
@@ -255,37 +202,42 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
               <HeroResultCard
                 title={locale === 'en' ? 'Kalsarp Dosha Analysis' : 'कालसर्प दोष विश्लेषण'}
                 subtitle={locale === 'en' ? 'Rahu-Ketu Axis Assessment' : 'राहु-केतु अक्ष मूल्यांकन'}
-                colorScheme={result.isKalsarp ? 'deepteal' : 'warmaccent'}
+                colorScheme={result.present ? 'deepteal' : 'warmaccent'}
               >
                 <div className="text-center py-6">
                   <h3 className="text-2xl font-bold text-white mb-2">
-                    {result.isKalsarp
-                      ? result.kalsarpType?.name[locale]
-                      : result.isPartial
-                        ? PARTIAL_KALSARP.name[locale]
-                        : NO_KALSARP.name[locale]
-                    }
+                    {result.type ? result.type.name[locale] : (locale === 'en' ? 'No Kalsarp Dosha' : 'कालसर्प दोष नहीं है')}
                   </h3>
-                  <p className={`text-lg ${result.isKalsarp ? 'text-white/90' : 'text-white/90'}`}>
-                    {result.isKalsarp
-                      ? result.kalsarpType?.effects[locale]
-                      : result.isPartial
-                        ? PARTIAL_KALSARP.description[locale]
-                        : NO_KALSARP.description[locale]
-                    }
+                  <p className="text-lg text-white">
+                    {result.type
+                      ? result.type.effects[locale]
+                      : locale === 'en'
+                        ? `${result.outside.map((p) => GRAHA_NAMES[p].en).join(', ')} ${result.outside.length === 1 ? 'stands' : 'stand'} on the other side of the line between Rahu and Ketu, so the dosha is not formed.`
+                        : `${result.outside.map((p) => GRAHA_NAMES[p].hi).join(', ')} राहु और केतु की रेखा के दूसरी ओर ${result.outside.length === 1 ? 'है' : 'हैं'}, इसलिए दोष नहीं बनता।`}
                   </p>
+                  {result.outside.length === 1 && (
+                    <p className="text-white mt-2">
+                      {locale === 'en'
+                        ? 'Some websites call this a partial Kalsarp. One planet outside is enough to break it.'
+                        : 'कुछ जगह इसे आंशिक कालसर्प कहा जाता है। एक ग्रह का बाहर होना ही दोष को तोड़ देता है।'}
+                    </p>
+                  )}
                 </div>
 
                 {/* Direction */}
-                {result.direction && (
-                  <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 mb-4 border border-white/20">
+                {result.side && (
+                  <div className="rounded-xl p-4 mb-4 border border-white bg-deepteal-800">
                     <h4 className="font-semibold mb-2 text-white">{t('results.direction')}</h4>
-                    <div className="text-lg font-medium text-white">
-                      {DIRECTION_INFO[result.direction].name[locale]}
-                    </div>
-                    <p className="text-sm text-white/90 mt-1">
-                      {DIRECTION_INFO[result.direction].description[locale]}
+                    <p className="text-white">
+                      {result.side === 'rahu-to-ketu'
+                        ? (locale === 'en' ? 'Counting forward, all seven planets stand after Rahu and before Ketu.' : 'आगे गिनने पर सातों ग्रह राहु के बाद और केतु से पहले हैं।')
+                        : (locale === 'en' ? 'Counting forward, all seven planets stand after Ketu and before Rahu.' : 'आगे गिनने पर सातों ग्रह केतु के बाद और राहु से पहले हैं।')}
                     </p>
+                    {result.jupiterHelps && (
+                      <p className="text-white mt-2">
+                        {locale === 'en' ? 'Jupiter touches the Rahu and Ketu line, which softens it.' : 'गुरु का प्रभाव राहु-केतु की रेखा पर है, जो इसे कम करता है।'}
+                      </p>
+                    )}
                   </div>
                 )}
 
@@ -293,34 +245,23 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <HeroStatCard
                     label={t('results.rahuPosition')}
-                    value={locale === 'en' ? `House ${result.rahuHouse}` : `${result.rahuHouse} भाव`}
+                    value={locale === 'en' ? `House ${houses.rahu}` : `${houses.rahu} भाव`}
                     subValue=""
-                    colorScheme={result.isKalsarp ? 'deepteal' : 'warmaccent'}
+                    colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />
                   <HeroStatCard
                     label={t('results.ketuPosition')}
-                    value={locale === 'en' ? `House ${result.ketuHouse}` : `${result.ketuHouse} भाव`}
+                    value={locale === 'en' ? `House ${houses.ketu}` : `${houses.ketu} भाव`}
                     subValue=""
-                    colorScheme={result.isKalsarp ? 'deepteal' : 'warmaccent'}
+                    colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />
                 </div>
 
                 {/* Intensity Badge */}
-                {result.kalsarpType && (
+                {result.grade && (
                   <div className="text-center">
-                    <span className={`px-4 py-2 rounded-full text-sm font-medium ${
-                      result.kalsarpType.intensity === 'severe'
-                        ? 'bg-red-500/30 text-red-200'
-                        : result.kalsarpType.intensity === 'moderate'
-                          ? 'bg-yellow-500/30 text-yellow-200'
-                          : 'bg-green-500/30 text-green-200'
-                    }`}>
-                      {result.kalsarpType.intensity === 'severe'
-                        ? (locale === 'en' ? 'Severe' : 'तीव्र')
-                        : result.kalsarpType.intensity === 'moderate'
-                          ? (locale === 'en' ? 'Moderate' : 'मध्यम')
-                          : (locale === 'en' ? 'Mild' : 'सौम्य')
-                      }
+                    <span className="px-4 py-2 rounded-full text-sm font-medium bg-white text-deepteal-800">
+                      {GRADE_NAMES[result.grade][locale]}
                     </span>
                   </div>
                 )}
@@ -342,19 +283,19 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
               {/* Planet Positions */}
               <SectionCard title={t('results.planetPositions')}>
                 <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
-                  {Object.entries(result.planetHouses).map(([planet, house]) => (
+                  {Object.entries(houses).map(([planet, house]) => (
                     <div
                       key={planet}
                       className={`p-3 rounded-lg text-center ${
                         planet === 'rahu' || planet === 'ketu'
                           ? 'bg-deepteal-100'
-                          : result.outsidePlanets.includes(planet)
+                          : result.outside.includes(planet)
                             ? 'bg-warmaccent-100'
                             : 'bg-gray-50'
                       }`}
                     >
-                      <div className="text-xs text-gray-500">
-                        {PLANET_NAMES[planet][locale]}
+                      <div className="text-xs text-gray-700">
+                        {GRAHA_NAMES[planet][locale]}
                       </div>
                       <div className="font-semibold text-gray-900">
                         {locale === 'en' ? `H${house}` : `भा${house}`}
@@ -362,52 +303,10 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
                     </div>
                   ))}
                 </div>
-                {result.outsidePlanets.length > 0 && (
-                  <p className="mt-3 text-sm text-warmaccent-600">
-                    {locale === 'en'
-                      ? `Outside planets: ${result.outsidePlanets.map(p => PLANET_NAMES[p].en).join(', ')}`
-                      : `बाहरी ग्रह: ${result.outsidePlanets.map(p => PLANET_NAMES[p].hi).join(', ')}`
-                    }
-                  </p>
-                )}
               </SectionCard>
 
-              {/* Effects Section */}
-              {(result.isKalsarp || result.isPartial) && (
-                <SectionCard title={t('results.effects')}>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-medium text-red-600 mb-3">
-                        {locale === 'en' ? 'Challenges' : 'चुनौतियां'}
-                      </h4>
-                      <ul className="space-y-2">
-                        {GENERAL_EFFECTS.negative.map((effect, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                            <span className="text-red-500">•</span>
-                            {effect[locale]}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-green-600 mb-3">
-                        {locale === 'en' ? 'Positive Aspects' : 'सकारात्मक पहलू'}
-                      </h4>
-                      <ul className="space-y-2">
-                        {GENERAL_EFFECTS.positive.map((effect, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                            <span className="text-green-500">•</span>
-                            {effect[locale]}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </SectionCard>
-              )}
-
               {/* Remedies Section */}
-              {(result.isKalsarp || result.isPartial) && (
+              {result.present && (
                 <SectionCard title={t('results.remedies')} accentBorder="gradient">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {REMEDIES.map((remedy) => (
@@ -421,7 +320,7 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
                             <h4 className="font-semibold text-gray-900">
                               {remedy.name[locale]}
                             </h4>
-                            <p className="text-sm text-gray-600 mt-1">
+                            <p className="text-sm text-gray-700 mt-1">
                               {remedy.description[locale]}
                             </p>
                           </div>
@@ -436,11 +335,7 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
               <SectionCard title={locale === 'en' ? 'Share Your Result' : 'परिणाम साझा करें'}>
                 <ShareResult
                   title={`Kalsarp Dosha Check Result`}
-                  text={result.isKalsarp
-                    ? `I have ${result.kalsarpType?.name.en}. Check yours:`
-                    : result.isPartial
-                      ? `I have Partial Kalsarp Dosha. Check yours:`
-                      : `I don't have Kalsarp Dosha! Check yours:`}
+                  text={result.type ? `I have ${result.type.name.en}. Check yours:` : `I don't have Kalsarp Dosha! Check yours:`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/kalsarp-dosha` : `https://www.vastucart.in/${locale}/tools/kalsarp-dosha`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}

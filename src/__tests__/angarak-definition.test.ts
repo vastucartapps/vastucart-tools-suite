@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { blogPosts } from "../content/blog/posts"
-import { checkAllYogas } from "../app/[locale]/tools/yoga-calculator/yoga-data"
+import { yogasOf } from "../lib/astrology/yogas"
+import type { FullChartData } from "../lib/astrology"
 
 /**
  * One meaning of Angarak Yoga across the site: Mars with Rahu, or with Ketu.
@@ -15,16 +16,15 @@ import { checkAllYogas } from "../app/[locale]/tools/yoga-calculator/yoga-data"
 const ARTICLE = readFileSync(join(process.cwd(), "src/components/blog/posts/angarak-yoga-post.tsx"), "utf8")
 const post = blogPosts.find((p) => p.slug === "angarak-yoga-calculator-mars-saturn")!
 
-type Chart = Parameters<typeof checkAllYogas>[0]
 const NAMES = ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"] as const
 
 /** A chart with every planet apart from the others, then the given houses changed. Rahu and Ketu stay opposite. */
-function chart(changes: Partial<Record<(typeof NAMES)[number], number>>): Chart {
+function chart(changes: Partial<Record<(typeof NAMES)[number], number>>): FullChartData {
   const houses = { sun: 1, moon: 4, mars: 3, mercury: 2, jupiter: 8, venus: 10, saturn: 11, rahu: 6, ketu: 12, ...changes }
-  const planets = Object.fromEntries(NAMES.map((n) => [n, { house: houses[n], sign: houses[n] - 1 }]))
-  return { ...planets, ascendantSign: 0 } as unknown as Chart
+  const planets = Object.fromEntries(NAMES.map((n) => [n, { house: houses[n], sign: { index: houses[n] - 1 }, longitude: houses[n] * 30 - 15, retrograde: false }]))
+  return { planets, lagna: { sign: { index: 0 } } } as unknown as FullChartData
 }
-const hasAngarak = (c: Chart) => checkAllYogas(c).some((y) => y.type === "angarak")
+const hasAngarak = (c: FullChartData) => yogasOf(c).some((y) => y.id === "angarak")
 
 describe("Angarak Yoga means the same thing everywhere", () => {
   it("the calculator finds it for Mars with Rahu and Mars with Ketu, and not for Mars with Saturn", () => {

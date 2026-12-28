@@ -21,23 +21,14 @@ import {
   type Place,
 } from '@/lib/astrology';
 
-import {
-  checkRajYogas,
-  RESULT_INTERPRETATION,
-  type RajYogaInfo,
-} from '@/lib/astrology/data/raj-yoga-data';
+import { YogaCard } from '@/components/tools/yoga-card';
+import { whenActive, yogasOf, type Yoga, type YogaTime } from '@/lib/astrology/yogas';
 
 interface RajYogaCalculatorProps {
   locale: 'en' | 'hi';
 }
 
-interface RajYogaResult {
-  yogas: RajYogaInfo[];
-  interpretation: {
-    title: { en: string; hi: string };
-    description: { en: string; hi: string };
-  };
-}
+type Shown = { yoga: Yoga; when: YogaTime | null };
 
 export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
   const t = useTranslations('tools.astrology.rajYoga');
@@ -50,7 +41,7 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
   // Result state
-  const [result, setResult] = useState<RajYogaResult | null>(null);
+  const [result, setResult] = useState<Shown[] | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,7 +63,7 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
     setTimeout(() => {
       try {
         // Calculate birth chart
-        const chart = calculateFullChart({
+        const birth = {
           year: birthDate.getFullYear(),
           month: birthDate.getMonth() + 1,
           day: birthDate.getDate(),
@@ -81,34 +72,10 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
           latitude: selectedPlace.lat,
           longitude: selectedPlace.lng,
           timezone: selectedPlace.tz,
-        });
-
-        // Extract planet data for yoga checking
-        const planetData = {
-          sun: { sign: chart.planets.sun.sign.index, house: chart.planets.sun.house },
-          moon: { sign: chart.planets.moon.sign.index, house: chart.planets.moon.house },
-          mars: { sign: chart.planets.mars.sign.index, house: chart.planets.mars.house },
-          mercury: { sign: chart.planets.mercury.sign.index, house: chart.planets.mercury.house },
-          jupiter: { sign: chart.planets.jupiter.sign.index, house: chart.planets.jupiter.house },
-          venus: { sign: chart.planets.venus.sign.index, house: chart.planets.venus.house },
-          saturn: { sign: chart.planets.saturn.sign.index, house: chart.planets.saturn.house },
-          ascendantSign: chart.lagna.sign.index,
         };
-
-        // Check for Raj Yogas
-        const yogas = checkRajYogas(planetData);
-
-        // Determine interpretation
-        let interpretation;
-        if (yogas.length === 0) {
-          interpretation = RESULT_INTERPRETATION.none;
-        } else if (yogas.length === 1) {
-          interpretation = RESULT_INTERPRETATION.single;
-        } else {
-          interpretation = RESULT_INTERPRETATION.multiple;
-        }
-
-        setResult({ yogas, interpretation });
+        const chart = calculateFullChart(birth);
+        const today = new Date();
+        setResult(yogasOf(chart).filter((yoga) => yoga.category === 'raj').map((yoga) => ({ yoga, when: whenActive(yoga, chart, birth, today) })));
       } catch (err) {
         setError(locale === 'en' ? 'Error checking Raj Yogas' : 'राजयोग जांच में त्रुटि');
       } finally {
@@ -125,6 +92,8 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
     setResult(null);
     setError(null);
   };
+
+  const strong = result?.filter(({ yoga }) => yoga.strength === 'strong').length ?? 0;
 
   const educational = t.raw('educational') as {
     title: string;
@@ -233,75 +202,31 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
                 title={locale === 'en' ? 'Raj Yoga Analysis' : 'राजयोग विश्लेषण'}
                 subtitle={locale === 'en' ? 'Royal Planetary Combinations' : 'शाही ग्रह संयोजन'}
                 icon={<Crown className="w-6 h-6 text-white" />}
-                colorScheme={result.yogas.length > 0 ? 'warmaccent' : 'deepteal'}
+                colorScheme={strong > 0 ? 'warmaccent' : 'deepteal'}
               >
                 <div className="text-center py-6">
                   <h3 className="text-2xl font-bold text-white mb-2">
-                    {result.interpretation.title[locale]}
+                    {strong > 0
+                      ? (locale === 'en' ? `${strong} strong yoga${strong > 1 ? 's' : ''} in your chart` : `आपकी कुंडली में ${strong} बलवान योग`)
+                      : result.length > 0
+                        ? (locale === 'en' ? 'Yogas present, none of them strong' : 'योग हैं, पर कोई बलवान नहीं')
+                        : (locale === 'en' ? 'No Raj Yoga found' : 'राजयोग नहीं मिला')}
                   </h3>
-                  <p className={`text-lg ${result.yogas.length > 0 ? 'text-white/90' : 'text-white/90'}`}>
-                    {result.interpretation.description[locale]}
+                  <p className="text-lg text-white">
+                    {result.length === 0
+                      ? (locale === 'en' ? 'Many successful people have none. Look at the 10th house and the running period instead.' : 'बहुत से सफल लोगों की कुंडली में यह नहीं होता। दसवाँ भाव और चल रही दशा देखें।')
+                      : (locale === 'en'
+                        ? `${result.length} found in all. Most charts have one or more, so look at the strength and the active time of each.`
+                        : `कुल ${result.length} योग मिले। अधिकतर कुंडलियों में एक या अधिक योग होते हैं, इसलिए हर योग की शक्ति और सक्रिय समय देखें।`)}
                   </p>
-                  {result.yogas.length > 0 && (
-                    <div className="mt-4">
-                      <span className="px-4 py-2 rounded-full bg-white/20 text-sm font-medium text-white">
-                        {locale === 'en'
-                          ? `${result.yogas.length} Yoga${result.yogas.length > 1 ? 's' : ''} Found`
-                          : `${result.yogas.length} योग पाए गए`
-                        }
-                      </span>
-                    </div>
-                  )}
                 </div>
               </HeroResultCard>
 
               {/* Yogas List */}
-              {result.yogas.length > 0 && (
-                <SectionCard title={t('results.yogasFound')} icon={<Crown className="w-5 h-5 text-warmaccent-500" />}>
+              {result.length > 0 && (
+                <SectionCard title={t('results.yogasFound')} icon={<Crown className="w-5 h-5 text-warmaccent-700" />}>
                   <div className="space-y-4">
-                    {result.yogas.map((yoga, idx) => (
-                      <div
-                        key={idx}
-                        className={`animate-fade-in-up p-5 rounded-xl border-l-4 shadow-sm ${
-                          yoga.intensity === 'powerful'
-                            ? 'border-l-warmaccent-500 bg-warmaccent-50'
-                            : yoga.intensity === 'moderate'
-                              ? 'border-l-deepteal-500 bg-deepteal-50'
-                              : 'border-l-gray-400 bg-gray-50'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex-1">
-                            <h4 className="font-bold text-lg text-gray-900">
-                              {yoga.name[locale]}
-                            </h4>
-                            <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                              {yoga.description[locale]}
-                            </p>
-                            <div className="mt-3 p-3 bg-white/70 rounded-lg border border-gray-200">
-                              <p className="text-sm text-gray-800 font-medium">
-                                <span className="text-deepteal-700">{locale === 'en' ? 'Effects: ' : 'प्रभाव: '}</span>
-                                {yoga.effects[locale]}
-                              </p>
-                            </div>
-                          </div>
-                          <span className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${
-                            yoga.intensity === 'powerful'
-                              ? 'bg-warmaccent-500 text-white'
-                              : yoga.intensity === 'moderate'
-                                ? 'bg-deepteal-500 text-white'
-                                : 'bg-gray-400 text-white'
-                          }`}>
-                            {yoga.intensity === 'powerful'
-                              ? (locale === 'en' ? 'Powerful' : 'शक्तिशाली')
-                              : yoga.intensity === 'moderate'
-                                ? (locale === 'en' ? 'Moderate' : 'मध्यम')
-                                : (locale === 'en' ? 'Mild' : 'सौम्य')
-                            }
-                          </span>
-                        </div>
-                      </div>
-                    ))}
+                    {result.map(({ yoga, when }) => <YogaCard key={yoga.id + yoga.planets.join()} yoga={yoga} when={when} locale={locale} />)}
                   </div>
                 </SectionCard>
               )}
@@ -310,8 +235,8 @@ export default function RajYogaCalculator({ locale }: RajYogaCalculatorProps) {
               <SectionCard title={locale === 'en' ? 'Share Your Result' : 'परिणाम साझा करें'}>
                 <ShareResult
                   title={`Raj Yoga Analysis Result`}
-                  text={result.yogas.length > 0
-                    ? `I have ${result.yogas.length} Raj Yoga(s) in my chart! Check yours:`
+                  text={result.length > 0
+                    ? `I have ${result.length} Raj Yoga(s) in my chart! Check yours:`
                     : `Check your Raj Yogas (Royal Combinations):`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/raj-yoga` : `https://www.vastucart.in/${locale}/tools/raj-yoga`}
                   shareLabel={tCommon('share')}

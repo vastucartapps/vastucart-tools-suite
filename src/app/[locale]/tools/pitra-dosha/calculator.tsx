@@ -18,59 +18,23 @@ import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-too
 
 import {
   calculateFullChart,
+  ZODIAC_SIGNS,
   type Place,
 } from '@/lib/astrology';
 
-import {
-  checkPitraDosha,
-  EFFECTS,
-  REMEDIES,
-  type DoshaIndicator,
-  type Severity,
-} from '@/lib/astrology/data/pitra-dosha-data';
+import { EFFECTS, REMEDIES } from '@/lib/astrology/data/pitra-dosha-data';
+import { pitraOf, type Grade, type PitraResult } from '@/lib/astrology/doshas';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
+
+const GRADE_NAMES: Record<Grade, { en: string; hi: string }> = {
+  mild: { en: 'Mild', hi: 'हल्का' },
+  moderate: { en: 'Moderate', hi: 'मध्यम' },
+  severe: { en: 'Strong', hi: 'प्रबल' },
+};
 
 interface PitraDoshaCalculatorProps {
   locale: 'en' | 'hi';
 }
-
-interface PitraDoshaResult {
-  hasPitraDosha: boolean;
-  indicators: DoshaIndicator[];
-  severity: Severity;
-  ninthHouseDetails: {
-    sign: number;
-    lord: string;
-    planetsIn9th: string[];
-  };
-  sunHouse: number;
-}
-
-const ZODIAC_SIGNS = [
-  { en: 'Aries', hi: 'मेष' },
-  { en: 'Taurus', hi: 'वृषभ' },
-  { en: 'Gemini', hi: 'मिथुन' },
-  { en: 'Cancer', hi: 'कर्क' },
-  { en: 'Leo', hi: 'सिंह' },
-  { en: 'Virgo', hi: 'कन्या' },
-  { en: 'Libra', hi: 'तुला' },
-  { en: 'Scorpio', hi: 'वृश्चिक' },
-  { en: 'Sagittarius', hi: 'धनु' },
-  { en: 'Capricorn', hi: 'मकर' },
-  { en: 'Aquarius', hi: 'कुंभ' },
-  { en: 'Pisces', hi: 'मीन' }
-];
-
-const PLANET_NAMES: Record<string, { en: string; hi: string }> = {
-  sun: { en: 'Sun', hi: 'सूर्य' },
-  moon: { en: 'Moon', hi: 'चंद्र' },
-  mars: { en: 'Mars', hi: 'मंगल' },
-  mercury: { en: 'Mercury', hi: 'बुध' },
-  jupiter: { en: 'Jupiter', hi: 'गुरु' },
-  venus: { en: 'Venus', hi: 'शुक्र' },
-  saturn: { en: 'Saturn', hi: 'शनि' },
-  rahu: { en: 'Rahu', hi: 'राहु' },
-  ketu: { en: 'Ketu', hi: 'केतु' },
-};
 
 export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorProps) {
   const t = useTranslations('tools.astrology.pitraDosh');
@@ -83,7 +47,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
   // Result state
-  const [result, setResult] = useState<PitraDoshaResult | null>(null);
+  const [result, setResult] = useState<PitraResult | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -116,27 +80,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
           timezone: selectedPlace.tz,
         });
 
-        // Extract planet houses
-        const planetHouses = {
-          sun: chart.planets.sun.house,
-          moon: chart.planets.moon.house,
-          mars: chart.planets.mars.house,
-          mercury: chart.planets.mercury.house,
-          jupiter: chart.planets.jupiter.house,
-          venus: chart.planets.venus.house,
-          saturn: chart.planets.saturn.house,
-          rahu: chart.planets.rahu.house,
-          ketu: chart.planets.ketu.house,
-          ascendantSign: chart.lagna.sign.index,
-        };
-
-        // Check for Pitra Dosha
-        const doshaResult = checkPitraDosha(planetHouses);
-
-        setResult({
-          ...doshaResult,
-          sunHouse: planetHouses.sun,
-        });
+        setResult(pitraOf(chart));
       } catch (err) {
         setError(locale === 'en' ? 'Error calculating Pitra Dosha' : 'पितृ दोष गणना में त्रुटि');
       } finally {
@@ -260,33 +204,33 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
               <HeroResultCard
                 title={locale === 'en' ? 'Pitra Dosha Analysis' : 'पितृ दोष विश्लेषण'}
                 subtitle={locale === 'en' ? 'Ancestral Karmic Assessment' : 'पितृ कर्मिक मूल्यांकन'}
-                colorScheme={result.hasPitraDosha ? 'deepteal' : 'warmaccent'}
+                colorScheme={result.present ? 'deepteal' : 'warmaccent'}
               >
                 <div className="text-center py-6">
                   <h3 className="text-2xl font-bold text-white mb-2">
-                    {result.indicators[0].name[locale]}
+                    {result.present
+                      ? (locale === 'en' ? 'Pitra Dosha is present' : 'पितृ दोष है')
+                      : (locale === 'en' ? 'No Pitra Dosha' : 'पितृ दोष नहीं है')}
                   </h3>
-                  <p className={`text-lg ${result.hasPitraDosha ? 'text-white/90' : 'text-white/90'}`}>
-                    {result.indicators[0].description[locale]}
+                  <p className="text-lg text-white">
+                    {result.present
+                      ? (locale === 'en'
+                        ? 'Your chart has the signs listed below. Tradition sees them as a debt of remembrance to the forefathers, not as a curse.'
+                        : 'आपकी कुंडली में नीचे दिए संकेत हैं। परंपरा इन्हें पूर्वजों के स्मरण का ऋण मानती है, शाप नहीं।')
+                      : result.lesser.length > 0
+                        ? (locale === 'en'
+                          ? 'None of the main signs is in your chart. A lesser sign is listed below. It is not called Pitra dosha by itself.'
+                          : 'आपकी कुंडली में कोई मुख्य संकेत नहीं है। नीचे एक गौण संकेत दिया है, जिसे अकेले पितृ दोष नहीं कहते।')
+                        : (locale === 'en'
+                          ? 'The Sun is not with Rahu or Ketu, and Rahu is not in the 9th house.'
+                          : 'सूर्य राहु या केतु के साथ नहीं है, और राहु नौवें भाव में नहीं है।')}
                   </p>
                 </div>
 
-                {/* Severity Badge */}
-                {result.hasPitraDosha && (
+                {result.grade && (
                   <div className="text-center mb-4">
-                    <span className={`px-4 py-2 rounded-full text-sm font-medium ${
-                      result.severity === 'severe'
-                        ? 'bg-red-500/30 text-red-200'
-                        : result.severity === 'moderate'
-                          ? 'bg-yellow-500/30 text-yellow-200'
-                          : 'bg-green-500/30 text-green-200'
-                    }`}>
-                      {result.severity === 'severe'
-                        ? (locale === 'en' ? 'Severe' : 'तीव्र')
-                        : result.severity === 'moderate'
-                          ? (locale === 'en' ? 'Moderate' : 'मध्यम')
-                          : (locale === 'en' ? 'Mild' : 'सौम्य')
-                      }
+                    <span className="px-4 py-2 rounded-full text-sm font-medium bg-white text-deepteal-800">
+                      {GRADE_NAMES[result.grade][locale]}
                     </span>
                   </div>
                 )}
@@ -297,30 +241,31 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
                     label={t('results.sunPosition')}
                     value={locale === 'en' ? `House ${result.sunHouse}` : `${result.sunHouse} भाव`}
                     subValue=""
-                    colorScheme={result.hasPitraDosha ? 'deepteal' : 'warmaccent'}
+                    colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />
                   <HeroStatCard
                     label={t('results.ninthHouse')}
-                    value={ZODIAC_SIGNS[result.ninthHouseDetails.sign][locale]}
-                    subValue={`${locale === 'en' ? 'Lord: ' : 'स्वामी: '}${PLANET_NAMES[result.ninthHouseDetails.lord][locale]}`}
-                    colorScheme={result.hasPitraDosha ? 'deepteal' : 'warmaccent'}
+                    value={ZODIAC_SIGNS[result.ninthSign].name[locale]}
+                    subValue={`${locale === 'en' ? 'Lord: ' : 'स्वामी: '}${GRAHA_NAMES[result.ninthLord][locale]}`}
+                    colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />
                 </div>
               </HeroResultCard>
 
               {/* All Indicators */}
-              {result.indicators.length > 1 && (
+              {result.main.length + result.lesser.length > 0 && (
                 <SectionCard title={t('results.indicators')}>
                   <div className="space-y-3">
-                    {result.indicators.map((indicator, idx) => (
+                    {[...result.main, ...result.lesser].map((indicator) => (
                       <div
-                        key={idx}
+                        key={indicator.id}
                         className="bg-gray-50 rounded-lg p-4"
                       >
                         <h4 className="font-semibold text-gray-900">
                           {indicator.name[locale]}
+                          {!indicator.main && (locale === 'en' ? ' (lesser sign)' : ' (गौण संकेत)')}
                         </h4>
-                        <p className="text-sm text-gray-600 mt-1">
+                        <p className="text-sm text-gray-700 mt-1">
                           {indicator.description[locale]}
                         </p>
                       </div>
@@ -330,8 +275,13 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
               )}
 
               {/* Effects Section */}
-              {result.hasPitraDosha && (
+              {result.present && (
                 <SectionCard title={t('results.effects')}>
+                  <p className="text-sm text-gray-700 mb-4">
+                    {locale === 'en'
+                      ? 'This is what tradition connects with the dosha. It is belief, not a forecast. For health, see a doctor.'
+                      : 'परंपरा दोष को इन बातों से जोड़ती है। यह मान्यता है, भविष्यवाणी नहीं। स्वास्थ्य के लिए डॉक्टर से मिलें।'}
+                  </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {EFFECTS.map((effect, idx) => (
                       <div
@@ -341,7 +291,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
                         <h4 className="font-semibold text-gray-900 mb-2">
                           {effect.area[locale]}
                         </h4>
-                        <p className="text-sm text-gray-600">
+                        <p className="text-sm text-gray-700">
                           {effect.effect[locale]}
                         </p>
                       </div>
@@ -351,7 +301,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
               )}
 
               {/* Remedies Section */}
-              {result.hasPitraDosha && (
+              {result.present && (
                 <SectionCard title={t('results.remedies')} accentBorder="gradient">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {REMEDIES.map((remedy) => (
@@ -365,11 +315,11 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
                             <h4 className="font-semibold text-gray-900">
                               {remedy.name[locale]}
                             </h4>
-                            <p className="text-sm text-gray-600 mt-1">
+                            <p className="text-sm text-gray-700 mt-1">
                               {remedy.description[locale]}
                             </p>
                             {remedy.timing && (
-                              <p className="text-xs text-warmaccent-600 mt-2">
+                              <p className="text-xs text-warmaccent-800 mt-2">
                                  {remedy.timing[locale]}
                               </p>
                             )}
@@ -385,8 +335,8 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
               <SectionCard title={locale === 'en' ? 'Share Your Result' : 'परिणाम साझा करें'}>
                 <ShareResult
                   title={`Pitra Dosha Check Result`}
-                  text={result.hasPitraDosha
-                    ? `I checked for Pitra Dosha - ${result.severity} level found. Check yours:`
+                  text={result.present
+                    ? `I checked for Pitra Dosha - ${GRADE_NAMES[result.grade ?? 'mild'].en.toLowerCase()} level. Check yours:`
                     : `No Pitra Dosha in my chart! Check yours:`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/pitra-dosha` : `https://www.vastucart.in/${locale}/tools/pitra-dosha`}
                   shareLabel={tCommon('share')}

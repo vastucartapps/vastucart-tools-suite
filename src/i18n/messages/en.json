@@ -2233,7 +2233,7 @@
       "rajYoga": {
         "title": "Raj Yoga Checker in Kundali",
         "shortTitle": "Raj Yoga",
-        "subtitle": "Free Raj Yoga checker — identifies the classical wealth-and-authority yogas in your birth chart: which kendra-trikona (1/4/7/10 × 5/9) exchanges, conjunctions, or aspects are active; whether you have Gajakesari, Adhi, Akhanda Samrajya, Lakshmi, Dhana, or Vipareeta Raj Yogas; and which planetary period (mahadasha / antardasha) will activate each yoga's promise. Raj yogas are the highest single predictor of material success and authority in classical Vedic astrology — Brihat Parashara Hora Shastra Chapters 36–40.",
+        "subtitle": "Free Raj Yoga checker. It looks at your birth chart for the rulers of the kendra (1, 4, 7, 10) and trikona (5, 9) houses joined to each other, and for Gaja Kesari, Adhi, Lakshmi, Dhana, Viparita, Neech Bhang and the five Mahapurusha yogas. Each one is shown with its reason, its strength and the planetary period in which it is active.",
         "description": "Free raj yoga calculator by date of birth. Find the raj yogas in your kundli with dhana yoga, panch mahapurush yoga and a strength reading for each.",
         "meta": {
           "title": "Raj Yoga in Kundli — Free Check by Date of Birth | VastuCart",
@@ -2262,27 +2262,27 @@
         "faqs": [
           {
             "question": "What is Raj Yoga?",
-            "answer": "Raj Yoga is a powerful planetary combination in Vedic astrology that indicates success, fame, authority, and prosperity. It is formed when benefic planets occupy specific houses or when the lords of certain houses combine in auspicious ways."
+            "answer": "A Raj Yoga forms when the ruler of a kendra house (1, 4, 7 or 10) joins the ruler of the 5th or 9th house. They may stand together, look at each other or exchange signs. Tradition reads it as position and recognition. Several named yogas are counted in the same family."
           },
           {
             "question": "What are the different types of Raj Yoga?",
-            "answer": "There are many types including Panch Mahapurusha Yogas (Hamsa, Malavya, Ruchaka, Bhadra, Shasha), Gaja Kesari Yoga (Jupiter-Moon combination), Budhaditya Yoga (Sun-Mercury conjunction), Lakshmi Yoga, Dhana Yoga, and various Kendra-Trikona Raj Yogas."
+            "answer": "The main one is the Kendra Trikona Raj Yoga. The others checked here are the five Mahapurusha yogas (Hamsa, Malavya, Ruchaka, Bhadra, Shasha), Gaja Kesari, Budhaditya, Adhi, Lakshmi, Dhana, Viparita and Neech Bhang."
           },
           {
             "question": "Does having Raj Yoga guarantee success?",
-            "answer": "While Raj Yoga indicates strong potential for success, its manifestation depends on planetary strength, aspects, Dasha periods, and personal effort. A strong Raj Yoga activated during favorable Dasha periods brings the best results."
+            "answer": "No. Most charts have at least one, so having it is not rare. What matters is its strength and whether its planets' period is running. Effort, education and circumstances decide the rest."
           },
           {
             "question": "What is Gaja Kesari Yoga?",
-            "answer": "Gaja Kesari Yoga forms when Jupiter is in a Kendra (1st, 4th, 7th, or 10th house) from the Moon. It bestows intelligence, wealth, good reputation, and leadership abilities. The strength depends on Jupiter's placement and aspects."
+            "answer": "It forms when Jupiter is in the 1st, 4th, 7th or 10th house from the Moon. About one person in three has it. It is strong only when Jupiter is strong, for example in its own sign or exalted."
           },
           {
             "question": "When will my Raj Yoga give results?",
-            "answer": "Raj Yoga typically manifests during the Mahadasha or Antardasha of the planets forming the yoga. Check our Mahadasha Calculator to see when your yoga-forming planets' periods are active."
+            "answer": "In the mahadasha or antardasha of the planets that form it. The result shows the running or next such period for each yoga, with its dates."
           },
           {
             "question": "Can I enhance my Raj Yoga?",
-            "answer": "Yes! Wearing gemstones of yoga-forming planets (after consultation), performing their mantras, and acting in alignment with the yoga's theme can strengthen its effects. Our tool provides specific enhancement remedies."
+            "answer": "Tradition suggests the mantras of the planets that form it. A gemstone should be worn only after an astrologer has checked the whole chart, because the same planet may also rule a difficult house."
           }
         ],
         "educational": {
@@ -2303,35 +2303,35 @@
             {
               "heading": "What the calculator detects",
               "paragraphs": [
-                "From your birth chart, the calculator scans for: (1) Kendra-trikona conjunctions (e.g., 10th lord in the 9th, 9th lord in the 4th). (2) Kendra-trikona exchanges (Parivartana yoga). (3) Mutual aspect between kendra and trikona lords. (4) Specific named yogas: Gajakesari (Jupiter-Moon kendra), Adhi (benefics in 6th-7th-8th from Moon), Akhanda Samrajya (specific kendra-trikona combinations indicating sovereign-level success), Lakshmi (Venus and 9th lord both strong), Dhana (2nd, 5th, 9th, 11th lords combined), and the Vipareeta Raja Yogas (6th-8th-12th lord exchanges — success through adversity).",
-                "Each detected yoga is presented with: its classical name, the specific planetary configuration that triggered the detection, the dasha period during which it will most strongly manifest, and the life domain it affects (career, wealth, marriage, fame, spiritual growth)."
+                "It reads the rulers of all the houses from your ascendant and looks for: (1) kendra and trikona rulers standing together, (2) the same rulers looking at each other, (3) the same rulers in each other's signs, and (4) the named yogas. These are Gaja Kesari (Jupiter in a kendra from the Moon), Adhi (Mercury, Jupiter and Venus in the 6th, 7th or 8th from the Moon), Lakshmi (a strong ruler of the 9th with a strong Venus), Dhana (the rulers of the 2nd and 11th joined), Viparita (the rulers of the 6th, 8th and 12th kept within those houses), Neech Bhang, Budhaditya and the five Mahapurusha yogas.",
+                "Each yoga is shown with its name, the planets that form it in your chart, its strength, its traditional meaning and the period in which it is active. It is marked weak when one of its planets is debilitated, combust or in a difficult house."
               ]
             },
             {
               "heading": "Why kendra-trikona is the key",
               "paragraphs": [
                 "The 1st, 4th, 7th and 10th houses are kendras (angles) — they govern action, home, partnerships, and career. The 1st, 5th and 9th are trikonas (trines) — they govern self, intelligence, and fortune. Classical Jyotish considers the lords of these houses to be the natural benefics for any chart, regardless of their general signification. When a kendra-lord and a trikona-lord interact, both their houses are simultaneously strengthened.",
-                "Brihat Parashara Hora Shastra is explicit: a Raj Yoga formed by a true kendra-trikona connection is the strongest single predictor in classical astrology. It outweighs many other afflictions in the chart and is the reason some people overcome difficult planetary positions and others with 'good' charts never quite achieve."
+                "Brihat Parashara Hora Shastra gives this link between kendra and trikona rulers a special place. It is still one part of the chart. The strength of the planets and the running period decide how much of it is felt."
               ]
             },
             {
               "heading": "Timing — when a Raj Yoga delivers",
               "paragraphs": [
                 "Having a Raj Yoga in your chart is not the same as experiencing it. The yoga produces results only during the planetary periods (dasha and antardasha) of the planets involved. If your Raj Yoga is between the 9th lord and 10th lord, the yoga delivers during the mahadasha or antardasha of either of those planets.",
-                "This is why the calculator pairs each Raj Yoga with its specific delivery window. You can have an Akhanda Samrajya Yoga in your chart but if you're currently in a Ketu mahadasha (a planet not involved in the yoga), the yoga's promise is dormant. When your Jupiter mahadasha begins (if Jupiter is involved), the yoga activates."
+                "So the calculator gives the dates of the running or next period for each yoga. When neither the main period nor the sub-period belongs to its planets, the yoga stays quiet."
               ]
             },
             {
               "heading": "Vipareeta Raja Yoga — success through adversity",
               "paragraphs": [
-                "A special category: when the lords of the 6th, 8th and 12th houses (the dusthanas — houses of difficulty) are placed in each other's houses or in conjunction, classical Jyotish identifies a Vipareeta Raja Yoga. The reasoning: each dusthana lord, by being in another dusthana, is 'spoiled' relative to its house — and two negatives in Vedic astrology produce a positive.",
-                "Vipareeta Raja Yoga is the classical signature of the person who profits during downturns, builds wealth in recessions, succeeds in markets others fail in, or rises after a major early-life setback. The calculator flags this yoga separately because its activation window and its life-pattern is distinct from regular Raj Yogas."
+                "The 6th, 8th and 12th are the houses of difficulty. When their rulers stay among themselves, tradition says the trouble is spent on itself and gain follows. This calculator asks for at least two of the three rulers inside those houses.",
+                "It is read as gain after a hard stretch, such as recovering well from a setback. It is shown separately from the usual Raj Yogas because its story is different."
               ]
             },
             {
               "heading": "What a Raj Yoga doesn't promise",
               "paragraphs": [
-                "Raj Yoga predicts material and authority success, but not personal happiness, not marital fulfillment, not spiritual growth. Many people with strong Raj Yogas have miserable personal lives because the same chart that produces public success places malefics in the 7th house (marriage) or the 4th (home). Conversely, charts without strong Raj Yogas can produce extraordinarily peaceful and fulfilled lives.",
+                "A Raj Yoga speaks about position and work. It does not speak about happiness, marriage or health. Many people have contented, successful lives without a strong one.",
                 "Read your Raj Yoga result alongside the rest of your chart — the 4th house, the 7th house, the 5th-house planets, and the karaka of marriage (Venus for men, Jupiter for women). The picture is always multidimensional."
               ]
             },
@@ -2691,15 +2691,15 @@
         "faqs": [
           {
             "question": "What is Kalsarp Dosha?",
-            "answer": "Kalsarp Dosha occurs when all seven planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) are positioned between Rahu and Ketu in a birth chart. This creates a serpent-like pattern and is believed to bring various challenges in life."
+            "answer": "It forms when all seven planets, from the Sun to Saturn, stand on one side of the line between Rahu and Ketu. This tool checks it by degree, so a planet just past Rahu or Ketu breaks it. About one chart in sixteen has it."
           },
           {
             "question": "Are all types of Kalsarp Dosha equally severe?",
-            "answer": "No, there are 12 types of Kalsarp Dosha based on Rahu's house position, each with varying intensity. Some types like Anant and Takshak are considered more severe, while Sheshnag and Vishdhar are milder. The effects also depend on planetary strengths in your chart."
+            "answer": "Tradition names 12 types by the house of Rahu. Those on the 1st and 7th or the 2nd and 8th houses are held to be stronger, and Vishdhar and Sheshnag milder. It is softened when Jupiter is with Rahu or Ketu, or looks at them."
           },
           {
             "question": "What is the best remedy for Kalsarp Dosha?",
-            "answer": "The most effective remedy is performing Kalsarp Shanti Puja at Trimbakeshwar (Nasik) or any Shiva temple. Additionally, regular Rahu-Ketu mantra chanting, Nag Panchami worship, and offering silver snake statues help pacify the dosha. Always consult a qualified astrologer for personalized remedies."
+            "answer": "The rite most often advised is the Kalsarp Shanti Puja, at Trimbakeshwar or any Shiva temple. Worship on Nag Panchami and the Mahamrityunjaya mantra are simpler and cost little. Be careful with anyone who frightens you into a costly ritual."
           },
           {
             "question": "What are the 12 types of Kalsarp Dosha?",
@@ -2707,18 +2707,18 @@
           },
           {
             "question": "Does Kalsarp Dosha affect everyone equally?",
-            "answer": "No, the effects depend on the specific type, planetary strengths, aspects on Rahu-Ketu, and whether it's 'Ascending' (Rahu ahead) or 'Descending' (Ketu ahead) Kalsarp. Spiritual-minded individuals may even benefit from this yoga."
+            "answer": "No. It depends on the houses of Rahu and Ketu, on Jupiter, and on the rest of the chart. Many well-known, successful people have it."
           },
           {
             "question": "Can Kalsarp Dosha be completely removed?",
-            "answer": "Kalsarp Dosha cannot be removed from the birth chart, but its negative effects can be significantly reduced through remedies, worship, and spiritual practices. The dosha also naturally reduces after age 45 for many people."
+            "answer": "A birth chart does not change, so it is not removed. Prayer and worship are for peace of mind. The oldest texts of Jyotish do not describe this dosha by name, which is a good reason not to fear it."
           }
         ],
         "educational": {
           "title": "What is Kaal Sarp Dosha?",
           "content": [
             "Kaal Sarp Dosha (also spelled Kalsarp) is a condition in Vedic astrology where all seven planets (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) are hemmed between the shadow planets Rahu and Ketu. This creates a serpent-like pattern in the birth chart.",
-            "There are 12 types of Kalsarp Dosha based on Rahu's house position, each affecting different life areas. While traditionally considered challenging, modern astrologers note that many successful people have this yoga—it often indicates a powerful but destiny-driven life path.",
+            "There are 12 types, named by the house of Rahu. A so-called partial Kalsarp, with one or more planets outside, is not the dosha. Many successful people have the full one.",
             "Enter your birth details above to check if you have Kalsarp Dosha, its type, severity, and specific remedies."
           ]
         },
@@ -2760,7 +2760,7 @@
       "pitraDosh": {
         "title": "Pitra Dosha Checker in Kundali",
         "shortTitle": "Pitra Dosha",
-        "subtitle": "Free pitra dosha checker — identifies pitru dosha, pitru shrap, ancestral karma patterns and Sarpa Dosha in your kundali by examining the Sun, Rahu/Ketu and the 9th house. Includes the precise classical conditions under which pitra dosha forms, what its symptoms look like in real life, the validated Vedic remedies (Tarpan, Pitru Paksha rituals, Tripindi Shraddha, mahamrityunjaya jaap), and when to seek a pitra dosha consultation versus self-remediation.",
+        "subtitle": "Free Pitra Dosha checker. It looks at the Sun, Rahu, Ketu and the 9th house of your chart, tells you which traditional signs are present and how strong they are, and lists the customary rites of remembrance such as Tarpan and Shraddha.",
         "description": "Check pitra dosha in your kundli free. Identify ancestral karma impact, severity, affected life areas and classical remedies including shradh guidance.",
         "meta": {
           "title": "Pitra Dosha Calculator — Free Check by Date of Birth",
@@ -2791,7 +2791,7 @@
           },
           {
             "question": "What are the signs of Pitra Dosha in life?",
-            "answer": "Common signs include unexplained obstacles in career despite hard work, problems in having children, chronic health issues, financial instability, repeated nightmares about deceased relatives, family conflicts, and a general feeling of being cursed or unlucky."
+            "answer": "Tradition connects it with distance from the father, delays in marriage or children, late recognition at work and disputes over family property. Everyone meets some of these, so they do not prove a dosha. For health or low mood, please see a doctor."
           },
           {
             "question": "How can Pitra Dosha be remedied?",
@@ -2803,7 +2803,7 @@
           },
           {
             "question": "How is Pitra Dosha detected in a birth chart?",
-            "answer": "Astrologers look for: Sun afflicted by Rahu/Ketu, malefics in the 9th house, 9th lord placed in 6th/8th/12th, Sun-Saturn conjunction, Rahu in 9th house, and weak/debilitated Sun. Multiple indicators increase the severity."
+            "answer": "The main signs are the Sun in the same sign as Rahu or Ketu, and Rahu in the 9th house. The lesser signs are the Sun with Saturn, Ketu in the 9th, the Sun in the 9th seen by Saturn, and the ruler of the 9th in the 6th, 8th or 12th together with Saturn, Rahu or Ketu."
           },
           {
             "question": "Can Pitra Dosha be completely removed?",
@@ -2811,11 +2811,11 @@
           },
           {
             "question": "How do I check Pitra Dosha in my Kundli without consulting an astrologer?",
-            "answer": "Enter your date, time and place of birth. We scan for the four classical Pitra Dosha indicators: (1) Sun-Rahu conjunction or aspect, (2) Moon-Rahu conjunction or aspect, (3) Sun in 9th house with malefic affliction, (4) 9th lord in 6/8/12 with Saturn or Rahu. Severity is graded Mild, Medium or Severe."
+            "answer": "Enter your date, time and place of birth. The tool looks for three main signs: the Sun with Rahu, the Sun with Ketu, and Rahu in the 9th house. One of them is needed. Lesser signs add weight. One sign is mild, two moderate, three or more strong. About one chart in four has it."
           },
           {
             "question": "Should I do a paid Pitra Dosha consultation after the free check?",
-            "answer": "The free check tells you if Pitra Dosha is present and the broad severity. A paid astrologer consultation is only useful if (a) the dosha is Severe, (b) you want personalized shradh dates per ancestor, or (c) you need to understand specific affected life areas. For Mild and Medium severity, the classical remedies in our result are usually sufficient."
+            "answer": "You do not have to. The rites of remembrance can be done by any family with its own priest, and simple Tarpan needs no large expense. Be careful with anyone who frightens you into a costly ritual."
           }
         ],
         "educational": {
@@ -2829,36 +2829,36 @@
             {
               "heading": "What pitra dosha actually is",
               "paragraphs": [
-                "Pitra dosha (also written pitru dosha, पितृ दोष) is a karmic afflictions in your birth chart that classical Jyotish texts attribute to unresolved ancestral karma — specifically, debts to or curses from departed forebears (the pitrs) that pass into the present chart through the Sun, Rahu, Ketu, and the 9th house. It is one of the most discussed doshas in popular astrology because it surfaces in subtle, recurring life patterns rather than as a single dramatic event.",
+                "Pitra dosha (also written pitru dosha, पितृ दोष) is read when the Sun or the 9th house, which stand for the father and the forefathers, are touched by Rahu or Ketu. Tradition sees it as a duty to the forefathers left unfinished.",
                 "The dosha is not a punishment in the moral sense. Classical sources describe it as a karmic inheritance — an obligation the soul carries forward — that can be discharged through specific Vedic remedies. The point of identifying it is to address the cause, not to fear it."
               ]
             },
             {
               "heading": "The classical conditions that form pitra dosha",
               "paragraphs": [
-                "A chart carries pitra dosha when one or more of the following classical conditions is satisfied: the Sun is conjunct Rahu or Ketu in any house; the Sun is in the 9th house afflicted by Rahu or by malefic aspect; Rahu occupies the 9th house from the Lagna or from the Moon; the 9th lord is afflicted by Saturn, Rahu, or Ketu; or the Sun-Jupiter axis is broken by a malefic in between (a feature called Pitra Shraap Yoga in some traditions).",
-                "Sarpa Dosha — sometimes mentioned alongside pitra dosha — has a stricter condition: all seven non-nodal planets must be hemmed in between Rahu and Ketu. The two doshas have overlapping symptoms but different remedies, which is why the calculator checks for both independently rather than treating them as one."
+                "This tool counts it when the Sun is in the same sign as Rahu or Ketu, or when Rahu is in the 9th house. Four lesser signs add weight: the Sun with Saturn, Ketu in the 9th, the Sun in the 9th seen by Saturn, and the ruler of the 9th under pressure in the 6th, 8th or 12th. Traditions differ. Lists that count every look of Saturn and Rahu would find it in almost everyone, which tells nobody anything.",
+                "Kaal Sarp dosha is separate. It needs all seven planets on one side of Rahu and Ketu, and it has its own calculator."
               ]
             },
             {
-              "heading": "Pitra dosha symptoms — what people actually experience",
+              "heading": "What tradition connects with it",
               "paragraphs": [
-                "The symptoms classical texts associate with pitra dosha are: delays or obstacles in marriage that recur across multiple alliance attempts; difficulty conceiving children, repeated miscarriages, or postnatal complications; chronic financial fluctuations that feel disproportionate to effort; recurring illness in the family (particularly affecting the father, paternal grandfather, or eldest male relatives); ancestral property disputes or sudden loss of inheritance; and an unexplained sense of being held back at the threshold of significant transitions.",
-                "Modern Vedic practitioners add: a pattern of broken career momentum just before expected promotions, dreams or intuitions about deceased family members, and a feeling of carrying obligations that don't belong to the present life. These secondary markers are not diagnostic on their own — many other chart configurations produce similar experiences — but they validate the classical reading when they appear alongside the planetary conditions described above."
+                "Tradition speaks of distance from the father or elders, plans for marriage or children that take longer than hoped, effort that is recognised late, and unsettled questions of inheritance.",
+                "These happen in many families without any dosha. They cannot be used to diagnose one, and a dosha is not the cause of an illness or a loss. For health, fertility or low mood, please see a doctor."
               ]
             },
             {
-              "heading": "Pitra dosha consultation — when to seek one, what to expect",
+              "heading": "Do you need a consultation?",
               "paragraphs": [
-                "A formal pitra dosha consultation is worth pursuing when: the calculator flags pitra dosha in your chart AND at least two of the symptom patterns above are present in your lived experience. A qualified Jyotish practitioner will examine the precise houses involved, the dasha lord at the time of life events, and the Navamsha (D-9) divisional chart for marriage-related pitra dosha or the Saptamsha (D-7) for progeny-related pitra dosha.",
-                "Expect the consultation to identify the specific lineage (paternal vs maternal), the karmic theme (curse, neglect, or unfulfilled obligation), and the prescribed remedy timeline. A good consultation does not promise a fix; it provides a structured spiritual workplan, which is what classical Jyotish always intended."
+                "Usually not. If the dosha is strong in your chart and the subject matters to you, an astrologer can read the 9th house, its ruler and the running period in more detail.",
+                "A good astrologer does not promise to remove it and does not frighten you. If someone does, ask another."
               ]
             },
             {
               "heading": "Vedic remedies — Tarpan, Pitru Paksha, Tripindi Shraddha",
               "paragraphs": [
                 "The classical remedy for pitra dosha is performing Tarpan (offering water with sesame seeds and rice to the pitrs) and Shraddha (a more elaborate ancestral ritual involving Brahmin feeding and offerings) during Pitru Paksha, the 15-day waning fortnight in Bhadrapada month (typically September). Pitru Paksha is the prescribed window because the pitrs are believed to descend to the earthly plane during this period and receive offerings most directly.",
-                "Tripindi Shraddha is the more powerful remedy when standard Shraddha has been performed for years without symptomatic relief. It is a three-generation ancestral ritual performed at Pitru Tirthas — sacred ancestral sites such as Trimbakeshwar, Gaya, Haridwar, or Rameshwaram. Mahamrityunjaya Mantra recitation (108 or 1,008 times daily for 41 days) is the supplementary daily practice during the remedy period.",
+                "Tripindi Shraddha is a rite for three generations, performed at places such as Trimbakeshwar and Gaya, usually when yearly Shraddha has been missed for some years. A family priest can say whether it applies to you.",
                 "Lighting a south-facing oil lamp on amavasya (new moon) every month, donating black sesame seeds, and feeding stray crows on the appropriate dates are smaller daily practices the classical sources prescribe alongside the main ritual."
               ]
             },
@@ -2872,8 +2872,8 @@
             {
               "heading": "What this calculator does and doesn't tell you",
               "paragraphs": [
-                "The calculator reads your Sun, the nodes, and your 9th house against the classical conditions listed above and returns a clear yes/no on whether pitra dosha is present, plus the specific condition(s) that triggered the reading. It does NOT predict outcomes, prescribe a fixed remedy without consultation, or rate the dosha's severity on a numeric scale — classical Jyotish does not work in those terms.",
-                "Use it as a triage step. If the result is positive and the symptom patterns match your life, proceed to a consultation and the remedies above. If the result is negative but you still see the symptoms, examine the chart for other causes (Sade Sati, Manglik dosha, Kalsarp, weak 9th house) — those are separate diagnoses with their own calculators in the VastuCart suite."
+                "It tells you whether the main signs are in your chart, which ones, and how many. The grade is a simple count of signs. It does not predict events.",
+                "If the answer is no, there is nothing to do. If it is yes, remembering your forefathers in your family's own way is what tradition asks for."
               ]
             },
             {

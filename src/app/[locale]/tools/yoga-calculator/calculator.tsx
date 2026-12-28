@@ -20,27 +20,21 @@ import {
   type Place,
 } from '@/lib/astrology';
 
-import {
-  checkAllYogas,
-  RESULT_INTERPRETATION,
-  type YogaResult,
-  type ChartData,
-} from './yoga-data';
+import { YogaCard } from '@/components/tools/yoga-card';
+import { whenActive, yogasOf, type Yoga, type YogaTime } from '@/lib/astrology/yogas';
+import type { YogaCategory } from '@/lib/astrology/data/yoga-texts';
 
 interface YogaCalculatorProps {
   locale: 'en' | 'hi';
 }
 
-interface CalculationResult {
-  yogas: YogaResult[];
-  positiveYogas: YogaResult[];
-  challengingYogas: YogaResult[];
-  exchangeYogas: YogaResult[];
-  interpretation: {
-    title: { en: string; hi: string };
-    description: { en: string; hi: string };
-  };
-}
+type Shown = { yoga: Yoga; when: YogaTime | null };
+
+const GROUPS: { id: YogaCategory; title: { en: string; hi: string }; Icon: typeof Crown }[] = [
+  { id: 'raj', title: { en: 'Beneficial Yogas (Raj Yogas)', hi: 'शुभ योग (राजयोग)' }, Icon: Crown },
+  { id: 'challenging', title: { en: 'Challenging Yogas', hi: 'चुनौतीपूर्ण योग' }, Icon: AlertTriangle },
+  { id: 'exchange', title: { en: 'Exchange Yogas (Parivartan)', hi: 'परिवर्तन योग' }, Icon: ArrowLeftRight },
+];
 
 export default function YogaCalculator({ locale }: YogaCalculatorProps) {
   // Form state
@@ -50,7 +44,7 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
 
   // Result state
-  const [result, setResult] = useState<CalculationResult | null>(null);
+  const [result, setResult] = useState<Shown[] | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,7 +66,7 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
     setTimeout(() => {
       try {
         // Calculate birth chart
-        const chart = calculateFullChart({
+        const birth = {
           year: birthDate.getFullYear(),
           month: birthDate.getMonth() + 1,
           day: birthDate.getDate(),
@@ -81,43 +75,12 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
           latitude: selectedPlace.lat,
           longitude: selectedPlace.lng,
           timezone: selectedPlace.tz,
-        });
-
-        // Extract planet data for yoga checking
-        const chartData: ChartData = {
-          sun: { sign: chart.planets.sun.sign.index, house: chart.planets.sun.house },
-          moon: { sign: chart.planets.moon.sign.index, house: chart.planets.moon.house },
-          mars: { sign: chart.planets.mars.sign.index, house: chart.planets.mars.house },
-          mercury: { sign: chart.planets.mercury.sign.index, house: chart.planets.mercury.house },
-          jupiter: { sign: chart.planets.jupiter.sign.index, house: chart.planets.jupiter.house },
-          venus: { sign: chart.planets.venus.sign.index, house: chart.planets.venus.house },
-          saturn: { sign: chart.planets.saturn.sign.index, house: chart.planets.saturn.house },
-          rahu: { sign: chart.planets.rahu.sign.index, house: chart.planets.rahu.house },
-          ketu: { sign: chart.planets.ketu.sign.index, house: chart.planets.ketu.house },
-          ascendantSign: chart.lagna.sign.index,
         };
-
-        // Check for all yogas
-        const yogas = checkAllYogas(chartData);
-
-        // Categorize yogas
-        const positiveYogas = yogas.filter(y => y.isPositive && y.category !== 'exchange');
-        const challengingYogas = yogas.filter(y => !y.isPositive);
-        const exchangeYogas = yogas.filter(y => y.category === 'exchange');
-
-        // Determine interpretation
-        let interpretation;
-        if (yogas.length === 0) {
-          interpretation = RESULT_INTERPRETATION.none;
-        } else if (challengingYogas.length === 0) {
-          interpretation = RESULT_INTERPRETATION.positive_only;
-        } else if (positiveYogas.length === 0 && exchangeYogas.filter(y => y.isPositive).length === 0) {
-          interpretation = RESULT_INTERPRETATION.challenging_only;
-        } else {
-          interpretation = RESULT_INTERPRETATION.mixed;
-        }
-
-        setResult({ yogas, positiveYogas, challengingYogas, exchangeYogas, interpretation });
+        const chart = calculateFullChart(birth);
+        const today = new Date();
+        // An exchange between kendra and trikona rulers is shown once, under exchanges.
+        const yogas = yogasOf(chart).filter((yoga) => !(yoga.id === 'kendra_trikona' && yoga.byExchange));
+        setResult(yogas.map((yoga) => ({ yoga, when: whenActive(yoga, chart, birth, today) })));
       } catch (err) {
         setError(locale === 'en' ? 'Error checking yogas' : 'योग जांच में त्रुटि');
       } finally {
@@ -135,6 +98,8 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
     setError(null);
   };
 
+  const strong = result?.filter(({ yoga }) => yoga.strength === 'strong').length ?? 0;
+
   const title = locale === 'en' ? 'All Yogas Calculator' : 'सभी योग कैलकुलेटर';
   const subtitle = locale === 'en'
     ? 'Check Raj Yogas, Challenging Yogas & Exchange Yogas in your birth chart'
@@ -144,16 +109,16 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
     title: locale === 'en' ? 'Understanding Yogas in Vedic Astrology' : 'वैदिक ज्योतिष में योगों को समझना',
     content: locale === 'en' ? [
       'Yogas are special planetary combinations in Vedic astrology that indicate specific life outcomes.',
-      'Raj Yogas indicate success, wealth, and high status. They are formed by benefic planets in strong positions.',
+      'Raj Yogas indicate success, wealth, and high status. They are formed when the rulers of the kendra and trikona houses are joined, or when a strong planet stands in a kendra.',
       'Challenging Yogas like Guru Chandal and Angarak require awareness and remedies to channel their energy positively.',
       'Exchange Yogas (Parivartan) occur when two planets are in each other\'s signs, creating a powerful connection between houses.',
-      'Having multiple yogas amplifies their effects - both positive yogas for success and remedies for challenging ones.'
+      'Most charts have several. A weak yoga says little, and any yoga is felt mainly in the periods of its own planets.'
     ] : [
       'योग वैदिक ज्योतिष में विशेष ग्रह संयोजन हैं जो विशिष्ट जीवन परिणामों का संकेत देते हैं।',
-      'राजयोग सफलता, धन और उच्च स्थिति का संकेत देते हैं। ये शुभ ग्रहों की मजबूत स्थितियों से बनते हैं।',
+      'राजयोग सफलता, धन और उच्च स्थिति का संकेत देते हैं। ये केंद्र और त्रिकोण के स्वामियों के जुड़ने से, या केंद्र में बलवान ग्रह से बनते हैं।',
       'गुरु चांडाल और अंगारक जैसे चुनौतीपूर्ण योगों को उनकी ऊर्जा को सकारात्मक रूप से प्रवाहित करने के लिए जागरूकता और उपायों की आवश्यकता होती है।',
       'परिवर्तन योग तब होते हैं जब दो ग्रह एक-दूसरे की राशियों में होते हैं, जो भावों के बीच शक्तिशाली संबंध बनाते हैं।',
-      'कई योग होने से उनके प्रभाव बढ़ जाते हैं - सफलता के लिए सकारात्मक योग और चुनौतीपूर्ण योगों के लिए उपाय दोनों।'
+      'अधिकतर कुंडलियों में कई योग होते हैं। कमज़ोर योग बहुत कम बताता है, और हर योग मुख्य रूप से अपने ग्रहों की दशा में फल देता है।'
     ]
   };
 
@@ -279,220 +244,39 @@ export default function YogaCalculator({ locale }: YogaCalculatorProps) {
               title={locale === 'en' ? 'Yoga Analysis Results' : 'योग विश्लेषण परिणाम'}
               subtitle={locale === 'en' ? 'Complete Planetary Combinations' : 'पूर्ण ग्रह संयोजन'}
               icon={<Sparkles className="w-6 h-6 text-white" />}
-              colorScheme={result.challengingYogas.length > 0 ? 'warmaccent' : 'deepteal'}
+              colorScheme="deepteal"
             >
               <div className="text-center py-6">
                 <h3 className="text-2xl font-bold text-white mb-2">
-                  {result.interpretation.title[locale]}
+                  {result.length === 0
+                    ? (locale === 'en' ? 'None of these yogas is in your chart' : 'इनमें से कोई योग आपकी कुंडली में नहीं है')
+                    : (locale === 'en' ? `${result.length} yoga${result.length > 1 ? 's' : ''} found, ${strong} strong` : `${result.length} योग मिले, ${strong} बलवान`)}
                 </h3>
-                <p className={`text-lg ${result.challengingYogas.length > 0 ? 'text-amber-200' : 'text-white/90'}`}>
-                  {result.interpretation.description[locale]}
+                <p className="text-lg text-white">
+                  {result.length === 0
+                    ? (locale === 'en' ? 'That is not a bad sign. The houses and the running period say more.' : 'यह बुरा संकेत नहीं है। भाव और चल रही दशा अधिक बताते हैं।')
+                    : (locale === 'en' ? 'Each one below shows what was found, how strong it is and when it is active.' : 'नीचे हर योग का कारण, उसकी शक्ति और सक्रिय समय दिया है।')}
                 </p>
-                {result.yogas.length > 0 && (
-                  <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {result.positiveYogas.length > 0 && (
-                      <span className="px-4 py-2 rounded-full bg-deepteal-500/30 text-sm font-medium text-white">
-                        {locale === 'en'
-                          ? `${result.positiveYogas.length} Beneficial`
-                          : `${result.positiveYogas.length} शुभ`
-                        }
-                      </span>
-                    )}
-                    {result.challengingYogas.length > 0 && (
-                      <span className="px-4 py-2 rounded-full bg-amber-500/30 text-sm font-medium text-white">
-                        {locale === 'en'
-                          ? `${result.challengingYogas.length} Challenging`
-                          : `${result.challengingYogas.length} चुनौतीपूर्ण`
-                        }
-                      </span>
-                    )}
-                    {result.exchangeYogas.length > 0 && (
-                      <span className="px-4 py-2 rounded-full bg-warmaccent-500/30 text-sm font-medium text-white">
-                        {locale === 'en'
-                          ? `${result.exchangeYogas.length} Exchange`
-                          : `${result.exchangeYogas.length} परिवर्तन`
-                        }
-                      </span>
-                    )}
-                  </div>
-                )}
               </div>
             </HeroResultCard>
 
-            {/* Beneficial Yogas */}
-            {result.positiveYogas.length > 0 && (
-              <SectionCard
-                title={locale === 'en' ? 'Beneficial Yogas (Raj Yogas)' : 'शुभ योग (राजयोग)'}
-                icon={<Crown className="w-5 h-5 text-deepteal-500" />}
-              >
-                <div className="space-y-4">
-                  {result.positiveYogas.map((yoga, idx) => (
-                    <div
-                      key={idx}
-                      className={`animate-fade-in-up p-5 rounded-xl border-l-4 shadow-sm ${
-                        yoga.intensity === 'powerful'
-                          ? 'border-l-deepteal-500 bg-deepteal-50'
-                          : yoga.intensity === 'moderate'
-                            ? 'border-l-warmaccent-500 bg-warmaccent-50'
-                            : 'border-l-gray-400 bg-gray-50'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex-1">
-                          <h4 className="font-bold text-lg text-gray-900">
-                            {yoga.name[locale]}
-                          </h4>
-                          <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                            {yoga.description[locale]}
-                          </p>
-                          {yoga.details && (
-                            <p className="text-xs text-deepteal-600 mt-2 italic">
-                              {yoga.details[locale]}
-                            </p>
-                          )}
-                          <div className="mt-3 p-3 bg-white/70 rounded-lg border border-gray-200">
-                            <p className="text-sm text-gray-800 font-medium">
-                              <span className="text-deepteal-700">{locale === 'en' ? 'Effects: ' : 'प्रभाव: '}</span>
-                              {yoga.effects[locale]}
-                            </p>
-                          </div>
-                        </div>
-                        <span className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${
-                          yoga.intensity === 'powerful'
-                            ? 'bg-deepteal-500 text-white'
-                            : yoga.intensity === 'moderate'
-                              ? 'bg-warmaccent-500 text-white'
-                              : 'bg-gray-400 text-white'
-                        }`}>
-                          {yoga.intensity === 'powerful'
-                            ? (locale === 'en' ? 'Powerful' : 'शक्तिशाली')
-                            : yoga.intensity === 'moderate'
-                              ? (locale === 'en' ? 'Moderate' : 'मध्यम')
-                              : (locale === 'en' ? 'Mild' : 'सौम्य')
-                          }
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
-            )}
-
-            {/* Challenging Yogas */}
-            {result.challengingYogas.length > 0 && (
-              <SectionCard
-                title={locale === 'en' ? 'Challenging Yogas' : 'चुनौतीपूर्ण योग'}
-                icon={<AlertTriangle className="w-5 h-5 text-amber-500" />}
-              >
-                <div className="space-y-4">
-                  {result.challengingYogas.map((yoga, idx) => (
-                    <div
-                      key={idx}
-                      className="animate-fade-in-up p-5 rounded-xl border-l-4 border-l-amber-500 bg-amber-50 shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex-1">
-                          <h4 className="font-bold text-lg text-gray-900">
-                            {yoga.name[locale]}
-                          </h4>
-                          <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                            {yoga.description[locale]}
-                          </p>
-                          {yoga.details && (
-                            <p className="text-xs text-amber-600 mt-2 italic">
-                              {yoga.details[locale]}
-                            </p>
-                          )}
-                          <div className="mt-3 p-3 bg-white/70 rounded-lg border border-amber-200">
-                            <p className="text-sm text-gray-800 font-medium">
-                              <span className="text-amber-700">{locale === 'en' ? 'Effects: ' : 'प्रभाव: '}</span>
-                              {yoga.effects[locale]}
-                            </p>
-                          </div>
-                          {yoga.remedies && (
-                            <div className="mt-3 p-3 bg-deepteal-50 rounded-lg border border-deepteal-200">
-                              <p className="text-sm text-gray-800 font-medium">
-                                <span className="text-deepteal-700">{locale === 'en' ? 'Remedies: ' : 'उपाय: '}</span>
-                                {yoga.remedies[locale]}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                        <span className="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-amber-500 text-white">
-                          {locale === 'en' ? 'Challenging' : 'चुनौतीपूर्ण'}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
-            )}
-
-            {/* Exchange Yogas */}
-            {result.exchangeYogas.length > 0 && (
-              <SectionCard
-                title={locale === 'en' ? 'Exchange Yogas (Parivartan)' : 'परिवर्तन योग'}
-                icon={<ArrowLeftRight className="w-5 h-5 text-warmaccent-500" />}
-              >
-                <div className="space-y-4">
-                  {result.exchangeYogas.map((yoga, idx) => (
-                    <div
-                      key={idx}
-                      className={`animate-fade-in-up p-5 rounded-xl border-l-4 shadow-sm ${
-                        yoga.isPositive
-                          ? 'border-l-warmaccent-500 bg-warmaccent-50'
-                          : 'border-l-amber-500 bg-amber-50'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex-1">
-                          <h4 className="font-bold text-lg text-gray-900">
-                            {yoga.name[locale]}
-                          </h4>
-                          <p className="text-sm text-gray-700 mt-2 leading-relaxed">
-                            {yoga.description[locale]}
-                          </p>
-                          {yoga.details && (
-                            <p className="text-xs text-warmaccent-600 mt-2 italic">
-                              {yoga.details[locale]}
-                            </p>
-                          )}
-                          <div className="mt-3 p-3 bg-white/70 rounded-lg border border-gray-200">
-                            <p className="text-sm text-gray-800 font-medium">
-                              <span className="text-warmaccent-700">{locale === 'en' ? 'Effects: ' : 'प्रभाव: '}</span>
-                              {yoga.effects[locale]}
-                            </p>
-                          </div>
-                          {yoga.remedies && (
-                            <div className="mt-3 p-3 bg-deepteal-50 rounded-lg border border-deepteal-200">
-                              <p className="text-sm text-gray-800 font-medium">
-                                <span className="text-deepteal-700">{locale === 'en' ? 'Remedies: ' : 'उपाय: '}</span>
-                                {yoga.remedies[locale]}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                        <span className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${
-                          yoga.isPositive ? 'bg-warmaccent-500 text-white' : 'bg-amber-500 text-white'
-                        }`}>
-                          {yoga.isPositive
-                            ? (locale === 'en' ? 'Beneficial' : 'शुभ')
-                            : (locale === 'en' ? 'Challenging' : 'चुनौतीपूर्ण')
-                          }
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
-            )}
+            {GROUPS.map(({ id, title: heading, Icon }) => {
+              const group = result.filter(({ yoga }) => yoga.category === id);
+              return group.length > 0 && (
+                <SectionCard key={id} title={heading[locale]} icon={<Icon className="w-5 h-5 text-deepteal-700" />}>
+                  <div className="space-y-4">
+                    {group.map(({ yoga, when }) => <YogaCard key={yoga.id + yoga.planets.join()} yoga={yoga} when={when} locale={locale} />)}
+                  </div>
+                </SectionCard>
+              );
+            })}
 
             {/* Share Result */}
             <SectionCard title={locale === 'en' ? 'Share Your Result' : 'परिणाम साझा करें'}>
               <ShareResult
                 title={`Yoga Calculator Result`}
-                text={result.yogas.length > 0
-                  ? `I have ${result.yogas.length} yoga(s) in my chart! Check yours:`
+                text={result.length > 0
+                  ? `I have ${result.length} yoga(s) in my chart! Check yours:`
                   : `Check your yogas (planetary combinations):`}
                 url={locale === 'en' ? `https://www.vastucart.in/tools/yoga-calculator` : `https://www.vastucart.in/${locale}/tools/yoga-calculator`}
                 shareLabel={locale === 'en' ? 'Share' : 'साझा करें'}
