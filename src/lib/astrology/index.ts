@@ -31,7 +31,7 @@ export {
 
 import { dateToJulianDay, localToUT } from './engine/julian';
 import { tropicalToSidereal, getPositionDetails, getNakshatraIndex, getPada } from './engine/ayanamsa';
-import { calculateMoonLongitude, getAllPlanetPositions } from './engine/planets';
+import { calculateMoonLongitude, calculatePlanetSpeed, getAllPlanetPositions } from './engine/planets';
 import { calculateAscendant, getAllHousePositions } from './engine/houses';
 import { calculateMahadashas, getDashaHierarchy, getBalanceAtBirth } from './engine/dasha';
 import { ZODIAC_SIGNS, NAKSHATRAS, VIMSHOTTARI_ORDER } from './constants';
@@ -72,6 +72,8 @@ export interface FullChartData {
     nakshatra: typeof NAKSHATRAS[number];
     pada: number;
     house: number;
+    /** Moving backwards at birth. Rahu and Ketu always are; the Sun and Moon never. */
+    retrograde: boolean;
   }>;
   houses: number[];
   dasha: ReturnType<typeof getDashaHierarchy>;
@@ -167,6 +169,7 @@ export function calculateFullChart(birth: BirthDetails): FullChartData {
       nakshatra: NAKSHATRAS[details.nakshatraIndex],
       pada: details.pada,
       house: housePositions[planet].houseNumber,
+      retrograde: calculatePlanetSpeed(planet, jd) < 0,
     };
   }
 

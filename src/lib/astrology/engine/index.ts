@@ -18,7 +18,6 @@ export {
 // Ayanamsa and position calculations
 export {
   calculateLahiriAyanamsa,
-  calculateLahiriAyanamsaPrecise,
   tropicalToSidereal,
   siderealToTropical,
   getSignIndex,
@@ -35,8 +34,20 @@ export {
   calculateMoonLongitude,
   calculatePlanetLongitude,
   calculateRahuLongitude,
+  calculatePlanetSpeed,
   getAllPlanetPositions,
 } from './planets';
+
+// Real sign changes
+export {
+  getSiderealLongitude,
+  getSiderealSign,
+  getSignIngresses,
+  getSignStays,
+  toJulianDay,
+  type SignIngress,
+  type SignStay,
+} from './transits';
 
 // House calculations
 export {

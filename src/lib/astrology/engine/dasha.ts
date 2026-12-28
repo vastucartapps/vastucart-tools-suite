@@ -14,6 +14,11 @@ export interface DashaPeriod {
   endDate: Date;
   years: number;
   color: string;
+  /**
+   * When the full period began. Only the one running at birth starts before the birth date, and its
+   * sub-periods have to be counted from here or every one of them lands on the wrong date.
+   */
+  cycleStart?: Date;
 }
 
 export interface AntarDashaPeriod extends DashaPeriod {
@@ -82,6 +87,7 @@ export function calculateMahadashas(
     endDate: firstEndDate,
     years: remainingYears,
     color: firstPlanet.color,
+    cycleStart: addYearsToDate(currentDate, -firstPlanet.vimshottariYears * elapsedFraction),
   });
 
   currentDate = firstEndDate;
@@ -135,31 +141,36 @@ export function calculateAntardashas(
   const periods: AntarDashaPeriod[] = [];
   const mahadashaPlanetIndex = allPlanets.findIndex(p => p.id === mahadasha.planet);
 
-  let currentDate = new Date(mahadasha.startDate);
-  const totalDays = (mahadasha.endDate.getTime() - mahadasha.startDate.getTime()) / (1000 * 60 * 60 * 24);
+  const cycleStart = mahadasha.cycleStart ?? mahadasha.startDate;
+  let currentDate = new Date(cycleStart);
+  const totalDays = (mahadasha.endDate.getTime() - cycleStart.getTime()) / (1000 * 60 * 60 * 24);
 
   // Antardashas follow the same order, starting from the Mahadasha lord
   for (let i = 0; i < 9; i++) {
     const planetIndex = (mahadashaPlanetIndex + i) % 9;
     const planet = allPlanets[planetIndex];
 
-    // Antardasha duration = (Mahadasha years × Antardasha planet years) / 120
-    const antardashaYears = (mahadasha.years * planet.vimshottariYears) / VIMSHOTTARI_TOTAL_YEARS;
+    // Antardasha duration = (full Mahadasha × Antardasha planet years) / 120
     const antardashaDays = (totalDays * planet.vimshottariYears) / VIMSHOTTARI_TOTAL_YEARS;
 
     const endDate = new Date(currentDate.getTime() + antardashaDays * 24 * 60 * 60 * 1000);
+    const trueStart = currentDate;
+    currentDate = endDate;
+
+    // Over before birth: it belongs to the period but not to this life.
+    if (endDate <= mahadasha.startDate) continue;
+    const startDate = trueStart < mahadasha.startDate ? mahadasha.startDate : trueStart;
 
     periods.push({
       planet: planet.id,
       planetName: planet.name,
-      startDate: new Date(currentDate),
+      startDate: new Date(startDate),
       endDate: endDate,
-      years: antardashaYears,
+      years: (endDate.getTime() - startDate.getTime()) / (365.25 * 24 * 60 * 60 * 1000),
       mahadasha: mahadasha.planet,
       color: planet.color,
+      cycleStart: new Date(trueStart),
     });
-
-    currentDate = endDate;
   }
 
   return periods;
@@ -175,30 +186,33 @@ export function calculatePratyantardashas(
   const periods: PratyantarDashaPeriod[] = [];
   const antardashaIndex = allPlanets.findIndex(p => p.id === antardasha.planet);
 
-  let currentDate = new Date(antardasha.startDate);
-  const totalDays = (antardasha.endDate.getTime() - antardasha.startDate.getTime()) / (1000 * 60 * 60 * 24);
+  const cycleStart = antardasha.cycleStart ?? antardasha.startDate;
+  let currentDate = new Date(cycleStart);
+  const totalDays = (antardasha.endDate.getTime() - cycleStart.getTime()) / (1000 * 60 * 60 * 24);
 
   for (let i = 0; i < 9; i++) {
     const planetIndex = (antardashaIndex + i) % 9;
     const planet = allPlanets[planetIndex];
 
-    const pratyantarYears = (antardasha.years * planet.vimshottariYears) / VIMSHOTTARI_TOTAL_YEARS;
     const pratyantarDays = (totalDays * planet.vimshottariYears) / VIMSHOTTARI_TOTAL_YEARS;
 
     const endDate = new Date(currentDate.getTime() + pratyantarDays * 24 * 60 * 60 * 1000);
+    const trueStart = currentDate;
+    currentDate = endDate;
+
+    if (endDate <= antardasha.startDate) continue;
+    const startDate = trueStart < antardasha.startDate ? antardasha.startDate : trueStart;
 
     periods.push({
       planet: planet.id,
       planetName: planet.name,
-      startDate: new Date(currentDate),
+      startDate: new Date(startDate),
       endDate: endDate,
-      years: pratyantarYears,
+      years: (endDate.getTime() - startDate.getTime()) / (365.25 * 24 * 60 * 60 * 1000),
       mahadasha: antardasha.mahadasha,
       antardasha: antardasha.planet,
       color: planet.color,
     });
-
-    currentDate = endDate;
   }
 
   return periods;

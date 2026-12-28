@@ -104,9 +104,10 @@ export const HOUSES = [
 // Ayanamsa value for Lahiri (Chitrapaksha) - standard for Vedic astrology
 // This is the precession correction to convert tropical to sidereal
 // Value changes by approximately 50.29" per year
-// Reference: 23°51'11" on Jan 1, 2000 (J2000.0)
-export const LAHIRI_AYANAMSA_J2000 = 23.85305556; // degrees
-export const AYANAMSA_ANNUAL_MOTION = 50.29 / 3600; // degrees per year
+// Fitted to Swiss Ephemeris SIDM_LAHIRI: 23°51'25.5" at J2000.0
+export const LAHIRI_AYANAMSA_J2000 = 23.857092352; // degrees
+export const LAHIRI_PER_CENTURY = 1.39688796; // degrees
+export const LAHIRI_ACCELERATION = 0.00030709; // degrees per century squared
 
 // Julian Day for J2000.0 epoch
 export const J2000 = 2451545.0;

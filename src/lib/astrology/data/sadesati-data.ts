@@ -3,14 +3,10 @@
  *
  * Sade Sati is the 7.5 year period when Saturn transits through
  * the 12th, 1st, and 2nd houses from natal Moon sign.
- * Each phase lasts approximately 2.5 years.
+ * Each phase lasts about 2.5 years; the exact dates are read from Saturn's own movement.
  */
 
-// Saturn's orbital period in years (approximately)
-export const SATURN_ORBITAL_PERIOD = 29.4571;
-
-// Time Saturn spends in each sign (in years)
-export const SATURN_SIGN_DURATION = SATURN_ORBITAL_PERIOD / 12; // ~2.45 years
+import { getSiderealSign, getSignStays } from '../engine/transits';
 
 // Phases of Sade Sati
 export type SadeSatiPhase = 'rising' | 'peak' | 'setting' | 'none';
@@ -53,8 +49,8 @@ export const PHASE_INFO: Record<SadeSatiPhase, PhaseInfo> = {
   none: {
     name: { en: 'No Sade Sati', hi: 'साढ़े साती नहीं' },
     description: {
-      en: 'Saturn is not transiting through the Sade Sati houses from your Moon sign. This is a favorable period for new ventures.',
-      hi: 'शनि आपकी चंद्र राशि से साढ़े साती भावों में गोचर नहीं कर रहा है। यह नए कार्यों के लिए अनुकूल समय है।'
+      en: 'Saturn is not transiting through the Sade Sati houses from your Moon sign today.',
+      hi: 'शनि आपकी चंद्र राशि से साढ़े साती भावों में आज गोचर नहीं कर रहा है।'
     },
     intensity: 'mild',
     houseFromMoon: 0
@@ -220,41 +216,6 @@ export const SMALL_PANOTI: SmallPanoti[] = [
   }
 ];
 
-// Saturn transit signs with approximate dates (2020-2050)
-// These are approximate ingress dates for Saturn into each sign
-export interface SaturnTransit {
-  signIndex: number;
-  startDate: Date;
-  endDate: Date;
-}
-
-// Generate Saturn transit data
-// Saturn entered Capricorn on Jan 24, 2020
-// Each sign ~2.45 years
-export function generateSaturnTransits(): SaturnTransit[] {
-  const transits: SaturnTransit[] = [];
-
-  // Saturn was in Capricorn (9) starting Jan 24, 2020
-  const baseDate = new Date(2020, 0, 24); // Jan 24, 2020
-  const baseSign = 9; // Capricorn
-
-  // Generate transits for 30 years (one full Saturn cycle)
-  const daysPerSign = SATURN_SIGN_DURATION * 365.25;
-
-  for (let i = 0; i < 12; i++) {
-    const signIndex = (baseSign + i) % 12;
-    const startOffset = i * daysPerSign;
-    const endOffset = (i + 1) * daysPerSign;
-
-    const startDate = new Date(baseDate.getTime() + startOffset * 24 * 60 * 60 * 1000);
-    const endDate = new Date(baseDate.getTime() + endOffset * 24 * 60 * 60 * 1000);
-
-    transits.push({ signIndex, startDate, endDate });
-  }
-
-  return transits;
-}
-
 // Zodiac sign names
 export const ZODIAC_SIGNS = [
   { en: 'Aries', hi: 'मेष' },
@@ -270,25 +231,6 @@ export const ZODIAC_SIGNS = [
   { en: 'Aquarius', hi: 'कुंभ' },
   { en: 'Pisces', hi: 'मीन' }
 ];
-
-/**
- * Get current Saturn sign based on date
- */
-export function getCurrentSaturnSign(date: Date = new Date()): number {
-  const transits = generateSaturnTransits();
-
-  for (const transit of transits) {
-    if (date >= transit.startDate && date < transit.endDate) {
-      return transit.signIndex;
-    }
-  }
-
-  // If beyond our calculated range, extrapolate
-  const baseDate = new Date(2020, 0, 24);
-  const daysSinceBase = (date.getTime() - baseDate.getTime()) / (24 * 60 * 60 * 1000);
-  const signsSinceBase = Math.floor(daysSinceBase / (SATURN_SIGN_DURATION * 365.25));
-  return (9 + signsSinceBase) % 12; // 9 is Capricorn (base sign)
-}
 
 /**
  * Determine Sade Sati phase based on Saturn's position relative to Moon
@@ -316,113 +258,63 @@ export function getSmallPanoti(moonSign: number, saturnSign: number): SmallPanot
   return null;
 }
 
-/**
- * Calculate next Sade Sati period
- */
-export function getNextSadeSatiDates(moonSign: number, currentDate: Date = new Date()): {
-  startDate: Date;
-  peakStartDate: Date;
-  peakEndDate: Date;
-  endDate: Date;
-} {
-  const transits = generateSaturnTransits();
-
-  // Find when Saturn enters 12th from Moon (start of Sade Sati)
-  const sign12thFromMoon = (moonSign - 1 + 12) % 12;
-
-  let startDate: Date | null = null;
-  let peakStartDate: Date | null = null;
-  let peakEndDate: Date | null = null;
-  let endDate: Date | null = null;
-
-  for (const transit of transits) {
-    if (transit.signIndex === sign12thFromMoon && transit.startDate > currentDate && !startDate) {
-      startDate = transit.startDate;
-    }
-    if (transit.signIndex === moonSign && startDate && !peakStartDate) {
-      peakStartDate = transit.startDate;
-      peakEndDate = transit.endDate;
-    }
-    if (transit.signIndex === (moonSign + 1) % 12 && peakEndDate && !endDate) {
-      endDate = transit.endDate;
-      break;
-    }
-  }
-
-  // If not found in our range, calculate approximately
-  if (!startDate) {
-    const daysPerSign = SATURN_SIGN_DURATION * 365.25;
-    const currentSaturn = getCurrentSaturnSign(currentDate);
-    const signsUntilStart = (sign12thFromMoon - currentSaturn + 12) % 12;
-    const daysUntilStart = signsUntilStart * daysPerSign;
-
-    startDate = new Date(currentDate.getTime() + daysUntilStart * 24 * 60 * 60 * 1000);
-    peakStartDate = new Date(startDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
-    peakEndDate = new Date(peakStartDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
-    endDate = new Date(peakEndDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
-  }
-
-  return {
-    startDate: startDate!,
-    peakStartDate: peakStartDate!,
-    peakEndDate: peakEndDate!,
-    endDate: endDate!
-  };
+/** One unbroken stay of Saturn in a Sade Sati sign. */
+export interface SadeSatiStay {
+  phase: Exclude<SadeSatiPhase, 'none'>;
+  start: Date;
+  end: Date;
 }
 
 /**
- * Get current Sade Sati dates if in Sade Sati
+ * One whole Sade Sati, from Saturn's first entry into the 12th from the Moon to its last exit from the 2nd.
+ * Saturn turns back most years, so a phase can come twice and there can be a few months' pause inside.
  */
-export function getCurrentSadeSatiDates(moonSign: number, currentDate: Date = new Date()): {
-  startDate: Date;
-  peakStartDate: Date;
-  peakEndDate: Date;
-  endDate: Date;
-} | null {
-  const transits = generateSaturnTransits();
-  const sign12thFromMoon = (moonSign - 1 + 12) % 12;
-  const sign2ndFromMoon = (moonSign + 1) % 12;
+export interface SadeSatiPeriod {
+  start: Date;
+  end: Date;
+  stays: SadeSatiStay[];
+}
 
-  // Check if currently in Sade Sati
-  const saturnSign = getCurrentSaturnSign(currentDate);
-  const phase = getSadeSatiPhase(moonSign, saturnSign);
+const YEAR = 31_557_600_000;
+/** Longer than any pause caused by retrograde motion, far shorter than the 22 years between two periods. */
+const LONGEST_PAUSE = 2 * YEAR;
 
-  if (phase === 'none') return null;
-
-  // Find the dates
-  const daysPerSign = SATURN_SIGN_DURATION * 365.25;
-
-  // Find when Saturn entered the 12th sign (going backwards if needed)
-  let startDate: Date;
-  let peakStartDate: Date;
-  let peakEndDate: Date;
-  let endDate: Date;
-
-  // Calculate based on current position
-  const currentTransit = transits.find(t => t.signIndex === saturnSign &&
-    currentDate >= t.startDate && currentDate < t.endDate);
-
-  if (currentTransit) {
-    if (phase === 'rising') {
-      startDate = currentTransit.startDate;
-      peakStartDate = currentTransit.endDate;
-      peakEndDate = new Date(peakStartDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
-      endDate = new Date(peakEndDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
-    } else if (phase === 'peak') {
-      peakStartDate = currentTransit.startDate;
-      peakEndDate = currentTransit.endDate;
-      startDate = new Date(peakStartDate.getTime() - daysPerSign * 24 * 60 * 60 * 1000);
-      endDate = new Date(peakEndDate.getTime() + daysPerSign * 24 * 60 * 60 * 1000);
+/** Every whole Sade Sati that touches the span. Its true start and end are found even when they lie outside. */
+export function getSadeSatiPeriods(moonSign: number, from: Date, to: Date): SadeSatiPeriod[] {
+  const wideFrom = new Date(from.getTime() - 12 * YEAR);
+  const wideTo = new Date(to.getTime() + 12 * YEAR);
+  const periods: SadeSatiPeriod[] = [];
+  for (const { sign, start, end } of getSignStays('saturn', wideFrom, wideTo)) {
+    const phase = getSadeSatiPhase(moonSign, sign);
+    if (phase === 'none') continue;
+    const last = periods.at(-1);
+    if (last && start.getTime() - last.end.getTime() < LONGEST_PAUSE) {
+      last.stays.push({ phase, start, end });
+      last.end = end;
     } else {
-      // setting
-      peakEndDate = currentTransit.startDate;
-      endDate = currentTransit.endDate;
-      peakStartDate = new Date(peakEndDate.getTime() - daysPerSign * 24 * 60 * 60 * 1000);
-      startDate = new Date(peakStartDate.getTime() - daysPerSign * 24 * 60 * 60 * 1000);
+      periods.push({ start, end, stays: [{ phase, start, end }] });
     }
-
-    return { startDate, peakStartDate, peakEndDate, endDate };
   }
+  return periods.filter((p) => p.end > from && p.start < to);
+}
 
-  return null;
+export interface SadeSatiAnalysis {
+  saturnSign: number;
+  /** Where Saturn is today. 'none' inside a current period means it has stepped out and will return. */
+  phase: SadeSatiPhase;
+  current: SadeSatiPeriod | null;
+  /** When Saturn comes back, if today falls in such a pause. */
+  resumes: Date | null;
+  next: SadeSatiPeriod;
+  smallPanoti: SmallPanoti | null;
+}
+
+export function analyseSadeSati(moonSign: number, now: Date = new Date()): SadeSatiAnalysis {
+  const saturnSign = getSiderealSign('saturn', now);
+  const phase = getSadeSatiPhase(moonSign, saturnSign);
+  const periods = getSadeSatiPeriods(moonSign, now, new Date(now.getTime() + 32 * YEAR));
+  const current = periods.find((p) => p.start <= now) ?? null;
+  const next = periods.find((p) => p.start > now)!;
+  const resumes = current && phase === 'none' ? current.stays.find((s) => s.start > now)!.start : null;
+  return { saturnSign, phase, current, resumes, next, smallPanoti: getSmallPanoti(moonSign, saturnSign) };
 }

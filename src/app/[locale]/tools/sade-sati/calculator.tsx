@@ -22,40 +22,26 @@ import {
 } from '@/lib/astrology';
 
 import {
-  getCurrentSaturnSign,
-  getSadeSatiPhase,
-  getSmallPanoti,
-  getNextSadeSatiDates,
-  getCurrentSadeSatiDates,
+  analyseSadeSati,
   PHASE_INFO,
   GENERAL_EFFECTS,
   REMEDIES,
   ZODIAC_SIGNS,
-  type SadeSatiPhase
+  type SadeSatiAnalysis,
 } from '@/lib/astrology/data/sadesati-data';
 
 interface SadeSatiCalculatorProps {
   locale: 'en' | 'hi';
 }
 
-interface SadeSatiResult {
+const PHASE_LABEL = {
+  rising: { en: 'Rising Phase', hi: 'आरोही चरण' },
+  peak: { en: 'Peak Phase', hi: 'शिखर चरण' },
+  setting: { en: 'Setting Phase', hi: 'अस्त चरण' },
+};
+
+interface SadeSatiResult extends SadeSatiAnalysis {
   moonSign: number;
-  saturnSign: number;
-  phase: SadeSatiPhase;
-  isInSadeSati: boolean;
-  smallPanoti: { position: 4 | 8; name: { en: string; hi: string }; description: { en: string; hi: string } } | null;
-  currentDates: {
-    startDate: Date;
-    peakStartDate: Date;
-    peakEndDate: Date;
-    endDate: Date;
-  } | null;
-  nextDates: {
-    startDate: Date;
-    peakStartDate: Date;
-    peakEndDate: Date;
-    endDate: Date;
-  };
   percentComplete: number;
 }
 
@@ -105,41 +91,16 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
 
         const moonSign = chart.moonSign.sign.index;
 
-        // Get current Saturn position
         const today = new Date();
-        const saturnSign = getCurrentSaturnSign(today);
+        const analysis = analyseSadeSati(moonSign, today);
 
-        // Determine Sade Sati phase
-        const phase = getSadeSatiPhase(moonSign, saturnSign);
-        const isInSadeSati = phase !== 'none';
-
-        // Check for small panoti
-        const smallPanoti = getSmallPanoti(moonSign, saturnSign);
-
-        // Get current Sade Sati dates if in Sade Sati
-        const currentDates = isInSadeSati ? getCurrentSadeSatiDates(moonSign, today) : null;
-
-        // Get next Sade Sati dates
-        const nextDates = getNextSadeSatiDates(moonSign, today);
-
-        // Calculate percent complete if in Sade Sati
         let percentComplete = 0;
-        if (currentDates) {
-          const totalDuration = currentDates.endDate.getTime() - currentDates.startDate.getTime();
-          const elapsed = today.getTime() - currentDates.startDate.getTime();
-          percentComplete = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+        if (analysis.current) {
+          const { start, end } = analysis.current;
+          percentComplete = ((today.getTime() - start.getTime()) / (end.getTime() - start.getTime())) * 100;
         }
 
-        setResult({
-          moonSign,
-          saturnSign,
-          phase,
-          isInSadeSati,
-          smallPanoti,
-          currentDates,
-          nextDates,
-          percentComplete
-        });
+        setResult({ ...analysis, moonSign, percentComplete });
       } catch (err) {
         setError(locale === 'en' ? 'Error calculating Sade Sati' : 'साढ़े साती गणना में त्रुटि');
       } finally {
@@ -161,7 +122,9 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
     return date.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
+      // Almanac dates are Indian dates, wherever the reader is.
+      timeZone: 'Asia/Kolkata',
     });
   };
 
@@ -272,14 +235,20 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                 title={locale === 'en' ? 'Sade Sati Analysis' : 'साढ़े साती विश्लेषण'}
                 subtitle={locale === 'en' ? 'Saturn Transit Assessment' : 'शनि गोचर मूल्यांकन'}
                 
-                colorScheme={result.isInSadeSati ? 'deepteal' : 'warmaccent'}
+                colorScheme={result.current ? 'deepteal' : 'warmaccent'}
               >
                 <div className="text-center py-6">
                   <h3 className="text-2xl font-bold text-white mb-2">
-                    {phaseInfo?.name[locale]}
+                    {result.resumes
+                      ? (locale === 'en' ? 'A pause in your Sade Sati' : 'आपकी साढ़े साती में विराम')
+                      : phaseInfo?.name[locale]}
                   </h3>
-                  <p className={`text-lg ${result.isInSadeSati ? 'text-white/90' : 'text-white/90'}`}>
-                    {phaseInfo?.description[locale]}
+                  <p className={`text-lg ${result.current ? 'text-white/90' : 'text-white/90'}`}>
+                    {result.resumes
+                      ? (locale === 'en'
+                        ? `Saturn has stepped out for a while and returns on ${formatDate(result.resumes)}. Your Sade Sati ends on ${formatDate(result.current!.end)}.`
+                        : `शनि कुछ समय के लिए बाहर है और ${formatDate(result.resumes)} को लौटेगा। आपकी साढ़े साती ${formatDate(result.current!.end)} को समाप्त होगी।`)
+                      : phaseInfo?.description[locale]}
                   </p>
                 </div>
 
@@ -289,18 +258,18 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                     label={t('results.moonSign')}
                     value={ZODIAC_SIGNS[result.moonSign][locale]}
                     subValue=""
-                    colorScheme={result.isInSadeSati ? 'deepteal' : 'warmaccent'}
+                    colorScheme={result.current ? 'deepteal' : 'warmaccent'}
                   />
                   <HeroStatCard
                     label={t('results.saturnSign')}
                     value={ZODIAC_SIGNS[result.saturnSign][locale]}
                     subValue=""
-                    colorScheme={result.isInSadeSati ? 'deepteal' : 'warmaccent'}
+                    colorScheme={result.current ? 'deepteal' : 'warmaccent'}
                   />
                 </div>
 
                 {/* Progress Bar for Sade Sati */}
-                {result.isInSadeSati && result.currentDates && (
+                {result.current && (
                   <div className="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/20 mb-4">
                     <div className="flex justify-between text-sm mb-2 text-white">
                       <span>{t('results.progress')}</span>
@@ -313,51 +282,46 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                       />
                     </div>
                     <div className="flex justify-between text-xs mt-2 text-deepteal-300">
-                      <span>{formatDate(result.currentDates.startDate)}</span>
-                      <span>{formatDate(result.currentDates.endDate)}</span>
+                      <span>{formatDate(result.current.start)}</span>
+                      <span>{formatDate(result.current.end)}</span>
                     </div>
                   </div>
                 )}
 
                 {/* Phase Timeline */}
-                {result.isInSadeSati && result.currentDates && (
+                {result.current && (
                   <div className="bg-white/10 backdrop-blur-md rounded-xl p-5 border border-white/20">
                     <h4 className="font-bold text-lg mb-4 flex items-center gap-2 text-white">
                       <span></span>
                       {t('results.phases')}
                     </h4>
                     <div className="space-y-3">
-                      <div className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg transition-all ${
-                        result.phase === 'rising' ? 'bg-white/25 ring-2 ring-white/50' : 'bg-white/5 hover:bg-white/10'
-                      }`}>
-                        <div className="flex items-center gap-2 mb-1 sm:mb-0">
-                          
-                          <span className="font-semibold text-white">{locale === 'en' ? 'Rising Phase' : 'आरोही चरण'}</span>
-                          {result.phase === 'rising' && <span className="text-xs bg-warmaccent-500 text-white px-2 py-0.5 rounded-full">{locale === 'en' ? 'Current' : 'वर्तमान'}</span>}
-                        </div>
-                        <span className="text-sm text-white/90 font-medium">{formatDate(result.currentDates.startDate)} → {formatDate(result.currentDates.peakStartDate)}</span>
-                      </div>
-                      <div className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg transition-all ${
-                        result.phase === 'peak' ? 'bg-white/25 ring-2 ring-white/50' : 'bg-white/5 hover:bg-white/10'
-                      }`}>
-                        <div className="flex items-center gap-2 mb-1 sm:mb-0">
-                          
-                          <span className="font-semibold text-white">{locale === 'en' ? 'Peak Phase' : 'शिखर चरण'}</span>
-                          {result.phase === 'peak' && <span className="text-xs bg-warmaccent-500 text-white px-2 py-0.5 rounded-full">{locale === 'en' ? 'Current' : 'वर्तमान'}</span>}
-                        </div>
-                        <span className="text-sm text-white/90 font-medium">{formatDate(result.currentDates.peakStartDate)} → {formatDate(result.currentDates.peakEndDate)}</span>
-                      </div>
-                      <div className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg transition-all ${
-                        result.phase === 'setting' ? 'bg-white/25 ring-2 ring-white/50' : 'bg-white/5 hover:bg-white/10'
-                      }`}>
-                        <div className="flex items-center gap-2 mb-1 sm:mb-0">
-                          
-                          <span className="font-semibold text-white">{locale === 'en' ? 'Setting Phase' : 'अस्त चरण'}</span>
-                          {result.phase === 'setting' && <span className="text-xs bg-warmaccent-500 text-white px-2 py-0.5 rounded-full">{locale === 'en' ? 'Current' : 'वर्तमान'}</span>}
-                        </div>
-                        <span className="text-sm text-white/90 font-medium">{formatDate(result.currentDates.peakEndDate)} → {formatDate(result.currentDates.endDate)}</span>
-                      </div>
+                      {result.current.stays.map((stay) => {
+                        const now = new Date();
+                        const isNow = stay.start <= now && now < stay.end;
+                        return (
+                          <div
+                            key={stay.start.getTime()}
+                            className={`flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg transition-all ${
+                              isNow ? 'bg-white/25 ring-2 ring-white/50' : 'bg-white/5 hover:bg-white/10'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 mb-1 sm:mb-0">
+                              <span className="font-semibold text-white">{PHASE_LABEL[stay.phase][locale]}</span>
+                              {isNow && <span className="text-xs bg-warmaccent-500 text-white px-2 py-0.5 rounded-full">{locale === 'en' ? 'Current' : 'वर्तमान'}</span>}
+                            </div>
+                            <span className="text-sm text-white/90 font-medium">{formatDate(stay.start)} → {formatDate(stay.end)}</span>
+                          </div>
+                        );
+                      })}
                     </div>
+                    {result.current.stays.length > 3 && (
+                      <p className="text-sm text-white/90 mt-4">
+                        {locale === 'en'
+                          ? 'A phase can appear twice because Saturn turns back for part of each year and re-enters the sign it left.'
+                          : 'कोई चरण दो बार दिख सकता है, क्योंकि शनि हर वर्ष कुछ समय वक्री होकर पिछली राशि में लौटता है।'}
+                      </p>
+                    )}
                   </div>
                 )}
               </HeroResultCard>
@@ -369,7 +333,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
               </p>
 
               {/* Small Panoti Warning */}
-              {result.smallPanoti && !result.isInSadeSati && (
+              {result.smallPanoti && !result.current && (
                 <SectionCard title={result.smallPanoti.name[locale]} accentBorder="warmaccent">
                   <p className="text-warmaccent-700">
                     {result.smallPanoti.description[locale]}
@@ -378,7 +342,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
               )}
 
               {/* Next Sade Sati */}
-              {!result.isInSadeSati && (
+              {!result.current && (
                 <SectionCard title={t('results.nextSadeSati')} >
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-4 text-center border border-deepteal-200">
@@ -387,7 +351,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                         {locale === 'en' ? 'Starts' : 'शुरू'}
                       </div>
                       <div className="font-bold text-gray-900 text-sm">
-                        {formatDate(result.nextDates.startDate)}
+                        {formatDate(result.next.start)}
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-4 text-center border border-warmaccent-200">
@@ -396,7 +360,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                         {locale === 'en' ? 'Peak Begins' : 'शिखर शुरू'}
                       </div>
                       <div className="font-bold text-gray-900 text-sm">
-                        {formatDate(result.nextDates.peakStartDate)}
+                        {formatDate(result.next.stays.find((s) => s.phase === 'peak')!.start)}
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4 text-center border border-orange-200">
@@ -405,7 +369,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                         {locale === 'en' ? 'Peak Ends' : 'शिखर समाप्त'}
                       </div>
                       <div className="font-bold text-gray-900 text-sm">
-                        {formatDate(result.nextDates.peakEndDate)}
+                        {formatDate(result.next.stays.filter((s) => s.phase === 'peak').at(-1)!.end)}
                       </div>
                     </div>
                     <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 text-center border border-green-200">
@@ -414,7 +378,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
                         {locale === 'en' ? 'Ends' : 'समाप्त'}
                       </div>
                       <div className="font-bold text-gray-900 text-sm">
-                        {formatDate(result.nextDates.endDate)}
+                        {formatDate(result.next.end)}
                       </div>
                     </div>
                   </div>
@@ -422,7 +386,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
               )}
 
               {/* Effects Section */}
-              {result.isInSadeSati && (
+              {result.current && (
                 <SectionCard title={t('results.effects')}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {GENERAL_EFFECTS.map((effect) => (
@@ -443,7 +407,7 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
               )}
 
               {/* Remedies Section */}
-              {(result.isInSadeSati || result.smallPanoti) && (
+              {(result.current || result.smallPanoti) && (
                 <SectionCard title={t('results.remedies')} accentBorder="gradient">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {REMEDIES.map((remedy) => (
@@ -472,8 +436,8 @@ export default function SadeSatiCalculator({ locale }: SadeSatiCalculatorProps) 
               <SectionCard title={locale === 'en' ? 'Share Your Result' : 'परिणाम साझा करें'}>
                 <ShareResult
                   title={`Sade Sati Check Result`}
-                  text={result.isInSadeSati
-                    ? `I'm currently in Sade Sati - ${phaseInfo?.name.en}. Check yours:`
+                  text={result.current
+                    ? `I'm currently in Sade Sati, until ${result.current.end.getFullYear()}. Check yours:`
                     : `I'm not in Sade Sati! Check your status:`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/sade-sati` : `https://www.vastucart.in/${locale}/tools/sade-sati`}
                   shareLabel={tCommon('share')}

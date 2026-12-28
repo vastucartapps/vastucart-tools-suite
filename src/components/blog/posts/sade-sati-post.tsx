@@ -1,6 +1,7 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
+import { SATURN_SIGNS, showDate } from '@/content/saturn-signs';
 import { Calculator, Clock, TrendingDown, TrendingUp, Activity, Heart, Briefcase, Shield, Sparkles, AlertTriangle, CheckCircle } from 'lucide-react';
 import {
   InfoCard,
@@ -212,7 +213,7 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
               <div className="flex-1">
                 <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Check Saturn Position</h3>
                 <p className="text-gray-700 text-sm">
-                  Saturn moves slowly—2.5 years per zodiac sign. As of 2025, Saturn is in Pisces (Dec 2024 - May 2027).
+                  Saturn moves slowly, about 2.5 years per zodiac sign. It entered Pisces on {showDate(SATURN_SIGNS[0].from)} and first leaves it on {showDate(SATURN_SIGNS[0].to)}.
                 </p>
               </div>
             </div>
@@ -426,12 +427,12 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
         </h2>
 
         <p className="text-gray-700 mb-6 leading-relaxed">
-          Saturn transits each zodiac sign for approximately 2.5 years. Here's the current and upcoming Saturn transit schedule.
+          Saturn spends about 2.5 years in each zodiac sign, but it turns back for part of every year and can return to the sign it has just left. These are its real dates, in Indian time.
         </p>
 
         {/* Saturn Transit Timeline */}
         <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm mb-6">
-          <h3 className="font-bold text-deepteal-800 text-xl mb-4">Saturn Transit Timeline (2024-2031)</h3>
+          <h3 className="font-bold text-deepteal-800 text-xl mb-4">Saturn Transit Timeline (2025-2032)</h3>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
@@ -442,21 +443,13 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-deepteal-100 bg-deepteal-100/50">
-                  <td className="p-2 font-bold text-deepteal-700">Pisces</td>
-                  <td className="p-2 text-gray-700">Dec 2024 - May 2027</td>
-                  <td className="p-2 text-gray-700">Sagittarius, Capricorn, Aquarius</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Aries</td>
-                  <td className="p-2 text-gray-700">May 2027 - Jul 2029</td>
-                  <td className="p-2 text-gray-700">Capricorn, Aquarius, Pisces</td>
-                </tr>
-                <tr>
-                  <td className="p-2 font-bold text-deepteal-700">Taurus</td>
-                  <td className="p-2 text-gray-700">Jul 2029 - Sep 2031</td>
-                  <td className="p-2 text-gray-700">Aquarius, Pisces, Aries</td>
-                </tr>
+                {SATURN_SIGNS.map((stay) => (
+                  <tr key={stay.from} className="border-b border-deepteal-100 last:border-b-0">
+                    <td className="p-2 font-bold text-deepteal-700">{stay.sign}</td>
+                    <td className="p-2 text-gray-700">{showDate(stay.from)} to {showDate(stay.to)}</td>
+                    <td className="p-2 text-gray-700">{stay.moon}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -467,9 +460,9 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
         <HighlightBox type="important">
           <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Example:</strong> If your Moon is in Aquarius, you're currently in Sade Sati
-            Descending phase (Saturn in Pisces, Dec 2024 - May 2027). Your Sade Sati started when Saturn entered Sagittarius
-            and will end when Saturn exits Pisces in May 2027. Use our <Link href="/tools/sade-sati" className="text-warmaccent-600 hover:underline">Sade Sati Calculator</Link> for YOUR exact timeline.
+            <strong className="text-deepteal-700">Example:</strong> If your Moon is in Aquarius, Sade Sati began when Saturn entered Capricorn in
+            January 2020. The last phase runs while Saturn is in Pisces. Saturn leaves Pisces on {showDate(SATURN_SIGNS[0].to)}, but
+            it comes back on {showDate(SATURN_SIGNS[2].from)}, so your Sade Sati truly ends on {showDate(SATURN_SIGNS[2].to)}. Use our <Link href="/tools/sade-sati" className="text-warmaccent-600 hover:underline">Sade Sati Calculator</Link> for YOUR exact timeline.
           </p>
         </HighlightBox>
       </section>

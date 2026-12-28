@@ -2423,7 +2423,7 @@
           },
           {
             "question": "What are the three phases of Sade Sati?",
-            "answer": "Rising Phase (12th from Moon): Mental stress, confusion. Peak Phase (over Moon): Maximum pressure, transformation. Setting Phase (2nd from Moon): Financial concerns, gradual relief. Each phase lasts approximately 2.5 years."
+            "answer": "Rising Phase (12th from Moon): Mental stress, confusion. Peak Phase (over Moon): Maximum pressure, transformation. Setting Phase (2nd from Moon): Financial concerns, gradual relief. Each phase lasts about 2.5 years, though the exact length differs because Saturn turns back for part of every year."
           },
           {
             "question": "How often does Sade Sati occur?",
@@ -2435,7 +2435,7 @@
           },
           {
             "question": "How do I calculate my 7.5 years Shani Sade Sati for free?",
-            "answer": "Enter your date, time and place of birth. We compute your natal Moon sign and check Saturn's current transit. Sade Sati starts when Saturn enters the 12th house from your Moon, peaks in the Moon's sign, and ends when Saturn leaves the 2nd house from Moon — a 7.5-year window split into 3 equal phases of 2.5 years each."
+            "answer": "Enter your date, time and place of birth. We compute your natal Moon sign and check Saturn's current transit. Sade Sati starts when Saturn enters the 12th house from your Moon, peaks in the Moon's sign, and ends when Saturn leaves the 2nd house from Moon — about seven and a half years in all. The three phases are not equal: Saturn turns back for part of each year, so it can re-enter a sign it has left. We take every date from Saturn's actual movement, so your timeline shows those returns."
           }
         ],
         "educational": {
@@ -3019,7 +3019,7 @@
       "marriageTimingPredictor": {
         "title": "Marriage Timing Predictor",
         "shortTitle": "Marriage Timing",
-        "subtitle": "Enter your birth details to predict your exact marriage timing. Discover your favorable marriage windows and potential delays.",
+        "subtitle": "See the months in the coming years when your chart supports marriage, your age then, the reason for each period, and what may be causing delay.",
         "description": "When will I get married? Free marriage timing calculator by date of birth. Vedic prediction of favorable age, windows, delay reasons and remedies.",
         "meta": {
           "title": "When Will I Get Married? — Free Vedic Marriage Timing",
@@ -3030,43 +3030,43 @@
         "faqs": [
           {
             "question": "When will I get married?",
-            "answer": "Our calculator analyzes your 7th house and Dasha periods to predict the most probable marriage window and age."
+            "answer": "Enter your date, time and place of birth. The calculator finds the months in the next ten years when the planets tied to marriage in your chart are running, and Jupiter and Saturn both support your marriage house. You see each period with its dates, your age then and the reason it was chosen."
+          },
+          {
+            "question": "How can I calculate my marriage age by date of birth?",
+            "answer": "Find the rising sign from your birth time and place, then the 7th sign from it. Note its ruler, any planets in it, and Venus. List the Vimshottari sub-periods ruled by those planets, and keep the ones when Jupiter and Saturn both stand in or look at the 7th house or its ruler. Your age in those months is the age your chart points to. The date of birth alone is not enough, because the rising sign changes about every two hours."
           },
           {
             "question": "How accurate is marriage prediction by date of birth?",
-            "answer": "Vedic astrology provides highly accurate insights into marriage timing based on planetary positions at your birth."
+            "answer": "The planet positions and dates are calculated from modern astronomy and checked against Swiss Ephemeris, a standard reference. What those positions mean for marriage is tradition, not proven science. Use the periods as a guide for planning and talking, never as a promise."
           },
           {
-            "question": "Can this tool predict love vs. arranged marriage?",
-            "answer": "Yes, planetary combinations can indicate the likelihood of a love match versus an arranged union."
+            "question": "Will I have a love marriage or an arranged marriage?",
+            "answer": "The result lists the signs for each side: for example, the rulers of the 5th and 7th houses together for love, or Jupiter supporting the 7th house for a match through family. If your chart has no clear sign, we say so. We do not give a percentage, because the classical texts give none."
           },
           {
-            "question": "What causes delays in marriage according to astrology?",
-            "answer": "Malefic planets like Saturn or Mars influencing the 7th house often indicate delays, which this tool can highlight."
-          },
-          {
-            "question": "Does this calculator suggest remedies for marriage delay?",
-            "answer": "While this tool focuses on prediction, understanding the cause allows you to seek specific Vedic remedies."
-          },
-          {
-            "question": "Is exact birth time necessary for marriage prediction?",
-            "answer": "Yes, an accurate birth time is crucial for calculating the ascendant and house positions correctly."
-          },
-          {
-            "question": "How does Vedic astrology calculate marriage timing?",
-            "answer": "Marriage timing uses three layers: (1) the 7th house and its lord's strength, (2) Venus (for men) and Jupiter (for women) — the marriage karaka, (3) Mahadasha and Antardasha of the 7th lord, Venus, Jupiter or 2nd/11th lords. When two of these activate together, marriage typically occurs within that 18–36 month window."
+            "question": "Whom will I marry? Can the chart give a name?",
+            "answer": "No chart can give a name or a photograph. The 7th house can suggest a partner's nature and whether the match may come from near or far, and the result shows both."
           },
           {
             "question": "Why is my marriage delayed according to my birth chart?",
-            "answer": "Common delay factors: Saturn in 7th house, Mars in 7th, 7th lord in 6/8/12 (dusthana), 7th lord retrograde or combust, Venus weak or afflicted (for men), Jupiter weak (for women), running Saturn or Rahu Mahadasha early in life. Our result identifies which of these apply and suggests classical remedies (manglik dosha cancellation, Mangal Shanti, Kuja Dosha pariharam)."
+            "answer": "The usual reasons are Saturn in the 7th house or looking at it, Mars, Rahu or Ketu in the 7th, the ruler of the 7th in the 6th, 8th or 12th house or too close to the Sun, and a weak Venus. The result shows only those that apply to you, each with a traditional remedy."
+          },
+          {
+            "question": "What if the favourable period has already passed?",
+            "answer": "The result also lists strong periods in past years, so you can compare them with what happened in your life, and then the next ones ahead of today."
+          },
+          {
+            "question": "Do I need my exact birth time?",
+            "answer": "Yes. The rising sign decides which house is the 7th. If your rising sign would change within ten minutes of the time you enter, the result warns you, so you can check the time first."
           }
         ],
         "educational": {
-          "title": "What is Marriage Timing Prediction?",
+          "title": "How is the time of marriage worked out?",
           "content": [
-            "Marriage timing prediction in Vedic astrology analyzes the 7th house (house of marriage and partnerships), its lord, Venus (karaka for marriage), and the running Dasha periods to identify favorable windows for marriage.",
-            "Key factors include the strength of the 7th house lord, aspects on the 7th house, position of Venus, and current planetary periods. Saturn's influence often indicates delays, while Jupiter's influence brings opportunities.",
-            "Enter your birth details above to discover your most favorable marriage periods and understand any delay factors in your chart."
+            "The timing of marriage is read from the 7th house, its ruler, the planets in it and Venus. These are the planets tied to marriage in your chart.",
+            "Two tests are then used together. First, the running period and sub-period must belong to those planets. Second, Jupiter and Saturn, the two slow planets, must both stand in or look at the 7th house or its ruler. A period that passes both is marked strong, and one that passes only part is marked fair or mild.",
+            "An example: someone born in Jaipur on 14 August 1996 at 7:20 in the morning has Leo rising, so the 7th house is Aquarius and its ruler is Saturn. Venus, the planet of marriage, runs their main period until August 2032. Within it, Mercury looks at the 7th house and runs the sub-period until August 2028. Jupiter and Saturn both support the marriage house until June 2027, so the months up to June 2027 are marked strong."
           ]
         },
         "relatedTools": [

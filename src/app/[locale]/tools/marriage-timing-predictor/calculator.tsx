@@ -10,7 +10,6 @@ import { Card } from '@/components/ui/card';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { TimePicker } from '@/components/ui/time-picker';
 import { PlacePicker } from '@/components/ui/place-picker';
-import { CompatibilityBar } from '@/components/tools/progress-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -20,7 +19,8 @@ import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-too
 import {
   type Place,
 } from '@/lib/astrology';
-import { calculateMarriageTiming, type MarriageTimingResult } from '@/lib/astrology/marriage-timing';
+import { calculateMarriageTiming, formatAge, formatSpan, type MarriagePeriod, type MarriageTimingResult } from '@/lib/astrology/marriage-timing';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
 
 interface MarriageTimingCalculatorProps {
   locale: 'en' | 'hi';
@@ -91,12 +91,28 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
-  // Helper for probability color
-  const getProbabilityColor = (prob: 'high' | 'medium' | 'low') => {
-    if (prob === 'high') return 'bg-green-100 text-green-800 border-green-200';
-    if (prob === 'medium') return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-    return 'bg-red-100 text-red-800 border-red-200';
+  const LEVEL = {
+    high: { label: locale === 'en' ? 'Strong' : 'प्रबल', box: 'bg-green-50 border-green-200', tag: 'bg-green-200 text-green-900' },
+    medium: { label: locale === 'en' ? 'Fair' : 'मध्यम', box: 'bg-yellow-50 border-yellow-200', tag: 'bg-yellow-200 text-yellow-900' },
+    low: { label: locale === 'en' ? 'Mild' : 'हल्का', box: 'bg-gray-50 border-gray-200', tag: 'bg-gray-200 text-gray-800' },
   };
+
+  const periodCard = (period: MarriagePeriod) => (
+    <div key={period.start.getTime()} className={`p-4 rounded-lg border ${LEVEL[period.level].box}`}>
+      <div className="flex justify-between items-start gap-3 mb-2">
+        <div>
+          <p className="font-semibold text-gray-900">{formatSpan(period, locale)}</p>
+          <p className="text-sm text-gray-700">
+            {locale === 'en' ? `Age ${formatAge(period, locale)}` : `आयु ${formatAge(period, locale)} वर्ष`}
+            {' · '}
+            {GRAHA_NAMES[period.mahadasha][locale]} {locale === 'en' ? 'Mahadasha' : 'महादशा'}, {GRAHA_NAMES[period.antardasha][locale]} {locale === 'en' ? 'Antardasha' : 'अंतर्दशा'}
+          </p>
+        </div>
+        <span className={`px-2 py-1 rounded text-xs font-medium ${LEVEL[period.level].tag}`}>{LEVEL[period.level].label}</span>
+      </div>
+      <p className="text-sm text-gray-700">{period.reason[locale]}</p>
+    </div>
+  );
 
   // Severity color
   const getSeverityColor = (severity: 'mild' | 'moderate' | 'severe') => {
@@ -194,42 +210,96 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
               colorScheme="warmaccent"
             >
               <div className="text-center py-4">
-                <p className="text-warmaccent-100">
+                <p className="text-lg text-white">
                   {locale === 'hi' ? result.summary.hi : result.summary.en}
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 mt-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
                 <HeroStatCard
-                  label={locale === 'en' ? 'Earliest' : 'सबसे पहले'}
-                  value={`${result.predictedAgeRange.early}`}
+                  label={locale === 'en' ? 'Strongest period' : 'सबसे प्रबल अवधि'}
+                  value={formatSpan(result.best, locale)}
+                  subValue=""
+                  colorScheme="warmaccent"
+                />
+                <HeroStatCard
+                  label={locale === 'en' ? 'Your age then' : 'तब आपकी आयु'}
+                  value={formatAge(result.best, locale)}
                   subValue={locale === 'en' ? 'years' : 'वर्ष'}
                   colorScheme="warmaccent"
                 />
                 <HeroStatCard
-                  label={locale === 'en' ? 'Most Likely' : 'सबसे संभावित'}
-                  value={`${result.predictedAgeRange.mostLikely}`}
-                  subValue={locale === 'en' ? 'years' : 'वर्ष'}
-                  colorScheme="warmaccent"
-                />
-                <HeroStatCard
-                  label={locale === 'en' ? 'Latest' : 'सबसे देर'}
-                  value={`${result.predictedAgeRange.late}`}
-                  subValue={locale === 'en' ? 'years' : 'वर्ष'}
+                  label={locale === 'en' ? 'Strength' : 'बल'}
+                  value={LEVEL[result.best.level].label}
+                  subValue=""
                   colorScheme="warmaccent"
                 />
               </div>
 
+              {result.birthTimeSensitive && (
+                <p className="mt-4 text-sm text-white">
+                  {locale === 'en'
+                    ? 'Your rising sign changes within ten minutes of the time you gave, and the marriage house changes with it. Please check your exact birth time before relying on these dates.'
+                    : 'आपके दिए समय के दस मिनट के भीतर लग्न बदल जाता है और उसके साथ विवाह भाव भी। इन तिथियों पर भरोसा करने से पहले सही जन्म समय जाँच लें।'}
+                </p>
+              )}
+
               <div className="mt-6">
                 <ShareResult
                   title={locale === 'en' ? 'My Marriage Timing Prediction' : 'मेरी विवाह समय की भविष्यवाणी'}
-                  text={`${locale === 'en' ? `Predicted marriage age: ${result.predictedAgeRange.mostLikely} years` : `अनुमानित विवाह आयु: ${result.predictedAgeRange.mostLikely} वर्ष`}`}
+                  text={`${locale === 'en' ? `My strongest period for marriage: ${formatSpan(result.best, 'en')}` : `विवाह के लिए मेरी सबसे प्रबल अवधि: ${formatSpan(result.best, 'hi')}`}`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/marriage-timing-predictor` : `https://www.vastucart.in/${locale}/tools/marriage-timing-predictor`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
                 />
               </div>
             </HeroResultCard>
+
+            {/* Marriage Windows */}
+            <SectionCard title={locale === 'en' ? 'Favorable Marriage Periods' : 'अनुकूल विवाह अवधि'}>
+              <p className="text-gray-700 mb-4">
+                {locale === 'en'
+                  ? 'The next ten years, in order of date. Each period is chosen for two reasons together: its planets are tied to marriage in your chart, and Jupiter and Saturn both support your marriage house at the time.'
+                  : 'अगले दस वर्ष, तिथि के क्रम में। हर अवधि दो कारणों से चुनी जाती है: उसके ग्रह आपकी कुंडली में विवाह से जुड़े हैं, और उस समय गुरु और शनि दोनों विवाह भाव का साथ देते हैं।'}
+              </p>
+              <div className="space-y-3">{result.marriageWindows.map(periodCard)}</div>
+              <p className="text-sm text-gray-600 mt-4">
+                {locale === 'en'
+                  ? 'These are traditional indications, not a promise. No chart can name a wedding day.'
+                  : 'ये पारंपरिक संकेत हैं, वचन नहीं। कोई कुंडली विवाह का दिन नहीं बता सकती।'}
+              </p>
+            </SectionCard>
+
+            {result.pastWindows.length > 0 && (
+              <SectionCard title={locale === 'en' ? 'Periods Already Past' : 'बीत चुकी अवधियाँ'}>
+                <p className="text-gray-700 mb-4">
+                  {locale === 'en'
+                    ? 'The same method applied to earlier years. If you are married, or a proposal came close, compare the dates.'
+                    : 'यही विधि बीते वर्षों पर। यदि आपका विवाह हो चुका है या कोई रिश्ता बनते-बनते रहा, तो तिथियाँ मिलाकर देखें।'}
+                </p>
+                <div className="space-y-3">{result.pastWindows.map(periodCard)}</div>
+              </SectionCard>
+            )}
+
+            {/* Marriage Type */}
+            <SectionCard title={locale === 'en' ? 'Love or Arranged Marriage?' : 'प्रेम विवाह या व्यवस्थित विवाह?'} icon={<User className="w-5 h-5 text-warmaccent-500" />}>
+              <p className="font-semibold text-gray-900 mb-3">
+                {{
+                  love: locale === 'en' ? 'More signs of a love marriage' : 'प्रेम विवाह के संकेत अधिक हैं',
+                  arranged: locale === 'en' ? 'More signs of a match through family' : 'परिवार के माध्यम से रिश्ते के संकेत अधिक हैं',
+                  mixed: locale === 'en' ? 'Signs of both: your own choice, with family approval' : 'दोनों के संकेत: आपकी पसंद, परिवार की सहमति के साथ',
+                  unclear: locale === 'en' ? 'Your chart has no clear sign either way' : 'आपकी कुंडली में किसी ओर स्पष्ट संकेत नहीं है',
+                }[result.marriageType.type]}
+              </p>
+              <ul className="space-y-2">
+                {[...result.marriageType.love, ...result.marriageType.arranged].map((sign) => (
+                  <li key={sign.en} className="flex items-start gap-2">
+                    <span className="text-deepteal-500 mt-1">•</span>
+                    <span className="text-gray-700">{sign[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
 
             {/* 7th House Analysis */}
             <SectionCard title={locale === 'en' ? '7th House Analysis (Marriage House)' : '7वें भाव का विश्लेषण (विवाह भाव)'}>
@@ -247,7 +317,9 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                     {locale === 'en' ? '7th Lord Position' : '7वें भाव के स्वामी की स्थिति'}
                   </p>
                   <p className="text-xl font-bold text-gray-900">
-                    {result.seventhHouse.lord.charAt(0).toUpperCase() + result.seventhHouse.lord.slice(1)} {locale === 'en' ? 'in' : 'में'} {locale === 'hi' ? result.seventhHouse.lordPosition.sign.name.hi : result.seventhHouse.lordPosition.sign.name.en}
+                    {locale === 'en'
+                      ? `${GRAHA_NAMES[result.seventhHouse.lord].en} in ${result.seventhHouse.lordPosition.sign.name.en}`
+                      : `${result.seventhHouse.lordPosition.sign.name.hi} में ${GRAHA_NAMES[result.seventhHouse.lord].hi}`}
                   </p>
                   <p className="text-sm text-gray-500">
                     {locale === 'en' ? `House ${result.seventhHouse.lordPosition.house}` : `${result.seventhHouse.lordPosition.house}वें भाव में`}
@@ -266,7 +338,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                         key={planet}
                         className="px-3 py-1 bg-warmaccent-100 text-warmaccent-800 rounded-full text-sm font-medium"
                       >
-                        {planet.charAt(0).toUpperCase() + planet.slice(1)}
+                        {GRAHA_NAMES[planet][locale]}
                       </span>
                     ))}
                   </div>
@@ -289,77 +361,14 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                   <p className="text-sm text-gray-500">{locale === 'en' ? 'House Position' : 'भाव स्थिति'}</p>
                 </div>
                 <div className="p-4 bg-warmaccent-50 rounded-lg text-center">
-                  <p className={`text-2xl mb-1 ${result.venusAnalysis.isStrong ? 'text-green-600' : 'text-orange-600'}`}>
+                  <p className="text-2xl font-bold text-warmaccent-600 mb-1">
+                    {{ strong: locale === 'en' ? 'Strong' : 'मजबूत', average: locale === 'en' ? 'Average' : 'सामान्य', weak: locale === 'en' ? 'Weak' : 'कमज़ोर' }[result.venusAnalysis.strength]}
                   </p>
                   <p className="text-sm text-gray-500">{locale === 'en' ? 'Strength' : 'शक्ति'}</p>
-                  <p className="font-medium">
-                    {result.venusAnalysis.isStrong
-                      ? (locale === 'en' ? 'Strong' : 'मजबूत')
-                      : (locale === 'en' ? 'Needs Strengthening' : 'मजबूत करने की जरूरत')}
-                  </p>
                 </div>
               </div>
               <p className="text-gray-700 p-3 bg-gray-50 rounded-lg">
                 {locale === 'hi' ? result.venusAnalysis.condition.hi : result.venusAnalysis.condition.en}
-              </p>
-            </SectionCard>
-
-            {/* Marriage Windows */}
-            {result.marriageWindows.length > 0 && (
-              <SectionCard title={locale === 'en' ? 'Favorable Marriage Periods' : 'अनुकूल विवाह अवधि'}>
-                <div className="space-y-3">
-                  {result.marriageWindows.map((window, idx) => (
-                    <div
-                      key={idx}
-                      className={`p-4 rounded-lg border ${getProbabilityColor(window.probability)}`}
-                    >
-                      <div className="flex justify-between items-start mb-2">
-                        <div>
-                          <p className="font-semibold">{window.period}</p>
-                          <p className="text-sm opacity-75">
-                            {window.dasha} {locale === 'en' ? 'Mahadasha' : 'महादशा'} - {window.antardasha} {locale === 'en' ? 'Antardasha' : 'अंतर्दशा'}
-                          </p>
-                        </div>
-                        <span className={`px-2 py-1 rounded text-xs font-medium ${
-                          window.probability === 'high' ? 'bg-green-200' :
-                          window.probability === 'medium' ? 'bg-yellow-200' : 'bg-red-200'
-                        }`}>
-                          {window.probability === 'high' ? (locale === 'en' ? 'High' : 'उच्च') :
-                           window.probability === 'medium' ? (locale === 'en' ? 'Medium' : 'मध्यम') :
-                           (locale === 'en' ? 'Low' : 'कम')}
-                        </span>
-                      </div>
-                      <p className="text-sm">
-                        {locale === 'hi' ? window.reason.hi : window.reason.en}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
-            )}
-
-            {/* Marriage Type */}
-            <SectionCard title={locale === 'en' ? 'Marriage Type Prediction' : 'विवाह प्रकार की भविष्यवाणी'} icon={<User className="w-5 h-5 text-warmaccent-500" />}>
-              <div className="flex items-center gap-4 mb-4">
-                <div className={`px-4 py-2 rounded-lg font-semibold ${
-                  result.marriageType.type === 'love' ? 'bg-pink-100 text-pink-800' :
-                  result.marriageType.type === 'arranged' ? 'bg-deepteal-100 text-deepteal-800' :
-                  'bg-amber-100 text-amber-800'
-                }`}>
-                  {result.marriageType.type === 'love' ? (locale === 'en' ? 'Love Marriage' : 'प्रेम विवाह') :
-                   result.marriageType.type === 'arranged' ? (locale === 'en' ? 'Arranged Marriage' : 'व्यवस्थित विवाह') :
-                   (locale === 'en' ? 'Mixed (Love-Arranged)' : 'मिश्रित (प्रेम-व्यवस्थित)')}
-                </div>
-                <CompatibilityBar
-                  score={result.marriageType.probability}
-                  maxScore={100}
-                  label={locale === 'en' ? 'Probability' : 'संभावना'}
-                  size="md"
-                  showPercentage
-                />
-              </div>
-              <p className="text-gray-700">
-                {locale === 'hi' ? result.marriageType.reason.hi : result.marriageType.reason.en}
               </p>
             </SectionCard>
 

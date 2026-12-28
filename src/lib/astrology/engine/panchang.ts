@@ -12,25 +12,9 @@
 
 import { calculateSunLongitude, calculateMoonLongitude } from './planets';
 import { dateToJulianDay, normalizeAngle } from './julian';
-import { LAHIRI_AYANAMSA_J2000, AYANAMSA_ANNUAL_MOTION, J2000, NAKSHATRAS, NAKSHATRA_SPAN } from '../constants';
+import { tropicalToSidereal } from './ayanamsa';
+import { J2000, NAKSHATRAS, NAKSHATRA_SPAN } from '../constants';
 import { TITHIS, YOGAS, KARANAS, WEEKDAYS, type TithiInfo, type YogaInfo, type KaranaInfo, type WeekdayInfo } from '../data/panchang-data';
-
-/**
- * Calculate Ayanamsa (precession correction) for a given Julian Day
- * Uses Lahiri (Chitrapaksha) ayanamsa - the standard for Vedic astrology
- */
-export function calculateAyanamsa(jd: number): number {
-  const yearsFromJ2000 = (jd - J2000) / 365.25;
-  return LAHIRI_AYANAMSA_J2000 + (yearsFromJ2000 * AYANAMSA_ANNUAL_MOTION);
-}
-
-/**
- * Convert tropical longitude to sidereal longitude
- */
-export function tropicalToSidereal(tropicalLongitude: number, jd: number): number {
-  const ayanamsa = calculateAyanamsa(jd);
-  return normalizeAngle(tropicalLongitude - ayanamsa);
-}
 
 /**
  * Calculate the Moon-Sun elongation (angular distance)
