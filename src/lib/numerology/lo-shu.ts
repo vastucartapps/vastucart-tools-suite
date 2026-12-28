@@ -177,7 +177,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Suryaya Namaha" 108 times daily', hi: 'रोज 108 बार "ॐ सूर्याय नमः" जाप करें' },
       { en: 'Offer water to Sun at sunrise', hi: 'सूर्योदय पर सूर्य को जल अर्पित करें' },
     ],
-    colors: ['Red', 'Orange', 'Gold'],
+    colors: { en: 'Red, Orange, Gold', hi: 'लाल, नारंगी, सुनहरा' },
     elements: ['Fire', 'Sun energy'],
   },
   2: {
@@ -187,7 +187,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Chandraya Namaha" 108 times', hi: '108 बार "ॐ चंद्राय नमः" जाप करें' },
       { en: 'Keep a bowl of water in bedroom', hi: 'शयनकक्ष में पानी का कटोरा रखें' },
     ],
-    colors: ['White', 'Cream', 'Silver'],
+    colors: { en: 'White, Cream, Silver', hi: 'सफेद, क्रीम, चाँदी जैसा' },
     elements: ['Water', 'Moon energy'],
   },
   3: {
@@ -197,7 +197,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Gurave Namaha" 108 times', hi: '108 बार "ॐ गुरवे नमः" जाप करें' },
       { en: 'Feed birds on Thursdays', hi: 'गुरुवार को पक्षियों को दाना खिलाएं' },
     ],
-    colors: ['Yellow', 'Gold', 'Orange'],
+    colors: { en: 'Yellow, Gold, Orange', hi: 'पीला, सुनहरा, नारंगी' },
     elements: ['Fire', 'Jupiter energy'],
   },
   4: {
@@ -207,7 +207,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Meditate regularly', hi: 'नियमित ध्यान करें' },
       { en: 'Donate to orphanages on Saturdays', hi: 'शनिवार को अनाथालयों को दान करें' },
     ],
-    colors: ['Blue', 'Grey', 'Black'],
+    colors: { en: 'Blue, Grey, Black', hi: 'नीला, स्लेटी, काला' },
     elements: ['Air', 'Rahu energy'],
   },
   5: {
@@ -217,7 +217,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Budhaya Namaha" 108 times', hi: '108 बार "ॐ बुधाय नमः" जाप करें' },
       { en: 'Keep plants at home', hi: 'घर में पौधे रखें' },
     ],
-    colors: ['Green', 'Light green', 'Emerald'],
+    colors: { en: 'Green, Light green, Emerald', hi: 'हरा, हल्का हरा, पन्ना हरा' },
     elements: ['Earth', 'Mercury energy'],
   },
   6: {
@@ -227,7 +227,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Shukraya Namaha" 108 times', hi: '108 बार "ॐ शुक्राय नमः" जाप करें' },
       { en: 'Help women and donate to girls\' education', hi: 'महिलाओं की मदद करें और बालिका शिक्षा के लिए दान करें' },
     ],
-    colors: ['Pink', 'Light Blue', 'White'],
+    colors: { en: 'Pink, Light Blue, White', hi: 'गुलाबी, हल्का नीला, सफेद' },
     elements: ['Water', 'Venus energy'],
   },
   7: {
@@ -237,7 +237,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Practice meditation and yoga', hi: 'ध्यान और योग का अभ्यास करें' },
       { en: 'Keep a pet or feed animals', hi: 'पालतू जानवर रखें या जानवरों को खिलाएं' },
     ],
-    colors: ['Grey', 'White', 'Smoky'],
+    colors: { en: 'Grey, White, Smoky', hi: 'स्लेटी, सफेद, धुएँ जैसा' },
     elements: ['Water', 'Ketu energy'],
   },
   8: {
@@ -247,7 +247,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Shanaischaraya Namaha" 108 times', hi: '108 बार "ॐ शनैश्चराय नमः" जाप करें' },
       { en: 'Feed crows on Saturdays', hi: 'शनिवार को कौवों को खिलाएं' },
     ],
-    colors: ['Dark Blue', 'Black', 'Navy'],
+    colors: { en: 'Dark Blue, Black, Navy', hi: 'गहरा नीला, काला, नेवी नीला' },
     elements: ['Earth', 'Saturn energy'],
   },
   9: {
@@ -257,7 +257,7 @@ const NUMBER_REMEDIES: Record<number, LoShuRemedy> = {
       { en: 'Chant "Om Mangalaya Namaha" 108 times', hi: '108 बार "ॐ मंगलाय नमः" जाप करें' },
       { en: 'Donate blood if healthy', hi: 'स्वस्थ हों तो रक्तदान करें' },
     ],
-    colors: ['Red', 'Coral', 'Maroon'],
+    colors: { en: 'Red, Coral, Maroon', hi: 'लाल, मूंगा, मैरून' },
     elements: ['Fire', 'Mars energy'],
   },
 };

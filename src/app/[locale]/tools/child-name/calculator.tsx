@@ -11,6 +11,8 @@ import {
   AVAILABLE_QUALITIES,
 } from '@/lib/numerology/childName';
 
+const ORIGIN_HI: Record<string, string> = { Sanskrit: 'संस्कृत', Persian: 'फ़ारसी', Arabic: 'अरबी', Hindi: 'हिंदी', Tamil: 'तमिल', English: 'अंग्रेज़ी', Greek: 'यूनानी', Hebrew: 'हिब्रू', Italian: 'इतालवी' };
+
 interface ChildNameCalculatorProps {
   locale: string;
   translations: {
@@ -108,7 +110,7 @@ function NameCard({
             <span className="font-bold text-deepteal-600">{suggestion.nameNumber}</span>
           </div>
           <span className="text-gray-500">|</span>
-          <span className="text-xs text-gray-500">{suggestion.origin}</span>
+          <span className="text-xs text-gray-500">{locale === 'hi' ? ORIGIN_HI[suggestion.origin] ?? suggestion.origin : suggestion.origin}</span>
         </div>
       </div>
 

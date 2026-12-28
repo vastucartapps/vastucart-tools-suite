@@ -69,8 +69,8 @@ const WEALTH_PROFILES: Record<number, {
 }> = {
   1: {
     personality: {
-      en: 'The Independent Wealth Creator. You are destined to create wealth through innovation, leadership, and unique ventures.',
-      hi: 'स्वतंत्र धन निर्माता। आप नवाचार, नेतृत्व और अनूठे उद्यमों के माध्यम से धन बनाने के लिए नियत हैं।'
+      en: 'The Independent Wealth Creator. Tradition links this number with new ideas, leadership and working for yourself.',
+      hi: 'स्वतंत्र धन निर्माता। परंपरा इस अंक को नए विचारों, नेतृत्व और अपने काम से जोड़ती है।'
     },
     strengths: [
       { en: 'Natural entrepreneurial abilities', hi: 'प्राकृतिक उद्यमशीलता क्षमताएं' },
@@ -121,7 +121,7 @@ const WEALTH_PROFILES: Record<number, {
       hi: 'रचनात्मक धन चुंबक। गुरु का आशीर्वाद रचनात्मकता और संचार के माध्यम से प्रचुरता लाता है।'
     },
     strengths: [
-      { en: 'Attracts money easily', hi: 'आसानी से पैसा आकर्षित करता है' },
+      { en: 'Earns through ideas and people', hi: 'विचारों और लोगों से कमाता है' },
       { en: 'Multiple income talents', hi: 'कई आय प्रतिभाएं' },
       { en: 'Jupiter\'s blessing for abundance', hi: 'प्रचुरता के लिए गुरु का आशीर्वाद' },
     ],
@@ -151,8 +151,8 @@ const WEALTH_PROFILES: Record<number, {
     ],
     challenges: [
       { en: 'Slow wealth accumulation', hi: 'धीमा धन संचय' },
-      { en: 'May face unexpected expenses', hi: 'अप्रत्याशित खर्चों का सामना करना पड़ सकता है' },
-      { en: 'Rahu influence - be cautious', hi: 'राहु प्रभाव - सावधान रहें' },
+      { en: 'Needs a fund for surprises', hi: 'अचानक खर्च के लिए बचत चाहिए' },
+      { en: 'Can resist useful change', hi: 'उपयोगी बदलाव को टाल सकता है' },
     ],
     habits: [
       { en: 'Budget-conscious', hi: 'बजट सचेत' },
@@ -176,14 +176,14 @@ const WEALTH_PROFILES: Record<number, {
     ],
     challenges: [
       { en: 'Money flows in and out fast', hi: 'पैसा तेजी से आता और जाता है' },
-      { en: 'Risk of speculation losses', hi: 'सट्टा हानि का जोखिम' },
+      { en: 'Quick decisions can cost money', hi: 'जल्दी में लिए निर्णय महँगे पड़ सकते हैं' },
     ],
     habits: [
       { en: 'Multiple income streams', hi: 'कई आय धाराएं' },
       { en: 'Enjoys trading and deals', hi: 'व्यापार और सौदों का आनंद लेता है' },
     ],
     incomeSources: [
-      { en: 'Trading/Stock market', hi: 'व्यापार/शेयर बाजार' },
+      { en: 'Trade and sales', hi: 'व्यापार और बिक्री' },
       { en: 'Commission-based work', hi: 'कमीशन-आधारित कार्य' },
       { en: 'Travel/Export-Import', hi: 'यात्रा/आयात-निर्यात' },
     ],
@@ -219,7 +219,7 @@ const WEALTH_PROFILES: Record<number, {
     },
     strengths: [
       { en: 'Intuitive financial decisions', hi: 'सहज वित्तीय निर्णय' },
-      { en: 'Attracts unexpected gains', hi: 'अप्रत्याशित लाभ आकर्षित करता है' },
+      { en: 'Notices what others miss', hi: 'वह देखता है जो दूसरे चूक जाते हैं' },
       { en: 'Intellectual wealth creation', hi: 'बौद्धिक धन सृजन' },
     ],
     challenges: [
@@ -242,18 +242,18 @@ const WEALTH_PROFILES: Record<number, {
       hi: 'शक्ति धन मास्टर। शनि अनुशासन, अधिकार और बड़े उद्यमों के माध्यम से कर्मिक धन लाता है।'
     },
     strengths: [
-      { en: 'Potential for massive wealth', hi: 'बड़े धन की संभावना' },
-      { en: 'Business empire builder', hi: 'व्यावसायिक साम्राज्य निर्माता' },
+      { en: 'Patience with long goals', hi: 'लंबे लक्ष्यों के लिए धैर्य' },
+      { en: 'Good at running large work', hi: 'बड़े काम सँभालने में अच्छा' },
       { en: 'Authority in finance', hi: 'वित्त में अधिकार' },
     ],
     challenges: [
-      { en: 'Karmic debts affect wealth', hi: 'कर्मिक ऋण धन को प्रभावित करते हैं' },
-      { en: 'Extreme highs and lows', hi: 'अत्यधिक उतार-चढ़ाव' },
+      { en: 'Takes on too much alone', hi: 'अकेले बहुत भार उठाता है' },
+      { en: 'Income can come late', hi: 'आय देर से आ सकती है' },
       { en: 'Wealth comes with tests', hi: 'धन परीक्षाओं के साथ आता है' },
     ],
     habits: [
       { en: 'Long-term wealth vision', hi: 'दीर्घकालिक धन दृष्टि' },
-      { en: 'Power-oriented investments', hi: 'शक्ति-उन्मुख निवेश' },
+      { en: 'Prefers to own what is built', hi: 'जो बनाया उसका स्वामी रहना पसंद' },
     ],
     incomeSources: [
       { en: 'Corporate leadership', hi: 'कॉर्पोरेट नेतृत्व' },
@@ -311,12 +311,12 @@ const WEALTH_PROFILES: Record<number, {
   },
   22: {
     personality: {
-      en: 'The Master Builder of Wealth. Master Number 22 has the highest potential for creating massive, lasting wealth.',
-      hi: 'धन का मास्टर बिल्डर। मास्टर नंबर 22 में बड़े पैमाने पर, स्थायी धन बनाने की सबसे अधिक क्षमता है।'
+      en: 'The Master Builder of Wealth. Tradition links 22 with large, practical plans that take years to finish.',
+      hi: 'धन का मास्टर बिल्डर। परंपरा 22 को बड़ी, व्यावहारिक योजनाओं से जोड़ती है जो पूरी होने में वर्ष लेती हैं।'
     },
     strengths: [
-      { en: 'Highest wealth potential', hi: 'सबसे अधिक धन क्षमता' },
-      { en: 'Builds financial empires', hi: 'वित्तीय साम्राज्य बनाता है' },
+      { en: 'Thinks on a large scale', hi: 'बड़े स्तर पर सोचता है' },
+      { en: 'Turns plans into working projects', hi: 'योजनाओं को चलती परियोजना बनाता है' },
       { en: 'Practical manifester', hi: 'व्यावहारिक प्रकटकर्ता' },
     ],
     challenges: [

@@ -139,7 +139,7 @@ export interface LoShuPlane {
 export interface LoShuRemedy {
   number: number;
   remedies: BilingualText[];
-  colors: string[];
+  colors: BilingualText;
   elements: string[];
 }
 

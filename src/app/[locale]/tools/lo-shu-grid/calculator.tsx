@@ -721,7 +721,7 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
                           </h4>
                           <p className="text-sm text-deepteal-600">
                             {locale === 'en' ? 'Colors:' : 'रंग:'}{' '}
-                            {remedy.colors.join(', ')}
+                            {remedy.colors[locale === 'hi' ? 'hi' : 'en']}
                           </p>
                         </div>
                       </div>

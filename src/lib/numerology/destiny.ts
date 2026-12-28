@@ -497,7 +497,7 @@ export const DESTINY_MEANINGS: Record<number, DestinyMeaning> = {
     modernCareers: [
       { en: 'Venture capitalist', hi: 'वेंचर कैपिटलिस्ट' },
       { en: 'Private equity partner', hi: 'प्राइवेट इक्विटी पार्टनर' },
-      { en: 'Crypto fund manager', hi: 'क्रिप्टो फंड मैनेजर' },
+      { en: 'Finance manager', hi: 'वित्त प्रबंधक' },
     ],
     advice: {
       en: 'You have the power to achieve great things. Use your success to lift others and create positive change in the world.',

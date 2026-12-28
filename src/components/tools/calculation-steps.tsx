@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ChevronDown, BookOpen } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
@@ -16,8 +17,6 @@ interface CalculationStepsProps {
   showLabel: string;
   hideLabel: string;
   reference?: string;
-  howWeCalculatedLabel?: string;
-  referenceLabel?: string;
 }
 
 export function CalculationSteps({
@@ -25,9 +24,8 @@ export function CalculationSteps({
   showLabel,
   hideLabel,
   reference,
-  howWeCalculatedLabel = 'How We Calculated This',
-  referenceLabel = 'Reference',
 }: CalculationStepsProps) {
+  const t = useTranslations('common');
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -56,7 +54,7 @@ export function CalculationSteps({
           <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
             <h4 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
               
-              {howWeCalculatedLabel}
+              {t('howWeCalculated')}
             </h4>
 
             <div className="space-y-4">
@@ -86,7 +84,7 @@ export function CalculationSteps({
             {reference && (
               <p className="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-500 flex items-center gap-2">
                 <span></span>
-                <span>{referenceLabel}: {reference}</span>
+                <span>{t('reference')}: {reference}</span>
               </p>
             )}
           </div>
@@ -99,19 +97,16 @@ export function CalculationSteps({
 interface LetterBreakdownProps {
   letters: Array<{ letter: string; value: number }>;
   total: number;
-  letterValuesLabel?: string;
-  totalSumLabel?: string;
 }
 
 export function LetterBreakdown({
   letters,
   total,
-  letterValuesLabel = 'Letter Values',
-  totalSumLabel = 'Total Sum',
 }: LetterBreakdownProps) {
+  const t = useTranslations('common');
   return (
     <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-      <h4 className="font-medium text-gray-900 mb-3">{letterValuesLabel}</h4>
+      <h4 className="font-medium text-gray-900 mb-3">{t('letterValues')}</h4>
 
       <div className="flex flex-wrap gap-2 mb-4">
         {letters.map((item, index) => (
@@ -126,7 +121,7 @@ export function LetterBreakdown({
       </div>
 
       <div className="flex items-center justify-between p-3 bg-deepteal-50 rounded-lg">
-        <span className="text-deepteal-700 font-medium">{totalSumLabel}:</span>
+        <span className="text-deepteal-700 font-medium">{t('totalSum')}:</span>
         <span className="text-xl font-bold text-deepteal-700">{total}</span>
       </div>
     </div>
@@ -137,22 +132,19 @@ interface ReductionStepsProps {
   steps: number[];
   finalNumber: number;
   isMasterNumber: boolean;
-  reductionStepsLabel?: string;
-  masterNumberLabel?: string;
 }
 
 export function ReductionSteps({
   steps,
   finalNumber,
   isMasterNumber,
-  reductionStepsLabel = 'Reduction Steps',
-  masterNumberLabel = 'Master Number detected - not reduced further',
 }: ReductionStepsProps) {
+  const t = useTranslations('common');
   if (steps.length <= 1) return null;
 
   return (
     <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
-      <h4 className="font-medium text-gray-900 mb-3">{reductionStepsLabel}</h4>
+      <h4 className="font-medium text-gray-900 mb-3">{t('reductionSteps')}</h4>
 
       <div className="flex items-center gap-2 flex-wrap font-mono">
         {steps.map((num, index) => (
@@ -178,7 +170,7 @@ export function ReductionSteps({
 
       {isMasterNumber && (
         <p className="mt-3 text-sm text-warmaccent-600">
-           {masterNumberLabel}
+           {t('masterNumberDetected')}
         </p>
       )}
     </div>

@@ -374,7 +374,7 @@ function NameCard({
                 <span className={`${config.color} px-2 py-0.5 rounded-lg text-xs font-semibold flex items-center gap-1`}>
                   {config.icon} {config.label[locale]}
                 </span>
-                <span className="text-xs text-gray-500">{name.name.length} chars</span>
+                <span className="text-xs text-gray-500">{name.name.length} {locale === 'hi' ? 'अक्षर' : 'letters'}</span>
               </div>
               <h3 className="text-2xl font-bold text-gray-800 tracking-wide">{name.name}</h3>
               <p className="text-sm text-gray-500 mt-1">{name.meaning[locale]}</p>
@@ -391,13 +391,13 @@ function NameCard({
               <span className="w-6 h-6 rounded-full bg-deepteal-100 flex items-center justify-center text-deepteal-700 font-bold text-xs">
                 {name.pythagoreanNumber}
               </span>
-              <span className="text-xs text-gray-500">Pyth.</span>
+              <span className="text-xs text-gray-500">{locale === 'hi' ? 'पाइथागोरियन' : 'Pythagorean'}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-6 h-6 rounded-full bg-deepteal-100 flex items-center justify-center text-deepteal-700 font-bold text-xs">
                 {name.chaldeanNumber}
               </span>
-              <span className="text-xs text-gray-500">Chal.</span>
+              <span className="text-xs text-gray-500">{locale === 'hi' ? 'कैल्डियन' : 'Chaldean'}</span>
             </div>
             {brandEnergy && (
               <span className="text-xs text-gray-500">
