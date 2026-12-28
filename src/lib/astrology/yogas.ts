@@ -5,6 +5,7 @@
  * and not from a fixed label.
  */
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import type { BirthDetails, FullChartData } from './index';
 import { dignityOf, GRAHA_NAMES, isCombust, lordOfHouse, SIGN_LORDS, signOf, signOfHouse, aspectsSign, strengthOf, together, type Graha } from './engine/rules';
 import { getSubPeriods, YEAR_MS, type SubPeriod } from './engine/periods';
@@ -32,7 +33,7 @@ const SEVEN: Graha[] = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 's
 const name = (planet: string, lang: 'en' | 'hi') => GRAHA_NAMES[planet][lang];
 const nth = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 const list = (houses: number[], lang: 'en' | 'hi') =>
-  lang === 'en' ? houses.map(nth).join(' and ') : houses.map((h) => `${h}वें`).join(' और ');
+  lang === 'en' ? houses.map(nth).join(' and ') : houses.map((h) => `${ordinalHi(h)}`).join(' और ');
 
 function strengthOfAll(chart: FullChartData, planets: Graha[]): YogaStrength {
   const all = planets.map((planet) => strengthOf(chart, planet));
@@ -93,7 +94,7 @@ export function yogasOf(chart: FullChartData): Yoga[] {
   // ---- Gaja Kesari
   if (KENDRA.includes(fromMoon('jupiter'))) {
     add('gaja_kesari', ['jupiter', 'moon'], {
-      en: `Jupiter is in the ${nth(fromMoon('jupiter'))} house from the Moon.`, hi: `गुरु चंद्र से ${fromMoon('jupiter')}वें भाव में है।`,
+      en: `Jupiter is in the ${nth(fromMoon('jupiter'))} house from the Moon.`, hi: `गुरु चंद्र से ${ordinalHi(fromMoon('jupiter'))} भाव में है।`,
     }, { strength: ['own', 'exalted'].includes(dignityOf(chart, 'jupiter')) ? strengthOf(chart, 'jupiter') : atMostAverage(strengthOf(chart, 'jupiter')) });
   }
 

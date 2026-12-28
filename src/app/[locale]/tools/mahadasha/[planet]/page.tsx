@@ -1,3 +1,4 @@
+import { ordinalHi } from '@/lib/astrology/wording';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
@@ -416,7 +417,7 @@ export default async function MahadashaPlanetPage({ params }: Props) {
               {planet.houseEffects.map((h) => (
                 <div key={h.house} className="border-l-4 border-deepteal-300 pl-4 py-2">
                   <h3 className="font-bold text-deepteal-700 mb-1">
-                    {locale === 'hi' ? `${h.house}वाँ भाव` : `House ${h.house}`}
+                    {locale === 'hi' ? `${ordinalHi(h.house, 'direct')} भाव` : `House ${h.house}`}
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed">{h.effect[locale]}</p>
                 </div>

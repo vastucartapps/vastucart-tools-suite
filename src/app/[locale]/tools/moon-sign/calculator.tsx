@@ -19,8 +19,16 @@ import {
   calculateMoonSign,
   ZODIAC_SIGNS,
   NAKSHATRAS, type BirthDetails } from '@/lib/astrology';
+import { GRAHA_NAMES, type Graha } from '@/lib/astrology/engine/rules';
 import { getMoonSignMeaning } from '@/lib/astrology/data/moon-sign-meanings';
 import { getCelebritiesBySunSign } from '@/lib/data/celebrities';
+
+const ELEMENT_NAMES = {
+  fire: { en: 'Fire', hi: 'अग्नि' },
+  earth: { en: 'Earth', hi: 'पृथ्वी' },
+  air: { en: 'Air', hi: 'वायु' },
+  water: { en: 'Water', hi: 'जल' },
+};
 
 interface MoonSignCalculatorProps {
   locale: 'en' | 'hi';
@@ -177,11 +185,11 @@ export function MoonSignCalculator({ locale }: MoonSignCalculatorProps) {
               <div className="grid grid-cols-2 gap-4 mt-4">
                 <HeroStatCard
                   label={locale === 'en' ? 'Element' : 'तत्व'}
-                  value={meaning.element}
+                  value={ELEMENT_NAMES[meaning.element][locale]}
                 />
                 <HeroStatCard
                   label={locale === 'en' ? 'Ruling Planet' : 'स्वामी ग्रह'}
-                  value={meaning.rulingPlanet}
+                  value={GRAHA_NAMES[meaning.rulingPlanet.toLowerCase() as Graha][locale]}
                 />
               </div>
 

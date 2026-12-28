@@ -14,6 +14,10 @@
  * answers; we don't fabricate FAQs we cannot back with classical
  * citations.
  */
+import { ordinalHi } from '@/lib/astrology/wording';
+import { GEMSTONES } from '@/lib/astrology/data/gemstones';
+import type { Graha } from '@/lib/astrology/engine/rules';
+import { healthNote } from '@/lib/astrology/health-note';
 import { MOON_SIGN_MEANINGS } from '@/lib/astrology/data/moon-sign-meanings';
 import { STARS } from '@/lib/astrology/engine/stars';
 import { NAKSHATRA_MEANINGS } from '@/lib/astrology/data/nakshatra-meanings';
@@ -186,14 +190,14 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
   const negative = n.weaknesses[locale].join(', ');
   const careers = n.career[locale].join(', ');
   const colors = n.luckyColors.map((c) => c[locale]).join(', ');
-  const gems = n.luckyGems.map((g) => g[locale]).join(', ');
+  const gem = GEMSTONES[n.lord.toLowerCase() as Graha].name[locale];
   const numbers = n.luckyNumbers.join(', ');
 
   if (locale === 'hi') {
     return [
       {
         question: `${hiName} नक्षत्र क्या है?`,
-        answer: `${hiName} नक्षत्र विंशोत्तरी क्रम का ${n.index + 1}वाँ नक्षत्र है। ${n.personality.hi} इसका प्रतीक ${n.symbol} है, और इसकी अधिष्ठाता ${n.deity} हैं।`,
+        answer: `${hiName} नक्षत्र विंशोत्तरी क्रम का ${ordinalHi(n.index + 1, 'direct')} नक्षत्र है। ${n.personality.hi} इसका प्रतीक ${n.symbol} है, और इसकी अधिष्ठाता ${n.deity} हैं।`,
       },
       {
         question: `${hiName} नक्षत्र का स्वामी ग्रह कौन है?`,
@@ -213,11 +217,11 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
       },
       {
         question: `${hiName} नक्षत्र का शुभ रंग, रत्न और अंक क्या है?`,
-        answer: `शुभ रंग: ${colors}। शुभ रत्न: ${gems}। शुभ अंक: ${numbers}। यह संयोजन नक्षत्र-स्वामी ${n.lord} के साथ संरेखित है — रंग एवं रत्न ग्रह की ऊर्जा को सहारा देते हैं। रत्न धारण से पूर्व सक्षम ज्योतिषी से कुण्डली-अनुकूलता की पुष्टि अनिवार्य।`,
+        answer: `शुभ रंग: ${colors}। शुभ अंक: ${numbers}। नक्षत्र के स्वामी ${n.lord} का रत्न ${gem} है, पर वह हर किसी के लिए उपयुक्त नहीं। पहनने से पहले अपने लग्न से जाँच लें। हमारा रत्न टूल यह निःशुल्क करता है।`,
       },
       {
         question: `${hiName} नक्षत्र वालों का स्वास्थ्य कैसा रहता है?`,
-        answer: `${n.health.hi} ${hiName} नक्षत्र शरीर के ${n.bodyPart.hi} भाग पर शासन करता है। शास्त्रीय निर्देश है कि इस अंग की विशेष देखभाल नियमित निद्रा-चक्र, उपयुक्त आहार, और स्वामी ग्रह की उपासना से की जाए।`,
+        answer: healthNote(n.bodyPart).hi,
       },
       {
         question: `${hiName} नक्षत्र किन नक्षत्रों से अनुकूल है?`,
@@ -249,11 +253,11 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
     },
     {
       question: `What are the lucky colour, gemstone, and number for ${enName}?`,
-      answer: `Lucky colours: ${colors}. Lucky gems: ${gems}. Lucky numbers: ${numbers}. This combination aligns with the nakshatra\'s lord ${n.lord} — the colours and gems support the planet\'s energy. Always confirm gemstone compatibility with a competent jyotishi by reading the full natal chart before wearing.`,
+      answer: `Lucky colours: ${colors}. Lucky numbers: ${numbers}. The stone of its lord ${n.lord} is ${gem}, but it does not suit everyone. Check it against your rising sign first, which our gemstone tool does free.`,
     },
     {
       question: `What is the health profile of ${enName} natives?`,
-      answer: `${n.health.en} ${enName} governs the ${n.bodyPart.en} region of the body. Classical instruction is to protect this area through regular sleep, suitable diet, and worship of the ruling planet.`,
+      answer: healthNote(n.bodyPart).en,
     },
     {
       question: `Which nakshatras are compatible with ${enName} for marriage?`,

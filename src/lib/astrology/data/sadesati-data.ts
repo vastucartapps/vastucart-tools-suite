@@ -69,8 +69,8 @@ export const GENERAL_EFFECTS: Effect[] = [
     id: 'health',
     area: { en: 'Health', hi: 'स्वास्थ्य' },
     effect: {
-      en: 'Physical and mental health may suffer. Fatigue, chronic ailments, and stress-related issues are common.',
-      hi: 'शारीरिक और मानसिक स्वास्थ्य प्रभावित हो सकता है। थकान, पुरानी बीमारियां और तनाव संबंधी समस्याएं सामान्य हैं।'
+      en: 'The days can feel tiring. Sleep, simple food and rest help. For any symptom, see a doctor.',
+      hi: 'दिन थकाने वाले लग सकते हैं। नींद, सादा भोजन और आराम सहायक हैं। कोई भी लक्षण हो तो चिकित्सक से मिलें।'
     }
   },
   {
@@ -101,8 +101,8 @@ export const GENERAL_EFFECTS: Effect[] = [
     id: 'mental',
     area: { en: 'Mental State', hi: 'मानसिक स्थिति' },
     effect: {
-      en: 'Feelings of isolation, depression, anxiety, and loss of confidence.',
-      hi: 'अकेलापन, अवसाद, चिंता और आत्मविश्वास की कमी की भावना।'
+      en: 'Worry and self-doubt can come up. Talk to people you trust, and to a doctor if low mood lasts.',
+      hi: 'चिंता और अपने पर संदेह हो सकता है। भरोसे के लोगों से बात करें, और उदासी बनी रहे तो चिकित्सक से मिलें।'
     }
   }
 ];

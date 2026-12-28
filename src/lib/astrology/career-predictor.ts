@@ -6,6 +6,7 @@
  * the Vimshottari sub-periods and the real movement of Jupiter and Saturn.
  */
 
+import { joinReasons, ordinalHi } from '@/lib/astrology/wording';
 import { calculateFullChart, type BirthDetails, type FullChartData } from './index';
 import { ZODIAC_SIGNS } from './constants';
 import { navamshaSign } from './divisional';
@@ -72,7 +73,7 @@ export function getCareerTies(chart: FullChartData, matter: CareerMatter): Ties 
   const tie = (planet: string, points: number, en: string, hi: string) => (ties[planet] ??= []).push({ points, why: { en, hi } });
   const tenth = signOfHouse(chart, 10);
   const lord = lordOfHouse(chart, 10);
-  const rules = (house: number, points: number, en: string, hi: string) => tie(lordOfHouse(chart, house), points, `rules your ${ordinal(house)} house of ${en}`, `आपके ${hi} के ${house}वें भाव का स्वामी है`);
+  const rules = (house: number, points: number, en: string, hi: string) => tie(lordOfHouse(chart, house), points, `rules your ${ordinal(house)} house of ${en}`, `आपके ${hi} के ${ordinalHi(house)} भाव का स्वामी है`);
 
   if (matter === 'change') {
     // The 9th is the 12th from the 10th: the present post is left behind.
@@ -113,7 +114,7 @@ function explain(period: ActivePeriod, ties: Ties, matter: CareerMatter): Biling
   const say = (planet: string, lang: 'en' | 'hi') => {
     const list = (ties[planet] ?? []).slice(0, 2).map((t) => t.why[lang]);
     if (!list.length) return lang === 'en' ? `${name(planet).en} has no direct tie to this in your chart` : `${name(planet).hi} का आपकी कुंडली में इससे सीधा संबंध नहीं है`;
-    return `${name(planet)[lang]} ${list.join(lang === 'en' ? ' and ' : ' और ')}`;
+    return `${name(planet)[lang]} ${joinReasons(list, lang)}`;
   };
   const planets = [...new Set([period.antardasha, period.mahadasha])];
   const [en, hi] = [planets.map((p) => say(p, 'en')).join('. '), planets.map((p) => say(p, 'hi')).join('। ')];
@@ -183,9 +184,9 @@ function readCareerType(chart: FullChartData): CareerResult['careerType'] {
   if (at(tenth) === 7) add(business, 'The lord of career is in the house of trade', 'करियर भाव का स्वामी व्यापार भाव में है');
   if (at(seventh) === 10) add(business, 'The lord of trade is in the house of career', 'व्यापार भाव का स्वामी करियर भाव में है');
   if (tenth !== eleventh && linkBetween(chart, tenth, eleventh)) add(business, 'The lords of career (10th) and profit (11th) are joined', 'करियर (10वें) और लाभ (11वें) भाव के स्वामी जुड़े हैं');
-  if (at('mercury') === 7 || at('mercury') === 10) add(business, `Mercury, the planet of trade, is in the ${ordinal(at('mercury'))} house`, `व्यापार का ग्रह बुध ${at('mercury')}वें भाव में है`);
+  if (at('mercury') === 7 || at('mercury') === 10) add(business, `Mercury, the planet of trade, is in the ${ordinal(at('mercury'))} house`, `व्यापार का ग्रह बुध ${ordinalHi(at('mercury'))} भाव में है`);
   if (strengthOf(chart, seventh) === 'strong') add(business, `The lord of trade, ${name(seventh).en}, is strong`, `व्यापार भाव का स्वामी ${name(seventh).hi} बलवान है`);
-  if ([7, 10].includes(at('rahu'))) add(business, `Rahu in the ${ordinal(at('rahu'))} house favours an independent path`, `${at('rahu')}वें भाव में राहु स्वतंत्र मार्ग का पक्षधर है`);
+  if ([7, 10].includes(at('rahu'))) add(business, `Rahu in the ${ordinal(at('rahu'))} house favours an independent path`, `${ordinalHi(at('rahu'))} भाव में राहु स्वतंत्र मार्ग का पक्षधर है`);
 
   const gap = job.length - business.length;
   return { type: !job.length && !business.length ? 'unclear' : gap === 0 ? 'both' : gap > 0 ? 'job' : 'business', job, business };
@@ -231,7 +232,7 @@ function readFields(chart: FullChartData): FieldGroup[] {
     .slice(0, 3)
     .map(([planet, { why }]) => ({
       planet, fields: FIELDS[planet],
-      reason: { en: `${name(planet).en} ${why.map((w) => w.en).join(' and ')}.`, hi: `${name(planet).hi} ${why.map((w) => w.hi).join(' और ')}।` },
+      reason: { en: `${name(planet).en} ${joinReasons(why.map((w) => w.en), 'en')}.`, hi: `${name(planet).hi} ${joinReasons(why.map((w) => w.hi), 'hi')}।` },
     }));
 }
 
@@ -243,7 +244,7 @@ function readStrengths(chart: FullChartData): { strengths: BilingualText[]; chal
   const { house } = chart.planets[lord];
   const strength = strengthOf(chart, lord);
   if (strength === 'strong') strengths.push({ en: `Your 10th lord ${name(lord).en} is strong, which gives your work a firm base.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} बलवान है, जो काम को मज़बूत आधार देता है।` });
-  if ([6, 8, 12].includes(house)) challenges.push({ en: `Your 10th lord ${name(lord).en} is in the ${ordinal(house)} house, so results come after more effort or in unusual ways.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} ${house}वें भाव में है, इसलिए फल अधिक प्रयास से या अलग ढंग से मिलता है।` });
+  if ([6, 8, 12].includes(house)) challenges.push({ en: `Your 10th lord ${name(lord).en} is in the ${ordinal(house)} house, so results come after more effort or in unusual ways.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} ${ordinalHi(house)} भाव में है, इसलिए फल अधिक प्रयास से या अलग ढंग से मिलता है।` });
   if (dignityOf(chart, lord) === 'debilitated') challenges.push({ en: `Your 10th lord ${name(lord).en} is debilitated, so confidence at work grows slowly.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} नीच राशि में है, इसलिए काम में आत्मविश्वास धीरे-धीरे बनता है।` });
   if (isCombust(chart, lord)) challenges.push({ en: `Your 10th lord ${name(lord).en} is very close to the Sun, so credit may go to seniors. Keep a record of your work.`, hi: `आपके 10वें भाव का स्वामी ${name(lord).hi} सूर्य के बहुत निकट है, इसलिए श्रेय वरिष्ठों को मिल सकता है। अपने काम का लेखा रखें।` });
   for (const p of planetsInHouse(chart, 10)) {

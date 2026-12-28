@@ -20,7 +20,6 @@ export interface LagnaMeaning {
   strengths: { en: string[]; hi: string[] };
   weaknesses: { en: string[]; hi: string[] };
   career: { en: string[]; hi: string[] };
-  health: { en: string; hi: string };
   relationships: { en: string; hi: string };
 }
 
@@ -55,10 +54,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Military/Defense', 'Sports', 'Entrepreneurship', 'Surgery', 'Engineering', 'Politics'],
       hi: ['सेना/रक्षा', 'खेल', 'उद्यमिता', 'सर्जरी', 'इंजीनियरिंग', 'राजनीति']
-    },
-    health: {
-      en: 'Generally robust health but prone to headaches, fevers, and inflammatory conditions. Should be careful about head injuries and accidents.',
-      hi: 'आम तौर पर अच्छा स्वास्थ्य लेकिन सिरदर्द, बुखार और सूजन की समस्या हो सकती है। सिर की चोटों और दुर्घटनाओं से सावधान रहें।'
     },
     relationships: {
       en: 'Passionate and direct in relationships. They need partners who can match their energy and respect their independence.',
@@ -96,10 +91,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Banking/Finance', 'Agriculture', 'Fashion/Beauty', 'Music/Arts', 'Real Estate', 'Food Industry'],
       hi: ['बैंकिंग/वित्त', 'कृषि', 'फैशन/सौंदर्य', 'संगीत/कला', 'रियल एस्टेट', 'खाद्य उद्योग']
     },
-    health: {
-      en: 'Generally good health but prone to throat issues, thyroid problems, and weight gain. Should maintain an active lifestyle.',
-      hi: 'आम तौर पर अच्छा स्वास्थ्य लेकिन गले की समस्या, थायरॉइड और वजन बढ़ने की संभावना। सक्रिय जीवनशैली बनाए रखें।'
-    },
     relationships: {
       en: 'Loving and devoted partners. They seek stability and security in relationships and are extremely loyal once committed.',
       hi: 'प्यार करने वाले और समर्पित साथी। वे रिश्तों में स्थिरता और सुरक्षा चाहते हैं और प्रतिबद्ध होने के बाद बहुत वफादार होते हैं।'
@@ -135,10 +126,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Journalism', 'Writing', 'Teaching', 'Sales/Marketing', 'Media', 'Translation'],
       hi: ['पत्रकारिता', 'लेखन', 'शिक्षण', 'बिक्री/मार्केटिंग', 'मीडिया', 'अनुवाद']
-    },
-    health: {
-      en: 'Generally nervous constitution. Prone to respiratory issues, arm/shoulder problems, and anxiety. Mental relaxation is important.',
-      hi: 'आम तौर पर तंत्रिका तंत्र कमजोर। श्वसन समस्या, बाहों/कंधों की समस्या और चिंता की संभावना। मानसिक विश्राम महत्वपूर्ण है।'
     },
     relationships: {
       en: 'Need intellectual stimulation in relationships. They enjoy variety and conversation with their partners.',
@@ -176,10 +163,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Healthcare', 'Hospitality', 'Real Estate', 'Psychology', 'Food Business', 'Childcare'],
       hi: ['स्वास्थ्य सेवा', 'आतिथ्य', 'रियल एस्टेट', 'मनोविज्ञान', 'खाद्य व्यवसाय', 'बाल देखभाल']
     },
-    health: {
-      en: 'Prone to digestive issues, chest problems, and water retention. Emotional state greatly affects physical health.',
-      hi: 'पाचन संबंधी समस्या, छाती की समस्या और जल प्रतिधारण की संभावना। भावनात्मक स्थिति शारीरिक स्वास्थ्य को बहुत प्रभावित करती है।'
-    },
     relationships: {
       en: 'Deeply committed and protective partners. They need emotional security and create nurturing home environments.',
       hi: 'गहरे प्रतिबद्ध और सुरक्षात्मक साथी। उन्हें भावनात्मक सुरक्षा की जरूरत होती है और वे घर का पोषणकारी वातावरण बनाते हैं।'
@@ -215,10 +198,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Government', 'Entertainment', 'Management', 'Politics', 'Luxury Industry', 'Creative Arts'],
       hi: ['सरकारी नौकरी', 'मनोरंजन', 'प्रबंधन', 'राजनीति', 'विलासिता उद्योग', 'रचनात्मक कला']
-    },
-    health: {
-      en: 'Generally strong constitution but prone to heart problems, back issues, and blood pressure. Should manage stress and ego.',
-      hi: 'आम तौर पर मजबूत शरीर लेकिन हृदय की समस्या, पीठ की समस्या और रक्तचाप की संभावना। तनाव और अहंकार को नियंत्रित करें।'
     },
     relationships: {
       en: 'Romantic and generous partners. They need admiration and respect from their partners and are loyal in return.',
@@ -256,10 +235,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Healthcare', 'Accounting', 'Analysis', 'Research', 'Quality Control', 'Editing'],
       hi: ['स्वास्थ्य सेवा', 'लेखाकरण', 'विश्लेषण', 'शोध', 'गुणवत्ता नियंत्रण', 'संपादन']
     },
-    health: {
-      en: 'Prone to digestive issues, nervous disorders, and anxiety. Diet and stress management are crucial.',
-      hi: 'पाचन संबंधी समस्या, तंत्रिका विकार और चिंता की संभावना। आहार और तनाव प्रबंधन महत्वपूर्ण है।'
-    },
     relationships: {
       en: 'Supportive and helpful partners. They show love through acts of service and appreciate partners who are reliable.',
       hi: 'सहायक और मददगार साथी। वे सेवा के माध्यम से प्यार दिखाते हैं और विश्वसनीय साथी की सराहना करते हैं।'
@@ -295,10 +270,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Law', 'Diplomacy', 'Fashion', 'Art/Design', 'Counseling', 'Public Relations'],
       hi: ['कानून', 'कूटनीति', 'फैशन', 'कला/डिजाइन', 'परामर्श', 'जनसंपर्क']
-    },
-    health: {
-      en: 'Prone to kidney issues, lower back problems, and skin conditions. Balance in diet and lifestyle is essential.',
-      hi: 'गुर्दे की समस्या, पीठ के निचले हिस्से की समस्या और त्वचा की समस्या की संभावना। आहार और जीवनशैली में संतुलन जरूरी है।'
     },
     relationships: {
       en: 'Romantic and partnership-oriented. They thrive in committed relationships and seek equality with their partners.',
@@ -336,10 +307,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Research', 'Medicine/Surgery', 'Investigation', 'Psychology', 'Occult Sciences', 'Finance'],
       hi: ['शोध', 'चिकित्सा/सर्जरी', 'जांच', 'मनोविज्ञान', 'गुप्त विज्ञान', 'वित्त']
     },
-    health: {
-      en: 'Prone to reproductive system issues, infections, and chronic conditions. Mental and emotional health needs attention.',
-      hi: 'प्रजनन प्रणाली की समस्या, संक्रमण और पुरानी बीमारियों की संभावना। मानसिक और भावनात्मक स्वास्थ्य पर ध्यान दें।'
-    },
     relationships: {
       en: 'Deeply passionate and committed. They need complete loyalty and can be possessive but are fiercely protective of loved ones.',
       hi: 'गहरे भावुक और प्रतिबद्ध। उन्हें पूर्ण वफादारी की जरूरत होती है और वे अधिकार भाव रख सकते हैं लेकिन प्रियजनों की कड़ी सुरक्षा करते हैं।'
@@ -375,10 +342,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Teaching', 'Philosophy/Religion', 'Law', 'Travel Industry', 'Publishing', 'Sports'],
       hi: ['शिक्षण', 'दर्शन/धर्म', 'कानून', 'यात्रा उद्योग', 'प्रकाशन', 'खेल']
-    },
-    health: {
-      en: 'Generally robust but prone to hip and thigh problems, liver issues, and weight gain. Should moderate indulgence.',
-      hi: 'आम तौर पर मजबूत लेकिन कूल्हे और जांघ की समस्या, यकृत की समस्या और वजन बढ़ने की संभावना। संयम बरतें।'
     },
     relationships: {
       en: 'Freedom-loving but loyal. They need partners who share their adventurous spirit and intellectual interests.',
@@ -416,10 +379,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Government', 'Management', 'Engineering', 'Real Estate', 'Banking', 'Administration'],
       hi: ['सरकारी नौकरी', 'प्रबंधन', 'इंजीनियरिंग', 'रियल एस्टेट', 'बैंकिंग', 'प्रशासन']
     },
-    health: {
-      en: 'Prone to bone and joint problems, knee issues, and skin conditions. Health often improves with age.',
-      hi: 'हड्डी और जोड़ों की समस्या, घुटने की समस्या और त्वचा की समस्या की संभावना। उम्र के साथ स्वास्थ्य अक्सर बेहतर होता है।'
-    },
     relationships: {
       en: 'Serious and committed partners. They may take time to open up but are loyal and dependable once committed.',
       hi: 'गंभीर और प्रतिबद्ध साथी। खुलने में समय ले सकते हैं लेकिन प्रतिबद्ध होने पर वफादार और भरोसेमंद होते हैं।'
@@ -456,10 +415,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
       en: ['Technology', 'Social Work', 'Science', 'Aviation', 'Research', 'Humanitarian Work'],
       hi: ['प्रौद्योगिकी', 'समाज सेवा', 'विज्ञान', 'विमानन', 'शोध', 'मानवतावादी कार्य']
     },
-    health: {
-      en: 'Prone to circulatory problems, ankle issues, and nervous conditions. Mental stress can affect physical health.',
-      hi: 'रक्त परिसंचरण की समस्या, टखने की समस्या और तंत्रिका संबंधी समस्या की संभावना। मानसिक तनाव शारीरिक स्वास्थ्य को प्रभावित कर सकता है।'
-    },
     relationships: {
       en: 'Friendly but need space. They value intellectual connection and shared ideals over emotional intensity.',
       hi: 'मैत्रीपूर्ण लेकिन जगह की जरूरत होती है। वे भावनात्मक तीव्रता से अधिक बौद्धिक संबंध और साझा आदर्शों को महत्व देते हैं।'
@@ -495,10 +450,6 @@ export const LAGNA_MEANINGS: LagnaMeaning[] = [
     career: {
       en: ['Art/Music', 'Healthcare', 'Spirituality', 'Photography', 'Marine Industry', 'Charity Work'],
       hi: ['कला/संगीत', 'स्वास्थ्य सेवा', 'आध्यात्मिकता', 'फोटोग्राफी', 'समुद्री उद्योग', 'दान कार्य']
-    },
-    health: {
-      en: 'Prone to foot problems, immune system issues, and addiction tendencies. Need regular rest and spiritual practices.',
-      hi: 'पैर की समस्या, प्रतिरक्षा प्रणाली की समस्या और नशे की प्रवृत्ति की संभावना। नियमित आराम और आध्यात्मिक अभ्यास की जरूरत।'
     },
     relationships: {
       en: 'Romantic and devoted. They seek soulmate connections and can be self-sacrificing in love.',

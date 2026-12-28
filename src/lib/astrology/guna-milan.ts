@@ -7,6 +7,7 @@
  * the whole site shares.
  */
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { feels } from '../planet-friendship';
 import { GRAHA_NAMES, SIGN_LORDS } from './engine/rules';
 import { moonPlace, STARS, type Gana, type MoonPlace, type Nadi } from './engine/stars';
@@ -134,7 +135,7 @@ export function matchMoons(groomMoon: number, brideMoon: number): MatchResult {
   const bhakootClear = [1, 3, 4, 7, 10, 11].includes(apart);
   const nadiClear = groomStar.nadi !== brideStar.nadi;
   const nth = (n: number): Text => ({
-    en: `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} from the other`, hi: `दूसरे से ${n}वीं राशि`,
+    en: `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} from the other`, hi: `दूसरे से ${ordinalHi(n, 'feminine')} राशि`,
   });
 
   const kootas: Koota[] = [

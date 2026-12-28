@@ -57,7 +57,7 @@ export function buildKundli(birth: BirthDetails, now: Date = new Date()) {
     charts: { rashi: rashiChart(chart), navamsha: navamshaChart(chart), dashamsha: dashamshaChart(chart) },
     doshas,
     yogas: yogasOf(chart).filter((y) => y.strength !== 'weak').map((yoga) => ({ yoga, when: whenActive(yoga, chart, birth, now) })),
-    mahadashas: calculateMahadashas(chart.moonSign.moonLongitude, birthInstant(birth)),
+    mahadashas: calculateMahadashas(chart.moonSign.moonLongitude, birthInstant(birth)).slice(0, 9),
     career: calculateCareerPrediction(birth, now),
     marriage: calculateMarriageTiming(birth, now),
   };

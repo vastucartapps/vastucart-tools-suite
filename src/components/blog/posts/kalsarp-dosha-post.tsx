@@ -223,8 +223,8 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
               <div className="flex-1">
                 <h4 className="font-bold text-warmaccent-800 mb-1">Rahu in 5th House</h4>
                 <p className="text-xs text-warmaccent-600 mb-2 italic">Children/Creativity Restriction</p>
-                <p className="text-sm text-gray-700 mb-2">Infertility issues, creative blocks, romance struggles</p>
-                <p className="text-xs text-warmaccent-700 font-medium">Focus: Fertility assistance, creative freedom</p>
+                <p className="text-sm text-gray-700 mb-2">Read for children, study and creative work</p>
+                <p className="text-xs text-warmaccent-700 font-medium">Focus: Time for learning and creative work</p>
               </div>
             </div>
           </div>
@@ -524,10 +524,10 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
                 <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 mb-4 border border-amber-100">
                   <p className="text-sm text-gray-700"><strong className="text-amber-700">What you experience:</strong></p>
                   <ul className="text-xs text-gray-700 space-y-1 ml-4 list-disc">
-                    <li>Chronic health issues (Type 6)</li>
-                    <li>Recurring illnesses</li>
-                    <li>Medical complications</li>
-                    <li>Stress-related diseases</li>
+                    <li>Tiredness from overwork</li>
+                    <li>Irregular sleep</li>
+                    <li>Skipped meals and exercise</li>
+                    <li>For any symptom, see a doctor</li>
                   </ul>
                 </div>
                 <div className="bg-amber-100 rounded-lg p-3">

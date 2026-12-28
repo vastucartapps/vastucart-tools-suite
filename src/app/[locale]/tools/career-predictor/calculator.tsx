@@ -1,5 +1,6 @@
 'use client';
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Briefcase, Building, Building2, Star, TrendingUp, AlertCircle, Check } from 'lucide-react';
@@ -219,7 +220,7 @@ export default function CareerPredictorCalculator({ locale }: CareerPredictorCal
                     {GRAHA_NAMES[result.tenthHouse.lord][locale]}
                   </p>
                   <p className="text-sm text-gray-500">
-                    {locale === 'en' ? `in House ${result.tenthHouse.lordPosition.house}` : `${result.tenthHouse.lordPosition.house}वें भाव में`}, {STRENGTH[result.tenthHouse.lordStrength]}
+                    {locale === 'en' ? `in House ${result.tenthHouse.lordPosition.house}` : `${ordinalHi(result.tenthHouse.lordPosition.house)} भाव में`}, {STRENGTH[result.tenthHouse.lordStrength]}
                   </p>
                 </div>
                 <div className="p-4 bg-deepteal-50 rounded-lg text-center border border-deepteal-100">

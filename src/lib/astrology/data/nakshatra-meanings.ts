@@ -12,7 +12,6 @@ export interface NakshatraMeaning {
   animal: { en: string; hi: string };
   gana: { en: string; hi: string }; // Divine, Human, or Demon
   guna: { en: string; hi: string }; // Sattva, Rajas, Tamas
-  caste: { en: string; hi: string };
   gender: 'male' | 'female';
   nadi: { en: string; hi: string }; // Vata, Pitta, Kapha
   element: { en: string; hi: string };
@@ -20,12 +19,10 @@ export interface NakshatraMeaning {
   direction: { en: string; hi: string };
   luckyNumbers: number[];
   luckyColors: { en: string; hi: string }[];
-  luckyGems: { en: string; hi: string }[];
   personality: { en: string; hi: string };
   strengths: { en: string[]; hi: string[] };
   weaknesses: { en: string[]; hi: string[] };
   career: { en: string[]; hi: string[] };
-  health: { en: string; hi: string };
   compatibility: number[]; // Compatible nakshatra indices
 }
 
@@ -40,7 +37,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Horse', hi: 'घोड़ा' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Vaishya (Merchant)', hi: 'वैश्य' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Earth', hi: 'पृथ्वी' },
@@ -48,7 +44,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [7, 9],
     luckyColors: [{ en: 'Red', hi: 'लाल' }, { en: 'Orange', hi: 'नारंगी' }],
-    luckyGems: [{ en: 'Cat\'s Eye', hi: 'लहसुनिया' }],
     personality: {
       en: 'Ashwini natives are natural healers with a quick mind and fast action. They are pioneers who love to initiate new ventures. Their spontaneity and enthusiasm make them natural leaders, though they can be impulsive.',
       hi: 'अश्विनी जातक प्राकृतिक चिकित्सक होते हैं जिनके पास तेज दिमाग और तेज कार्रवाई होती है। वे अग्रणी हैं जो नए उद्यम शुरू करना पसंद करते हैं। उनकी स्वाभाविकता और उत्साह उन्हें प्राकृतिक नेता बनाते हैं।'
@@ -65,10 +60,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Medicine/Healthcare', 'Sports', 'Military', 'Racing', 'Entrepreneurship'],
       hi: ['चिकित्सा/स्वास्थ्य', 'खेल', 'सेना', 'रेसिंग', 'उद्यमिता']
     },
-    health: {
-      en: 'Prone to head injuries, migraines, and mental stress. Should protect the head region.',
-      hi: 'सिर की चोट, माइग्रेन और मानसिक तनाव की संभावना। सिर के क्षेत्र की रक्षा करनी चाहिए।'
-    },
     compatibility: [3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 2. Bharani (13°20' - 26°40' Aries)
@@ -81,7 +72,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Elephant', hi: 'हाथी' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Mleccha (Outcaste)', hi: 'म्लेच्छ' },
     gender: 'female',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Earth', hi: 'पृथ्वी' },
@@ -89,7 +79,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [6, 9],
     luckyColors: [{ en: 'Blood Red', hi: 'गहरा लाल' }, { en: 'Black', hi: 'काला' }],
-    luckyGems: [{ en: 'Diamond', hi: 'हीरा' }],
     personality: {
       en: 'Bharani natives carry the energy of transformation and rebirth. They are nurturing yet can be extreme in their approach. They possess strong willpower and can handle great responsibilities.',
       hi: 'भरणी जातक परिवर्तन और पुनर्जन्म की ऊर्जा रखते हैं। वे पोषण करने वाले हैं लेकिन अपने दृष्टिकोण में चरम हो सकते हैं। उनके पास मजबूत इच्छाशक्ति है।'
@@ -106,10 +95,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Entertainment', 'Hospitality', 'Publishing', 'Tobacco/Liquor', 'Finance'],
       hi: ['मनोरंजन', 'आतिथ्य', 'प्रकाशन', 'तम्बाकू/शराब', 'वित्त']
     },
-    health: {
-      en: 'Prone to reproductive issues, diabetes, and face-related problems. Should manage stress well.',
-      hi: 'प्रजनन समस्याएं, मधुमेह और चेहरे संबंधित समस्याओं की संभावना। तनाव को अच्छी तरह प्रबंधित करना चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 3. Krittika (26°40' Aries - 10°00' Taurus)
@@ -122,7 +107,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Sheep', hi: 'भेड़' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Brahmin (Priest)', hi: 'ब्राह्मण' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -130,7 +114,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [1, 3],
     luckyColors: [{ en: 'White', hi: 'सफेद' }, { en: 'Orange', hi: 'नारंगी' }],
-    luckyGems: [{ en: 'Ruby', hi: 'माणिक' }],
     personality: {
       en: 'Krittika natives have a sharp and penetrating personality. They are truth-seekers with the ability to cut through illusions. They possess natural leadership and commanding presence.',
       hi: 'कृत्तिका जातकों का व्यक्तित्व तेज और भेदक होता है। वे सत्य के साधक हैं जो भ्रम को काटने की क्षमता रखते हैं। उनमें प्राकृतिक नेतृत्व और प्रभावशाली उपस्थिति होती है।'
@@ -147,10 +130,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Military', 'Police', 'Spiritual teacher', 'Chef/Cooking', 'Fire-related work'],
       hi: ['सेना', 'पुलिस', 'आध्यात्मिक शिक्षक', 'शेफ/खाना पकाना', 'अग्नि संबंधित कार्य']
     },
-    health: {
-      en: 'Prone to fevers, eye problems, and accidents. Should protect from fire and sharp objects.',
-      hi: 'बुखार, आंखों की समस्याएं और दुर्घटनाओं की संभावना। आग और तेज वस्तुओं से बचाव करना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 4. Rohini (10°00' - 23°20' Taurus)
@@ -163,7 +142,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Serpent', hi: 'सर्प' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Shudra (Worker)', hi: 'शूद्र' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Earth', hi: 'पृथ्वी' },
@@ -171,7 +149,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [2, 4],
     luckyColors: [{ en: 'White', hi: 'सफेद' }, { en: 'Pink', hi: 'गुलाबी' }],
-    luckyGems: [{ en: 'Pearl', hi: 'मोती' }],
     personality: {
       en: 'Rohini natives are charming, creative, and have natural artistic abilities. They are the most favored of Moon\'s nakshatras, blessed with beauty and grace. They enjoy material comforts and luxuries.',
       hi: 'रोहिणी जातक आकर्षक, रचनात्मक और प्राकृतिक कलात्मक क्षमताओं वाले होते हैं। वे चंद्रमा के नक्षत्रों में सबसे पसंदीदा हैं, सुंदरता और शालीनता से धन्य। वे भौतिक सुख-सुविधाओं का आनंद लेते हैं।'
@@ -188,10 +165,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Fashion', 'Beauty', 'Agriculture', 'Art/Music', 'Food industry'],
       hi: ['फैशन', 'सौंदर्य', 'कृषि', 'कला/संगीत', 'खाद्य उद्योग']
     },
-    health: {
-      en: 'Prone to throat problems, cold, and cough. Should maintain balanced diet.',
-      hi: 'गले की समस्याएं, सर्दी और खांसी की संभावना। संतुलित आहार बनाए रखना चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 5. Mrigashira (23°20' Taurus - 6°40' Gemini)
@@ -204,7 +177,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Serpent', hi: 'सर्पिणी' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'male',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Earth', hi: 'पृथ्वी' },
@@ -212,7 +184,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [9, 2],
     luckyColors: [{ en: 'Silver Grey', hi: 'चांदी जैसा' }, { en: 'White', hi: 'सफेद' }],
-    luckyGems: [{ en: 'Red Coral', hi: 'मूंगा' }],
     personality: {
       en: 'Mrigashira natives are gentle, curious seekers always searching for something. They have a wandering nature and love to explore. They are intelligent and have good communication skills.',
       hi: 'मृगशिरा जातक कोमल, जिज्ञासु खोजी होते हैं जो हमेशा कुछ खोजते रहते हैं। उनका स्वभाव भटकने वाला है और वे अन्वेषण करना पसंद करते हैं। वे बुद्धिमान हैं और अच्छे संवाद कौशल रखते हैं।'
@@ -229,10 +200,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Research', 'Writing', 'Music', 'Travel industry', 'Real estate'],
       hi: ['अनुसंधान', 'लेखन', 'संगीत', 'यात्रा उद्योग', 'रियल एस्टेट']
     },
-    health: {
-      en: 'Prone to nervous disorders and skin problems. Should practice meditation.',
-      hi: 'तंत्रिका विकार और त्वचा की समस्याओं की संभावना। ध्यान का अभ्यास करना चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 6. Ardra (6°40' - 20°00' Gemini)
@@ -245,7 +212,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Dog', hi: 'कुतिया' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Butcher', hi: 'कसाई' },
     gender: 'female',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Water', hi: 'जल' },
@@ -253,7 +219,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [4, 8],
     luckyColors: [{ en: 'Green', hi: 'हरा' }, { en: 'Grey', hi: 'भूरा' }],
-    luckyGems: [{ en: 'Hessonite', hi: 'गोमेद' }],
     personality: {
       en: 'Ardra natives are intense and transformative. They go through many upheavals in life that ultimately lead to spiritual growth. They have sharp intellect and can be excellent researchers.',
       hi: 'आर्द्रा जातक तीव्र और परिवर्तनकारी होते हैं। वे जीवन में कई उथल-पुथल से गुजरते हैं जो अंततः आध्यात्मिक विकास की ओर ले जाती हैं। उनकी तीक्ष्ण बुद्धि होती है।'
@@ -270,10 +235,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Science/Research', 'Medicine', 'Psychology', 'Technology', 'Investigation'],
       hi: ['विज्ञान/अनुसंधान', 'चिकित्सा', 'मनोविज्ञान', 'प्रौद्योगिकी', 'जांच']
     },
-    health: {
-      en: 'Prone to mental stress, throat problems, and skin issues. Should manage emotions.',
-      hi: 'मानसिक तनाव, गले की समस्याएं और त्वचा की समस्याओं की संभावना। भावनाओं को प्रबंधित करना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 7. Punarvasu (20°00' Gemini - 3°20' Cancer)
@@ -286,7 +247,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Cat', hi: 'बिल्ली' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Vaishya (Merchant)', hi: 'वैश्य' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Water', hi: 'जल' },
@@ -294,7 +254,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [3, 9],
     luckyColors: [{ en: 'Yellow', hi: 'पीला' }, { en: 'White', hi: 'सफेद' }],
-    luckyGems: [{ en: 'Yellow Sapphire', hi: 'पुखराज' }],
     personality: {
       en: 'Punarvasu natives have the ability to return to their roots and regenerate. They are philosophical, optimistic, and have a nurturing nature. They believe in second chances and renewal.',
       hi: 'पुनर्वसु जातक अपनी जड़ों पर लौटने और पुनर्जीवित होने की क्षमता रखते हैं। वे दार्शनिक, आशावादी और पोषण करने वाले स्वभाव के होते हैं। वे दूसरे मौकों और नवीकरण में विश्वास करते हैं।'
@@ -311,10 +270,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Teaching', 'Counseling', 'Publishing', 'Hospitality', 'Spiritual work'],
       hi: ['शिक्षण', 'परामर्श', 'प्रकाशन', 'आतिथ्य', 'आध्यात्मिक कार्य']
     },
-    health: {
-      en: 'Generally good health. Prone to lung and ear problems. Should practice breathing exercises.',
-      hi: 'आम तौर पर अच्छा स्वास्थ्य। फेफड़े और कान की समस्याओं की संभावना। श्वास व्यायाम का अभ्यास करना चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 8. Pushya (3°20' - 16°40' Cancer)
@@ -327,7 +282,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Sheep', hi: 'भेड़ा' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'male',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Water', hi: 'जल' },
@@ -335,7 +289,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [8, 1],
     luckyColors: [{ en: 'Blue', hi: 'नीला' }, { en: 'White', hi: 'सफेद' }],
-    luckyGems: [{ en: 'Blue Sapphire', hi: 'नीलम' }],
     personality: {
       en: 'Pushya is considered the most auspicious nakshatra. These natives are nourishing, protective, and deeply spiritual. They are charitable and often work for the welfare of others.',
       hi: 'पुष्य को सबसे शुभ नक्षत्र माना जाता है। ये जातक पोषण करने वाले, सुरक्षात्मक और गहरे आध्यात्मिक होते हैं। वे दानी हैं और अक्सर दूसरों के कल्याण के लिए काम करते हैं।'
@@ -352,10 +305,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Priesthood', 'Teaching', 'Government', 'Agriculture', 'Dairy'],
       hi: ['पुरोहित', 'शिक्षण', 'सरकार', 'कृषि', 'डेयरी']
     },
-    health: {
-      en: 'Generally strong constitution. Watch for digestive issues and skin problems.',
-      hi: 'आम तौर पर मजबूत संविधान। पाचन समस्याओं और त्वचा की समस्याओं पर ध्यान दें।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 9. Ashlesha (16°40' - 30°00' Cancer)
@@ -368,7 +317,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Cat', hi: 'बिल्ला' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Mleccha (Outcaste)', hi: 'म्लेच्छ' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Water', hi: 'जल' },
@@ -376,7 +324,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [5, 6],
     luckyColors: [{ en: 'Black-Red', hi: 'काला-लाल' }, { en: 'Dark Green', hi: 'गहरा हरा' }],
-    luckyGems: [{ en: 'Emerald', hi: 'पन्ना' }],
     personality: {
       en: 'Ashlesha natives have hypnotic and mystical qualities. They are intelligent, intuitive, and possess hidden powers. They can be secretive and manipulative but also have great healing abilities.',
       hi: 'आश्लेषा जातकों में सम्मोहक और रहस्यमय गुण होते हैं। वे बुद्धिमान, सहज और छिपी शक्तियों के स्वामी हैं। वे गोपनीय और चालाक हो सकते हैं लेकिन उनमें महान उपचार क्षमता भी है।'
@@ -393,10 +340,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Politics', 'Psychology', 'Occult sciences', 'Pharmacy', 'Espionage'],
       hi: ['राजनीति', 'मनोविज्ञान', 'गुप्त विज्ञान', 'फार्मेसी', 'जासूसी']
     },
-    health: {
-      en: 'Prone to nervous disorders, joint pains, and stomach problems. Should avoid stress.',
-      hi: 'तंत्रिका विकार, जोड़ों का दर्द और पेट की समस्याओं की संभावना। तनाव से बचना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 10. Magha (0°00' - 13°20' Leo)
@@ -409,7 +352,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Rat', hi: 'चूहा' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Shudra (Worker)', hi: 'शूद्र' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Water', hi: 'जल' },
@@ -417,7 +359,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [7, 1],
     luckyColors: [{ en: 'Ivory', hi: 'हाथी दांत' }, { en: 'Gold', hi: 'सोना' }],
-    luckyGems: [{ en: 'Cat\'s Eye', hi: 'लहसुनिया' }],
     personality: {
       en: 'Magha natives possess royal qualities and ancestral pride. They have a commanding presence and respect traditions. They are ambitious and seek positions of power and authority.',
       hi: 'मघा जातकों में राजसी गुण और पूर्वजों का गर्व होता है। उनकी प्रभावशाली उपस्थिति है और वे परंपराओं का सम्मान करते हैं। वे महत्वाकांक्षी हैं और शक्ति और अधिकार की स्थिति चाहते हैं।'
@@ -434,10 +375,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Politics', 'Administration', 'Law', 'History', 'Archaeology'],
       hi: ['राजनीति', 'प्रशासन', 'कानून', 'इतिहास', 'पुरातत्व']
     },
-    health: {
-      en: 'Prone to heart problems and spine issues. Should maintain good posture.',
-      hi: 'हृदय की समस्याओं और रीढ़ की समस्याओं की संभावना। अच्छी मुद्रा बनाए रखनी चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 11. Purva Phalguni (13°20' - 26°40' Leo)
@@ -450,7 +387,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Rat', hi: 'चुहिया' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Brahmin (Priest)', hi: 'ब्राह्मण' },
     gender: 'female',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Water', hi: 'जल' },
@@ -458,7 +394,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [6, 9],
     luckyColors: [{ en: 'Light Brown', hi: 'हल्का भूरा' }, { en: 'Pink', hi: 'गुलाबी' }],
-    luckyGems: [{ en: 'Diamond', hi: 'हीरा' }],
     personality: {
       en: 'Purva Phalguni natives are pleasure-loving and creative. They enjoy comforts, arts, and social gatherings. They are charming, affectionate, and often successful in entertainment.',
       hi: 'पूर्व फाल्गुनी जातक सुख-प्रेमी और रचनात्मक होते हैं। वे आराम, कला और सामाजिक समारोहों का आनंद लेते हैं। वे आकर्षक, स्नेही और अक्सर मनोरंजन में सफल होते हैं।'
@@ -475,10 +410,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Entertainment', 'Arts', 'Music', 'Fashion', 'Photography'],
       hi: ['मनोरंजन', 'कला', 'संगीत', 'फैशन', 'फोटोग्राफी']
     },
-    health: {
-      en: 'Prone to heart problems and reproductive issues. Should maintain moderation.',
-      hi: 'हृदय की समस्याओं और प्रजनन समस्याओं की संभावना। संयम बनाए रखना चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 12. Uttara Phalguni (26°40' Leo - 10°00' Virgo)
@@ -491,7 +422,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Cow/Bull', hi: 'बैल' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'female',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -499,7 +429,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [1, 6],
     luckyColors: [{ en: 'Bright Blue', hi: 'चमकीला नीला' }, { en: 'Light Orange', hi: 'हल्का नारंगी' }],
-    luckyGems: [{ en: 'Ruby', hi: 'माणिक' }],
     personality: {
       en: 'Uttara Phalguni natives are helpful and friendly. They have strong leadership qualities balanced with service orientation. They form lasting friendships and are known for their generosity.',
       hi: 'उत्तर फाल्गुनी जातक मददगार और मैत्रीपूर्ण होते हैं। उनमें सेवा भाव के साथ संतुलित मजबूत नेतृत्व गुण होते हैं। वे स्थायी मित्रता बनाते हैं और उदारता के लिए जाने जाते हैं।'
@@ -516,10 +445,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Social work', 'Counseling', 'Media', 'Writing', 'Healing'],
       hi: ['सामाजिक कार्य', 'परामर्श', 'मीडिया', 'लेखन', 'उपचार']
     },
-    health: {
-      en: 'Generally good health. Watch for lip and skin problems.',
-      hi: 'आम तौर पर अच्छा स्वास्थ्य। होंठ और त्वचा की समस्याओं पर ध्यान दें।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 13. Hasta (10°00' - 23°20' Virgo)
@@ -532,7 +457,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Buffalo', hi: 'भैंस' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Vaishya (Merchant)', hi: 'वैश्य' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -540,7 +464,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [2, 5],
     luckyColors: [{ en: 'Deep Green', hi: 'गहरा हरा' }, { en: 'White', hi: 'सफेद' }],
-    luckyGems: [{ en: 'Pearl', hi: 'मोती' }],
     personality: {
       en: 'Hasta natives are skilled with their hands and have excellent craftsmanship. They are witty, humorous, and adaptable. They possess good business sense and are resourceful.',
       hi: 'हस्त जातक अपने हाथों में कुशल होते हैं और उत्कृष्ट शिल्प कौशल रखते हैं। वे चतुर, विनोदी और अनुकूलनीय होते हैं। उनमें अच्छी व्यापारिक समझ है और वे साधन संपन्न हैं।'
@@ -557,10 +480,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Crafts', 'Art', 'Comedy', 'Trade', 'Manufacturing'],
       hi: ['शिल्प', 'कला', 'कॉमेडी', 'व्यापार', 'विनिर्माण']
     },
-    health: {
-      en: 'Prone to skin allergies and cold. Should protect hands.',
-      hi: 'त्वचा की एलर्जी और सर्दी की संभावना। हाथों की रक्षा करनी चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 14. Chitra (23°20' Virgo - 6°40' Libra)
@@ -573,7 +492,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Tiger', hi: 'बाघिन' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'female',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -581,7 +499,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [9, 6],
     luckyColors: [{ en: 'Black', hi: 'काला' }, { en: 'Multicolor', hi: 'बहुरंगी' }],
-    luckyGems: [{ en: 'Red Coral', hi: 'मूंगा' }],
     personality: {
       en: 'Chitra natives are bright, beautiful, and creative. They have excellent aesthetic sense and are drawn to beauty in all forms. They are skilled artisans and possess magnetic personalities.',
       hi: 'चित्रा जातक चमकीले, सुंदर और रचनात्मक होते हैं। उनमें उत्कृष्ट सौंदर्य बोध है और वे हर रूप में सुंदरता की ओर आकर्षित होते हैं। वे कुशल कारीगर हैं और चुंबकीय व्यक्तित्व रखते हैं।'
@@ -598,10 +515,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Architecture', 'Fashion', 'Jewelry', 'Interior design', 'Engineering'],
       hi: ['वास्तुकला', 'फैशन', 'आभूषण', 'इंटीरियर डिजाइन', 'इंजीनियरिंग']
     },
-    health: {
-      en: 'Prone to kidney and bladder problems. Should drink plenty of water.',
-      hi: 'गुर्दे और मूत्राशय की समस्याओं की संभावना। खूब पानी पीना चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 15. Swati (6°40' - 20°00' Libra)
@@ -614,7 +527,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Buffalo', hi: 'भैंसा' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Butcher', hi: 'कसाई' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -622,7 +534,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [4, 7],
     luckyColors: [{ en: 'Black', hi: 'काला' }, { en: 'Coral Red', hi: 'मूंगा लाल' }],
-    luckyGems: [{ en: 'Hessonite', hi: 'गोमेद' }],
     personality: {
       en: 'Swati natives are independent, flexible, and freedom-loving. Like the wind, they are restless but can achieve great heights. They are diplomatic, fair, and have strong moral compass.',
       hi: 'स्वाति जातक स्वतंत्र, लचीले और स्वतंत्रता-प्रेमी होते हैं। हवा की तरह, वे बेचैन हैं लेकिन बड़ी ऊंचाइयों को प्राप्त कर सकते हैं। वे कूटनीतिक, निष्पक्ष और मजबूत नैतिक दिशा वाले होते हैं।'
@@ -639,10 +550,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Business', 'Trade', 'Law', 'Diplomacy', 'Travel'],
       hi: ['व्यापार', 'व्यापार', 'कानून', 'कूटनीति', 'यात्रा']
     },
-    health: {
-      en: 'Prone to skin problems and urinary issues. Should avoid cold drinks.',
-      hi: 'त्वचा की समस्याओं और मूत्र संबंधी समस्याओं की संभावना। ठंडे पेय से बचना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 16. Vishakha (20°00' Libra - 3°20' Scorpio)
@@ -655,7 +562,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Tiger', hi: 'बाघ' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Mleccha (Outcaste)', hi: 'म्लेच्छ' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -663,7 +569,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [3, 9],
     luckyColors: [{ en: 'Golden Yellow', hi: 'सुनहरा पीला' }, { en: 'Red', hi: 'लाल' }],
-    luckyGems: [{ en: 'Yellow Sapphire', hi: 'पुखराज' }],
     personality: {
       en: 'Vishakha natives are determined and goal-oriented. They have a single-pointed focus and will pursue their objectives relentlessly. They are ambitious, energetic, and can be jealous.',
       hi: 'विशाखा जातक दृढ़ और लक्ष्य-उन्मुख होते हैं। उनका एकाग्र फोकस है और वे अपने उद्देश्यों का निरंतर पीछा करेंगे। वे महत्वाकांक्षी, ऊर्जावान हैं और ईर्ष्यालु हो सकते हैं।'
@@ -680,10 +585,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Research', 'Politics', 'Military', 'Speech/Debate', 'Motivational speaker'],
       hi: ['अनुसंधान', 'राजनीति', 'सेना', 'भाषण/वाद-विवाद', 'प्रेरक वक्ता']
     },
-    health: {
-      en: 'Prone to breast problems, arms, and hormonal issues.',
-      hi: 'छाती की समस्याएं, बाहें और हार्मोनल समस्याओं की संभावना।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 17. Anuradha (3°20' - 16°40' Scorpio)
@@ -696,7 +597,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Deer/Hare', hi: 'हिरणी/खरगोश' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Shudra (Worker)', hi: 'शूद्र' },
     gender: 'male',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Fire', hi: 'अग्नि' },
@@ -704,7 +604,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [8, 4],
     luckyColors: [{ en: 'Reddish Brown', hi: 'लालिमा-भूरा' }, { en: 'Blue', hi: 'नीला' }],
-    luckyGems: [{ en: 'Blue Sapphire', hi: 'नीलम' }],
     personality: {
       en: 'Anuradha natives are devoted and friendly. They excel at building and maintaining relationships. They have spiritual inclination and can balance material and spiritual worlds effectively.',
       hi: 'अनुराधा जातक समर्पित और मित्रवत होते हैं। वे संबंध बनाने और बनाए रखने में उत्कृष्ट हैं। उनमें आध्यात्मिक झुकाव है और वे भौतिक और आध्यात्मिक दुनिया को प्रभावी ढंग से संतुलित कर सकते हैं।'
@@ -721,10 +620,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Management', 'Diplomacy', 'Music', 'Mining', 'Organization'],
       hi: ['प्रबंधन', 'कूटनीति', 'संगीत', 'खनन', 'संगठन']
     },
-    health: {
-      en: 'Prone to stomach problems and hip issues. Should maintain regular eating habits.',
-      hi: 'पेट की समस्याओं और कूल्हे की समस्याओं की संभावना। नियमित खाने की आदतें बनाए रखनी चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 18. Jyeshtha (16°40' - 30°00' Scorpio)
@@ -737,7 +632,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Deer/Hare', hi: 'हिरण/खरगोश' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'female',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Air', hi: 'वायु' },
@@ -745,7 +639,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [5, 3],
     luckyColors: [{ en: 'Cream', hi: 'क्रीम' }, { en: 'Green', hi: 'हरा' }],
-    luckyGems: [{ en: 'Emerald', hi: 'पन्ना' }],
     personality: {
       en: 'Jyeshtha natives are eldest/senior in nature with protective instincts. They are courageous, generous, and often take on family responsibilities. They have leadership qualities but can be lonely.',
       hi: 'ज्येष्ठा जातक सुरक्षात्मक वृत्ति के साथ बड़े/वरिष्ठ स्वभाव के होते हैं। वे साहसी, उदार हैं और अक्सर पारिवारिक जिम्मेदारियां लेते हैं। उनमें नेतृत्व गुण हैं लेकिन अकेले हो सकते हैं।'
@@ -762,10 +655,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Military', 'Police', 'Administration', 'Detective', 'Occult'],
       hi: ['सेना', 'पुलिस', 'प्रशासन', 'जासूस', 'गुप्त विज्ञान']
     },
-    health: {
-      en: 'Prone to muscular problems and reproductive issues. Should exercise regularly.',
-      hi: 'मांसपेशियों की समस्याओं और प्रजनन समस्याओं की संभावना। नियमित व्यायाम करना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 19. Mula (0°00' - 13°20' Sagittarius)
@@ -778,7 +667,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Dog', hi: 'कुत्ता' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Butcher', hi: 'कसाई' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Air', hi: 'वायु' },
@@ -786,7 +674,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [7, 9],
     luckyColors: [{ en: 'Brown Yellow', hi: 'भूरा पीला' }, { en: 'Black', hi: 'काला' }],
-    luckyGems: [{ en: 'Cat\'s Eye', hi: 'लहसुनिया' }],
     personality: {
       en: 'Mula natives are rooted in seeking truth and meaning. They often experience destruction before rebuilding something better. They are philosophical, investigative, and drawn to the occult.',
       hi: 'मूल जातक सत्य और अर्थ की खोज में निहित हैं। वे अक्सर बेहतर कुछ पुनर्निर्माण से पहले विनाश का अनुभव करते हैं। वे दार्शनिक, जांचपरक और गुप्त विज्ञान की ओर आकर्षित होते हैं।'
@@ -803,10 +690,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Research', 'Medicine', 'Herbs/Natural healing', 'Mining', 'Spiritual work'],
       hi: ['अनुसंधान', 'चिकित्सा', 'जड़ी-बूटी/प्राकृतिक उपचार', 'खनन', 'आध्यात्मिक कार्य']
     },
-    health: {
-      en: 'Prone to hip and thigh problems. Should protect lower body.',
-      hi: 'कूल्हे और जांघ की समस्याओं की संभावना। निचले शरीर की रक्षा करनी चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 20. Purva Ashadha (13°20' - 26°40' Sagittarius)
@@ -819,7 +702,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Monkey', hi: 'बंदर' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Brahmin (Priest)', hi: 'ब्राह्मण' },
     gender: 'female',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Air', hi: 'वायु' },
@@ -827,7 +709,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [6, 9],
     luckyColors: [{ en: 'Light Brown', hi: 'हल्का भूरा' }, { en: 'Black', hi: 'काला' }],
-    luckyGems: [{ en: 'Diamond', hi: 'हीरा' }],
     personality: {
       en: 'Purva Ashadha natives are invincible warriors who cannot be defeated. They are proud, independent, and have excellent persuasive abilities. They love water and can achieve fame.',
       hi: 'पूर्वाषाढ़ा जातक अजेय योद्धा हैं जिन्हें पराजित नहीं किया जा सकता। वे गर्वीले, स्वतंत्र हैं और उनमें उत्कृष्ट प्रेरक क्षमता है। वे पानी से प्यार करते हैं और प्रसिद्धि प्राप्त कर सकते हैं।'
@@ -844,10 +725,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Politics', 'Law', 'Media', 'Water-related work', 'Philosophy'],
       hi: ['राजनीति', 'कानून', 'मीडिया', 'जल संबंधित कार्य', 'दर्शन']
     },
-    health: {
-      en: 'Prone to thigh problems and cold-related issues. Should stay warm.',
-      hi: 'जांघ की समस्याओं और सर्दी संबंधित समस्याओं की संभावना। गर्म रहना चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 21. Uttara Ashadha (26°40' Sagittarius - 10°00' Capricorn)
@@ -860,7 +737,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Mongoose', hi: 'नेवला' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Air', hi: 'वायु' },
@@ -868,7 +744,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [1, 4],
     luckyColors: [{ en: 'Copper', hi: 'तांबा' }, { en: 'Orange', hi: 'नारंगी' }],
-    luckyGems: [{ en: 'Ruby', hi: 'माणिक' }],
     personality: {
       en: 'Uttara Ashadha natives achieve final victory after patience and perseverance. They are ethical, righteous, and have high standards. They are natural leaders with universal appeal.',
       hi: 'उत्तराषाढ़ा जातक धैर्य और दृढ़ता के बाद अंतिम विजय प्राप्त करते हैं। वे नैतिक, धर्मी हैं और उच्च मानक रखते हैं। वे सार्वभौमिक अपील के साथ प्राकृतिक नेता हैं।'
@@ -885,10 +760,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Government', 'Law', 'Research', 'Pioneer work', 'Social reform'],
       hi: ['सरकार', 'कानून', 'अनुसंधान', 'अग्रणी कार्य', 'सामाजिक सुधार']
     },
-    health: {
-      en: 'Generally good health. Watch for stomach and skin problems.',
-      hi: 'आम तौर पर अच्छा स्वास्थ्य। पेट और त्वचा की समस्याओं पर ध्यान दें।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 22. Shravana (10°00' - 23°20' Capricorn)
@@ -901,7 +772,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Monkey', hi: 'बंदरिया' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Rajas', hi: 'रजस' },
-    caste: { en: 'Mleccha (Outcaste)', hi: 'म्लेच्छ' },
     gender: 'male',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Air', hi: 'वायु' },
@@ -909,7 +779,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [2, 7],
     luckyColors: [{ en: 'Light Blue', hi: 'हल्का नीला' }, { en: 'White', hi: 'सफेद' }],
-    luckyGems: [{ en: 'Pearl', hi: 'मोती' }],
     personality: {
       en: 'Shravana natives are excellent listeners and learners. They gather knowledge from all sources and are associated with preservation and traditional values. They are diplomatic and scholarly.',
       hi: 'श्रवण जातक उत्कृष्ट श्रोता और सीखने वाले होते हैं। वे सभी स्रोतों से ज्ञान एकत्र करते हैं और संरक्षण और पारंपरिक मूल्यों से जुड़े हैं। वे कूटनीतिक और विद्वान हैं।'
@@ -926,10 +795,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Teaching', 'Media', 'Music', 'Counseling', 'Travel'],
       hi: ['शिक्षण', 'मीडिया', 'संगीत', 'परामर्श', 'यात्रा']
     },
-    health: {
-      en: 'Prone to ear problems and skin issues. Should protect hearing.',
-      hi: 'कान की समस्याओं और त्वचा की समस्याओं की संभावना। श्रवण की रक्षा करनी चाहिए।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 23. Dhanishta (23°20' Capricorn - 6°40' Aquarius)
@@ -942,7 +807,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Lion', hi: 'शेरनी' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'female',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Ether', hi: 'आकाश' },
@@ -950,7 +814,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [9, 8],
     luckyColors: [{ en: 'Silver Grey', hi: 'चांदी जैसा' }, { en: 'Blue', hi: 'नीला' }],
-    luckyGems: [{ en: 'Red Coral', hi: 'मूंगा' }],
     personality: {
       en: 'Dhanishta natives are wealthy and famous. They are talented in music and dance, charitable and generous. They have good organizational skills and can accumulate wealth easily.',
       hi: 'धनिष्ठा जातक धनी और प्रसिद्ध होते हैं। वे संगीत और नृत्य में प्रतिभाशाली, दानी और उदार होते हैं। उनके पास अच्छे संगठनात्मक कौशल हैं और वे आसानी से धन जमा कर सकते हैं।'
@@ -967,10 +830,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Music/Dance', 'Real estate', 'Surgery', 'Sports', 'Military'],
       hi: ['संगीत/नृत्य', 'रियल एस्टेट', 'सर्जरी', 'खेल', 'सेना']
     },
-    health: {
-      en: 'Prone to cough, anemia, and limb injuries. Should take care during sports.',
-      hi: 'खांसी, एनीमिया और अंग की चोटों की संभावना। खेल के दौरान सावधानी बरतनी चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 24. Shatabhisha (6°40' - 20°00' Aquarius)
@@ -983,7 +842,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Horse', hi: 'घोड़ी' },
     gana: { en: 'Demon (Rakshasa)', hi: 'राक्षस' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Butcher', hi: 'कसाई' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Ether', hi: 'आकाश' },
@@ -991,7 +849,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'East', hi: 'पूर्व' },
     luckyNumbers: [4, 6],
     luckyColors: [{ en: 'Blue-Green', hi: 'नीला-हरा' }, { en: 'Dark', hi: 'गहरा' }],
-    luckyGems: [{ en: 'Hessonite', hi: 'गोमेद' }],
     personality: {
       en: 'Shatabhisha natives are healers and truth-seekers. They are independent, mysterious, and have strong healing powers. They are interested in sciences, astrology, and hidden knowledge.',
       hi: 'शतभिषा जातक चिकित्सक और सत्य-खोजी होते हैं। वे स्वतंत्र, रहस्यमय हैं और उनमें मजबूत उपचार शक्ति है। वे विज्ञान, ज्योतिष और छिपे ज्ञान में रुचि रखते हैं।'
@@ -1008,10 +865,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Medicine', 'Astrology', 'Electricity', 'Aviation', 'Technology'],
       hi: ['चिकित्सा', 'ज्योतिष', 'बिजली', 'विमानन', 'प्रौद्योगिकी']
     },
-    health: {
-      en: 'Prone to heart problems and jaw/dental issues. Should manage stress.',
-      hi: 'हृदय की समस्याओं और जबड़े/दांत की समस्याओं की संभावना। तनाव प्रबंधन करना चाहिए।'
-    },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },
   // 25. Purva Bhadrapada (20°00' Aquarius - 3°20' Pisces)
@@ -1024,7 +877,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Male Lion', hi: 'शेर' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Brahmin (Priest)', hi: 'ब्राह्मण' },
     gender: 'male',
     nadi: { en: 'Vata', hi: 'वात' },
     element: { en: 'Ether', hi: 'आकाश' },
@@ -1032,7 +884,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'South', hi: 'दक्षिण' },
     luckyNumbers: [3, 9],
     luckyColors: [{ en: 'Silver', hi: 'चांदी' }, { en: 'Yellow', hi: 'पीला' }],
-    luckyGems: [{ en: 'Yellow Sapphire', hi: 'पुखराज' }],
     personality: {
       en: 'Purva Bhadrapada natives are intense and passionate. They undergo transformation through fire and are drawn to esoteric knowledge. They are philosophical but can be extreme in their views.',
       hi: 'पूर्व भाद्रपद जातक तीव्र और भावुक होते हैं। वे अग्नि के माध्यम से परिवर्तन से गुजरते हैं और गूढ़ ज्ञान की ओर आकर्षित होते हैं। वे दार्शनिक हैं लेकिन अपने विचारों में चरम हो सकते हैं।'
@@ -1049,10 +900,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Astrology', 'Research', 'Metal work', 'Business', 'Mortuary'],
       hi: ['ज्योतिष', 'अनुसंधान', 'धातु कार्य', 'व्यापार', 'मृतक गृह']
     },
-    health: {
-      en: 'Prone to anxiety, liver problems, and feet issues.',
-      hi: 'चिंता, यकृत की समस्याएं और पैर की समस्याओं की संभावना।'
-    },
     compatibility: [0, 3, 6, 9, 12, 15, 18, 21, 24]
   },
   // 26. Uttara Bhadrapada (3°20' - 16°40' Pisces)
@@ -1065,7 +912,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Cow', hi: 'गाय' },
     gana: { en: 'Human (Manushya)', hi: 'मनुष्य' },
     guna: { en: 'Tamas', hi: 'तमस' },
-    caste: { en: 'Kshatriya (Warrior)', hi: 'क्षत्रिय' },
     gender: 'male',
     nadi: { en: 'Pitta', hi: 'पित्त' },
     element: { en: 'Ether', hi: 'आकाश' },
@@ -1073,7 +919,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'West', hi: 'पश्चिम' },
     luckyNumbers: [8, 4],
     luckyColors: [{ en: 'Purple', hi: 'बैंगनी' }, { en: 'Yellow', hi: 'पीला' }],
-    luckyGems: [{ en: 'Blue Sapphire', hi: 'नीलम' }],
     personality: {
       en: 'Uttara Bhadrapada natives are wise, controlled, and compassionate. They have deep spiritual understanding and are selfless in their approach. They are excellent counselors and philosophers.',
       hi: 'उत्तर भाद्रपद जातक बुद्धिमान, नियंत्रित और दयालु होते हैं। उनकी गहरी आध्यात्मिक समझ है और वे अपने दृष्टिकोण में निःस्वार्थ हैं। वे उत्कृष्ट परामर्शदाता और दार्शनिक हैं।'
@@ -1090,10 +935,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
       en: ['Yoga/Meditation', 'Non-profit', 'Charity', 'Import/Export', 'Counseling'],
       hi: ['योग/ध्यान', 'गैर-लाभकारी', 'दान', 'आयात/निर्यात', 'परामर्श']
     },
-    health: {
-      en: 'Prone to cold and feet problems. Should keep feet warm.',
-      hi: 'सर्दी और पैर की समस्याओं की संभावना। पैर गर्म रखने चाहिए।'
-    },
     compatibility: [1, 4, 7, 10, 13, 16, 19, 22, 25]
   },
   // 27. Revati (16°40' - 30°00' Pisces)
@@ -1106,7 +947,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     animal: { en: 'Female Elephant', hi: 'हथिनी' },
     gana: { en: 'Divine (Deva)', hi: 'देव' },
     guna: { en: 'Sattva', hi: 'सत्व' },
-    caste: { en: 'Shudra (Worker)', hi: 'शूद्र' },
     gender: 'female',
     nadi: { en: 'Kapha', hi: 'कफ' },
     element: { en: 'Ether', hi: 'आकाश' },
@@ -1114,7 +954,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     direction: { en: 'North', hi: 'उत्तर' },
     luckyNumbers: [5, 6],
     luckyColors: [{ en: 'Light Brown', hi: 'हल्का भूरा' }, { en: 'Multi-color', hi: 'बहुरंगी' }],
-    luckyGems: [{ en: 'Emerald', hi: 'पन्ना' }],
     personality: {
       en: 'Revati is the last nakshatra, representing completion and journey\'s end. These natives are nurturing, protective of the weak, and have excellent creative abilities. They are wealthy and fond of travel.',
       hi: 'रेवती अंतिम नक्षत्र है, जो पूर्णता और यात्रा के अंत का प्रतिनिधित्व करती है। ये जातक पोषण करने वाले, कमजोरों के रक्षक हैं और उनमें उत्कृष्ट रचनात्मक क्षमता है। वे धनी हैं और यात्रा के शौकीन हैं।'
@@ -1130,10 +969,6 @@ export const NAKSHATRA_MEANINGS: NakshatraMeaning[] = [
     career: {
       en: ['Travel/Tourism', 'Journalism', 'Watch making', 'Orphanage work', 'Entertainment'],
       hi: ['यात्रा/पर्यटन', 'पत्रकारिता', 'घड़ी बनाना', 'अनाथालय का काम', 'मनोरंजन']
-    },
-    health: {
-      en: 'Prone to feet problems and insomnia. Should maintain regular sleep.',
-      hi: 'पैर की समस्याओं और अनिद्रा की संभावना। नियमित नींद बनाए रखनी चाहिए।'
     },
     compatibility: [2, 5, 8, 11, 14, 17, 20, 23, 26]
   },

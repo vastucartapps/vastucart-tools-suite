@@ -1,5 +1,6 @@
 'use client';
 
+import { healthNote } from '@/lib/astrology/health-note';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Sunrise } from 'lucide-react';
@@ -281,7 +282,7 @@ export default function LagnaCalculator({ locale }: LagnaCalculatorProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <SectionCard title={t('results.health')}>
                   <p className="text-gray-700">
-                    {locale === 'hi' ? lagnaMeaning.health.hi : lagnaMeaning.health.en}
+                    {healthNote(lagnaMeaning.bodyPart)[locale === 'hi' ? 'hi' : 'en']}
                   </p>
                 </SectionCard>
 

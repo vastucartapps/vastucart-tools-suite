@@ -1,5 +1,6 @@
 /** What a planet has to do in one person's chart: the houses it rules, where it stands and how strong it is. */
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import type { FullChartData } from './index';
 import { dignityOf, GRAHA_NAMES, housesRuledBy, isCombust, ordinal, strengthOf } from './engine/rules';
 
@@ -16,7 +17,7 @@ export function planetRole(chart: FullChartData, planet: string): { en: string; 
   const { house } = chart.planets[planet];
   const rules = housesRuledBy(chart, planet);
   const name = GRAHA_NAMES[planet];
-  const area = (h: number, lang: 'en' | 'hi') => (lang === 'en' ? `${ordinal(h)} (${AREAS[h - 1].en})` : `${h}वें (${AREAS[h - 1].hi})`);
+  const area = (h: number, lang: 'en' | 'hi') => (lang === 'en' ? `${ordinal(h)} (${AREAS[h - 1].en})` : `${ordinalHi(h)} (${AREAS[h - 1].hi})`);
   const node = planet === 'rahu' || planet === 'ketu';
   const dignity = dignityOf(chart, planet);
   const state = isCombust(chart, planet)

@@ -332,17 +332,17 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                   <strong className="text-orange-700">What's Happening:</strong> Saturn directly over your Moon sign
                 </p>
                 <p className="text-sm text-gray-700">
-                  <strong className="text-orange-700">Intensity Level:</strong> <span className="font-bold text-orange-700">MAXIMUM (hardest phase)</span>
+                  <strong className="text-orange-700">Intensity Level:</strong> <span className="font-bold text-orange-700">Usually the most demanding phase</span>
                 </p>
                 <div>
                   <p className="text-sm font-bold text-orange-700 mb-1">What You Feel:</p>
                   <ul className="text-sm text-gray-700 space-y-1 ml-4">
-                    <li>• Major obstacles appear simultaneously</li>
-                    <li>• Multiple failures/setbacks</li>
-                    <li>• Relationship crises or separation</li>
-                    <li>• Health challenges requiring attention</li>
-                    <li>• Career loss or major professional setback</li>
-                    <li>• Depression, anxiety, existential questioning</li>
+                    <li>• Several duties at once</li>
+                    <li>• Plans that take longer than hoped</li>
+                    <li>• Less patience in relationships</li>
+                    <li>• Less energy than usual</li>
+                    <li>• Slower progress at work</li>
+                    <li>• Worry and self-doubt. If low mood lasts, see a doctor</li>
                     <li>• Feeling isolated or misunderstood</li>
                   </ul>
                 </div>
@@ -527,7 +527,7 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
             </table>
           </div>
           <p className="text-xs text-deepteal-600 mt-3 italic">
-            Note: Sade Sati doesn't cause disease, but stress can trigger latent conditions
+            Note: Sade Sati does not cause illness. For any symptom, see a doctor
           </p>
         </div>
 

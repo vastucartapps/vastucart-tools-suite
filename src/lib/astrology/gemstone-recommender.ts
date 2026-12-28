@@ -6,6 +6,7 @@
  * was told both to wear a ruby and to avoid it.
  */
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { calculateFullChart, type BirthDetails, type FullChartData } from './index';
 import { ZODIAC_SIGNS } from './constants';
 import { GEMSTONES, type Gemstone } from './data/gemstones';
@@ -54,7 +55,7 @@ const ANGLE = [4, 7, 10];
 const HARD = [6, 8, 12];
 
 const joinEn = (houses: number[]) => houses.map(ordinal).join(' and ');
-const joinHi = (houses: number[]) => houses.map((h) => `${h}वें`).join(' और ');
+const joinHi = (houses: number[]) => houses.map((h) => `${ordinalHi(h)}`).join(' और ');
 
 /** The verdict depends on the ascendant alone. */
 export function verdictOf(chart: FullChartData, planet: Graha): { verdict: Verdict; reason: BilingualText } {
@@ -67,7 +68,7 @@ export function verdictOf(chart: FullChartData, planet: Graha): { verdict: Verdi
   if (trine.length && hard.length) return { verdict: 'care', reason: { en: `${en} rules the fortunate ${joinEn(trine)} house and also the difficult ${joinEn(hard)}, so its stone helps and tests at once. Wear it only in its own period, after a trial.`, hi: `${hi} शुभ ${joinHi(trine)} भाव के साथ कठिन ${joinHi(hard)} भाव का भी स्वामी है, इसलिए इसका रत्न सहायता और परीक्षा दोनों देता है। इसे केवल इसकी दशा में, परखकर पहनें।` } };
   if (trine.length) return { verdict: 'good', reason: { en: `${en} rules your ${joinEn(trine)} house, one of the fortunate houses.`, hi: `${hi} आपके ${joinHi(trine)} भाव का स्वामी है, जो शुभ भावों में से है।` } };
   if (hard.length) return { verdict: 'avoid', reason: { en: `${en} rules your ${joinEn(hard)} house, and its stone would add to the matters of that house.`, hi: `${hi} आपके ${joinHi(hard)} भाव का स्वामी है और इसका रत्न उसी भाव के विषय बढ़ाएगा।` } };
-  return { verdict: 'neutral', reason: { en: `${en} rules your ${joinEn(houses)} ${houses.length > 1 ? 'houses' : 'house'}, which are neither the fortunate nor the difficult ones. Its stone is not needed.`, hi: `${hi} आपके ${joinHi(houses)} भाव का स्वामी है, जो न विशेष शुभ हैं न कठिन। इसके रत्न की आवश्यकता नहीं है।` } };
+  return { verdict: 'neutral', reason: { en: `${en} rules your ${joinEn(houses)} ${houses.length > 1 ? 'houses' : 'house'}, ${houses.length > 1 ? 'which are neither fortunate nor difficult ones' : 'which is neither a fortunate nor a difficult one'}. Its stone is not needed.`, hi: `${hi} आपके ${joinHi(houses)} भाव का स्वामी है, जो न विशेष शुभ ${houses.length > 1 ? 'हैं' : 'है'} न कठिन। इसके रत्न की आवश्यकता नहीं है।` } };
 }
 
 function adviseOn(chart: FullChartData, planet: Graha): StoneAdvice {

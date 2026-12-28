@@ -1,5 +1,6 @@
 'use client';
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2, Heart, AlertTriangle, User, Sparkles } from 'lucide-react';
@@ -248,7 +249,7 @@ export default function MarriageTimingCalculator({ locale }: MarriageTimingCalcu
                       : `${result.seventhHouse.lordPosition.sign.name.hi} में ${GRAHA_NAMES[result.seventhHouse.lord].hi}`}
                   </p>
                   <p className="text-sm text-gray-500">
-                    {locale === 'en' ? `House ${result.seventhHouse.lordPosition.house}` : `${result.seventhHouse.lordPosition.house}वें भाव में`}
+                    {locale === 'en' ? `House ${result.seventhHouse.lordPosition.house}` : `${ordinalHi(result.seventhHouse.lordPosition.house)} भाव में`}
                   </p>
                 </div>
               </div>

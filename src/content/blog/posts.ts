@@ -571,9 +571,9 @@ export const blogPosts: BlogPost[] = [
     tableOfContents: [
       { id: 'what-is-pitra', title: 'What Is Pitra Dosha?', level: 2 },
       { id: 'how-to-check', title: 'How to Check If You Have Pitra Dosha', level: 2 },
-      { id: 'patterns', title: 'Common Family Patterns Indicating Pitra Dosha', level: 2 },
-      { id: 'how-affects', title: 'How Ancestral Debt Affects YOU', level: 2 },
-      { id: 'breaking-cycles', title: 'Breaking Generational Cycles', level: 2 },
+      { id: 'patterns', title: 'Do Family Problems Prove Pitra Dosha?', level: 2 },
+      { id: 'how-affects', title: 'What the Tradition Says', level: 2 },
+      { id: 'breaking-cycles', title: 'How Families Keep the Custom', level: 2 },
       { id: 'remedies', title: 'Pitra Dosha Remedies (5 Powerful Solutions)', level: 2 },
       { id: 'conclusion', title: 'Heal Your Family Line', level: 2 },
     ],
@@ -581,23 +581,23 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       {
         question: 'Is Pitra Dosha really inherited, or is it just bad luck?',
-        answer: 'Pitra Dosha is inherited karma, not luck. Think of it like a financial debt: your ancestor borrowed money but died, the debt legally passes to heirs, and you inherited the debt obligation. Similarly, karmic debt passes through the family line until resolved. The proof: Most people with Pitra Dosha see their family pattern recurring across 2-3 generations. That\'s not coincidence—that\'s karma.',
+        answer: 'Neither. It is a pattern in a birth chart: the Sun with Rahu or Ketu, or Rahu in the 9th house. Each person has a separate chart, so it is not passed from parent to child, and it is not a punishment.',
       },
       {
         question: 'Can I escape my ancestral karma?',
-        answer: 'No. But you can transform it. You cannot escape inherited debt, but you can: Pay it consciously (through remedies), resolve it intelligently (through rituals), and break the cycle (through behavior change). Once you resolve it, it\'s completely gone. Your descendants won\'t inherit it.',
+        answer: 'There is nothing to escape. Tradition asks only for remembrance and gratitude towards the ancestors, and that is open to everyone.',
       },
       {
         question: 'What if I don\'t perform remedies?',
-        answer: 'The ancestral karma continues manifesting: The same problems repeat in your life, your children may inherit it, and suffering intensifies until resolved. But here\'s the empowering part: Once you become aware, you have the power to end it through conscious remedies.',
+        answer: 'Nothing bad follows. The rites are an act of love and memory, not a payment. Be careful of anyone who says your family will suffer unless you pay for a ritual.',
       },
       {
         question: 'How long do Pitra Dosha remedies take?',
-        answer: 'Timeline depends on severity: Mild Pitra Dosha (6-12 months of consistent remedies), Moderate Pitra Dosha (1-2 years), Strong Pitra Dosha (2-3 years). Key: Consistency matters more than duration. Regular Shradh ritual plus other remedies always work.',
+        answer: 'There is no fixed time. Shradh is done once a year in Pitru Paksha or on the death anniversary, and tarpan on new moon days if the family keeps that custom.',
       },
       {
         question: 'What if my parents/ancestors did something really terrible?',
-        answer: 'Pitra Dosha doesn\'t judge the severity of the ancestral action. Whether your ancestor cheated someone, betrayed someone, harmed someone, or broke promises, the same remedies work to resolve ANY ancestral debt. The ritual acknowledges the debt and resolves it regardless of what created it.',
+        answer: 'You are not answerable for what someone else did, and a birth chart does not show it. If a family history troubles you, talking to a counsellor can help.',
       },
     ],
     relatedPosts: ['kundli-birth-chart-guide', 'sade-sati-calculator-saturn-cycle', 'mahadasha-planetary-periods-guide', 'lagna-ascendant-guide'],

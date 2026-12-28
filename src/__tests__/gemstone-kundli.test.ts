@@ -63,7 +63,7 @@ describe('kundli report', () => {
       expect(k.chart.moonSign.pada).toBeGreaterThanOrEqual(1)
       expect(Object.keys(k.charts.navamsha.planets)).toHaveLength(9)
       expect(Object.keys(k.charts.dashamsha.planets)).toHaveLength(9)
-      expect(k.mahadashas.length).toBeGreaterThanOrEqual(9)
+      expect(k.mahadashas).toHaveLength(9) // one 120-year cycle, not two
       expect(k.career.summary.hi + k.marriage.summary.hi + k.doshas.map((d) => d.detail.hi + d.status.hi).join('')).not.toMatch(/[A-Za-z]/)
     }
   })

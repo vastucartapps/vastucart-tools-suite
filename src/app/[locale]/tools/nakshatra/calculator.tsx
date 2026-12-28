@@ -1,5 +1,6 @@
 'use client';
 
+import { healthNote } from '@/lib/astrology/health-note';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { STARS } from '@/lib/astrology/engine/stars';
@@ -214,7 +215,6 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
                   <div className="space-y-1">
                     <SectionInfoRow label={t('results.luckyNumbers')} value={nakshatraMeaning.luckyNumbers.join(', ')} highlight />
                     <SectionInfoRow label={t('results.luckyColors')} value={nakshatraMeaning.luckyColors.map(c => locale === 'hi' ? c.hi : c.en).join(', ')} />
-                    <SectionInfoRow label={t('results.luckyGems')} value={nakshatraMeaning.luckyGems.map(g => locale === 'hi' ? g.hi : g.en).join(', ')} />
                     <SectionInfoRow label={t('results.direction')} value={locale === 'hi' ? nakshatraMeaning.direction.hi : nakshatraMeaning.direction.en} />
                     <SectionInfoRow label={t('results.bodyPart')} value={locale === 'hi' ? nakshatraMeaning.bodyPart.hi : nakshatraMeaning.bodyPart.en} />
                   </div>
@@ -270,7 +270,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
               {/* Health */}
               <SectionCard title={t('results.health')}>
                 <p className="text-gray-700">
-                  {locale === 'hi' ? nakshatraMeaning.health.hi : nakshatraMeaning.health.en}
+                  {healthNote(nakshatraMeaning.bodyPart)[locale === 'hi' ? 'hi' : 'en']}
                 </p>
               </SectionCard>
 

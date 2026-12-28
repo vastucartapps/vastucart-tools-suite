@@ -51,6 +51,8 @@ describe('claims on the site', () => {
     ['a user count nobody can show', /label: 'Users', value: '\d/],
     ['checked by scholars', /verified by (our )?scholars|विद्वानों द्वारा सत्यापित/i],
     ['a number that causes accidents', /attracts? accidents|accident probability|दुर्घटनाएं आकर्षित/i],
+    ['an illness a chart cannot show', /prone to [^'`]*(problem|issue|disorder|injur|fever|cough|cold)|की संभावना।.*(रोग|समस्या)|Health-wise|autoimmun|suicidal|miscarriage|infertility/i],
+    ['a caste as someone to give to', /outcaste?s?\b|दलितों को/i],
     ['surgery timed by astrology', /elective surgery|ऐच्छिक शल्य/i],
   ];
   const sources = files('src').map((p) => [p, readFileSync(p, 'utf8')] as const);

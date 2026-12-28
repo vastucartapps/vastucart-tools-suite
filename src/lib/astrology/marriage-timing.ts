@@ -6,6 +6,7 @@
  * the periods, and the two disagreed for half of all charts.
  */
 
+import { joinReasons, ordinalHi } from '@/lib/astrology/wording';
 import { calculateFullChart, type BirthDetails, type FullChartData } from './index';
 import { ZODIAC_SIGNS } from './constants';
 import { birthInstant, findActivePeriods, monthYear, strongest, YEAR_MS, type ActivePeriod } from './engine/periods';
@@ -93,7 +94,7 @@ function explain(period: ActivePeriod, ties: Record<string, Tie[]>): BilingualTe
   const say = (planet: string, lang: 'en' | 'hi') => {
     const list = (ties[planet] ?? []).slice(0, 2).map((t) => t.why[lang]);
     if (!list.length) return lang === 'en' ? `${name(planet).en} has no direct tie to marriage in your chart` : `${name(planet).hi} का आपकी कुंडली में विवाह से सीधा संबंध नहीं है`;
-    return `${name(planet)[lang]} ${list.join(lang === 'en' ? ' and ' : ' और ')}`;
+    return `${name(planet)[lang]} ${joinReasons(list, lang)}`;
   };
   const planets = period.mahadasha === period.antardasha ? [period.antardasha] : [period.antardasha, period.mahadasha];
   const en = planets.map((p) => say(p, 'en')).join('. ');
@@ -157,9 +158,9 @@ function describeVenus(chart: FullChartData): BilingualText {
   if (dignity === 'own') return { en: 'Venus is in its own sign, which supports marriage.', hi: 'शुक्र अपनी ही राशि में है, जो विवाह का साथ देता है।' };
   const { house } = chart.planets.venus;
   const strength = strengthOf(chart, 'venus');
-  if (strength === 'weak') return { en: `Venus is in the ${ordinal(house)} house, a harder place for it.`, hi: `शुक्र ${house}वें भाव में है, जो इसके लिए कठिन स्थान है।` };
-  if (strength === 'strong') return { en: `Venus is well placed in the ${ordinal(house)} house.`, hi: `शुक्र ${house}वें भाव में अच्छी स्थिति में है।` };
-  return { en: `Venus is in the ${ordinal(house)} house, neither helped nor harmed by its place.`, hi: `शुक्र ${house}वें भाव में है, जहाँ उसे न विशेष बल मिलता है न हानि।` };
+  if (strength === 'weak') return { en: `Venus is in the ${ordinal(house)} house, a harder place for it.`, hi: `शुक्र ${ordinalHi(house)} भाव में है, जो इसके लिए कठिन स्थान है।` };
+  if (strength === 'strong') return { en: `Venus is well placed in the ${ordinal(house)} house.`, hi: `शुक्र ${ordinalHi(house)} भाव में अच्छी स्थिति में है।` };
+  return { en: `Venus is in the ${ordinal(house)} house, neither helped nor harmed by its place.`, hi: `शुक्र ${ordinalHi(house)} भाव में है, जहाँ उसे न विशेष बल मिलता है न हानि।` };
 }
 
 function findDelays(chart: FullChartData): MarriageTimingResult['delayFactors'] {
@@ -188,7 +189,7 @@ function findDelays(chart: FullChartData): MarriageTimingResult['delayFactors'] 
   }
   const { house } = chart.planets[lord];
   if ([6, 8, 12].includes(house)) {
-    add('moderate', `Your 7th lord ${name(lord).en} is in the ${ordinal(house)} house, a place that brings obstacles before the matter settles.`, `आपके 7वें भाव का स्वामी ${name(lord).hi} ${house}वें भाव में है, जहाँ बात बनने से पहले बाधाएँ आती हैं।`,
+    add('moderate', `Your 7th lord ${name(lord).en} is in the ${ordinal(house)} house, a place that brings obstacles before the matter settles.`, `आपके 7वें भाव का स्वामी ${name(lord).hi} ${ordinalHi(house)} भाव में है, जहाँ बात बनने से पहले बाधाएँ आती हैं।`,
       `Prayer to ${name(lord).en} on its own weekday`, `${name(lord).hi} के वार पर उसकी उपासना`);
   }
   if (lord !== 'venus' && isCombust(chart, lord)) {
