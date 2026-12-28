@@ -10,7 +10,7 @@ import { BirthFields, UnknownTimeNote, useBirthForm } from '@/components/tools/b
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ResultCard, TraitList, CelebrityList } from '@/components/tools/result-display';
+import { ResultCard, TraitList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -20,7 +20,7 @@ import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-too
 import {
   calculateMoonSign, type BirthDetails } from '@/lib/astrology';
 import { getNakshatraMeaning } from '@/lib/astrology/data/nakshatra-meanings';
-import { getCelebritiesBySunSign } from '@/lib/data/celebrities';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
 
 interface NakshatraCalculatorProps {
   locale: 'en' | 'hi';
@@ -67,7 +67,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
       setResult({
         nakshatraIndex: moonResult.nakshatra.index,
         nakshatraName: moonResult.nakshatra.name,
-        nakshatraLord: moonResult.nakshatra.lord,
+        nakshatraLord: GRAHA_NAMES[moonResult.nakshatra.lord.toLowerCase()][locale === 'hi' ? 'hi' : 'en'],
         pada: moonResult.pada,
         moonSign: moonResult.sign.index,
         moonSignName: moonResult.sign.name,
@@ -179,7 +179,7 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
                   />
                   <HeroStatCard
                     label={t('results.deity')}
-                    value={nakshatraMeaning.deity}
+                    value={nakshatraMeaning.deity[locale === 'hi' ? 'hi' : 'en']}
                   />
                 </div>
 
@@ -200,8 +200,8 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
                 {/* Basic Info */}
                 <SectionCard title={t('results.basicInfo')}>
                   <div className="space-y-1">
-                    <SectionInfoRow label={t('results.deity')} value={nakshatraMeaning.deity} />
-                    <SectionInfoRow label={t('results.symbol')} value={nakshatraMeaning.symbol} />
+                    <SectionInfoRow label={t('results.deity')} value={nakshatraMeaning.deity[locale === 'hi' ? 'hi' : 'en']} />
+                    <SectionInfoRow label={t('results.symbol')} value={nakshatraMeaning.symbol[locale === 'hi' ? 'hi' : 'en']} />
                     <SectionInfoRow label={t('results.animal')} value={locale === 'hi' ? nakshatraMeaning.animal.hi : nakshatraMeaning.animal.en} />
                     <SectionInfoRow label={t('results.gana')} value={locale === 'hi' ? nakshatraMeaning.gana.hi : nakshatraMeaning.gana.en} />
                     <SectionInfoRow label={t('results.guna')} value={locale === 'hi' ? nakshatraMeaning.guna.hi : nakshatraMeaning.guna.en} />
@@ -291,18 +291,6 @@ export default function NakshatraCalculator({ locale }: NakshatraCalculatorProps
                 </p>
               </SectionCard>
 
-              {/* Celebrities with same Moon Sign */}
-              {getCelebritiesBySunSign(result.moonSign).length > 0 && (
-                <SectionCard title={locale === 'en' ? `Famous ${result.moonSignName.en} Personalities` : `प्रसिद्ध ${result.moonSignName.hi} व्यक्तित्व`}>
-                  <CelebrityList
-                    celebrities={getCelebritiesBySunSign(result.moonSign).map(c => ({
-                      name: locale === 'hi' ? c.nameHi : c.name,
-                      profession: locale === 'hi' ? c.professionHi : c.profession,
-                    }))}
-                    label=""
-                  />
-                </SectionCard>
-              )}
           </div>
         )}
 

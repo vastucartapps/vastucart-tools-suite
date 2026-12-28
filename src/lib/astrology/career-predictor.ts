@@ -82,7 +82,7 @@ export function getCareerTies(chart: FullChartData, matter: CareerMatter): Ties 
     rules(10, 2, 'career', 'करियर');
     rules(8, 1, 'sudden change', 'अचानक बदलाव');
     for (const p of planetsInHouse(chart, 9)) tie(p, 2, 'stands in your 9th house', 'आपके 9वें भाव में स्थित है');
-    for (const p of planetsInHouse(chart, 3)) tie(p, 1, 'stands in your 3rd house', 'आपके 3रे भाव में स्थित है');
+    for (const p of planetsInHouse(chart, 3)) tie(p, 1, 'stands in your 3rd house', 'आपके तीसरे भाव में स्थित है');
     tie('rahu', 2, 'is the natural planet of change', 'बदलाव का स्वाभाविक कारक है');
   } else {
     rules(10, 3, 'career', 'करियर');

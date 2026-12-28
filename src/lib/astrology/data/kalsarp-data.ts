@@ -34,7 +34,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 8,
     effects: {
       en: 'Tradition links this type with family and savings, and on the other side with sudden change and shared money.',
-      hi: 'परंपरा इस प्रकार को परिवार और बचत से, और दूसरी ओर अचानक बदलाव और साझा धन से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को परिवार और बचत से, और दूसरी ओर अचानक बदलाव और साझे धन से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -67,7 +67,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 11,
     effects: {
       en: 'Tradition links this type with children and studies, and on the other side with income and friends.',
-      hi: 'परंपरा इस प्रकार को संतान और पढ़ाई से, और दूसरी ओर आय और मित्र से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को संतान और पढ़ाई से, और दूसरी ओर आय और मित्रों से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -78,7 +78,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 12,
     effects: {
       en: 'Tradition links this type with debts, rivals and daily work, and on the other side with expenses, sleep and foreign places.',
-      hi: 'परंपरा इस प्रकार को ऋण, विरोधी और रोज़ का काम से, और दूसरी ओर खर्च, नींद और विदेश से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को ऋण, विरोधी और रोज़ के काम से, और दूसरी ओर खर्च, नींद और विदेश से जोड़ती है।'
     },
     intensity: 'moderate'
   },
@@ -100,7 +100,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 2,
     effects: {
       en: 'Tradition links this type with sudden change and shared money, and on the other side with family and savings.',
-      hi: 'परंपरा इस प्रकार को अचानक बदलाव और साझा धन से, और दूसरी ओर परिवार और बचत से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को अचानक बदलाव और साझे धन से, और दूसरी ओर परिवार और बचत से जोड़ती है।'
     },
     intensity: 'severe'
   },
@@ -133,7 +133,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 5,
     effects: {
       en: 'Tradition links this type with income and friends, and on the other side with children and studies.',
-      hi: 'परंपरा इस प्रकार को आय और मित्र से, और दूसरी ओर संतान और पढ़ाई से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को आय और मित्रों से, और दूसरी ओर संतान और पढ़ाई से जोड़ती है।'
     },
     intensity: 'mild'
   },
@@ -144,7 +144,7 @@ export const KALSARP_TYPES: Record<number, KalsarpInfo> = {
     ketuHouse: 6,
     effects: {
       en: 'Tradition links this type with expenses, sleep and foreign places, and on the other side with debts, rivals and daily work.',
-      hi: 'परंपरा इस प्रकार को खर्च, नींद और विदेश से, और दूसरी ओर ऋण, विरोधी और रोज़ का काम से जोड़ती है।'
+      hi: 'परंपरा इस प्रकार को खर्च, नींद और विदेश से, और दूसरी ओर ऋण, विरोधी और रोज़ के काम से जोड़ती है।'
     },
     intensity: 'mild'
   }

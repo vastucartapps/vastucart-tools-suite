@@ -94,7 +94,7 @@ export const YOGA_TEXTS: Record<YogaId, YogaText> = {
     category: 'raj',
     name: { en: 'Neech Bhang Raj Yoga', hi: 'नीच भंग राजयोग' },
     rule: { en: 'A debilitated planet is lifted because the ruler of its sign is in a kendra from the ascendant or the Moon.', hi: 'नीच ग्रह को बल मिलता है क्योंकि उसकी राशि का स्वामी लग्न या चंद्र से केंद्र में है।' },
-    effects: { en: 'Read as an early weakness that turns into a skill with time.', hi: 'इसे शुरुआती कमज़ोरी का समय के साथ कौशल बनना माना जाता है।' },
+    effects: { en: 'Read as an early weakness that turns into a skill with time.', hi: 'माना जाता है कि शुरुआती कमज़ोरी समय के साथ कौशल बन जाती है।' },
   },
   guru_chandal: {
     category: 'challenging',

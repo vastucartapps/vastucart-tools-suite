@@ -1,5 +1,6 @@
 'use client';
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2 } from 'lucide-react';
@@ -189,7 +190,7 @@ export default function PitraDoshaCalculator({ locale }: PitraDoshaCalculatorPro
                 <div className="grid grid-cols-2 gap-4">
                   <HeroStatCard
                     label={t('results.sunPosition')}
-                    value={locale === 'en' ? `House ${result.sunHouse}` : `${result.sunHouse} भाव`}
+                    value={locale === 'en' ? `House ${result.sunHouse}` : `${ordinalHi(result.sunHouse, 'direct')} भाव`}
                     subValue=""
                     colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />

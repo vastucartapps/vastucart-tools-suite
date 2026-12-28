@@ -1,5 +1,6 @@
 'use client';
 
+import { ordinalHi } from '@/lib/astrology/wording';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Loader2 } from 'lucide-react';
@@ -193,13 +194,13 @@ export default function KalsarpCalculator({ locale }: KalsarpCalculatorProps) {
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <HeroStatCard
                     label={t('results.rahuPosition')}
-                    value={locale === 'en' ? `House ${houses.rahu}` : `${houses.rahu} भाव`}
+                    value={locale === 'en' ? `House ${houses.rahu}` : `${ordinalHi(houses.rahu, 'direct')} भाव`}
                     subValue=""
                     colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />
                   <HeroStatCard
                     label={t('results.ketuPosition')}
-                    value={locale === 'en' ? `House ${houses.ketu}` : `${houses.ketu} भाव`}
+                    value={locale === 'en' ? `House ${houses.ketu}` : `${ordinalHi(houses.ketu, 'direct')} भाव`}
                     subValue=""
                     colorScheme={result.present ? 'deepteal' : 'warmaccent'}
                   />

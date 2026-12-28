@@ -46,10 +46,10 @@ export function Footer() {
   const locale = useLocale();
 
   const quickLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'All Tools', href: '/tools' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'About Us', href: '/about' },
+    { label: locale === 'hi' ? 'होम' : 'Home', href: '/' },
+    { label: locale === 'hi' ? 'सभी टूल्स' : 'All Tools', href: '/tools' },
+    { label: locale === 'hi' ? 'ब्लॉग' : 'Blog', href: '/blog' },
+    { label: locale === 'hi' ? 'हमारे बारे में' : 'About Us', href: '/about' },
   ];
 
   const popularTools = [

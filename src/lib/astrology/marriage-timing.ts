@@ -84,7 +84,7 @@ export function getMarriageTies(chart: FullChartData): Record<string, Tie[]> {
   }
   const fromMoon = SIGN_LORDS[(signOf(chart, 'moon') + 6) % 12];
   tie(fromMoon, 1, 'rules the 7th sign from your Moon', 'चंद्र से 7वीं राशि का स्वामी है');
-  tie(lordOfHouse(chart, 2), 1, 'rules your 2nd house of family', 'आपके परिवार के 2रे भाव का स्वामी है');
+  tie(lordOfHouse(chart, 2), 1, 'rules your 2nd house of family', 'आपके परिवार के दूसरे भाव का स्वामी है');
   tie(lordOfHouse(chart, 11), 1, 'rules your 11th house of wishes fulfilled', 'आपके इच्छापूर्ति के 11वें भाव का स्वामी है');
   for (const list of Object.values(ties)) list.sort((a, b) => b.points - a.points);
   return ties;

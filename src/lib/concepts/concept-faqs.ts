@@ -16,7 +16,7 @@
  */
 import { ordinalHi } from '@/lib/astrology/wording';
 import { GEMSTONES } from '@/lib/astrology/data/gemstones';
-import type { Graha } from '@/lib/astrology/engine/rules';
+import { GRAHA_NAMES, type Graha } from '@/lib/astrology/engine/rules';
 import { healthNote } from '@/lib/astrology/health-note';
 import { MOON_SIGN_MEANINGS } from '@/lib/astrology/data/moon-sign-meanings';
 import { STARS } from '@/lib/astrology/engine/stars';
@@ -193,15 +193,17 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
   const gem = GEMSTONES[n.lord.toLowerCase() as Graha].name[locale];
   const numbers = n.luckyNumbers.join(', ');
 
+  const lord = GRAHA_NAMES[n.lord.toLowerCase()][locale];
+
   if (locale === 'hi') {
     return [
       {
         question: `${hiName} नक्षत्र क्या है?`,
-        answer: `${hiName} नक्षत्र विंशोत्तरी क्रम का ${ordinalHi(n.index + 1, 'direct')} नक्षत्र है। ${n.personality.hi} इसका प्रतीक ${n.symbol} है, और इसकी अधिष्ठाता ${n.deity} हैं।`,
+        answer: `${hiName} नक्षत्र विंशोत्तरी क्रम का ${ordinalHi(n.index + 1, 'direct')} नक्षत्र है। ${n.personality.hi} इसका प्रतीक ${n.symbol.hi} है, और इसकी अधिष्ठाता ${n.deity.hi} हैं।`,
       },
       {
         question: `${hiName} नक्षत्र का स्वामी ग्रह कौन है?`,
-        answer: `${hiName} नक्षत्र का विंशोत्तरी स्वामी ${n.lord} है। यह ग्रह जन्म-कुण्डली में जातक की दशा-क्रम का प्रारम्भिक स्वर निर्धारित करता है। अधिष्ठाता देवता ${n.deity} हैं — स्वामी ग्रह और देवता दोनों भिन्न इकाइयाँ हैं और दोनों के संकेत मिलकर नक्षत्र का पूर्ण फल देते हैं।`,
+        answer: `${hiName} नक्षत्र का विंशोत्तरी स्वामी ${lord} है। यह ग्रह जन्म-कुण्डली में जातक की दशा-क्रम का प्रारम्भिक स्वर निर्धारित करता है। अधिष्ठाता देवता ${n.deity.hi} हैं — स्वामी ग्रह और देवता दोनों भिन्न इकाइयाँ हैं और दोनों के संकेत मिलकर नक्षत्र का पूर्ण फल देते हैं।`,
       },
       {
         question: `${hiName} नक्षत्र वालों के स्वभाव की मुख्य विशेषताएँ क्या हैं?`,
@@ -209,7 +211,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
       },
       {
         question: `${hiName} नक्षत्र वालों के लिए कौन-से करियर अनुकूल हैं?`,
-        answer: `${hiName} नक्षत्र वालों के लिए सर्वाधिक उपयुक्त व्यवसाय: ${careers}। ये क्षेत्र नक्षत्र की प्राकृतिक ऊर्जा से मेल खाते हैं तथा स्वामी ${n.lord} की कारकता को सक्रिय करते हैं।`,
+        answer: `${hiName} नक्षत्र वालों के लिए सर्वाधिक उपयुक्त व्यवसाय: ${careers}। ये क्षेत्र नक्षत्र की प्राकृतिक ऊर्जा से मेल खाते हैं तथा स्वामी ${lord} की कारकता को सक्रिय करते हैं।`,
       },
       {
         question: `${hiName} नक्षत्र की पहली अक्षर क्या होती हैं?`,
@@ -217,7 +219,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
       },
       {
         question: `${hiName} नक्षत्र का शुभ रंग, रत्न और अंक क्या है?`,
-        answer: `शुभ रंग: ${colors}। शुभ अंक: ${numbers}। नक्षत्र के स्वामी ${n.lord} का रत्न ${gem} है, पर वह हर किसी के लिए उपयुक्त नहीं। पहनने से पहले अपने लग्न से जाँच लें। हमारा रत्न टूल यह निःशुल्क करता है।`,
+        answer: `शुभ रंग: ${colors}। शुभ अंक: ${numbers}। नक्षत्र के स्वामी ${lord} का रत्न ${gem} है, पर वह हर किसी के लिए उपयुक्त नहीं। पहनने से पहले अपने लग्न से जाँच लें। हमारा रत्न टूल यह निःशुल्क करता है।`,
       },
       {
         question: `${hiName} नक्षत्र वालों का स्वास्थ्य कैसा रहता है?`,
@@ -233,11 +235,11 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
   return [
     {
       question: `What is ${enName} nakshatra?`,
-      answer: `${enName} is the ${n.index + 1}${n.index === 0 ? 'st' : n.index === 1 ? 'nd' : n.index === 2 ? 'rd' : 'th'} nakshatra in the Vimshottari sequence. ${n.personality.en} Its symbol is the ${n.symbol}, and its presiding deity is ${n.deity}.`,
+      answer: `${enName} is the ${n.index + 1}${n.index === 0 ? 'st' : n.index === 1 ? 'nd' : n.index === 2 ? 'rd' : 'th'} nakshatra in the Vimshottari sequence. ${n.personality.en} Its symbol is the ${n.symbol.en}, and its presiding deity is ${n.deity.en}.`,
     },
     {
       question: `Who is the ruling planet (lord) of ${enName} nakshatra?`,
-      answer: `${enName} is ruled by ${n.lord} in the Vimshottari Mahadasha system. The lord sets the opening tone of the native\'s dasha sequence at birth. The presiding deity is ${n.deity} — note that the lord and the deity are distinct entities, and both signatures together produce the complete nakshatra reading.`,
+      answer: `${enName} is ruled by ${lord} in the Vimshottari Mahadasha system. The lord sets the opening tone of the native\'s dasha sequence at birth. The presiding deity is ${n.deity.en} — note that the lord and the deity are distinct entities, and both signatures together produce the complete nakshatra reading.`,
     },
     {
       question: `What are the main characteristics of people born in ${enName} nakshatra?`,
@@ -245,7 +247,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
     },
     {
       question: `What careers suit ${enName} nakshatra natives?`,
-      answer: `${enName} natives excel in ${careers}. These fields align with the nakshatra\'s natural energy and activate the karaka quality of its lord, ${n.lord}.`,
+      answer: `${enName} natives excel in ${careers}. These fields align with the nakshatra\'s natural energy and activate the karaka quality of its lord, ${lord}.`,
     },
     {
       question: `What are the starting syllables for ${enName} nakshatra names?`,
@@ -253,7 +255,7 @@ function nakshatraFaqs(slug: string, locale: 'en' | 'hi'): ConceptFaq[] {
     },
     {
       question: `What are the lucky colour, gemstone, and number for ${enName}?`,
-      answer: `Lucky colours: ${colors}. Lucky numbers: ${numbers}. The stone of its lord ${n.lord} is ${gem}, but it does not suit everyone. Check it against your rising sign first, which our gemstone tool does free.`,
+      answer: `Lucky colours: ${colors}. Lucky numbers: ${numbers}. The stone of its lord ${lord} is ${gem}, but it does not suit everyone. Check it against your rising sign first, which our gemstone tool does free.`,
     },
     {
       question: `What is the health profile of ${enName} natives?`,

@@ -51,7 +51,7 @@ export function ToolLayout({
               className="flex items-center gap-1 hover:text-deepteal-600 transition-colors"
             >
               <Home className="w-4 h-4" />
-              <span className="sr-only">Home</span>
+              <span className="sr-only">{locale === 'hi' ? 'होम' : 'Home'}</span>
             </Link>
           </li>
           <ChevronRight className="w-4 h-4" />
@@ -60,7 +60,7 @@ export function ToolLayout({
               href="/tools"
               className="hover:text-deepteal-600 transition-colors"
             >
-              Tools
+              {locale === 'hi' ? 'टूल्स' : 'Tools'}
             </Link>
           </li>
           <ChevronRight className="w-4 h-4" />

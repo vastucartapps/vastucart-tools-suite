@@ -8,7 +8,7 @@ import { BirthFields, UnknownTimeNote, useBirthForm } from '@/components/tools/b
 import { ToolLayout } from '@/components/tools/tool-layout';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ResultCard, TraitList, CelebrityList } from '@/components/tools/result-display';
+import { ResultCard, TraitList } from '@/components/tools/result-display';
 import { HeroResultCard, HeroStatCard } from '@/components/ui/hero-result-card';
 import { SectionCard, SectionInfoRow } from '@/components/ui/section-card';
 import { ShareResult } from '@/components/tools/share-result';
@@ -21,7 +21,6 @@ import {
   NAKSHATRAS, type BirthDetails } from '@/lib/astrology';
 import { GRAHA_NAMES, type Graha } from '@/lib/astrology/engine/rules';
 import { getMoonSignMeaning } from '@/lib/astrology/data/moon-sign-meanings';
-import { getCelebritiesBySunSign } from '@/lib/data/celebrities';
 
 const ELEMENT_NAMES = {
   fire: { en: 'Fire', hi: 'अग्नि' },
@@ -304,18 +303,6 @@ export function MoonSignCalculator({ locale }: MoonSignCalculatorProps) {
               </div>
             </SectionCard>
 
-            {/* Celebrities with same sign */}
-            {getCelebritiesBySunSign(result.sign.index).length > 0 && (
-              <SectionCard title={locale === 'en' ? `Famous ${result.sign.name.en} Personalities` : `प्रसिद्ध ${result.sign.name.hi} व्यक्तित्व`}>
-                <CelebrityList
-                  celebrities={getCelebritiesBySunSign(result.sign.index).map(c => ({
-                    name: locale === 'hi' ? c.nameHi : c.name,
-                    profession: locale === 'hi' ? c.professionHi : c.profession,
-                  }))}
-                  label=""
-                />
-              </SectionCard>
-            )}
         </div>
       )}
 

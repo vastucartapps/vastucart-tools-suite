@@ -32,9 +32,9 @@ export function ConceptPageContent({
     <article className="max-w-3xl mx-auto px-4 py-10">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-sm text-gray-600 mb-6 flex flex-wrap items-center gap-1">
-        <Link href="/" className="hover:text-deepteal-700">Home</Link>
+        <Link href="/" className="hover:text-deepteal-700">{locale === 'hi' ? 'होम' : 'Home'}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link href="/concepts" className="hover:text-deepteal-700">Concepts</Link>
+        <Link href="/concepts" className="hover:text-deepteal-700">{locale === 'hi' ? 'ज्योतिष शब्दावली' : 'Concepts'}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
         <Link href={`/concepts#${concept.category}`} className="hover:text-deepteal-700">{categoryLabel}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
