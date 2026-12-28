@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { RefreshCw, Loader2, Gem, Check, X, AlertTriangle, Info } from 'lucide-react';
+import { RefreshCw, Loader2, Gem, X, AlertTriangle, Info } from 'lucide-react';
 
 import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
@@ -14,7 +14,9 @@ import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
-import { calculateGemstoneRecommendation, type GemstoneResult, type GemstoneRecommendation } from '@/lib/astrology/gemstone-recommender';
+import { PLANET_COLORS } from '@/lib/astrology/data/kundli-data';
+import { calculateGemstoneRecommendation, type GemstoneResult, type StoneAdvice } from '@/lib/astrology/gemstone-recommender';
+import { GRAHA_NAMES } from '@/lib/astrology/engine/rules';
 
 interface GemstoneRecommenderCalculatorProps {
   locale: 'en' | 'hi';
@@ -29,6 +31,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
 
   // Result state
   const [result, setResult] = useState<GemstoneResult | null>(null);
+  const [zone, setZone] = useState(5.5);
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,6 +50,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
       try {
         const gemstoneResult = calculateGemstoneRecommendation(birth);
 
+        setZone(birth.timezone);
         setResult(gemstoneResult);
       } catch (err) {
         setError(locale === 'en' ? 'Calculation error. Please check inputs.' : 'गणना त्रुटि। कृपया इनपुट जांचें।');
@@ -70,125 +74,67 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
   };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
 
-  // Strength badge color
-  const getStrengthColor = (strength: 'strong' | 'moderate' | 'weak') => {
-    if (strength === 'strong') return 'bg-green-100 text-green-800';
-    if (strength === 'moderate') return 'bg-yellow-100 text-yellow-800';
-    return 'bg-red-100 text-red-800';
+  const hi = locale === 'hi';
+  const VERDICT = {
+    good: hi ? 'उपयुक्त' : 'Suits you',
+    care: hi ? 'सावधानी से' : 'With care',
+    neutral: hi ? 'आवश्यक नहीं' : 'Not needed',
+    avoid: hi ? 'न पहनें' : 'Avoid',
+  };
+  const STRENGTH = {
+    strong: hi ? 'यह ग्रह पहले से बलवान है, इसलिए रत्न वैकल्पिक है।' : 'This planet is already strong, so the stone is optional.',
+    average: hi ? 'इस ग्रह को थोड़ा सहारा लाभ दे सकता है।' : 'This planet could use some support.',
+    weak: hi ? 'यह ग्रह कमज़ोर है, इसलिए इसे सहारे की सबसे अधिक आवश्यकता है।' : 'This planet is weak, so it needs support the most.',
   };
 
-  // Render gemstone card
-  const renderGemstoneCard = (recommendation: GemstoneRecommendation, isPrimary: boolean = false) => {
-    const gemstone = recommendation.gemstone;
+  const clock = (date: Date) => new Date(date.getTime() + zone * 3_600_000).toLocaleTimeString(hi ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
 
-    return (
-      <Card
-        key={gemstone.planet}
-        className={`p-6 ${isPrimary ? 'border-2 border-deepteal-400 bg-gradient-to-br from-deepteal-50 to-white' : ''}`}
-      >
-        <div className="flex items-start gap-4">
-          {/* Gemstone Color Circle */}
-          <div
-            className="w-16 h-16 rounded-full flex items-center justify-center shadow-lg flex-shrink-0"
-            style={{ backgroundColor: gemstone.color }}
-          >
-            <Gem className="w-8 h-8 text-white drop-shadow" />
-          </div>
-
-          <div className="flex-1 min-w-0">
-            {/* Header */}
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <h3 className="text-xl font-bold text-gray-900">
-                {locale === 'hi' ? gemstone.name.hi : gemstone.name.en}
-              </h3>
-              {isPrimary && (
-                <span className="px-2 py-0.5 bg-deepteal-500 text-white text-xs rounded-full font-medium">
-                  {locale === 'en' ? 'PRIMARY' : 'प्राथमिक'}
-                </span>
-              )}
-              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${getStrengthColor(recommendation.planetStrength)}`}>
-                {recommendation.planetStrength === 'strong'
-                  ? (locale === 'en' ? 'Strong' : 'मजबूत')
-                  : recommendation.planetStrength === 'moderate'
-                    ? (locale === 'en' ? 'Moderate' : 'मध्यम')
-                    : (locale === 'en' ? 'Needs Support' : 'सहारे की जरूरत')}
-              </span>
-            </div>
-
-            {/* Alternative Name & Planet */}
-            <p className="text-sm text-gray-500 mb-2">
-              {locale === 'hi' ? gemstone.alternativeName.hi : gemstone.alternativeName.en} • {locale === 'hi' ? gemstone.planetName.hi : gemstone.planetName.en}
-            </p>
-
-            {/* Reason */}
-            <p className="text-gray-700 mb-4">
-              {locale === 'hi' ? recommendation.reason.hi : recommendation.reason.en}
-            </p>
-
-            {/* Benefits */}
-            <div className="mb-4">
-              <h4 className="text-sm font-semibold text-gray-900 mb-2">
-                {locale === 'en' ? 'Benefits:' : 'लाभ:'}
-              </h4>
-              <ul className="space-y-1">
-                {gemstone.benefits.slice(0, 3).map((benefit, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-sm text-gray-600">
-                    <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    {locale === 'hi' ? benefit.hi : benefit.en}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Wearing Details */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-              <div className="p-2 bg-gray-50 rounded min-w-0">
-                <p className="text-gray-500 text-xs">{locale === 'en' ? 'Metal' : 'धातु'}</p>
-                <p className="font-medium truncate">{locale === 'hi' ? gemstone.metal.hi : gemstone.metal.en}</p>
-              </div>
-              <div className="p-2 bg-gray-50 rounded min-w-0">
-                <p className="text-gray-500 text-xs">{locale === 'en' ? 'Finger' : 'उंगली'}</p>
-                <p className="font-medium truncate">{locale === 'hi' ? gemstone.finger.hi : gemstone.finger.en}</p>
-              </div>
-              <div className="p-2 bg-gray-50 rounded min-w-0">
-                <p className="text-gray-500 text-xs">{locale === 'en' ? 'Weight' : 'वजन'}</p>
-                <p className="font-medium truncate">{locale === 'hi' ? gemstone.weight.hi : gemstone.weight.en}</p>
-              </div>
-              <div className="p-2 bg-gray-50 rounded min-w-0">
-                <p className="text-gray-500 text-xs">{locale === 'en' ? 'Day' : 'दिन'}</p>
-                <p className="font-medium truncate text-xs">{locale === 'hi' ? gemstone.day.hi.split(' ')[0] : gemstone.day.en.split(' ')[0]}</p>
-              </div>
-            </div>
-
-            {/* Mantra */}
-            <div className="mt-4 p-3 bg-orange-50 rounded-lg">
-              <p className="text-sm text-orange-800">
-                <span className="font-semibold">{locale === 'en' ? 'Mantra: ' : 'मंत्र: '}</span>
-                {locale === 'hi' ? gemstone.mantra.hi : gemstone.mantra.en}
-              </p>
-            </div>
-
-            {/* Cautions */}
-            {gemstone.cautions.length > 0 && (
-              <div className="mt-4 p-3 bg-amber-50 rounded-lg">
-                <p className="text-sm font-semibold text-amber-800 mb-1 flex items-center gap-1">
-                  <AlertTriangle className="w-4 h-4" />
-                  {locale === 'en' ? 'Cautions:' : 'सावधानियां:'}
-                </p>
-                <ul className="space-y-1">
-                  {gemstone.cautions.map((caution, idx) => (
-                    <li key={idx} className="text-sm text-amber-700">
-                      • {locale === 'hi' ? caution.hi : caution.en}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+  const renderStone = ({ planet, stone, verdict, strength, reason, role, running }: StoneAdvice, isPrimary = false) => (
+    <Card key={planet} className={`p-6 ${isPrimary ? 'border-2 border-deepteal-400' : ''}`}>
+      <div className="flex items-start gap-4">
+        <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: PLANET_COLORS[planet] }}>
+          <Gem className="w-7 h-7 text-white" aria-hidden />
         </div>
-      </Card>
-    );
-  };
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <h3 className="text-xl font-bold text-gray-900">{stone.name[locale]}</h3>
+            <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${verdict === 'good' ? 'bg-green-100 text-green-900' : 'bg-yellow-100 text-yellow-900'}`}>{VERDICT[verdict]}</span>
+          </div>
+          <p className="text-gray-800 mb-2">{reason[locale]}</p>
+          <p className="text-gray-700 mb-2">{role[locale]} {STRENGTH[strength]}</p>
+          {running && (
+            <p className="text-gray-800 font-medium mb-2">
+              {hi ? `अभी ${GRAHA_NAMES[planet].hi} की ${running === 'mahadasha' ? 'महादशा' : 'अंतर्दशा'} चल रही है।` : `You are in the ${GRAHA_NAMES[planet].en} ${running === 'mahadasha' ? 'Mahadasha' : 'Antardasha'} now.`}
+            </p>
+          )}
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm mt-4">
+            {([
+              [hi ? 'परंपरा में किसके लिए' : 'Traditionally worn for', stone.wornFor],
+              [hi ? 'वजन' : 'Weight', stone.weight],
+              [hi ? 'धातु' : 'Metal', stone.metal],
+              [hi ? 'उंगली' : 'Finger', stone.finger],
+              [hi ? 'दिन' : 'Day', stone.day],
+              [hi ? 'मंत्र (108 बार)' : 'Mantra (108 times)', stone.mantra],
+              [hi ? 'उप-रत्न (विकल्प)' : 'Substitutes (upa-ratna)', stone.substitutes],
+              [hi ? 'ध्यान दें' : 'Please note', stone.care],
+            ] as const).map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-gray-600">{label}</dt>
+                <dd className="font-medium text-gray-900">{value[locale]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </Card>
+  );
+
+  const renderShort = ({ planet, stone, reason }: StoneAdvice, box: string) => (
+    <div key={planet} className={`p-3 rounded-lg border ${box}`}>
+      <p className="font-medium text-gray-900">{stone.name[locale]}</p>
+      <p className="text-sm text-gray-700">{reason[locale]}</p>
+    </div>
+  );
 
   return (
     <ToolLayout
@@ -254,20 +200,20 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <HeroStatCard
                   label={locale === 'en' ? 'Ascendant (Lagna)' : 'लग्न'}
-                  value={`${result.ascendant.sign.symbol} ${locale === 'hi' ? result.ascendant.sign.name.hi : result.ascendant.sign.name.en}`}
-                  subValue={`${locale === 'en' ? 'Lord:' : 'स्वामी:'} ${result.ascendant.lord.charAt(0).toUpperCase() + result.ascendant.lord.slice(1)}`}
+                  value={`${locale === 'hi' ? result.ascendant.sign.name.hi : result.ascendant.sign.name.en}`}
+                  subValue={`${locale === 'en' ? 'Lord:' : 'स्वामी:'} ${GRAHA_NAMES[result.ascendant.lord][locale]}`}
                   colorScheme="warmaccent"
                 />
                 <HeroStatCard
                   label={locale === 'en' ? 'Moon Sign (Rashi)' : 'चंद्र राशि'}
-                  value={`${result.moonSign.sign.symbol} ${locale === 'hi' ? result.moonSign.sign.name.hi : result.moonSign.sign.name.en}`}
-                  subValue={result.moonSign.nakshatra}
+                  value={`${locale === 'hi' ? result.moonSign.sign.name.hi : result.moonSign.sign.name.en}`}
+                  subValue={result.moonSign.nakshatra[locale]}
                   colorScheme="warmaccent"
                 />
                 <HeroStatCard
-                  label={locale === 'en' ? 'Lagna Lord Position' : 'लग्नेश स्थिति'}
-                  value={result.ascendant.lordPosition.sign.symbol}
-                  subValue={locale === 'en' ? `House ${result.ascendant.lordPosition.house}` : `${result.ascendant.lordPosition.house}वां भाव`}
+                  label={hi ? 'आपका रत्न' : 'Your stone'}
+                  value={result.primary.stone.name[locale]}
+                  subValue={GRAHA_NAMES[result.primary.planet][locale]}
                   colorScheme="warmaccent"
                 />
               </div>
@@ -275,7 +221,7 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
               <div className="mt-6">
                 <ShareResult
                   title={locale === 'en' ? 'My Lucky Gemstone Recommendation' : 'मेरी भाग्यशाली रत्न सिफारिश'}
-                  text={`${locale === 'en' ? `My lucky gemstone is ${result.primaryGemstone.gemstone.name.en}!` : `मेरा भाग्यशाली रत्न ${result.primaryGemstone.gemstone.name.hi} है!`}`}
+                  text={`${locale === 'en' ? `My lucky gemstone is ${result.primary.stone.name.en}!` : `मेरा भाग्यशाली रत्न ${result.primary.stone.name.hi} है!`}`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/gemstone-recommender` : `https://www.vastucart.in/${locale}/tools/gemstone-recommender`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
@@ -284,59 +230,67 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
             </HeroResultCard>
 
             {/* Primary Gemstone */}
-            <SectionCard title={locale === 'en' ? 'Your Primary Lucky Gemstone' : 'आपका प्राथमिक भाग्यशाली रत्न'} icon={<Gem className="w-5 h-5 text-deepteal-600" />} accentBorder="warmaccent">
-              {renderGemstoneCard(result.primaryGemstone, true)}
+            <SectionCard title={locale === 'en' ? 'Your Primary Lucky Gemstone' : 'आपका प्राथमिक भाग्यशाली रत्न'} icon={<Gem className="w-5 h-5 text-deepteal-600" />} accentBorder="deepteal">
+              {result.birthTimeSensitive && (
+                <p className="mb-4 text-gray-800">
+                  {hi ? 'आपके दिए समय के दस मिनट के भीतर लग्न बदल जाता है और उसके साथ रत्न भी। कुछ खरीदने से पहले सही जन्म समय जाँच लें।' : 'Your rising sign changes within ten minutes of the time you gave, and the stone changes with it. Check your exact birth time before you buy anything.'}
+                </p>
+              )}
+              {renderStone(result.primary, true)}
             </SectionCard>
 
-            {/* Secondary Gemstones */}
-            {result.secondaryGemstones.length > 0 && (
-              <SectionCard title={locale === 'en' ? 'Alternative Gemstones' : 'वैकल्पिक रत्न'}>
-                <div className="space-y-4">
-                  {result.secondaryGemstones.map((rec) => renderGemstoneCard(rec))}
-                </div>
-              </SectionCard>
-            )}
-
-            {/* Gemstones to Avoid */}
-            {result.gemstonesToAvoid.length > 0 && (
-              <SectionCard title={locale === 'en' ? 'Gemstones to Avoid' : 'बचने योग्य रत्न'} icon={<X className="w-5 h-5 text-red-500" />}>
-                <div className="space-y-3">
-                  {result.gemstonesToAvoid.map((item) => (
-                    <div
-                      key={item.gemstone.planet}
-                      className="flex items-center gap-3 p-3 bg-red-50 rounded-lg border border-red-200"
-                    >
-                      <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center opacity-50"
-                        style={{ backgroundColor: item.gemstone.color }}
-                      >
-                        <X className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="font-medium text-gray-900">
-                          {locale === 'hi' ? item.gemstone.name.hi : item.gemstone.name.en}
-                        </p>
-                        <p className="text-sm text-red-600">
-                          {locale === 'hi' ? item.reason.hi : item.reason.en}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SectionCard>
-            )}
-
-            {/* Wearing Instructions */}
-            <SectionCard title={locale === 'en' ? 'Wearing Instructions' : 'धारण करने के निर्देश'} icon={<Info className="w-5 h-5 text-deepteal-600" />} accentBorder="deepteal">
-              <p className="text-deepteal-900">
-                {locale === 'hi' ? result.wearingInstructions.hi : result.wearingInstructions.en}
+            {/* When to wear it first */}
+            <SectionCard title={hi ? 'पहली बार कब पहनें' : 'When to Wear It First'} icon={<Info className="w-5 h-5 text-deepteal-600" />} accentBorder="deepteal">
+              <p className="text-gray-700 mb-3">
+                {hi
+                  ? `शुक्ल पक्ष का ${result.primary.stone.day.hi}, सूर्योदय के बाद के पहले घंटे में। यह ${GRAHA_NAMES[result.primary.planet].hi} की होरा होती है। चतुर्थी, नवमी और चतुर्दशी छोड़ी गई हैं।`
+                  : `A ${result.primary.stone.day.en} of the waxing Moon, in the first hour after sunrise, which is the hora of ${GRAHA_NAMES[result.primary.planet].en}. The 4th, 9th and 14th lunar days are left out.`}
+              </p>
+              <ul className="space-y-2">
+                {result.wearingDays.map(({ day, from, to }) => (
+                  <li key={from.getTime()} className="p-3 rounded-lg bg-deepteal-50 text-gray-900 font-medium">
+                    {new Date(Date.UTC(day.year, day.month - 1, day.day)).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
+                    {', '}{clock(from)} {hi ? 'से' : 'to'} {clock(to)}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm text-gray-700 mt-3">
+                {hi ? 'समय आपके जन्म स्थान के सूर्योदय से हैं। दूसरे शहर में हों तो वहाँ का सूर्योदय लें।' : 'Times follow sunrise at your birth place. If you live elsewhere, use the sunrise there.'}
               </p>
             </SectionCard>
 
-            {/* General Guidance */}
-            <SectionCard title={locale === 'en' ? 'General Guidance' : 'सामान्य मार्गदर्शन'}>
+            {/* Moon sign stone */}
+            <SectionCard title={hi ? 'आपका राशि रत्न' : 'Your Rashi Ratna'}>
+              <p className="text-gray-800">
+                {hi
+                  ? `${result.moonSign.sign.name.hi} चंद्र राशि का रत्न ${result.rashiStone.stone.name.hi} है। आपके लग्न से देखने पर: ${VERDICT[result.rashiStone.verdict]}। ${result.rashiStone.reason.hi}`
+                  : `The stone of the ${result.moonSign.sign.name.en} Moon sign is ${result.rashiStone.stone.name.en}. Checked against your ascendant: ${VERDICT[result.rashiStone.verdict].toLowerCase()}. ${result.rashiStone.reason.en}`}
+              </p>
+            </SectionCard>
+
+            {result.others.length > 0 && (
+              <SectionCard title={locale === 'en' ? 'Other Stones That Suit You' : 'आपके लिए अन्य रत्न'}>
+                <div className="space-y-4">{result.others.map((advice) => renderStone(advice))}</div>
+              </SectionCard>
+            )}
+
+            {result.avoid.length > 0 && (
+              <SectionCard title={locale === 'en' ? 'Gemstones to Avoid' : 'बचने योग्य रत्न'} icon={<X className="w-5 h-5 text-red-700" />}>
+                <div className="space-y-3">{result.avoid.map((advice) => renderShort(advice, 'bg-red-50 border-red-200'))}</div>
+              </SectionCard>
+            )}
+
+            {result.neutral.length > 0 && (
+              <SectionCard title={hi ? 'जिनकी आवश्यकता नहीं' : 'Stones You Do Not Need'}>
+                <div className="space-y-3">{result.neutral.map((advice) => renderShort(advice, 'bg-gray-50 border-gray-200'))}</div>
+              </SectionCard>
+            )}
+
+            <SectionCard title={hi ? 'गोमेद और लहसुनिया' : "Hessonite and Cat's Eye"}>
               <p className="text-gray-700">
-                {locale === 'hi' ? result.generalGuidance.hi : result.generalGuidance.en}
+                {hi
+                  ? `राहु और केतु किसी राशि के स्वामी नहीं हैं, इसलिए भाव के नियम से उनके रत्न तय नहीं हो सकते।${result.nodePeriod ? ` आपकी ${GRAHA_NAMES[result.nodePeriod].hi} महादशा चल रही है, फिर भी` : ''} इन्हें पूरी कुंडली दिखाए बिना न पहनें।`
+                  : `Rahu and Ketu rule no sign, so the rule of houses cannot decide on their stones.${result.nodePeriod ? ` You are in the ${GRAHA_NAMES[result.nodePeriod].en} Mahadasha, but even so,` : ''} ${result.nodePeriod ? 'do' : 'Do'} not wear them until someone has read your whole chart.`}
               </p>
             </SectionCard>
 
@@ -344,19 +298,14 @@ export default function GemstoneRecommenderCalculator({ locale }: GemstoneRecomm
             <SectionCard title={locale === 'en' ? 'Important Disclaimer' : 'महत्वपूर्ण अस्वीकरण'} icon={<AlertTriangle className="w-5 h-5 text-warmaccent-600" />} accentBorder="warmaccent">
               <div className="space-y-3 text-warmaccent-800">
                 <p>
-                  {locale === 'en'
-                    ? 'This is a computerized analysis based on your birth chart. Gemstone recommendations are complex and depend on many factors including current planetary periods (Dasha), transits, and specific life situations.'
-                    : 'यह आपकी जन्म कुंडली पर आधारित एक कंप्यूटरीकृत विश्लेषण है। रत्न सिफारिशें जटिल हैं और कई कारकों पर निर्भर करती हैं जिसमें वर्तमान ग्रह दशा, गोचर और विशिष्ट जीवन स्थितियां शामिल हैं।'}
+                  {hi
+                    ? 'रत्न पहनना परंपरा और विश्वास का विषय है। इसका प्रभाव विज्ञान से सिद्ध नहीं है और यह इलाज, पढ़ाई या आर्थिक सलाह का स्थान नहीं ले सकता।'
+                    : 'Wearing a stone is a matter of tradition and belief. Its effect is not proven by science, and it does not replace medical care, study or financial advice.'}
                 </p>
-                <p className="font-semibold">
-                  {locale === 'en'
-                    ? 'We strongly recommend consulting an experienced Vedic astrologer before purchasing and wearing any gemstone, especially powerful ones like Blue Sapphire (Neelam).'
-                    : 'हम किसी भी रत्न, विशेषकर नीलम जैसे शक्तिशाली रत्न खरीदने और पहनने से पहले अनुभवी वैदिक ज्योतिषी से परामर्श करने की दृढ़ता से सलाह देते हैं।'}
-                </p>
-                <p className="text-sm">
-                  {locale === 'en'
-                    ? 'Improper gemstone selection can potentially cause harm. Always trial powerful stones for 3-7 days before permanent wear.'
-                    : 'गलत रत्न चयन संभावित रूप से नुकसान पहुंचा सकता है। शक्तिशाली रत्नों को स्थायी रूप से पहनने से पहले हमेशा 3-7 दिनों का परीक्षण करें।'}
+                <p>
+                  {hi
+                    ? 'ज्योतिषियों में मतभेद है: कुछ केवल लग्नेश का रत्न देते हैं, कुछ चल रही दशा का। महँगा पत्थर लेने से पहले किसी अनुभवी ज्योतिषी को पूरी कुंडली दिखाएँ और प्रयोगशाला की रिपोर्ट लें।'
+                    : 'Astrologers differ: some give only the stone of the ascendant lord, others that of the running period. Before paying for a costly stone, show your whole chart to an experienced astrologer and ask for a laboratory report.'}
                 </p>
               </div>
             </SectionCard>

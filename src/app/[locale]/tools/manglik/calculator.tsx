@@ -18,31 +18,8 @@ import {
   calculateFullChart,
 } from '@/lib/astrology';
 
-import { manglikOf, type ManglikGrade, type ManglikResult } from '@/lib/astrology/manglik';
+import { MANGLIK_TEXT, manglikOf, type ManglikResult } from '@/lib/astrology/manglik';
 import { HOUSE_EFFECTS, REMEDIES } from '@/lib/astrology/data/manglik-data';
-
-const GRADE: Record<ManglikGrade | 'cancelled', { title: { en: string; hi: string }; text: { en: string; hi: string } }> = {
-  none: {
-    title: { en: 'Not Manglik', hi: 'मांगलिक नहीं' },
-    text: { en: 'Mars is in none of the Manglik houses from the ascendant, the Moon or Venus.', hi: 'लग्न, चंद्र या शुक्र से मंगल किसी भी मांगलिक भाव में नहीं है।' },
-  },
-  mild: {
-    title: { en: 'Mildly Manglik (Anshik)', hi: 'आंशिक मांगलिक' },
-    text: { en: 'Mars counts from one of the three references. This is common, and most families do not treat it as an obstacle.', hi: 'तीन में से एक गणना से मंगल दोष बनता है। यह आम है और अधिकतर परिवार इसे बाधा नहीं मानते।' },
-  },
-  medium: {
-    title: { en: 'Manglik, medium', hi: 'मध्यम मांगलिक' },
-    text: { en: 'Mars counts from two of the three references. Tradition advises comparing it with the partner’s chart.', hi: 'तीन में से दो गणनाओं से मंगल दोष बनता है। परंपरा इसे साथी की कुंडली से मिलाने की सलाह देती है।' },
-  },
-  full: {
-    title: { en: 'Fully Manglik (Purna)', hi: 'पूर्ण मांगलिक' },
-    text: { en: 'Mars counts from the ascendant, the Moon and Venus. Tradition advises a partner whose chart has it too.', hi: 'लग्न, चंद्र और शुक्र तीनों से मंगल दोष बनता है। परंपरा ऐसे साथी की सलाह देती है जिसकी कुंडली में भी यह हो।' },
-  },
-  cancelled: {
-    title: { en: 'Manglik, but cancelled', hi: 'मांगलिक, पर दोष निरस्त' },
-    text: { en: 'Mars is in a Manglik house, but a traditional exception sets the dosha aside.', hi: 'मंगल मांगलिक भाव में है, पर एक पारंपरिक अपवाद के कारण दोष नहीं माना जाता।' },
-  },
-};
 
 const FROM = {
   lagna: { en: 'From the ascendant', hi: 'लग्न से' },
@@ -98,7 +75,7 @@ export default function ManglikCalculator({ locale }: ManglikCalculatorProps) {
 
   const isManglik = !!result && result.grade !== 'none';
   const stillCounts = isManglik && !result.cancelled;
-  const shown = result ? GRADE[result.cancelled ? 'cancelled' : result.grade] : null;
+  const shown = result ? MANGLIK_TEXT[result.cancelled ? 'cancelled' : result.grade] : null;
 
   // Get severity color
   const getSeverityColor = (severity: string) => {

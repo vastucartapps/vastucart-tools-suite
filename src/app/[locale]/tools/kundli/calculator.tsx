@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Calculator, RefreshCw, Loader2, Crown } from 'lucide-react';
+import { Calculator, RefreshCw, Loader2, Crown, Printer } from 'lucide-react';
 
 import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { ToolLayout } from '@/components/tools/tool-layout';
@@ -12,10 +12,11 @@ import { ShareResult } from '@/components/tools/share-result';
 import { EducationalSection } from '@/components/tools/educational-section';
 import { RelatedToolsSection, RelatedTool } from '@/components/tools/related-tools-section';
 
-import {
-  calculateFullChart,
-  type FullChartData,
-} from '@/lib/astrology';
+import { NorthChart } from '@/components/tools/north-chart';
+import { PlanetBoxes } from '@/components/tools/planet-boxes';
+import { YogaCard } from '@/components/tools/yoga-card';
+import { Link } from '@/i18n/navigation';
+import { buildKundli, type KundliReport } from '@/lib/astrology/kundli-report';
 
 import {
   PLANET_ABBREVIATIONS,
@@ -40,7 +41,8 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
   const form = useBirthForm(locale);
 
   // Result state
-  const [chart, setChart] = useState<FullChartData | null>(null);
+  const [report, setReport] = useState<KundliReport | null>(null);
+  const chart = report?.chart ?? null;
   const [isCalculating, setIsCalculating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [chartStyle, setChartStyle] = useState<'simplified' | 'vedic'>('simplified');
@@ -58,9 +60,7 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
 
     setTimeout(() => {
       try {
-        const result = calculateFullChart(birth);
-
-        setChart(result);
+        setReport(buildKundli(birth));
       } catch (err) {
         setError(locale === 'en' ? 'Calculation error. Please check inputs.' : 'गणना त्रुटि। कृपया इनपुट जांचें।');
       } finally {
@@ -71,7 +71,7 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
 
   const handleReset = () => {
     form.reset();
-    setChart(null);
+    setReport(null);
     setError(null);
   };
 
@@ -91,6 +91,9 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
   };
 
   const planetsByHouse = chart ? getPlanetsByHouse() : {};
+
+  const hi = locale === 'hi';
+  const day = (date: Date) => date.toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 
   const educational = t.raw('educational') as { title: string; content: string[] };
   const relatedTools = t.raw('relatedTools') as RelatedTool[];
@@ -192,12 +195,15 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                     <div className="text-xs text-white/90 uppercase tracking-wider mb-1">
                       {locale === 'en' ? 'Pada' : 'पाद'}
                     </div>
+                    <div className="text-lg font-bold text-white">{chart.moonSign.pada}</div>
                   </div>
                 </div>
 
                 <ShareResult
-                  title="My Kundli - Birth Chart"
-                  text={`My Lagna is ${RASHI_NAMES[chart.lagna.sign.index].en} and Moon Sign is ${RASHI_NAMES[chart.moonSign.sign.index].en}. Generate your Kundli:`}
+                  title={hi ? 'मेरी जन्मकुंडली' : 'My Kundli - Birth Chart'}
+                  text={hi
+                    ? `मेरा लग्न ${RASHI_NAMES[chart.lagna.sign.index].hi} और चंद्र राशि ${RASHI_NAMES[chart.moonSign.sign.index].hi} है। अपनी कुंडली बनाएँ:`
+                    : `My Lagna is ${RASHI_NAMES[chart.lagna.sign.index].en} and Moon Sign is ${RASHI_NAMES[chart.moonSign.sign.index].en}. Generate your Kundli:`}
                   url={locale === 'en' ? `https://www.vastucart.in/tools/kundli` : `https://www.vastucart.in/${locale}/tools/kundli`}
                   shareLabel={tCommon('share')}
                   copiedLabel={locale === 'en' ? 'Copied!' : 'कॉपी हो गया!'}
@@ -237,283 +243,29 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                   </div>
                 </div>
 
-                {/* Simplified Chart - Box Grid */}
-                {chartStyle === 'simplified' && (
-                  <div className="max-w-md mx-auto">
-                    <div className="grid grid-cols-4 gap-1 border-2 border-gray-800 aspect-square">
-                      {/* North Indian Style Chart - 4x4 grid with diagonal layout */}
-                      {/* Row 1 */}
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">12</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[12]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-deepteal-50">
-                        <span className="text-xs text-deepteal-700 font-bold">1 (Asc)</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[1]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">2</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[2]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">3</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[3]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Row 2 */}
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">11</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[11]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="col-span-2 row-span-2 border border-gray-400 p-3 flex items-center justify-center bg-gradient-to-br from-warmaccent-100 to-deepteal-100">
-                        <div className="text-center">
-                          <div className="text-lg font-bold text-deepteal-700">
-                            {locale === 'hi' ? RASHI_NAMES[chart.lagna.sign.index].hi : RASHI_NAMES[chart.lagna.sign.index].en}
-                          </div>
-                          <div className="text-3xl">{RASHI_NAMES[chart.lagna.sign.index].symbol}</div>
-                          <div className="text-sm text-gray-600">{locale === 'en' ? 'Lagna' : 'लग्न'}</div>
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">4</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[4]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Row 3 */}
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">10</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[10]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">5</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[5]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Row 4 */}
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">9</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[9]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">8</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[8]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">7</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[7]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="border border-gray-400 p-2 flex flex-col justify-between bg-gray-50">
-                        <span className="text-xs text-gray-500">6</span>
-                        <div className="text-xs font-bold text-center">
-                          {planetsByHouse[6]?.map(p => (
-                            <span key={p} className="inline-block mx-0.5" style={{ color: PLANET_COLORS[p] }}>
-                              {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-xs text-gray-500 text-center mt-3">
-                      {locale === 'en' ? 'Simplified Lagna Chart (Whole Sign Houses)' : 'सरल लग्न कुंडली (पूर्ण राशि भाव)'}
-                    </p>
-                  </div>
-                )}
-
-                {/* Vedic Diamond Chart - Traditional North Indian Style */}
-                {/* Houses are FIXED, Rashi numbers change based on Lagna */}
-                {/* PLANET POSITIONING RULE: Planets go near BASE LINE of each triangle */}
-                {chartStyle === 'vedic' && (() => {
-                  const lagnaIndex = chart.lagna.sign.index;
-                  const getRashiForHouse = (houseNum: number) => ((lagnaIndex + houseNum - 1) % 12) + 1;
-
-                  // Horizontal planets (for diamonds and top/bottom triangles)
-                  const renderPlanetsHorizontal = (houseNum: number) => {
-                    const planets = planetsByHouse[houseNum] || [];
-                    if (planets.length === 0) return null;
-                    return planets.map((p, i) => (
-                      <tspan key={p} fill={PLANET_COLORS[p]}>
-                        {i > 0 ? ' ' : ''}{locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                      </tspan>
-                    ));
-                  };
-
-                  // Vertical stacked planets (for left/right side triangles: 3, 5, 9, 11)
-                  const renderPlanetsVertical = (houseNum: number, baseX: number, baseY: number, anchor: 'start' | 'end') => {
-                    const planets = planetsByHouse[houseNum] || [];
-                    if (planets.length === 0) return null;
-                    return planets.map((p, i) => (
-                      <text
-                        key={p}
-                        x={baseX}
-                        y={baseY + (i * 14)}
-                        textAnchor={anchor}
-                        fontSize="10"
-                        fontWeight="bold"
-                        fill={PLANET_COLORS[p]}
-                      >
-                        {locale === 'hi' ? PLANET_ABBREVIATIONS[p].hi : PLANET_ABBREVIATIONS[p].en}
-                      </text>
-                    ));
-                  };
-
-                  return (
-                    <div className="max-w-lg mx-auto">
-                      <svg viewBox="0 0 400 400" className="w-full aspect-square">
-                        {/* Background */}
-                        <rect x="10" y="10" width="380" height="380" fill="#f5f0e7" stroke="#65363a" strokeWidth="2" />
-
-                        {/* Inner diamond connecting midpoints */}
-                        <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#65363a" strokeWidth="1.5" />
-
-                        {/* Diagonal lines from corners to center */}
-                        <line x1="10" y1="10" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
-                        <line x1="390" y1="10" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
-                        <line x1="10" y1="390" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
-                        <line x1="390" y1="390" x2="200" y2="200" stroke="#65363a" strokeWidth="1" />
-
-                        {/* ===== HOUSE 1 - Top Diamond (Ascendant) ===== */}
-                        {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <polygon points="200,10 295,105 200,200 105,105" fill="#432326" stroke="#65363a" strokeWidth="1.5" />
-                        <text x="200" y="70" textAnchor="middle" fontSize="14" fill="#b37f74" fontWeight="bold">{getRashiForHouse(1)}</text>
-                        <text x="200" y="110" textAnchor="middle" fontSize="11" fontWeight="bold">{renderPlanetsHorizontal(1)}</text>
-
-                        {/* ===== HOUSE 2 - Top-Left Corner  ===== */}
-                        {/* Reverse triangle - base at TOP, planets near TOP BORDER */}
-                        <text x="105" y="60" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(2)}</text>
-                        <text x="55" y="25" textAnchor="start" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(2)}</text>
-
-                        {/* ===== HOUSE 3 - Left Upper Side  ===== */}
-                        {/* Base at LEFT edge - planets STACKED VERTICALLY at left */}
-                        <text x="57" y="105" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(3)}</text>
-                        {renderPlanetsVertical(3, 18, 60, 'start')}
-
-                        {/* ===== HOUSE 4 - Left Diamond ===== */}
-                        {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="70" y="200" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(4)}</text>
-                        <text x="105" y="200" textAnchor="middle" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(4)}</text>
-
-                        {/* ===== HOUSE 5 - Left Lower Side  ===== */}
-                        {/* Base at LEFT edge - planets STACKED VERTICALLY at left */}
-                        <text x="57" y="300" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(5)}</text>
-                        {renderPlanetsVertical(5, 18, 255, 'start')}
-
-                        {/* ===== HOUSE 6 - Bottom-Left Corner  ===== */}
-                        {/* Normal triangle - base at BOTTOM, planets near BOTTOM BORDER */}
-                        <text x="105" y="345" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(6)}</text>
-                        <text x="55" y="380" textAnchor="start" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(6)}</text>
-
-                        {/* ===== HOUSE 7 - Bottom Diamond ===== */}
-                        {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="200" y="335" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(7)}</text>
-                        <text x="200" y="295" textAnchor="middle" fontSize="11" fontWeight="bold">{renderPlanetsHorizontal(7)}</text>
-
-                        {/* ===== HOUSE 8 - Bottom-Right Corner  ===== */}
-                        {/* Normal triangle - base at BOTTOM, planets near BOTTOM BORDER */}
-                        <text x="295" y="345" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(8)}</text>
-                        <text x="345" y="380" textAnchor="end" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(8)}</text>
-
-                        {/* ===== HOUSE 9 - Right Lower Side  ===== */}
-                        {/* Base at RIGHT edge - planets STACKED VERTICALLY at right */}
-                        <text x="343" y="300" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(9)}</text>
-                        {renderPlanetsVertical(9, 382, 255, 'end')}
-
-                        {/* ===== HOUSE 10 - Right Diamond ===== */}
-                        {/* Plenty of space - planets CENTER-ALIGNED */}
-                        <text x="330" y="200" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(10)}</text>
-                        <text x="295" y="200" textAnchor="middle" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(10)}</text>
-
-                        {/* ===== HOUSE 11 - Right Upper Side  ===== */}
-                        {/* Base at RIGHT edge - planets STACKED VERTICALLY at right */}
-                        <text x="343" y="105" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(11)}</text>
-                        {renderPlanetsVertical(11, 382, 60, 'end')}
-
-                        {/* ===== HOUSE 12 - Top-Right Corner  ===== */}
-                        {/* Reverse triangle - base at TOP, planets near TOP BORDER */}
-                        <text x="295" y="60" textAnchor="middle" fontSize="13" fill="#b37f74">{getRashiForHouse(12)}</text>
-                        <text x="345" y="25" textAnchor="end" fontSize="10" fontWeight="bold">{renderPlanetsHorizontal(12)}</text>
-
-                        {/* Center - Lagna info */}
-                        <circle cx="200" cy="200" r="35" fill="#432326" stroke="#65363a" strokeWidth="1.5" />
-                        <text x="200" y="195" textAnchor="middle" fontSize="18" fill="#b37f74">
-                          {RASHI_NAMES[chart.lagna.sign.index].symbol}
-                        </text>
-                        <text x="200" y="215" textAnchor="middle" fontSize="10" fill="#b37f74" fontWeight="500">
-                          {locale === 'en' ? 'Lagna' : 'लग्न'}
-                        </text>
-                      </svg>
-                      <p className="text-xs text-gray-500 text-center mt-3">
-                        {locale === 'en' ? 'Traditional North Indian Vedic Chart' : 'पारंपरिक उत्तर भारतीय वैदिक कुंडली'}
-                      </p>
-                    </div>
-                  );
-                })()}
+                {report && (chartStyle === 'vedic'
+                  ? <NorthChart chart={report.charts.rashi} locale={locale} title={hi ? 'उत्तर भारतीय कुंडली। ऊपर का खाना पहला भाव है; अंक राशि के हैं, 1 मेष से 12 मीन तक।' : 'North Indian chart. The top box is the 1st house; the numbers are signs, 1 for Aries to 12 for Pisces.'} />
+                  : (
+                    <>
+                      <PlanetBoxes chart={report.charts.rashi} locale={locale} />
+                      <p className="text-xs text-gray-600 text-center mt-3">{hi ? 'सरल लग्न कुंडली। अंक भाव के हैं।' : 'Simplified Lagna chart. The numbers are houses.'}</p>
+                    </>
+                  ))}
               </Card>
+
+              {/* Divisional charts */}
+              {report && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{hi ? 'नवांश कुंडली (D-9)' : 'Navamsha Chart (D-9)'}</h3>
+                    <NorthChart chart={report.charts.navamsha} locale={locale} title={hi ? 'विवाह और ग्रहों के वास्तविक बल के लिए देखी जाती है।' : 'Read for marriage and for how strong each planet really is.'} />
+                  </Card>
+                  <Card className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{hi ? 'दशमांश कुंडली (D-10)' : 'Dashamsha Chart (D-10)'}</h3>
+                    <NorthChart chart={report.charts.dashamsha} locale={locale} title={hi ? 'करियर के लिए देखी जाती है। इसका लग्न लगभग हर 12 मिनट में बदलता है, इसलिए सही जन्म समय चाहिए।' : 'Read for career. Its rising sign changes about every 12 minutes, so it needs an exact birth time.'} />
+                  </Card>
+                </div>
+              )}
 
               {/* Planetary Positions Table */}
               <Card className="p-6">
@@ -632,8 +384,8 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                         </span>
                       </div>
                       <div className="text-sm text-gray-600">
-                        {chart.dasha.mahadasha.startDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')} -{' '}
-                        {chart.dasha.mahadasha.endDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')}
+                        {day(chart.dasha.mahadasha.startDate)} -{' '}
+                        {day(chart.dasha.mahadasha.endDate)}
                       </div>
                     </div>
                   )}
@@ -652,8 +404,8 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                         </span>
                       </span>
                       <span className="text-xs text-gray-500">
-                        {chart.dasha.antardasha.startDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')} -{' '}
-                        {chart.dasha.antardasha.endDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')}
+                        {day(chart.dasha.antardasha.startDate)} -{' '}
+                        {day(chart.dasha.antardasha.endDate)}
                       </span>
                     </div>
                   )}
@@ -672,13 +424,75 @@ export default function KundliCalculator({ locale }: KundliCalculatorProps) {
                         </span>
                       </span>
                       <span className="text-xs text-gray-500">
-                        {chart.dasha.pratyantardasha.startDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')} -{' '}
-                        {chart.dasha.pratyantardasha.endDate.toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-US')}
+                        {day(chart.dasha.pratyantardasha.startDate)} -{' '}
+                        {day(chart.dasha.pratyantardasha.endDate)}
                       </span>
                     </div>
                   )}
                 </div>
               </Card>
+
+              {report && (
+                <>
+                  <Card className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{hi ? 'महादशा समय-रेखा (120 वर्ष)' : 'Mahadasha Timeline (120 years)'}</h3>
+                    <ul className="divide-y divide-gray-200">
+                      {report.mahadashas.map((m) => {
+                        const running = m.startDate.getTime() === chart.dasha.mahadasha?.startDate.getTime();
+                        return (
+                          <li key={m.startDate.getTime()} className={`flex justify-between gap-4 py-2 px-3 text-sm ${running ? 'bg-deepteal-50 font-semibold' : ''}`}>
+                            <span className="text-gray-900">{PLANET_FULL_NAMES[m.planet][locale]}{running && (hi ? ' (चल रही है)' : ' (running)')}</span>
+                            <span className="text-gray-700">{day(m.startDate)} - {day(m.endDate)}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </Card>
+
+                  <Card className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{hi ? 'दोष' : 'Doshas'}</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {report.doshas.map((dosha) => (
+                        <div key={dosha.id} className={`p-4 rounded-lg border ${dosha.present ? 'bg-warmaccent-50 border-warmaccent-200' : 'bg-green-50 border-green-200'}`}>
+                          <h4 className="font-semibold text-gray-900">{dosha.name[locale]}</h4>
+                          <p className="font-medium text-deepteal-800 mt-1">{dosha.status[locale]}</p>
+                          <p className="text-sm text-gray-700 mt-1">{dosha.detail[locale]}</p>
+                          <Link href={dosha.link} className="inline-block mt-2 text-sm text-deepteal-700 underline">{hi ? 'कारण और उपाय देखें' : 'See the reasons and remedies'}</Link>
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+
+                  <Card className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-4">{hi ? 'आपकी कुंडली के योग' : 'Yogas in Your Chart'}</h3>
+                    {report.yogas.length > 0 ? (
+                      <div className="space-y-4">{report.yogas.map(({ yoga, when }, i) => <YogaCard key={`${yoga.id}-${i}`} yoga={yoga} when={when} locale={locale} />)}</div>
+                    ) : (
+                      <p className="text-gray-700">{hi ? 'कोई बलवान या मध्यम योग नहीं बना। अधिकतर कुंडलियों में एक-दो योग ही होते हैं।' : 'No strong or average yoga is formed. Most charts have only one or two.'}</p>
+                    )}
+                  </Card>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="p-6">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">{hi ? 'करियर (10वाँ भाव)' : 'Career (10th House)'}</h3>
+                      <p className="text-gray-700">{report.career.summary[locale]}</p>
+                      <Link href="/tools/career-predictor" className="inline-block mt-3 text-sm text-deepteal-700 underline">{hi ? 'करियर का पूरा विश्लेषण' : 'Full career reading'}</Link>
+                    </Card>
+                    <Card className="p-6">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-3">{hi ? 'विवाह (7वाँ भाव)' : 'Marriage (7th House)'}</h3>
+                      <p className="text-gray-700">{report.marriage.summary[locale]}</p>
+                      <Link href="/tools/marriage-timing-predictor" className="inline-block mt-3 text-sm text-deepteal-700 underline">{hi ? 'विवाह समय का पूरा विश्लेषण' : 'Full marriage timing'}</Link>
+                    </Card>
+                  </div>
+
+                  <div className="text-center print:hidden">
+                    <Button onClick={() => window.print()} variant="secondary">
+                      <Printer className="w-4 h-4 mr-2" />
+                      {hi ? 'प्रिंट करें या PDF सहेजें' : 'Print or save as PDF'}
+                    </Button>
+                  </div>
+                </>
+              )}
             </div>
           )}
 
