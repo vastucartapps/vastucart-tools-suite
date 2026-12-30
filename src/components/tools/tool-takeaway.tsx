@@ -1,3 +1,4 @@
+import { LastUpdated } from '@/components/seo/last-updated';
 import { getTakeaway } from '@/lib/tools/takeaway';
 
 /**
@@ -74,6 +75,7 @@ export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'h
           </div>
         ))}
       </dl>
+      <LastUpdated locale={locale} path={`/tools/${slug}`} className="mt-5 text-sm text-gray-600" />
     </section>
   );
 }

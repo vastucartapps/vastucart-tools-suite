@@ -19,10 +19,10 @@ import {
   parseLifePathParam,
   LIFE_PATH_NUMBERS,
 } from '@/lib/numerology/life-path-pages';
+import { LastUpdated } from '@/components/seo/last-updated';
+import { pageDates } from '@/lib/seo/page-dates';
 
 const HERO_IMAGE = 'https://www.vastucart.in/images/blog/life-path-number/hero.webp';
-const PUBLISHED_AT = '2025-01-15T00:00:00.000Z';
-const UPDATED_AT = '2026-04-14T00:00:00.000Z';
 
 type Props = {
   params: Promise<{ locale: string; number: string }>;
@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   ]);
   const description = clampDescription(metaDescriptionFor(meaning, locale), 160);
   const keywords = keywordsFor(n, locale);
+  const dates = pageDates(locale, `/tools/life-path-number/${n}`);
 
   return {
     title: { absolute: title },
@@ -87,8 +88,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'VastuCart',
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       images: [{ url: HERO_IMAGE, width: 1200, height: 630, alt: title }],
-      publishedTime: PUBLISHED_AT,
-      modifiedTime: UPDATED_AT,
+      publishedTime: dates.published,
+      modifiedTime: dates.modified,
       authors: [PRIMARY_AUTHOR.profileUrl],
     },
     twitter: {
@@ -112,6 +113,8 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
   const title = pageTitleFor(n, meaning, locale);
   const description = metaDescriptionFor(meaning, locale);
   const faqs = buildFaqsFor(n, meaning, locale);
+  const heading = locale === 'hi' ? `मूलांक ${n}: ${meaning.title.hi}` : `Life Path Number ${n}: ${meaning.title.en}`;
+  const dates = pageDates(locale, `/tools/life-path-number/${n}`);
   const wordCount = estimatedWordCount(meaning, locale);
   const calculatorHref =
     '/tools/life-path-number';
@@ -133,9 +136,10 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
         numberLabel={numberLabel}
         pagePath={`/tools/life-path-number/${n}`}
         title={title}
+        headline={heading}
         description={description}
-        datePublished={PUBLISHED_AT}
-        dateModified={UPDATED_AT}
+        datePublished={dates.published}
+        dateModified={dates.modified}
         heroImageUrl={HERO_IMAGE}
         faqs={faqs}
         articleSection={locale === 'hi' ? 'अंकशास्त्र' : 'Numerology'}
@@ -192,15 +196,14 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
             data-speakable
             className="text-3xl md:text-5xl font-bold text-deepteal-900 leading-tight mb-3"
           >
-            {locale === 'hi'
-              ? `मूलांक ${n}: ${meaning.title.hi}`
-              : `Life Path Number ${n}: ${meaning.title.en}`}
+            {heading}
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p data-speakable className="text-lg text-gray-600 max-w-2xl mx-auto">
             {locale === 'hi'
               ? 'अंकशास्त्र के प्राचीन शास्त्रों पर आधारित — VastuCart सम्पादकीय टीम द्वारा समीक्षित।'
               : 'Grounded in classical numerology and reviewed by the VastuCart editorial team.'}
           </p>
+          <LastUpdated locale={locale} path={`/tools/life-path-number/${n}`} className="mt-4 text-sm text-gray-600" />
         </header>
 
         {/* Editorial byline — team review (Person entity at /authors/vastucart-editorial) */}

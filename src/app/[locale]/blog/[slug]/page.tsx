@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { pageDates } from '@/lib/seo/page-dates';
 import { notFound } from 'next/navigation';
 import { getPostBySlug, getAllPosts, getRelatedPosts } from '@/content/blog/posts';
 import BlogContent from '@/components/blog/blog-content';
@@ -126,8 +127,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       imageUrl: heroImage,
       type: 'article',
       article: {
-        publishedTime: post.publishedAt,
-        modifiedTime: post.updatedAt,
+        publishedTime: pageDates('en', `/blog/${post.slug}`).published,
+        modifiedTime: pageDates('en', `/blog/${post.slug}`).modified,
         authors: ['VastuCart'],
         section: post.category,
         tags: post.seo.keywords,
@@ -197,8 +198,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         slug={slug}
         title={post.title}
         description={post.seo.metaDescription}
-        datePublished={post.publishedAt}
-        dateModified={post.updatedAt}
+        datePublished={pageDates('en', `/blog/${post.slug}`).published}
+        dateModified={pageDates('en', `/blog/${post.slug}`).modified}
         heroImageUrl={heroImageUrl}
         faqs={post.faqs}
         articleSection={post.category}

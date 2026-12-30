@@ -19,6 +19,8 @@ interface ToolLayoutProps {
   categoryLabel: string;
   children: ReactNode;
   isPremium?: boolean;
+  /** False for a tool with its own result page: products and consultations belong beside a result, not a form. */
+  showRelated?: boolean;
 }
 
 export function ToolLayout({
@@ -30,6 +32,7 @@ export function ToolLayout({
   categoryLabel,
   children,
   isPremium = false,
+  showRelated = true,
 }: ToolLayoutProps) {
   const locale = useLocale();
 
@@ -136,7 +139,7 @@ export function ToolLayout({
       {/* Main Content */}
       <div className="max-w-4xl mx-auto px-4 pb-16">
         {children}
-        <NetworkRelated placement="tool-result-related" topic={category} context={`${title} ${categoryLabel}`} />
+        {showRelated && <NetworkRelated placement="tool-result-related" topic={category} context={`${title} ${categoryLabel}`} />}
 
         {/* Legal Disclaimer */}
         <LegalDisclaimer locale={locale as 'en' | 'hi'} />

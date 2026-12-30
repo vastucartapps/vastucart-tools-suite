@@ -19,6 +19,7 @@
  */
 import {
   EntityGraph,
+  buildAuthorNode,
   buildOrganizationNode,
   buildWebSiteNode,
   buildBreadcrumbListNode,
@@ -26,6 +27,7 @@ import {
   buildSpeakableNode,
   localeUrl,
 } from './entity-graph';
+import { pageDates, type PageDates } from '@/lib/seo/page-dates';
 import type { Concept, ConceptCategory } from '@/lib/concepts';
 import { categoryDisplayName, conceptPath } from '@/lib/concepts';
 import { getConceptFaqs } from '@/lib/concepts/concept-faqs';
@@ -35,7 +37,7 @@ import {
   authorIdForCategory,
   termSetIdFor,
   TERMSET_IDS,
-  PERSON_IDS,
+  AUTHOR_IDS,
   ORG_ID,
   WEBSITE_ID,
 } from '@/lib/concept-ids';
@@ -69,9 +71,12 @@ export function buildConceptWebPageNode(params: {
   breadcrumbId: string;
   mainEntityId: string;
   authorId: string;
+  dates: PageDates;
 }): JsonNode {
   return {
     '@type': 'WebPage',
+    datePublished: params.dates.published,
+    dateModified: params.dates.modified,
     '@id': `${params.pageUrl}#webpage`,
     url: params.pageUrl,
     name: params.name,
@@ -102,6 +107,7 @@ export function buildConceptGraphNodes(concept: Concept, locale: string): Array<
   const localeKey = (locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
   const faqs = getConceptFaqs(concept.slug, concept.category, localeKey);
   const speakableId = `${pageUrl}#speakable`;
+  const dates = pageDates(locale, conceptPath(concept));
 
   return [
     buildOrganizationNode(),
@@ -114,7 +120,9 @@ export function buildConceptGraphNodes(concept: Concept, locale: string): Array<
       breadcrumbId,
       mainEntityId,
       authorId,
+      dates,
     }),
+    buildAuthorNode(),
     buildBreadcrumbListNode({
       id: breadcrumbId,
       items: [
@@ -132,6 +140,8 @@ export function buildConceptGraphNodes(concept: Concept, locale: string): Array<
       pageUrl,
       faqs,
       authorId,
+      datePublished: dates.published,
+      dateModified: dates.modified,
     }),
     buildSpeakableNode({
       id: speakableId,
@@ -238,7 +248,7 @@ export function buildHubGraphNodes(concepts: Concept[], locale: string): JsonNod
   const pageUrl = hubPageUrl(locale);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const itemListId = `${pageUrl}#itemlist-all`;
-  const authorId = PERSON_IDS.vastucartEditorial;
+  const authorId = AUTHOR_IDS.vastucartEditorial;
 
   const nakshatras = concepts.filter((c) => c.category === 'nakshatra');
   const tithis = concepts.filter((c) => c.category === 'tithi');
@@ -254,6 +264,7 @@ export function buildHubGraphNodes(concepts: Concept[], locale: string): JsonNod
   return [
     buildOrganizationNode(),
     buildWebSiteNode(),
+    buildAuthorNode(),
     buildHubCollectionPageNode({
       pageUrl,
       locale,

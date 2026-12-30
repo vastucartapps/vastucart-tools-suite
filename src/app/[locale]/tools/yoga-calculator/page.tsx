@@ -163,12 +163,14 @@ export default async function YogaCalculatorPage({ params }: Props) {
       <ToolPageEntityGraph
         locale={locale}
         toolSlug="yoga-calculator"
+        heading={locale === 'hi' ? 'सभी योग कैलकुलेटर' : 'All Yogas Calculator'}
+        topic={locale === 'hi' ? 'कुंडली के योग' : 'Yogas in a birth chart'}
         toolName={title}
         toolDescription={description}
         categoryName={locale === 'hi' ? 'ज्योतिष' : 'Astrology'}
         categorySlug="astrology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/yoga-calculator/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/blog/raj-yoga/hero.webp"
       />
       <div className="min-h-screen bg-cream-50 pattern-zodiac py-8 px-4">
         <div className="max-w-4xl mx-auto">

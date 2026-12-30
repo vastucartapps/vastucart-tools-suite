@@ -5,7 +5,6 @@ import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
 import { PlanetRail } from '@/components/tools/mahadasha/planet-rail';
-import { getToolHowTo } from '@/lib/seo/tool-howto';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -81,7 +80,6 @@ export default async function MahadashaPage({ params }: Props) {
         categorySlug="astrology"
         faqs={faqs}
         heroImageUrl="https://www.vastucart.in/images/blog/mahadasha/hero.webp"
-        howTo={getToolHowTo('mahadasha', locale as 'en' | 'hi')}
       />
       <div className="min-h-screen bg-cream-50 pattern-zodiac py-8 px-4">
         <div className="max-w-4xl mx-auto">

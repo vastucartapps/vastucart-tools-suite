@@ -11,15 +11,15 @@
  * the diff is the record of what was renamed.
  */
 
-import { PRIMARY_AUTHOR } from '@/config/authors';
+import { AUTHOR_IDS } from '@/lib/concept-ids';
 
 /** §2.1 Organization — owned by vastucart.in */
 export const CANONICAL_ORG_ID = 'https://www.vastucart.in/#organization' as const;
 
-/** §2.2 Persons — this site's pages are by the editorial team, never a named person */
-export const CANONICAL_PERSON_IDS = {
+/** §2.2 Authors — this site's pages are by the editorial team, never a named person */
+export const CANONICAL_AUTHOR_IDS = {
   // The team profile lives on this site (src/config/authors.ts), so its id follows that address.
-  vastucartEditorial: `${PRIMARY_AUTHOR.profileUrl}#person`,
+  vastucartEditorial: AUTHOR_IDS.vastucartEditorial,
 } as const;
 
 /** §2.3 Sub-brand @ids — each owned by its respective subdomain */
@@ -63,7 +63,7 @@ const ALLOWED_HOSTS = new Set([
 /** Every fully-qualified canonical string. Used for typo detection. */
 const ALL_CANONICAL_IDS: readonly string[] = [
   CANONICAL_ORG_ID,
-  ...Object.values(CANONICAL_PERSON_IDS),
+  ...Object.values(CANONICAL_AUTHOR_IDS),
   ...Object.values(CANONICAL_BRAND_IDS),
   ...Object.values(CANONICAL_WEBSITE_IDS),
 ];

@@ -1,4 +1,5 @@
 import { getActiveTools, TOOL_CATEGORIES, CATEGORY_NAMES } from '@/config/tools';
+import { pageDates } from '@/lib/seo/page-dates';
 import { getAllPosts } from '@/content/blog/posts';
 import { BRAND_CONFIG } from '@/config/seo';
 import { PRIMARY_AUTHOR } from '@/config/authors';
@@ -27,7 +28,7 @@ export async function GET() {
 
   const latestPosts = posts
     .slice()
-    .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
+    .sort((a, b) => (pageDates('en', `/blog/${a.slug}`).modified < pageDates('en', `/blog/${b.slug}`).modified ? 1 : -1))
     .slice(0, 15)
     .map((p) => `- ${BRAND_CONFIG.url}/blog/${p.slug}`)
     .join('\n');

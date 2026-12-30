@@ -49,7 +49,7 @@ export function RelatedToolsSection({
           <Link
             key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="px-4 py-2 bg-gradient-to-r from-deepteal-500 to-deepteal-600 text-white rounded-lg text-sm font-medium hover:from-deepteal-600 hover:to-deepteal-700 transition-all"
+            className="inline-flex min-h-[44px] items-center px-4 py-2 bg-gradient-to-r from-deepteal-500 to-deepteal-600 text-white rounded-lg text-sm font-medium hover:from-deepteal-600 hover:to-deepteal-700 transition-all"
           >
             <ToolIcon name={tool.icon} className="w-4 h-4 inline-block mr-1" /> {tool.name[locale]}
           </Link>

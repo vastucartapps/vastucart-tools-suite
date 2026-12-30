@@ -117,7 +117,7 @@ describe("what the crawler is given matches what the reader is shown", () => {
 
   it("the spoken-answer hint points at an element that now exists on the page", () => {
     const graph = readFileSync(join(process.cwd(), "src/components/seo/entity-graph.tsx"), "utf8")
-    const block = graph.slice(graph.indexOf("export function ToolPageEntityGraph"))
+    const block = graph.slice(graph.indexOf("export async function ToolPageEntityGraph"))
     const call = block.slice(block.indexOf("buildSpeakableNode"))
     const speakable = call.slice(0, call.indexOf("}),") + 3)
     expect(speakable).toContain("cssSelectors")

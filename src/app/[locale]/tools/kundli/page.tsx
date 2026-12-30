@@ -4,7 +4,6 @@ import KundliCalculator from './calculator';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
-import { getToolHowTo } from '@/lib/seo/tool-howto';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -80,7 +79,6 @@ export default async function KundliPage({ params }: Props) {
         categorySlug="astrology"
         faqs={faqs}
         heroImageUrl="https://www.vastucart.in/images/blog/kundli/hero.webp"
-        howTo={getToolHowTo('kundli', locale as 'en' | 'hi')}
       />
       <div className="min-h-screen bg-cream-50 pattern-zodiac py-8 px-4">
         <div className="max-w-4xl mx-auto">

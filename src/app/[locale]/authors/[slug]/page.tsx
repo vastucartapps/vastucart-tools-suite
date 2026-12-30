@@ -16,6 +16,8 @@ import {
   EntityGraph,
   buildOrganizationNode,
   buildWebSiteNode,
+  authorId,
+  buildAuthorNode,
   buildWebPageNode,
   buildBreadcrumbListNode,
   buildSpeakableNode,
@@ -114,19 +116,9 @@ export default async function AuthorProfilePage({ params }: Props) {
   const pageUrl = localeUrl(locale, `/authors/${slug}`);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const speakableId = `${pageUrl}#speakable`;
-  const personId = `${author.profileUrl}#person`;
+  const personId = authorId(author);
 
-  const personNode = {
-    '@type': 'Person',
-    '@id': personId,
-    name: author.name,
-    url: author.profileUrl,
-    sameAs: [author.profileUrl],
-    jobTitle: author.jobTitle,
-    description: author.bio,
-    knowsAbout: author.knowsAbout,
-    worksFor: { '@id': 'https://www.vastucart.in/#organization' },
-  };
+  const authorNode = buildAuthorNode(author);
 
   const sources = [
     {
@@ -217,10 +209,10 @@ export default async function AuthorProfilePage({ params }: Props) {
               { name: author.name, url: pageUrl },
             ],
           }),
-          personNode,
+          authorNode,
           buildSpeakableNode({
             id: speakableId,
-            cssSelectors: ['h1', '.editorial-bio'],
+            cssSelectors: ['h1', '#about-the-team'],
           }),
         ]}
       />
@@ -254,7 +246,7 @@ export default async function AuthorProfilePage({ params }: Props) {
         </header>
 
         {/* Bio */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 editorial-bio">
+        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8" id="about-the-team">
           <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
             {locale === 'hi' ? 'सम्पादकीय प्रक्रिया' : 'Editorial Process'}
           </h2>

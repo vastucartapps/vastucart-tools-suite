@@ -16,6 +16,8 @@
  */
 
 export type Author = {
+  /** 'person' only for a real, named human being whose identity can be checked. */
+  kind: 'person' | 'team';
   slug: string;
   name: string;
   jobTitle: string;
@@ -35,6 +37,7 @@ export type Author = {
  * review cycle, and how readers can submit corrections.
  */
 export const VASTUCART_EDITORIAL: Author = {
+  kind: 'team',
   slug: 'vastucart-editorial',
   name: 'VastuCart Editorial Team',
   jobTitle: 'Editorial Team — Vedic Astrology, Numerology, and Vāstu',

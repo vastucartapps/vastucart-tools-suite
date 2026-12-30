@@ -1,4 +1,4 @@
-import { PRIMARY_AUTHOR } from '@/config/authors';
+import { AUTHOR_IDS } from '@/lib/concept-ids';
 
 /**
  * Fixture for buildArticleNode(params).
@@ -19,7 +19,7 @@ export const articleFixture = {
       datePublished: '2024-09-02',
       dateModified: '2026-02-28',
       primaryImageId: 'https://www.vastucart.in/tools/life-path-number/7#primary-image',
-      authorId: `${PRIMARY_AUTHOR.profileUrl}#person`,
+      authorId: AUTHOR_IDS.vastucartEditorial,
       locale: 'en',
       articleSection: 'Numerology',
       keywords: ['life path number', 'numerology', 'number 7', 'seeker'],

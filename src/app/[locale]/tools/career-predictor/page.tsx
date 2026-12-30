@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
-import { getToolHowTo } from '@/lib/seo/tool-howto';
 import CareerPredictorCalculator from './calculator';
 import {
   buildSocialMetadata,
@@ -83,7 +82,6 @@ export default async function CareerPredictorPage({ params }: Props) {
         categorySlug="astrology"
         faqs={faqs}
         heroImageUrl="https://www.vastucart.in/images/blog/career-predictor/hero.webp"
-        howTo={getToolHowTo('careerPredictor', locale)}
       />
       <div className="min-h-screen bg-cream-50 pattern-zodiac py-8 px-4">
         <div className="max-w-4xl mx-auto">

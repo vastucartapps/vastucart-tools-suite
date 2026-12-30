@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { LastUpdated } from '@/components/seo/last-updated';
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { Shield, Eye, Cookie, Lock, Mail, RefreshCw } from 'lucide-react';
@@ -56,7 +57,6 @@ export default async function PrivacyPage({ params }: Props) {
   const content = {
     en: {
       title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 2024',
       intro: 'At VastuCart, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website vastucart.in.',
       sections: [
         {
@@ -118,7 +118,6 @@ export default async function PrivacyPage({ params }: Props) {
     },
     hi: {
       title: 'गोपनीयता नीति',
-      lastUpdated: 'अंतिम अपडेट: दिसंबर 2024',
       intro: 'वास्तुकार्ट में, हम आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध हैं। यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट vastucart.in पर जाते हैं तो हम आपकी जानकारी कैसे एकत्र, उपयोग, प्रकट और सुरक्षित करते हैं।',
       sections: [
         {
@@ -197,7 +196,7 @@ export default async function PrivacyPage({ params }: Props) {
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
             {t.title}
           </h1>
-          <p className="text-gray-500">{t.lastUpdated}</p>
+          <LastUpdated locale={locale} path="/privacy" className="text-gray-500" />
         </header>
 
         {/* Intro */}

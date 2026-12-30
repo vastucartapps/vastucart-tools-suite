@@ -1,4 +1,6 @@
 import { ordinalHi } from '@/lib/astrology/wording';
+import { LastUpdated } from '@/components/seo/last-updated';
+import { pageDates } from '@/lib/seo/page-dates';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
@@ -121,8 +123,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'VastuCart',
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       images: [{ url: HERO_IMAGE, width: 1200, height: 630, alt: title }],
-      publishedTime: planet.datePublished,
-      modifiedTime: planet.dateModified,
+      publishedTime: pageDates(locale, `/tools/mahadasha/${planet.slug}`).published,
+      modifiedTime: pageDates(locale, `/tools/mahadasha/${planet.slug}`).modified,
       authors: [PRIMARY_AUTHOR.profileUrl],
     },
     twitter: {
@@ -158,27 +160,12 @@ export default async function MahadashaPlanetPage({ params }: Props) {
     .filter((s) => s !== planet.slug)
     .map((s) => getPlanet(s));
 
-  // FAQ + HowTo for JSON-LD: locale-flatten now so the entity graph
+  // FAQ for JSON-LD: locale-flatten now so the entity graph
   // receives a simple array shape it already expects.
   const faqsForGraph = planet.faqs.map((f) => ({
     question: f.question[locale],
     answer: f.answer[locale],
   }));
-  const howToForGraph = {
-    name:
-      locale === 'hi'
-        ? `${planetName} — व्याख्या और उपाय कैसे लगाएँ`
-        : `How to interpret and remedy ${planetName}`,
-    description:
-      locale === 'hi'
-        ? `${planetName} को अपनी कुण्डली में चरण-दर-चरण समझने और उपाय लागू करने की विधि।`
-        : `Step-by-step process to read ${planetName} in your natal chart and apply the right remedies.`,
-    totalTimeMinutes: 30,
-    steps: planet.howToSteps.map((s) => ({
-      name: s.name[locale],
-      text: s.text[locale],
-    })),
-  };
 
   // English-name label for the planet (Sanskrit slug → "Saturn (Shani)" style).
   const namePair =
@@ -195,12 +182,12 @@ export default async function MahadashaPlanetPage({ params }: Props) {
         parentToolSlug="mahadasha"
         parentToolName={parentToolName}
         title={title}
+        headline={namePair}
         description={description}
-        datePublished={planet.datePublished}
-        dateModified={planet.dateModified}
+        datePublished={pageDates(locale, `/tools/mahadasha/${planet.slug}`).published}
+        dateModified={pageDates(locale, `/tools/mahadasha/${planet.slug}`).modified}
         heroImageUrl={HERO_IMAGE}
         faqs={faqsForGraph}
-        howTo={howToForGraph}
         articleSection={locale === 'hi' ? 'ज्योतिष' : 'Astrology'}
         keywords={keywordsFor(planetName, planet.periodYears, locale)}
         wordCount={wordCount}
@@ -260,7 +247,7 @@ export default async function MahadashaPlanetPage({ params }: Props) {
           >
             {namePair}
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-4">
+          <p data-speakable className="text-lg text-gray-600 max-w-2xl mx-auto mb-4">
             {planet.intro[locale].split('. ')[0]}.
           </p>
           {/* Reading-time + word-count signals — also emitted as Article
@@ -279,13 +266,7 @@ export default async function MahadashaPlanetPage({ params }: Props) {
                 : `${wordCount.toLocaleString('en-IN')} words`}
             </span>
             <span aria-hidden="true">·</span>
-            <time dateTime={planet.dateModified}>
-              {locale === 'hi' ? 'अद्यतन ' : 'Updated '}
-              {new Date(planet.dateModified).toLocaleDateString(
-                locale === 'hi' ? 'hi-IN' : 'en-IN',
-                { year: 'numeric', month: 'short', day: 'numeric' }
-              )}
-            </time>
+            <LastUpdated locale={locale} path={`/tools/mahadasha/${planet.slug}`} className="text-sm text-gray-500" />
           </div>
         </header>
 
