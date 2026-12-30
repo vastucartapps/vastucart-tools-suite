@@ -201,7 +201,6 @@ export function buildDefinedTermSetNode(params: {
     '@id': params.id,
     name: params.name,
     description: params.description,
-    numberOfItems: params.members.length,
     hasDefinedTerm: params.members.map((c) => ({ '@id': conceptEntityId(c.slug) })),
   };
 }

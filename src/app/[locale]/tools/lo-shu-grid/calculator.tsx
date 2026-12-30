@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useEffect, useState, useTransition } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw } from 'lucide-react';
 
@@ -15,10 +15,12 @@ import { clearInputs, dateToText, saveInputs, textToDate, useSavedInputs } from 
 import { GRID_LABELS, LO_SHU_TOOL, type LoShuInputs } from './inputs';
 
 interface LoShuCalculatorProps {
+  /** Shown between the form and the explanation: the Quick Answer. */
+  children?: ReactNode;
   locale: string;
 }
 
-export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
+export function LoShuCalculator({ locale, children }: LoShuCalculatorProps) {
   const t = useTranslations('tools.numerology.loshuGrid');
   const tCommon = useTranslations('common');
   const router = useRouter();
@@ -95,8 +97,8 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
         </div>
         <p className="text-sm text-gray-500 mt-4 text-center">
           {locale === 'en'
-            ? 'The ancient Chinese magic square where every row, column, and diagonal sums to 15'
-            : 'प्राचीन चीनी जादू वर्ग जहां हर पंक्ति, स्तंभ और विकर्ण का योग 15 होता है'}
+            ? 'The Chinese magic square where every row, column, and diagonal sums to 15'
+            : 'चीनी जादुई वर्ग, जहाँ हर पंक्ति, स्तंभ और विकर्ण का योग 15 होता है'}
         </p>
       </SectionCard>
 
@@ -135,6 +137,7 @@ export function LoShuCalculator({ locale }: LoShuCalculatorProps) {
         </form>
       </SectionCard>
 
+      {children}
       <EducationalSection
         title={educational.title}
         content={educational.content}

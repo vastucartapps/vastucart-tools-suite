@@ -5,6 +5,7 @@
  *   node scripts/page-dates.mjs --check [--base http://localhost:3000]
  *   node scripts/page-dates.mjs --write [--date YYYY-MM-DD]
  *   node scripts/page-dates.mjs --write --minor      accept small corrections without a new date
+ *   node scripts/page-dates.mjs --write --only /tools/kundli     only pages whose address contains this
  *
  * Reads every page of a running build and takes a fingerprint of the words inside <main>, leaving out the
  * date itself and markup. --check exits 1 when a page's words and its recorded fingerprint differ, when a
@@ -58,7 +59,8 @@ async function main() {
     }
   }));
 
-  const changed = paths.filter((p) => record.pages[p] && record.pages[p].words !== seen[p]);
+  const only = arg('--only');
+  const changed = paths.filter((p) => record.pages[p] && record.pages[p].words !== seen[p] && (!only || p.includes(only)));
   const added = paths.filter((p) => !record.pages[p]);
   const gone = Object.keys(record.pages).filter((p) => !(p in seen));
 

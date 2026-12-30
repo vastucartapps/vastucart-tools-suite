@@ -308,7 +308,7 @@
       "loshuGrid": {
         "title": "Lo Shu Grid Calculator",
         "shortTitle": "Lo Shu Grid",
-        "subtitle": "Free Lo Shu Grid calculator — maps your full date of birth onto the ancient 3×3 Chinese-Vedic numerology grid to reveal your missing numbers, repeated numbers, dominant arrows (Arrow of Determination, Arrow of Memory, Arrow of Activity), and the personality-and-life-purpose pattern they form. Used in classical Chinese feng-shui and in Indian Vedic numerology with Mulank and Bhagyank overlays for a complete reading.",
+        "subtitle": "Enter your birth date to see which digits fill your Lo Shu square, which are missing or repeated, and what tradition reads from them.",
         "description": "Free Lo Shu Grid calculator by date of birth. See missing numbers, personality planes, 3x3 magic square layout and classical remedies for weak digits.",
         "meta": {
           "title": "Lo Shu Grid Calculator by Date of Birth — Free | VastuCart",
@@ -332,70 +332,73 @@
         "faqs": [
           {
             "question": "What is the Lo Shu Grid?",
-            "answer": "The Lo Shu Grid is an ancient Chinese 3x3 magic square discovered on a turtle's shell. Each position corresponds to a number 1-9. Your birth date numbers fill the grid, revealing strengths and weaknesses."
-          },
-          {
-            "question": "What do missing numbers mean?",
-            "answer": "Missing numbers indicate areas of life that may need more attention or development. They're not necessarily negative—they show where growth opportunities exist."
-          },
-          {
-            "question": "What are the arrows?",
-            "answer": "Arrows form when three numbers in a row, column, or diagonal are all present (strength) or all missing (weakness). Each arrow has specific meanings related to personality traits and life areas."
+            "answer": "It is a square of nine cells holding the numbers 1 to 9, placed so that every row, column and diagonal adds up to 15. Chinese legend says it was seen on the back of a tortoise. Numerologists place the digits of a birth date on it and read which cells fill up."
           },
           {
             "question": "How is the Lo Shu Grid calculated from my birth date?",
-            "answer": "We take all digits from your birth date (DD/MM/YYYY) and place each digit in its corresponding position on the 3x3 grid. Repeated digits show strength in that area, while empty cells reveal missing energies."
+            "answer": "Write the day, month and year in digits and leave out the zeros. Each digit goes to its own cell. 15-08-1987 gives 1, 5, 8, 1, 9, 8 and 7, so 1 and 8 come twice, 5, 7 and 9 once, and 2, 3, 4 and 6 are missing."
+          },
+          {
+            "question": "What do missing numbers mean?",
+            "answer": "Tradition reads each one as a quality to practise. They are not a fault. Every birth date from 1950 to 2026 leaves at least two cells empty."
+          },
+          {
+            "question": "Can anyone have all nine numbers?",
+            "answer": "No. A birth date has at most eight digits, so at least one cell always stays empty. Between 1950 and 2026 the fullest squares have seven filled cells, and fewer than 1 date in 100 gives one."
+          },
+          {
+            "question": "What are the arrows?",
+            "answer": "An arrow is a row, column or diagonal in which all three numbers are present. When all three are missing, it is called a missing arrow. There are eight lines in the square."
           },
           {
             "question": "Can I remedy missing numbers in my Lo Shu Grid?",
-            "answer": "Yes! Traditional remedies include surrounding yourself with the missing number's energy through colors, gemstones, or using that number in your environment. Our analysis provides specific remedies for each missing number."
+            "answer": "Tradition suggests colours, a mantra or a small regular habit for each missing number, and your result lists them. Take them as reminders. They change nothing in the date itself."
           },
           {
             "question": "Is Lo Shu Grid connected to Feng Shui?",
-            "answer": "Yes, the Lo Shu Grid is fundamental to Feng Shui. The same 3x3 grid maps to the Bagua, with each sector governing different life areas like wealth, relationships, and career."
+            "answer": "Yes. Feng Shui uses the same square of nine to divide a home into areas. That is a different use: it looks at a place, while this tool looks at a birth date."
           }
         ],
         "educational": {
           "title": "What is the Lo Shu Grid?",
           "content": [
-            "The Lo Shu Grid is an ancient Chinese numerology system dating back over 4,000 years. According to legend, the pattern was discovered on the shell of a divine turtle that emerged from the Luo River. This 3x3 magic square became the foundation for Chinese numerology, Feng Shui, and I-Ching divination.",
-            "Each position in the grid corresponds to a number 1-9, and your birth date numbers reveal which energies are strong (present or repeated) and which are missing in your life. The grid also reveals 'arrows' of strength or weakness when numbers align in rows, columns, or diagonals.",
-            "Enter your birth date above to generate your personal Lo Shu Grid and discover your innate strengths, areas for growth, and personalized remedies."
+            "The Lo Shu Grid is a square of nine cells whose rows, columns and diagonals all add up to 15. The digits of a birth date are placed on it."
           ],
           "sections": [
             {
               "heading": "What the Lo Shu Grid is and where it comes from",
               "paragraphs": [
-                "The Lo Shu Grid (洛书) is a 3×3 magic square attributed to ancient Chinese cosmology, where every row, column, and diagonal sums to 15. The numbers 1 through 9 occupy fixed positions: 4-9-2 across the top, 3-5-7 in the middle, 8-1-6 along the bottom. Each cell governs a specific life domain — career (1), relationships (2), elders/ancestors (3), creativity (4), spirituality (9), and so on.",
-                "Indian numerology adopted the same square and reads it beside two numbers from the birth date: the Mulank, which is the day of birth reduced to one digit, and the Bhagyank, which is the whole date reduced to one digit. The square shows which digits you have. The two numbers show which planets lead."
+                "The Lo Shu Grid (洛书) is a square of nine cells in which every row, every column and both diagonals add up to 15. The numbers stand in fixed places: 4-9-2 across the top, 3-5-7 in the middle and 8-1-6 along the bottom.",
+                "Chinese legend says the pattern was seen on the back of a tortoise that came out of the river Lo. How old the square really is, nobody knows. Paul Carus, who studied it in 1908, found the first certain record of it as a magic square only about the 10th to 12th century.",
+                "Reading a birth date on this square is a later use. We looked for it in the old Chinese and Indian texts and did not find it, so we do not call it ancient. Indian numerologists read the square beside two numbers from the birth date: the Mulank, which is the day reduced to one digit, and the Bhagyank, which is the whole date reduced to one digit."
               ]
             },
             {
               "heading": "How your grid is filled",
               "paragraphs": [
                 "Your full birth date is placed on the square one digit at a time. Each digit from 1 to 9 goes to its fixed cell, zeros are left out, and a digit that comes twice is written twice. For 15-08-1987 the digits are 1, 5, 8, 1, 9, 8 and 7: two 1s, two 8s, and one each of 5, 7 and 9. The cells of 2, 3, 4 and 6 stay empty.",
-                "The resulting pattern of populated and empty cells, and of repeated digits within cells, is the basis of every Lo Shu reading. The calculator does this plotting instantly and then runs the interpretation rules described below."
+                "Everything else in the reading is worked out from this picture: which cells are filled, which are empty and which hold a digit more than once."
               ]
             },
             {
-              "heading": "Missing numbers — what they mean",
+              "heading": "Missing numbers, and why everybody has them",
               "paragraphs": [
-                "An empty cell in your grid indicates an area of life that requires conscious attention. The classical interpretations: missing 1 — communication struggles, difficulty expressing yourself; missing 2 — strained relationships, emotional reactivity; missing 3 — creative blocks, weak imagination; missing 4 — disorder, difficulty with practical structure; missing 5 — instability, decision paralysis; missing 6 — household friction, parenting challenges; missing 7 — spiritual restlessness, recurrent doubt; missing 8 — financial inconsistency, money management challenges; missing 9 — temper or impulsivity issues.",
-                "Missing numbers are not deficits to be ashamed of; they are the developmental edges of this lifetime. The remedies are practical: targeted habits, specific colors, and supportive numerology overlays from your Mulank and Bhagyank."
+                "Nobody can fill all nine cells, because a birth date has at most eight digits. We counted every date from 1950 to 2026. No one has fewer than two empty cells, and four or five is usual. So a missing number says nothing bad about you.",
+                "The century decides part of it. Everyone born from 1950 to 1999 has a 1 and a 9. Everyone born since 2000 has a 2, and three out of four of them have no 9. The digit most often missing is 4, in about 74 birth dates out of 100.",
+                "Tradition reads an empty cell as a quality to practise: 1 speaking up, 2 sensitivity to others, 3 imagination, 4 order, 5 balance, 6 family, 7 faith, 8 care with money and 9 patience."
               ]
             },
             {
-              "heading": "Repeated numbers and dominant cells",
+              "heading": "Repeated numbers",
               "paragraphs": [
-                "When a digit appears three or more times, it indicates a dominant pattern. Three 1s — strong communicator. Three 5s — extremely stubborn (5 is the grid's center; abundance amplifies its center-of-self energy). Three 8s — exceptional financial focus, sometimes to the point of materialism. Three or more occurrences of the same digit are read as both a strength and a tendency to overuse the trait — wisdom comes from awareness, not suppression.",
-                "When the same digit appears five or more times (rare), classical readings flag it as a karmic imprint — a soul-level theme carried into this life. Most charts have 0–2 such dominant cells."
+                "When a digit comes three or more times, its quality is said to be strong: three 1s for a good speaker, three 5s for a strong will, three 8s for attention to money. A strong quality helps, and it can also get in the way when it is overdone. Knowing it is the use of it."
               ]
             },
             {
               "heading": "The arrows: three rows, three columns, two diagonals",
               "paragraphs": [
                 "An arrow is a line of three filled cells. The rows are 4-9-2 (thought), 3-5-7 (will) and 8-1-6 (action). The columns are 4-3-8 (planning), 9-5-1 (spirit) and 2-7-6 (activity). The diagonals are 4-5-6 (determination) and 2-5-8 (prosperity).",
-                "When all three cells of a line are empty, it is read as a missing arrow, a quality to be built by habit. A line with one or two digits is neither. The tool lists every full arrow and every empty one."
+                "When all three cells of a line are empty, it is read as a missing arrow, a quality to be built by habit. A line with one or two digits is neither. The tool lists every full arrow and every empty one. About half of all birth dates since 1950 have at least one full arrow."
               ]
             },
             {
@@ -406,9 +409,9 @@
               ]
             },
             {
-              "heading": "Use cases — career, names, addresses, lucky numbers",
+              "heading": "What people use it for",
               "paragraphs": [
-                "Lo Shu Grid is consulted before naming a child (the child's name numerology should support missing cells), choosing a business name, picking a mobile number or bank account number, and selecting a residence (the house number's numerology should complement the grid). Run the Lucky Mobile Number, Lucky Bank Account, and Child Name calculators after this one for the full chain of complementary readings."
+                "Some people look at it before they choose a child's name, a business name, a mobile number or a house number. We have a separate tool for each of these. It is a tradition for reflection, not a forecast."
               ]
             }
           ]
@@ -1181,31 +1184,39 @@
           },
           {
             "question": "How to choose a lucky number for a new car?",
-            "answer": "Calculate your lucky numbers based on your DOB and choose a registration plate that adds up to one of those numbers."
+            "answer": "Enter any number you are offered together with your birth date. The result lists the totals that suit you better. In India you can then look for a free number with that total on the government's Parivahan site, which has a booking service for a registration mark of choice."
           },
           {
-            "question": "Which numbers avoid accidents?",
-            "answer": "None. No number prevents accidents. Safe driving, a seat belt and a well-kept vehicle do. Numerology only says which totals agree with your birth date."
+            "question": "How are the letters of a number plate counted?",
+            "answer": "Each letter has a value from 1 to 8. A, I, J, Q and Y are 1. B, K and R are 2. C, G, L and S are 3. D, M and T are 4. E, H, N and X are 5. U, V and W are 6. O and Z are 7. F and P are 8. No letter is 9. So MH12AB1234 is 4+5+1+2+1+2+1+2+3+4 = 25, and 2+5 = 7."
           },
           {
             "question": "Does the series (e.g., MH02) matter?",
             "answer": "Yes. The tool counts the whole registration, letters and digits together, and shows the steps of the sum."
           },
           {
-            "question": "What is the best color for my car?",
-            "answer": "Tradition links colours with planets, such as white with the Moon and Venus. For safety on the road, light and bright colours are easier to see."
+            "question": "My number does not suit me. Should I change it?",
+            "answer": "No. The reading is a tradition, not a safety check, and a vehicle does not become unsafe because of its total. If it matters to you, keep it in mind when you choose your next number."
+          },
+          {
+            "question": "Which numbers avoid accidents?",
+            "answer": "None. No number prevents accidents. Safe driving, a seat belt and a well-kept vehicle do. Numerology only says which totals agree with your birth date."
           },
           {
             "question": "Can I use a sticker to correct the number?",
-            "answer": "Do not put a sticker on or near the number plate. Changing how a plate looks is against the rules in India. If the number matters to you, choose one when you register the vehicle."
+            "answer": "No. Rule 50 of India's Central Motor Vehicles Rules says that stickers and adhesive labels are not permitted on the number plate. If the number matters to you, choose one when you register the vehicle."
+          },
+          {
+            "question": "What is the best color for my car?",
+            "answer": "Tradition links colours with planets, such as white with the Moon and Venus. For safety on the road, light and bright colours are easier to see."
           }
         ],
         "educational": {
           "title": "What is Vehicle Number Numerology?",
           "content": [
             "Vehicle number numerology adds up a registration number and compares it with the numbers of your birth date. It is a tradition some people follow when they choose a number. It has no bearing on road safety, which depends on care, speed and maintenance.",
-            "We calculate both the Chaldean letter values (for alphabets in your plate) and digit sum to arrive at a single number. This is compared against your Birth Day and Life Path numbers to determine compatibility. Numbers like 5 (Mercury/Movement) and 9 (Mars/Courage) are often favorable for vehicles.",
-            "Enter your registration number and birth date above to see how the number compares with yours and which colours are considered friendly."
+            "Letters take their Chaldean values, digits count as they are, and the total is added again until one digit is left. If the total is 11 or 22 it is kept as a master number. Each number from 1 to 9 has a planet. Your birth number and your Life Path have planets too, and the tool looks up whether these planets are friends, neutral or unfriendly.",
+            "The planet friendships come from the old astrology texts. The letter values come from the book of Cheiro, who gave 4 to Uranus and 7 to Neptune. Indian numerology gives these two numbers to Rahu and Ketu, and so do we."
           ]
         },
         "relatedTools": [

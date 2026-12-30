@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 import { beforeEach, describe, expect, it } from "vitest"
+import { calculateLoShuGrid } from "@/lib/numerology/lo-shu"
 import { analyzeVehicleNumber } from "@/lib/numerology/lucky-vehicle"
 import { clearInputs, dateToText, readInputs, saveInputs, textToDate } from "@/lib/tools/saved-inputs"
 import { resultMetadata } from "@/lib/seo/result-metadata"
@@ -45,4 +46,24 @@ describe("vehicle number", () => {
     expect(analyzeVehicleNumber("MH 12-AB 1234").reductionSteps).toEqual([25, 7]))
   it("reads Hindi digits as digits; they once added up to 0", () =>
     expect(analyzeVehicleNumber("MH१२AB१२३४").reductionSteps).toEqual([25, 7]))
+})
+
+describe("what the Lo Shu page says about birth dates", () => {
+  it("is what the calendar gives, 1950 to 2026", () => {
+    let dates = 0, noFour = 0, arrow = 0, seven = 0, most = 0
+    for (const d = new Date(1950, 0, 1); d.getFullYear() <= 2026; d.setDate(d.getDate() + 1)) {
+      const { grid, arrows } = calculateLoShuGrid(d)
+      const has = (n: number) => grid.presentNumbers.includes(n)
+      dates++
+      most = Math.max(most, grid.presentNumbers.length)
+      if (grid.presentNumbers.length === 7) seven++
+      if (!has(4)) noFour++
+      if (arrows.present.length) arrow++
+      if (d.getFullYear() < 2000 ? !(has(1) && has(9)) : !has(2)) throw new Error(`${d}`)
+    }
+    expect(most, "at least two cells stay empty").toBe(7)
+    expect(seven / dates).toBeLessThan(0.01)
+    expect(Math.round((100 * noFour) / dates)).toBe(74)
+    expect(arrow / dates).toBeCloseTo(0.47, 1)
+  })
 })

@@ -17,8 +17,8 @@ import { getTakeaway } from '@/lib/tools/takeaway';
  */
 
 const LABEL = {
-  en: { heading: 'The short answer' },
-  hi: { heading: 'संक्षेप में' },
+  en: { heading: 'Quick Answer' },
+  hi: { heading: 'सीधा जवाब' },
 } as const;
 
 export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'hi' }) {

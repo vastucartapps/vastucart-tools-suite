@@ -69,7 +69,13 @@ function check(path, page) {
 
   const own = dates[path];
   const shown = [...html.matchAll(/data-page-date[\s\S]*?dateTime="([^"]+)"/gi)].map((m) => m[1]);
+  const cited = new Set(nodes.flatMap((n) => [n.citation ?? []].flat()).flatMap((c) => [c, c.author]));
   for (const n of nodes) {
+    if (cited.has(n)) {
+      if (n.url && !html.includes(n.url)) wrong.push(`source not linked on the page: ${n.name}`);
+      if (!text.includes(squash(n.name))) wrong.push(`source not named on the page: ${n.name}`);
+      continue;
+    }
     for (const key of ['datePublished', 'dateModified']) {
       if (!n[key]) continue;
       if (n[key] !== own?.[key === 'datePublished' ? 'published' : 'modified']) wrong.push(`${[n['@type']].flat()[0]} ${key} ${n[key]} is not the recorded date`);

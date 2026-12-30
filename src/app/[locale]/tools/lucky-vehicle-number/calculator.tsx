@@ -1,6 +1,6 @@
 'use client';
 
-import { type FormEvent, useEffect, useState, useTransition } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Calculator, RefreshCw, Car } from 'lucide-react';
 
@@ -15,10 +15,12 @@ import { clearInputs, dateToText, saveInputs, textToDate, useSavedInputs } from 
 import { VEHICLE_TOOL, isVehicleNumber, type VehicleInputs } from './inputs';
 
 interface LuckyVehicleNumberCalculatorProps {
+  /** Shown between the form and the explanation: the Quick Answer. */
+  children?: ReactNode;
   locale: 'en' | 'hi';
 }
 
-export default function LuckyVehicleNumberCalculator({ locale }: LuckyVehicleNumberCalculatorProps) {
+export default function LuckyVehicleNumberCalculator({ locale, children }: LuckyVehicleNumberCalculatorProps) {
   const t = useTranslations('tools.numerology.luckyVehicleNumber');
   const tCommon = useTranslations('common');
   const router = useRouter();
@@ -155,6 +157,7 @@ export default function LuckyVehicleNumberCalculator({ locale }: LuckyVehicleNum
           </form>
         </SectionCard>
 
+        {children}
         <EducationalSection
           title={educational.title}
           content={educational.content}

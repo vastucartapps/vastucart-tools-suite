@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
+import { ToolSources } from '@/components/tools/tool-sources';
 import { FAQSection } from '@/components/tools/faq-section';
 import LuckyVehicleNumberCalculator from './calculator';
 
@@ -90,14 +91,16 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
       />
       <div className="min-h-screen bg-cream-50 pattern-zodiac py-8 px-4">
         <div className="max-w-4xl mx-auto">
-          <LuckyVehicleNumberCalculator locale={locale} />
-          <ToolTakeaway slug="lucky-vehicle-number" locale={locale as 'en' | 'hi'} />
+          <LuckyVehicleNumberCalculator locale={locale}>
+            <ToolTakeaway slug="lucky-vehicle-number" locale={locale} />
+          </LuckyVehicleNumberCalculator>
           <div className="mt-8">
             <FAQSection
               faqs={t.raw('faqs') as Array<{question: string; answer: string}>}
               title={locale === 'en' ? 'Frequently Asked Questions' : 'अक्सर पूछे जाने वाले प्रश्न'}
             />
           </div>
+          <ToolSources slug="lucky-vehicle-number" locale={locale} />
         </div>
       </div>
     </>

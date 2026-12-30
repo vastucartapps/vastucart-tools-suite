@@ -23,6 +23,7 @@
  */
 
 import { getTranslations } from 'next-intl/server';
+import { getSources } from '@/lib/tools/sources';
 import { getTakeaway } from '@/lib/tools/takeaway';
 import { getToolBySlug } from '@/config/tools';
 import { pageDates, type PageDates } from '@/lib/seo/page-dates';
@@ -174,6 +175,8 @@ export function buildWebPageNode(params: {
   /** The short answer shown on the page, word for word. */
   abstract?: string;
   authorId?: string;
+  /** The sources listed on the page. */
+  citation?: JsonNode[];
 }): JsonNode {
   const pageId = `${params.pageUrl}#webpage`;
   return prune({
@@ -192,6 +195,7 @@ export function buildWebPageNode(params: {
     datePublished: params.datePublished,
     dateModified: params.dateModified,
     abstract: params.abstract,
+    citation: params.citation,
     about: params.aboutId ? { '@id': params.aboutId } : undefined,
     author: params.authorId ? { '@id': params.authorId } : undefined,
     publisher: { '@id': ORG_ID },
@@ -616,6 +620,7 @@ export async function ToolPageEntityGraph(props: {
   const tldrId = `${pageUrl}#tldr`;
   // The same object the page renders, so the two can never drift apart.
   const takeaway = getTakeaway(props.toolSlug, props.locale);
+  const sources = getSources(props.toolSlug);
   const dates: PageDates = pageDates(props.locale, `/tools/${props.toolSlug}`);
   // The names a visitor sees: the page heading, and the subject without the word "calculator". The search
   // title carries the brand and a promise, so it belongs in neither the breadcrumb nor the tool's name.
@@ -641,6 +646,7 @@ export async function ToolPageEntityGraph(props: {
       hasPartIds: takeaway ? [tldrId] : undefined,
       aboutId: topicId,
       abstract: takeaway?.lead,
+      citation: sources.length ? sources.map((x) => ({ '@type': 'CreativeWork', name: x.title, author: { '@type': x.byOrganisation ? 'Organization' : 'Person', name: x.by }, datePublished: String(x.year), url: x.url })) : undefined,
       datePublished: dates.published,
       dateModified: dates.modified,
     }),

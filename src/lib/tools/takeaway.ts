@@ -89,19 +89,19 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     searchedPhrase: 'lo shu grid',
     impressions: 72347,
     en: {
-      lead: 'The lo shu grid arranges the digits of your date of birth into a three by three square. Which cells fill up, and which stay empty, is the whole reading: a repeated digit is a strength carried to excess, and a missing one is the quality you have to build deliberately rather than one you were handed.',
+      lead: 'The lo shu grid is a square of nine cells, each with its own number from 1 to 9. The digits of your birth date are placed in it, and tradition reads which cells are filled, repeated or empty. Everybody has empty cells, so a missing number is normal.',
       facts: [
-        { label: 'You give it', value: 'Your date of birth. No birth time is needed, because the grid is built from digits alone.' },
-        { label: 'You get back', value: 'The filled square, your missing numbers, the mind, heart and action planes, and a remedy for each weak digit.' },
-        { label: 'Common mix-up', value: 'A missing number is not a fault. It marks the area that asks for conscious effort.' },
+        { label: 'You give it', value: 'Your date of birth. No birth time is needed, because only the digits count.' },
+        { label: 'You get back', value: 'Your filled square, missing and repeated numbers, full lines, and a traditional practice for each missing number.' },
+        { label: 'Common mix-up', value: 'A missing number is not a fault. Every birth date from 1950 to 2026 leaves at least two cells empty.' },
       ],
     },
     hi: {
-      lead: 'लो शु ग्रिड आपकी जन्म तिथि के अंकों को तीन गुणा तीन के वर्ग में रखता है। कौन से खाने भरते हैं और कौन से खाली रह जाते हैं, यही पूरा पाठ है: बार-बार आने वाला अंक अति तक पहुंची हुई शक्ति है, और अनुपस्थित अंक वह गुण है जिसे आपको स्वयं विकसित करना पड़ता है।',
+      lead: 'लो शू ग्रिड नौ खानों का वर्ग है और हर खाने का 1 से 9 तक अपना अंक है। आपकी जन्म तिथि के अंक इसमें रखे जाते हैं और परंपरा पढ़ती है कि कौन से खाने भरे, दोहराए गए या खाली हैं। खाली खाने सबके होते हैं, इसलिए अनुपस्थित अंक सामान्य बात है।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'केवल जन्म तिथि। जन्म समय की आवश्यकता नहीं, क्योंकि ग्रिड अंकों से ही बनता है।' },
-        { label: 'आपको क्या मिलता है', value: 'भरा हुआ वर्ग, अनुपस्थित अंक, मन, हृदय और कर्म के तल, और हर कमज़ोर अंक का उपाय।' },
-        { label: 'आम भ्रम', value: 'अनुपस्थित अंक दोष नहीं है। वह उस क्षेत्र को दर्शाता है जिस पर सचेत प्रयास चाहिए।' },
+        { label: 'आप क्या भरते हैं', value: 'केवल जन्म तिथि। जन्म समय की आवश्यकता नहीं, क्योंकि केवल अंक गिने जाते हैं।' },
+        { label: 'आपको क्या मिलता है', value: 'आपका भरा हुआ वर्ग, अनुपस्थित और दोहराए गए अंक, पूर्ण रेखाएँ, और हर अनुपस्थित अंक के लिए पारंपरिक उपाय।' },
+        { label: 'आम भ्रम', value: 'अनुपस्थित अंक दोष नहीं है। 1950 से 2026 तक की हर जन्म तिथि में कम से कम दो खाने खाली रहते हैं।' },
       ],
     },
   },
@@ -194,18 +194,18 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     searchedPhrase: 'lucky vehicle number calculator',
     impressions: 3952,
     en: {
-      lead: 'A lucky vehicle number calculator reduces the digits of a registration number to a single number and reads it against the number your date of birth gives you. What it is really checking is whether the two agree, because in numerology a number is favourable for a person rather than favourable in itself.',
+      lead: 'A lucky vehicle number calculator adds up the letters and digits of a number plate until one number is left, and names the planet of that number. With your birth date it also shows whether that planet is a friend of your own numbers. No number makes a vehicle safer.',
       facts: [
-        { label: 'You give it', value: 'Your date of birth and the registration number, letters included.' },
-        { label: 'You get back', value: 'The number the plate reduces to, how it sits with yours, and what it suggests for travel and safety.' },
-        { label: 'Common mix-up', value: 'There is no universally lucky plate. The same number reads differently for two owners.' },
+        { label: 'You give it', value: 'The full registration number. Your birth date is optional.' },
+        { label: 'You get back', value: 'The total with every step, its planet, and with a birth date a score and the totals that suit you better.' },
+        { label: 'Common mix-up', value: 'No plate is lucky for everyone. The same number reads differently for two owners.' },
       ],
     },
     hi: {
-      lead: 'वाहन अंक कैलकुलेटर पंजीकरण संख्या के अंकों को जोड़कर एक अंक पर लाता है और उसे आपकी जन्म तिथि से मिलने वाले अंक के साथ मिलाता है। असल जांच यही है कि दोनों में मेल है या नहीं, क्योंकि अंक ज्योतिष में कोई अंक अपने आप में नहीं, किसी व्यक्ति के लिए शुभ होता है।',
+      lead: 'यह टूल नंबर प्लेट के अक्षरों और अंकों को तब तक जोड़ता है जब तक एक संख्या न बचे, और उस संख्या का ग्रह बताता है। जन्म तिथि देने पर यह भी बताता है कि वह ग्रह आपके अपने अंकों का मित्र है या नहीं। कोई भी नंबर वाहन को अधिक सुरक्षित नहीं बनाता।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'अपनी जन्म तिथि और वाहन की पूरी पंजीकरण संख्या, अक्षरों सहित।' },
-        { label: 'आपको क्या मिलता है', value: 'नंबर का मूलांक, आपके अंक से उसका मेल, और यात्रा तथा सुरक्षा के संकेत।' },
+        { label: 'आप क्या भरते हैं', value: 'पूरा पंजीकरण नंबर। जन्म तिथि देना आपकी इच्छा पर है।' },
+        { label: 'आपको क्या मिलता है', value: 'हर चरण के साथ योग, उसका ग्रह, और जन्म तिथि देने पर अंक तथा आपके लिए बेहतर योग।' },
         { label: 'आम भ्रम', value: 'कोई नंबर सबके लिए शुभ नहीं होता। वही नंबर दो मालिकों के लिए अलग पढ़ा जाता है।' },
       ],
     },
