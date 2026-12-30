@@ -139,6 +139,7 @@ export function LoShuCalculator({ locale, children }: LoShuCalculatorProps) {
 
       {children}
       <EducationalSection
+        className="my-8"
         title={educational.title}
         content={educational.content}
         sections={educational.sections}
