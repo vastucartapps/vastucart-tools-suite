@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import '../vehicle-tool.css';
 import VehicleResultView from './VehicleResultView';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -13,17 +14,7 @@ type Props = {
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const isHi = locale === 'hi';
-  return {
-    title: isHi ? 'शुभ वाहन नंबर परिणाम' : 'Lucky Vehicle Number Result',
-    description: isHi
-      ? 'आपके वाहन नंबर की निजी अंकशास्त्रीय गणना।'
-      : 'Your private vehicle number numerology reading.',
-    robots: {
-      index: false,
-      follow: true,
-    },
-  };
+  return resultMetadata(locale === 'hi' ? 'शुभ वाहन नंबर परिणाम' : 'Lucky Vehicle Number Result');
 }
 
 export default async function LuckyVehicleResultPage({ params }: Props) {

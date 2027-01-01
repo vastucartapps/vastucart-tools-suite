@@ -112,7 +112,7 @@ export default async function HomePage({ params }: Props) {
           <div className="hn-hero-copy">
             <p className="hn-pill-eye">{isHi ? 'प्रामाणिक वैदिक ज्योतिष · अंकशास्त्र · वास्तु' : 'Classical Vedic Astrology · Numerology · Vastu'}</p>
             <h1 className="hn-hero-h1">
-              {isHi ? 'स्पष्टता के साथ वैदिक कैलकुलेटर' : 'Trusted Vedic Tools for Everyday Clarity'}
+              {isHi ? 'स्पष्टता के साथ वैदिक कैलकुलेटर' : 'Vedic Tools for Everyday Clarity'}
             </h1>
             <p className="hn-hero-sub">
               {isHi
@@ -225,12 +225,12 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
 
-        {/* 4. Most-Used Flagship Calculators */}
+        {/* 4. Good Places to Start */}
         <section className="hn-panel" aria-labelledby="home-feat-h">
           <div className="hn-panel-h">
             <h2 id="home-feat-h">
               <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
-              <span>{isHi ? 'सर्वाधिक लोकप्रिय कैलकुलेटर' : 'Most-Used Flagship Calculators'}</span>
+              <span>{isHi ? 'यहाँ से शुरू करें' : 'Good Places to Start'}</span>
             </h2>
             <Link href="/tools" className="hn-panel-more">{isHi ? `सभी ${totalCount} टूल्स देखें →` : `View All ${totalCount} Tools →`}</Link>
           </div>

@@ -4,16 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { validateLocale } from '@/lib/utils/translations';
 import { LoveCompatibilityResultView } from './LoveCompatibilityResultView';
 import '@/components/heritage/batch1-tools.css';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = validateLocale(rawLocale);
-  return {
-    title: { absolute: locale === 'hi' ? 'आपका प्रेम अनुकूलता परिणाम | VastuCart' : 'Your Love Compatibility Result | VastuCart' },
-    robots: { index: false, follow: true },
-  };
+  const { locale } = await params;
+  return resultMetadata(locale === 'hi' ? 'आपका प्रेम अनुकूलता परिणाम' : 'Your Love Compatibility Result');
 }
 
 export default async function LoveCompatibilityResultPage({ params }: Props) {

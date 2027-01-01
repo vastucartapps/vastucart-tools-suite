@@ -4,16 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { validateLocale } from '@/lib/utils/translations';
 import { BhagyodayaResultView } from './BhagyodayaResultView';
 import '@/components/heritage/batch1-tools.css';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = validateLocale(rawLocale);
-  return {
-    title: { absolute: locale === 'hi' ? 'आपका भाग्योदय वर्ष परिणाम | VastuCart' : 'Your Bhagyodaya Year Result | VastuCart' },
-    robots: { index: false, follow: true },
-  };
+  const { locale } = await params;
+  return resultMetadata(locale === 'hi' ? 'आपका भाग्योदय वर्ष परिणाम' : 'Your Bhagyodaya Year Result');
 }
 
 export default async function BhagyodayaResultPage({ params }: Props) {

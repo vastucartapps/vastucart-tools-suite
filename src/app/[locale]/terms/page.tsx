@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import { LastUpdated } from '@/components/seo/last-updated';
 import { Link } from '@/i18n/navigation';
 import { buildSocialMetadata } from '@/lib/seo/social-metadata';
 import { StaticPageEntityGraph } from '@/components/seo/entity-graph';
@@ -64,7 +65,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         <div className="b1-hero-scrim b1-hero-scrim--wide" aria-hidden="true" />
         <div className="ts-wrap b1-hero-in"><div className="b1-hero-copy">
           <nav className="vc-crumb" aria-label="Breadcrumb"><Link href="/">{isHi ? 'होम' : 'Home'}</Link><span aria-hidden="true">/</span><span>{isHi ? 'सेवा की शर्तें' : 'Terms of Service'}</span></nav>
-          <p className="b1-eye">{isHi ? 'अंतिम अद्यतन: जनवरी 2027' : 'Last Updated: January 2027'}</p>
+          <LastUpdated locale={locale} path="/terms" className="b1-eye" />
           <h1 className="b1-h1">{isHi ? 'सेवा की शर्तें' : 'Terms of Service'}</h1>
           <p className="b1-sub">{isHi ? 'वास्तुकार्ट के निशुल्क वैदिक ज्योतिष, अंकशास्त्र और वास्तु टूल्स के जिम्मेदार उपयोग के नियम व पारदर्शी सीमाएँ।' : 'Clear, transparent terms governing your free access to VastuCart’s Vedic astrology, numerology, panchang, and Vastu tools.'}</p>
         </div></div>

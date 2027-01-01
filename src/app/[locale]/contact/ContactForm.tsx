@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { HnLotusMark } from '@/components/heritage/StotraPrimitives';
+import { useSendForm } from '@/lib/forms/use-send-form';
+import { FormTrap, trapValue } from '@/components/heritage/FormTrap';
 
 export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
   const isHi = locale === 'hi';
@@ -12,25 +14,16 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
   const [company, setCompany] = useState('');
   const [topic, setTopic] = useState('support');
   const [message, setMessage] = useState('');
-  const [err, setErr] = useState('');
-  const [sent, setSent] = useState(false);
+  const { state, error: err, setError: setErr, send, reset, text } = useSendForm('contact', locale);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !email.includes('@') || message.trim().length < 10) {
       setErr(isHi ? 'कृपया नाम, वैध ईमेल और कम से कम 10 अक्षरों का संदेश दर्ज करें।' : 'Please enter your name, a valid email address, and a brief message (10+ characters).');
       return;
     }
-    try {
-      const prev = JSON.parse(localStorage.getItem('vc-contact-enquiries') || '[]');
-      localStorage.setItem('vc-contact-enquiries', JSON.stringify([{ mode, name, email, company, topic, message, at: new Date().toISOString() }, ...prev].slice(0, 15)));
-    } catch { /* ignore */ }
-    setErr('');
-    setSent(true);
+    void send({ type: mode, name, email, company, topic, message, website: trapValue(e.currentTarget) });
   };
-
-  const subj = mode === 'business' ? `Business Enquiry: ${company || name}` : `General Enquiry: ${topic} (${name})`;
-  const body = encodeURIComponent(`Type: ${mode}\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nTopic: ${topic}\n\n${message}`);
 
   return (
     <>
@@ -40,7 +33,7 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
           type="button"
           className={`hn-mode-card${mode === 'general' ? ' is-active' : ''}`}
           aria-checked={mode === 'general'}
-          onClick={() => { setMode('general'); setTopic('support'); setSent(false); }}
+          onClick={() => { setMode('general'); setTopic('support'); reset(); }}
         >
           <span className="hn-mode-ico" aria-hidden="true">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
@@ -55,7 +48,7 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
           type="button"
           className={`hn-mode-card${mode === 'business' ? ' is-active' : ''}`}
           aria-checked={mode === 'business'}
-          onClick={() => { setMode('business'); setTopic('partnership'); setSent(false); }}
+          onClick={() => { setMode('business'); setTopic('partnership'); reset(); }}
         >
           <span className="hn-mode-ico" aria-hidden="true">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>
@@ -77,21 +70,19 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
             </h2>
           </div>
 
-          {sent ? (
-            <div style={{ padding: '26px 20px', textAlign: 'center', background: '#f7f1e3', borderRadius: 14, border: '1px solid rgba(176,141,87,0.52)' }}>
-              <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--vc-font-serif)', fontSize: 26, color: '#4e0f13' }}>{isHi ? 'संदेश तैयार है!' : 'Your Enquiry Is Ready'}</h3>
+          {state === 'sent' ? (
+            <div role="status" style={{ padding: '26px 20px', textAlign: 'center', background: '#f7f1e3', borderRadius: 14, border: '1px solid rgba(176,141,87,0.52)' }}>
+              <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--vc-font-serif)', fontSize: 26, color: '#4e0f13' }}>{isHi ? 'आपका संदेश हमें मिल गया' : 'Your message has reached us'}</h3>
               <p style={{ margin: '0 auto 18px', maxWidth: 480, fontSize: 14, lineHeight: 1.58, color: '#4a3730' }}>
-                {isHi
-                  ? 'आपका संदेश इस ब्राउज़र में सहेजा गया है। सीधे support@vastucart.in पर भेजने हेतु नीचे क्लिक करें (सामान्य उत्तर समय: 1–2 कार्य दिवस)।'
-                  : 'Your draft is saved locally. Click below to dispatch it directly to support@vastucart.in (typical reply within 1–2 business days).'}
+                {isHi ? 'धन्यवाद। हम आपके दिए ईमेल पते पर उत्तर देंगे।' : 'Thank you. We will reply to the email address you gave.'}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-                <a className="hn-btn-ox" href={`mailto:support@vastucart.in?subject=${encodeURIComponent(subj)}&body=${body}`}>{isHi ? 'ईमेल से भेजें →' : 'Send via Email →'}</a>
-                <button type="button" className="hn-btn-parch" onClick={() => { setSent(false); setMessage(''); }}>{isHi ? 'नया संदेश लिखें' : 'Write Another'}</button>
+                <button type="button" className="hn-btn-parch" onClick={() => { reset(); setMessage(''); }}>{isHi ? 'नया संदेश लिखें' : 'Write Another'}</button>
               </div>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="hn-form-grid" noValidate>
+              <FormTrap />
               <div className="hn-field">
                 <label htmlFor="ct-name">{isHi ? 'आपका नाम *' : 'Full Name *'}</label>
                 <input id="ct-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={isHi ? 'आपका पूरा नाम' : 'Your full name'} />
@@ -137,11 +128,11 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
                 <textarea id="ct-msg" maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={isHi ? 'कृपया अपना प्रश्न या प्रस्ताव संक्षेप में लिखें…' : 'Share your question, context, or proposal briefly…'} />
               </div>
 
-              {err && <p className="hn-field--full" style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#8b2c2d' }}>{err}</p>}
+              {err && <p role="alert" className="hn-field--full" style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#8b2c2d' }}>{err}</p>}
 
               <div className="hn-field hn-field--full" style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
                 <span style={{ fontSize: 12.5, color: '#6c5345' }}>{isHi ? 'कृपया यहाँ संवेदनशील जन्म डेटा न लिखें।' : 'Used solely to reply to this message. Please omit sensitive birth data.'}</span>
-                <button type="submit" className="hn-btn-ox">{mode === 'business' ? (isHi ? 'व्यापार संदेश तैयार करें →' : 'Prepare Business Enquiry →') : (isHi ? 'संदेश तैयार करें →' : 'Submit Enquiry →')}</button>
+                <button type="submit" disabled={state === 'sending'} className="hn-btn-ox">{state === 'sending' ? text.sending : isHi ? 'संदेश भेजें →' : 'Send message →'}</button>
               </div>
             </form>
           )}
@@ -169,9 +160,6 @@ export function ContactForm({ locale }: { locale: 'en' | 'hi' }) {
           <section className="hn-panel" style={{ marginTop: 0 }}>
             <div className="hn-panel-h"><h2 style={{ fontSize: 22 }}>{isHi ? 'सीधा ईमेल' : 'Direct Support Email'}</h2></div>
             <a href="mailto:support@vastucart.in" className="hn-btn-parch" style={{ width: '100%' }}>support@vastucart.in</a>
-            <p style={{ margin: '10px 0 0', fontSize: 12.5, color: '#5f493b', textAlign: 'center' }}>
-              {isHi ? 'सामान्य उत्तर समय: 1–2 कार्य दिवस' : 'Typical response: 1–2 business days'}
-            </p>
           </section>
         </aside>
       </div>

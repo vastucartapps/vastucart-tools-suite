@@ -10,7 +10,7 @@ export const BRAND_CONFIG = {
   alternateName: ['VastuCart\u00ae', 'Vastu Cart'],
   slogan: 'Divinely Perfect',
   description:
-    'VastuCart is an Indian Vedic intelligence platform offering free astrology, numerology and Vastu tools, a premium kundali SaaS, a Hindu stotra library, daily panchang, horoscope, muhurta finder, wedding matching, tarot readings, a long-form Jyotish blog, and a store of authentic spiritual products.',
+    'VastuCart is an Indian brand offering free astrology, numerology and Vastu calculators, daily horoscopes, auspicious dates, a library of Hindu stotras, a Jyotish blog, consultations and a store of spiritual products.',
   url: 'https://www.vastucart.in',
   logo: 'https://www.vastucart.in/logo-heritage.png',
   foundingDate: '2022',
@@ -71,25 +71,21 @@ export const BRAND_CONFIG = {
     'Hindu Panchang',
     'Stotra',
     'Muhurta',
-    'Tarot',
     'Gemstones',
     'Rudraksha',
   ],
 
-  // 9 sister subdomains that roll up to the root Organization via
+  // Open sister sites that roll up to the root Organization via
   // `subOrganization`. Each subdomain owns its own WebSite/Brand/Store @id
   // canonically (shared contract §2.3–§2.4). This root project references
   // those @ids by string and never redefines them.
   sisterSubdomains: [
-    { name: 'Kundali Decoded', id: 'https://kundali.vastucart.in/#website', url: 'https://kundali.vastucart.in' },
     { name: 'VastuCart Store', id: 'https://store.vastucart.in/#store', url: 'https://store.vastucart.in' },
     { name: 'VastuCart Consultations', id: 'https://consultations.vastucart.in/#website', url: 'https://consultations.vastucart.in' },
     { name: 'VastuCart Blog', id: 'https://blog.vastucart.in/#blog', url: 'https://blog.vastucart.in' },
     { name: 'Stotra', id: 'https://stotra.vastucart.in/#website', url: 'https://stotra.vastucart.in' },
     { name: 'Divine Path (Horoscope)', id: 'https://horoscope.vastucart.in/#website', url: 'https://horoscope.vastucart.in' },
     { name: 'Shubh Muhurta', id: 'https://muhurta.vastucart.in/#website', url: 'https://muhurta.vastucart.in' },
-    { name: 'Wedding Muhurta', id: 'https://wedding.vastucart.in/#website', url: 'https://wedding.vastucart.in' },
-    { name: 'Tarot by VastuCart', id: 'https://tarot.vastucart.in/#website', url: 'https://tarot.vastucart.in' },
   ],
 
   // Tool catalog summary (32 in config/tools.ts + live yoga-calculator)
@@ -190,19 +186,18 @@ export const TOOL_SEO_CONFIG: Record<string, ToolSEOConfig> = {
     applicationSubCategory: ['Lo Shu Grid', 'Chinese Numerology', 'Missing Number Analysis'],
     featureList: {
       en: [
-        'Lo Shu Magic Square analysis',
-        'Missing number identification',
-        'Elemental balance check',
-        'Personality plane analysis',
-        'Remedial suggestions',
-        'Visual grid representation',
+        'Places the digits of a birth date in the Lo Shu square',
+        'Lists present, repeated and missing numbers',
+        'Shows Mulank and Bhagyank beside the square',
+        'Reads the mental, emotional and practical planes',
+        'Suggests a traditional practice for each missing number',
       ],
       hi: [
-        'लो शु जादुई वर्ग विश्लेषण',
-        'गायब संख्या पहचान',
-        'तात्विक संतुलन जांच',
-        'व्यक्तित्व तल विश्लेषण',
-        'उपचारात्मक सुझाव',
+        'जन्म तिथि के अंक लो शू वर्ग में',
+        'उपस्थित, दोहराए गए और अनुपस्थित अंक',
+        'ग्रिड के साथ मूलांक और भाग्यांक',
+        'मानसिक, भावनात्मक और व्यावहारिक तल',
+        'हर अनुपस्थित अंक के लिए पारंपरिक उपाय',
       ],
     },
     keywords: {
@@ -470,19 +465,16 @@ export const TOOL_SEO_CONFIG: Record<string, ToolSEOConfig> = {
     applicationSubCategory: ['Vehicle Numerology', 'Car Number Analysis', 'Registration Number'],
     featureList: {
       en: [
-        'Vehicle number analysis',
-        'Safety and protection check',
-        'Owner compatibility',
-        'Accident prevention guidance',
-        'Lucky registration numbers',
-        'Vehicle type recommendations',
+        'Adds up the letters and digits of a registration number',
+        'Shows each step of the sum',
+        'Names the ruling planet of the total',
+        'Compares the total with your birth number and Life Path number',
       ],
       hi: [
-        'वाहन नंबर विश्लेषण',
-        'सुरक्षा जांच',
-        'मालिक अनुकूलता',
-        'दुर्घटना रोकथाम मार्गदर्शन',
-        'शुभ पंजीकरण नंबर',
+        'पंजीकरण नंबर के अक्षरों और अंकों का योग',
+        'योग का हर चरण',
+        'कुल अंक का स्वामी ग्रह',
+        'आपके मूलांक और जीवन पथ अंक से तुलना',
       ],
     },
     keywords: {

@@ -1,0 +1,2203 @@
+{
+ "siteMarkup": {
+  "date": "2026-12-31",
+  "reason": "Structured data corrected on every page; links to closed sites removed. Set to the release day."
+ },
+ "pages": {
+  "/": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "adaf9fe13b7b1606"
+  },
+  "/about": {
+   "published": "2025-12-11",
+   "modified": "2026-12-28",
+   "words": "d29f6ac330bcb6e1"
+  },
+  "/authors/vastucart-editorial": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "f1d4549b3329ee51"
+  },
+  "/blog": {
+   "published": "2025-12-11",
+   "modified": "2026-12-28",
+   "words": "656faf5909a12936"
+  },
+  "/blog/angarak-yoga-calculator-mars-saturn": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "577af184f1a46b08"
+  },
+  "/blog/ashlesha-nakshatra-calculator-serpent-power": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "7c3e5b63472eb04f"
+  },
+  "/blog/bhagyodaya-year-calculator-personal-cycle": {
+   "published": "2025-12-16",
+   "modified": "2025-12-16",
+   "words": "5a672bec1d02d041"
+  },
+  "/blog/business-name-analyzer-numerology": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "ae9e02a2db97a832"
+  },
+  "/blog/chaldean-vs-pythagorean-numerology-comparison": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "5bbef1cf90ea9408"
+  },
+  "/blog/child-name-suggester-lucky-baby-names": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "4b173acd60f7dcba"
+  },
+  "/blog/destiny-number-calculator-name-power": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "d261015ab861fb86"
+  },
+  "/blog/guru-chandal-yoga-calculator-jupiter-rahu": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "c9bb9b93ef8c53b6"
+  },
+  "/blog/house-number-meaning-home-numerology": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "b1b5ec7bc66a1f2c"
+  },
+  "/blog/kalsarp-dosha-calculator-serpent-affliction": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "09eafc8baf859584"
+  },
+  "/blog/kundli-birth-chart-guide": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "37744d72c73ca7d1"
+  },
+  "/blog/lagna-ascendant-guide": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "945599f6c28b268f"
+  },
+  "/blog/life-path-number-calculator-soul-purpose": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "e68ef5f4aa6b582c"
+  },
+  "/blog/lo-shu-grid-calculator-magic-square": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "797d973ea18b6812"
+  },
+  "/blog/love-compatibility-numerology-soulmate": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "d0bf5bd99e5941e2"
+  },
+  "/blog/lucky-bank-account-number-wealth": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "3d30a5c0049476c4"
+  },
+  "/blog/lucky-color-numerology-chromotherapy": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "9aef53a567a43ea8"
+  },
+  "/blog/lucky-mobile-number-calculator-phone": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "ca9db0dd418a3adf"
+  },
+  "/blog/lucky-number-calculator-personal-power": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "9aaed6438f3d6548"
+  },
+  "/blog/lucky-vehicle-number-calculator-car": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "691660ee73fdd53c"
+  },
+  "/blog/mahadasha-planetary-periods-guide": {
+   "published": "2025-12-16",
+   "modified": "2025-12-16",
+   "words": "cfc1e90df606c44c"
+  },
+  "/blog/manglik-dosha-calculator-mars-affliction": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "cc38499895c44abe"
+  },
+  "/blog/moon-sign-rashi-guide": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "ea7cdd7507be0cb1"
+  },
+  "/blog/nakshatra-birth-star-guide": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "483e5ffa593fa69e"
+  },
+  "/blog/name-correction-numerology-change-luck": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "6e22c66acb703264"
+  },
+  "/blog/neecha-bhanga-yoga-calculator-debilitation-cancel": {
+   "published": "2025-12-14",
+   "modified": "2026-12-28",
+   "words": "07e5ceeae38037df"
+  },
+  "/blog/parivartan-yoga-calculator-planetary-exchange": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "2368c44cf6f90c14"
+  },
+  "/blog/pitra-dosha-calculator-ancestral-karma": {
+   "published": "2025-12-13",
+   "modified": "2026-12-28",
+   "words": "0a247400709b8e27"
+  },
+  "/blog/raj-yoga-calculator-success-luck": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "a4af88a59da63e70"
+  },
+  "/blog/room-advisor-vastu-furniture-placement": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "b7134d8bede90504"
+  },
+  "/blog/sade-sati-calculator-saturn-cycle": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "77b03201b0180943"
+  },
+  "/blog/wealth-money-predictor-financial-destiny": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "571466c002f1e2d9"
+  },
+  "/concepts": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c2f5ec7c90c56c6f"
+  },
+  "/concepts/akshavedamsha-d45": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b179543070dd1dbc"
+  },
+  "/concepts/anuradha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "14adb5793755d0c6"
+  },
+  "/concepts/ardra": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "5627fefaa70d2847"
+  },
+  "/concepts/ashlesha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "eaf19322762de163"
+  },
+  "/concepts/ashwini": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "755bcc6b44eec63a"
+  },
+  "/concepts/ayush-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2b69dbc84a7bb7ae"
+  },
+  "/concepts/bhadra-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5c9ecfbda77394a3"
+  },
+  "/concepts/bhakoot-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "390ac981af316194"
+  },
+  "/concepts/bharani": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "9138ecc721f25d43"
+  },
+  "/concepts/birthday-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-25",
+   "words": "53befdf5bf86af5e"
+  },
+  "/concepts/brahmasthana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c325dabdd741bbac"
+  },
+  "/concepts/brihaspati": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5b7e36d537778f7a"
+  },
+  "/concepts/budha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2a1d633c4d8198b4"
+  },
+  "/concepts/chaldean-numerology": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7e54b9c92afde878"
+  },
+  "/concepts/chandra": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "48c9a93bae113142"
+  },
+  "/concepts/chaturthamsha-d4": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ea7bcaf7d0ac7883"
+  },
+  "/concepts/chaturvimshamsha-d24": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c69e0f0a8dda7267"
+  },
+  "/concepts/chitra": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "c1e6b77938499433"
+  },
+  "/concepts/court-cards": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "44a7e40ee7188265"
+  },
+  "/concepts/dashamsha-d10": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "677daadba300d5da"
+  },
+  "/concepts/destiny-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2ba5c3ddd0ea697c"
+  },
+  "/concepts/dhana-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "09c919f85277b552"
+  },
+  "/concepts/dhana-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7d6f771f9d8c646b"
+  },
+  "/concepts/dhanishta": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "96dcbdc91c8660c0"
+  },
+  "/concepts/dhanu": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "c7047ec81d2d3307"
+  },
+  "/concepts/dharma-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "02e129bc06aefdfe"
+  },
+  "/concepts/drekkana-d3": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2006ea3c19288154"
+  },
+  "/concepts/dwadashamsha-d12": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4191de1f1945be09"
+  },
+  "/concepts/eight-directions": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0dc576e773716fa7"
+  },
+  "/concepts/expression-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f11d967321610aaf"
+  },
+  "/concepts/gaja-kesari-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "16f6e9385340126a"
+  },
+  "/concepts/gana-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "da1fa6be94d4f84e"
+  },
+  "/concepts/graha-maitri-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1301664412a03357"
+  },
+  "/concepts/grahan-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7792131e856cc0fb"
+  },
+  "/concepts/hamsa-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "50583caa27ab9369"
+  },
+  "/concepts/hasta": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "af765ff171fe0785"
+  },
+  "/concepts/hora-d2": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "dab383bc0035cef1"
+  },
+  "/concepts/jyeshtha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "c69cbb6b9dfa1df8"
+  },
+  "/concepts/kaal-sarp-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "be915df1353ea785"
+  },
+  "/concepts/kalatra-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7a3f1a04efb03f70"
+  },
+  "/concepts/kanya": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "488e4bdcdecbf576"
+  },
+  "/concepts/karka": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "26c0f4f382ee365d"
+  },
+  "/concepts/karma-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "cd13f3c4232bd34c"
+  },
+  "/concepts/ketu": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c7c2211b766806b8"
+  },
+  "/concepts/khavedamsha-d40": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5f1c55423132efe8"
+  },
+  "/concepts/krittika": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "38b33b2c9c183f28"
+  },
+  "/concepts/kumbha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "15b9a61b2f6e04d8"
+  },
+  "/concepts/labha-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1b64f6b678ed82e9"
+  },
+  "/concepts/life-path-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "96fe04e7816b87d3"
+  },
+  "/concepts/lo-shu-grid": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "27a7212ffce4b5a5"
+  },
+  "/concepts/magha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "9e387262c4a96d2d"
+  },
+  "/concepts/major-arcana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5b2ea13c54988d90"
+  },
+  "/concepts/makara": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "79f1324ce5890dd5"
+  },
+  "/concepts/malavya-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7fe1286b0e67d1fa"
+  },
+  "/concepts/mangal-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "6b4e71bfb7f7cea0"
+  },
+  "/concepts/mangala": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ae381dca4cbe4f35"
+  },
+  "/concepts/master-numbers": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b95daab6b5e729f2"
+  },
+  "/concepts/meena": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "096e59420491404f"
+  },
+  "/concepts/mesha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "9ccdbe10c84a6160"
+  },
+  "/concepts/minor-arcana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "602bc43af381507c"
+  },
+  "/concepts/mithuna": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "896946a0eb2ae900"
+  },
+  "/concepts/mrigashira": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "0d98991e15e38347"
+  },
+  "/concepts/mula": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "2c819ff41f6ce4f6"
+  },
+  "/concepts/nadi-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f2fbc510be398b95"
+  },
+  "/concepts/nadi-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "97696eef0b4db2fd"
+  },
+  "/concepts/navamsha-d9": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "21ba4b89cd2c1dec"
+  },
+  "/concepts/neecha-bhanga-raja-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "db3cad252ec52c27"
+  },
+  "/concepts/pancha-bhutas": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3c90d0f94a0b19ea"
+  },
+  "/concepts/pancha-mahapurusha-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "63221542b8716ace"
+  },
+  "/concepts/pitra-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0260b1fc198a79a8"
+  },
+  "/concepts/punarvasu": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "1d3be1de5b4d34e4"
+  },
+  "/concepts/purva-ashadha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "4dd2b406eb7d161a"
+  },
+  "/concepts/purva-bhadrapada": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "96af23dceb4ed99d"
+  },
+  "/concepts/purva-phalguni": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "2d0975c6d6cfc9e5"
+  },
+  "/concepts/pushya": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "0564c1f9c02866db"
+  },
+  "/concepts/putra-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f02904a9f81ab399"
+  },
+  "/concepts/pythagorean-numerology": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "9f4a27bdf35c4ab1"
+  },
+  "/concepts/rahu": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "9c1e45a2b6560f2d"
+  },
+  "/concepts/raj-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "bf24cf1e92478c82"
+  },
+  "/concepts/rashi-d1": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b5c7b177cc2a2c29"
+  },
+  "/concepts/revati": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "747d5075777357fd"
+  },
+  "/concepts/rider-waite-deck": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e7490f68f7926924"
+  },
+  "/concepts/ripu-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b6e3e93667fc587e"
+  },
+  "/concepts/rohini": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "624ec6d86949666b"
+  },
+  "/concepts/ruchaka-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a17e85c561580cd1"
+  },
+  "/concepts/sade-sati": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a3be28bd9ad9ca65"
+  },
+  "/concepts/sahaja-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e6051dc6696c2095"
+  },
+  "/concepts/saptamsha-d7": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "419591da6bb5f948"
+  },
+  "/concepts/saptavimshamsha-d27": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "721b715a1a0a475a"
+  },
+  "/concepts/sasa-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2fb1e489453105f8"
+  },
+  "/concepts/shani": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "6f806a87b943c1b4"
+  },
+  "/concepts/shashtiamsha-d60": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4a69002c2e38a006"
+  },
+  "/concepts/shatabhisha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "760c2dfefdc330cf"
+  },
+  "/concepts/shodashamsha-d16": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "75d2c26d797d5cd8"
+  },
+  "/concepts/shravana": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "8a64e00028e246d2"
+  },
+  "/concepts/shukra": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a5d0ddd2fc1d38b3"
+  },
+  "/concepts/simha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "c21684858b62bb3f"
+  },
+  "/concepts/soul-urge-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "82634021b596be6b"
+  },
+  "/concepts/suit-of-cups": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "274e664b79cb4d8d"
+  },
+  "/concepts/suit-of-pentacles": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "460093c5e386cbd2"
+  },
+  "/concepts/suit-of-swords": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ba4610f29172aad6"
+  },
+  "/concepts/suit-of-wands": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "21545bddf49e6c3c"
+  },
+  "/concepts/sukha-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "46dffe37c6cc4cb1"
+  },
+  "/concepts/surya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4d2e47d4defc42ad"
+  },
+  "/concepts/swati": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "d7d719fc61c4bf48"
+  },
+  "/concepts/tanu-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b61177d18c8046f4"
+  },
+  "/concepts/tara-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a6cf57c83bb96293"
+  },
+  "/concepts/tithi/amavasya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "10e9c8b22d912269"
+  },
+  "/concepts/tithi/ashtami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3377a793134972d2"
+  },
+  "/concepts/tithi/chaturdashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c5ee2753aef595f2"
+  },
+  "/concepts/tithi/chaturthi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1200c86fcd8d1ac3"
+  },
+  "/concepts/tithi/dashami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "190060edab8f24de"
+  },
+  "/concepts/tithi/dwadashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0c593c2a6e712f60"
+  },
+  "/concepts/tithi/dwitiya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5884fb642ce2d050"
+  },
+  "/concepts/tithi/ekadashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "322181c14cb03312"
+  },
+  "/concepts/tithi/navami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e72b0948d1fc24be"
+  },
+  "/concepts/tithi/panchami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "bcd3b073f3b9dcb8"
+  },
+  "/concepts/tithi/pratipada": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "9fbb26f087ea84c0"
+  },
+  "/concepts/tithi/purnima": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "8d8e95cc044db47f"
+  },
+  "/concepts/tithi/saptami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "57402b1cdb41fb55"
+  },
+  "/concepts/tithi/shashthi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "815eb5c859c89280"
+  },
+  "/concepts/tithi/trayodashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c5eddeeb200186ef"
+  },
+  "/concepts/tithi/tritiya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "236b9ec344e5058a"
+  },
+  "/concepts/trimshamsha-d30": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "856eeacdd279bc25"
+  },
+  "/concepts/tula": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "4068959a1286944b"
+  },
+  "/concepts/uttara-ashadha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "8a4bf08307238722"
+  },
+  "/concepts/uttara-bhadrapada": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "26a16b3fdca4aade"
+  },
+  "/concepts/uttara-phalguni": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "9066919b0c98cbcd"
+  },
+  "/concepts/varna-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "dc36412d547d21e1"
+  },
+  "/concepts/vashya-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "df4412ada5ceae70"
+  },
+  "/concepts/vastu-purusha-mandala": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "63ff760f621784fb"
+  },
+  "/concepts/vimshamsha-d20": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "b561639cfb53047b"
+  },
+  "/concepts/vipareeta-raja-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e1c68cc807114f3a"
+  },
+  "/concepts/vishakha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "62e8b37db1b52b6f"
+  },
+  "/concepts/vrishabha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "02ec0bd36370d4a3"
+  },
+  "/concepts/vrishchika": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "8a7a07b9decc3766"
+  },
+  "/concepts/vyaya-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "64498718cd625349"
+  },
+  "/concepts/yoni-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7d5dd3de363956fe"
+  },
+  "/hi": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "1dedd59ff1955b67"
+  },
+  "/hi/about": {
+   "published": "2025-12-11",
+   "modified": "2026-12-28",
+   "words": "342c92674d85465f"
+  },
+  "/hi/authors/vastucart-editorial": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "c75a117b39892dce"
+  },
+  "/hi/concepts": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c2f5ec7c90c56c6f"
+  },
+  "/hi/concepts/akshavedamsha-d45": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "15a2b4a971f99244"
+  },
+  "/hi/concepts/anuradha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "106c75ccbaeb2f41"
+  },
+  "/hi/concepts/ardra": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "cd4fd37c26103f38"
+  },
+  "/hi/concepts/ashlesha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "ebab5f5df6c827c6"
+  },
+  "/hi/concepts/ashwini": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "a95388aeae1f71d5"
+  },
+  "/hi/concepts/ayush-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "afac40e6a4060eca"
+  },
+  "/hi/concepts/bhadra-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1b448efcf98ede9f"
+  },
+  "/hi/concepts/bhakoot-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d1f352a8803135e4"
+  },
+  "/hi/concepts/bharani": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "5247652d87d0497d"
+  },
+  "/hi/concepts/birthday-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-25",
+   "words": "7910e6361021d479"
+  },
+  "/hi/concepts/brahmasthana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e5e418039ccde936"
+  },
+  "/hi/concepts/brihaspati": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "350b1b1154656d70"
+  },
+  "/hi/concepts/budha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3644e9a59fddc31d"
+  },
+  "/hi/concepts/chaldean-numerology": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3d6e25a1e1b4eac2"
+  },
+  "/hi/concepts/chandra": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "fb9721edff381f67"
+  },
+  "/hi/concepts/chaturthamsha-d4": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a6b9f8ae07cb4c4e"
+  },
+  "/hi/concepts/chaturvimshamsha-d24": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2b0638e9c672fc50"
+  },
+  "/hi/concepts/chitra": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "a3449a4c38eae18c"
+  },
+  "/hi/concepts/court-cards": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e02143326d611c08"
+  },
+  "/hi/concepts/dashamsha-d10": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ed289a27985a2b27"
+  },
+  "/hi/concepts/destiny-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "10d3b1e01fd28333"
+  },
+  "/hi/concepts/dhana-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d3a9cb610d383d0a"
+  },
+  "/hi/concepts/dhana-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7bbd3d4977243722"
+  },
+  "/hi/concepts/dhanishta": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "d05b162a631b57d6"
+  },
+  "/hi/concepts/dhanu": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "22ac56321d9d6ce1"
+  },
+  "/hi/concepts/dharma-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4d827251a3c5698d"
+  },
+  "/hi/concepts/drekkana-d3": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2ecf8ce0fde94176"
+  },
+  "/hi/concepts/dwadashamsha-d12": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0e0c5e86d06ff84e"
+  },
+  "/hi/concepts/eight-directions": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7b182d5503fd95de"
+  },
+  "/hi/concepts/expression-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ec5eb30dc0f39974"
+  },
+  "/hi/concepts/gaja-kesari-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "631d22cde01665ea"
+  },
+  "/hi/concepts/gana-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e0ba4df9cab561b8"
+  },
+  "/hi/concepts/graha-maitri-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-25",
+   "words": "f468c4103c2400ab"
+  },
+  "/hi/concepts/grahan-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "71f987d16bec152b"
+  },
+  "/hi/concepts/hamsa-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5b645c8e522db7b3"
+  },
+  "/hi/concepts/hasta": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "754a9bd34303351f"
+  },
+  "/hi/concepts/hora-d2": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "146136dbfe5f70ce"
+  },
+  "/hi/concepts/jyeshtha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "3e3431782e3429c4"
+  },
+  "/hi/concepts/kaal-sarp-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e024a396f286872f"
+  },
+  "/hi/concepts/kalatra-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ef615150df3ef938"
+  },
+  "/hi/concepts/kanya": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "85dfef22b4365a1c"
+  },
+  "/hi/concepts/karka": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "018641fee8769937"
+  },
+  "/hi/concepts/karma-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f63afeab8a606993"
+  },
+  "/hi/concepts/ketu": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e269ea5fd820106f"
+  },
+  "/hi/concepts/khavedamsha-d40": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "71e0e34317aa3296"
+  },
+  "/hi/concepts/krittika": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "488430cd01a3210a"
+  },
+  "/hi/concepts/kumbha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "87f3537db299f4ff"
+  },
+  "/hi/concepts/labha-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e06b6dfb96d75007"
+  },
+  "/hi/concepts/life-path-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "23aa1894bf93ec96"
+  },
+  "/hi/concepts/lo-shu-grid": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7950bfb29fc07ae3"
+  },
+  "/hi/concepts/magha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "2aef19700820ff92"
+  },
+  "/hi/concepts/major-arcana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1765ca7221e9b158"
+  },
+  "/hi/concepts/makara": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "00e20028ae093645"
+  },
+  "/hi/concepts/malavya-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "61861df9a2392d9b"
+  },
+  "/hi/concepts/mangal-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "42863d6a9cfdb5b6"
+  },
+  "/hi/concepts/mangala": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d1aa2f784702ad5f"
+  },
+  "/hi/concepts/master-numbers": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5102fbf815782af1"
+  },
+  "/hi/concepts/meena": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "48b3ca4ff1204719"
+  },
+  "/hi/concepts/mesha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "80951feb2e35f105"
+  },
+  "/hi/concepts/minor-arcana": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4b93bf8dcaa68478"
+  },
+  "/hi/concepts/mithuna": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "7b105803d8801b0d"
+  },
+  "/hi/concepts/mrigashira": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "3ce1b1c6a2b7c1e5"
+  },
+  "/hi/concepts/mula": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "5aceede5cc44095a"
+  },
+  "/hi/concepts/nadi-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "03694bbe2f8c9489"
+  },
+  "/hi/concepts/nadi-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e84b73639c961b49"
+  },
+  "/hi/concepts/navamsha-d9": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0cc999ddc46741d7"
+  },
+  "/hi/concepts/neecha-bhanga-raja-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "8848a3b373084cdf"
+  },
+  "/hi/concepts/pancha-bhutas": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2b5d36b69a6bb2fb"
+  },
+  "/hi/concepts/pancha-mahapurusha-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "ecc4c94eed2c0765"
+  },
+  "/hi/concepts/pitra-dosha": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "56722253b39c8b6c"
+  },
+  "/hi/concepts/punarvasu": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "3c2fbcf67ae4d443"
+  },
+  "/hi/concepts/purva-ashadha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "010a4dcfb0e6bf26"
+  },
+  "/hi/concepts/purva-bhadrapada": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "8a35705f3216264e"
+  },
+  "/hi/concepts/purva-phalguni": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "92b3d7a9936b60f6"
+  },
+  "/hi/concepts/pushya": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "54d26f1398dd70a6"
+  },
+  "/hi/concepts/putra-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "bd09e51726120ed9"
+  },
+  "/hi/concepts/pythagorean-numerology": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0b46992ea58fd1e9"
+  },
+  "/hi/concepts/rahu": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f4371a7bddc65e8b"
+  },
+  "/hi/concepts/raj-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d919230fd26d1ff4"
+  },
+  "/hi/concepts/rashi-d1": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "6dcb2675c6d62f58"
+  },
+  "/hi/concepts/revati": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "97b1c2011fa8f18c"
+  },
+  "/hi/concepts/rider-waite-deck": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "07c0d9596adb802e"
+  },
+  "/hi/concepts/ripu-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a7963b90d09d50a4"
+  },
+  "/hi/concepts/rohini": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "e1b43a2ed299afbb"
+  },
+  "/hi/concepts/ruchaka-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d47f190571736a2d"
+  },
+  "/hi/concepts/sade-sati": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "5d17b6ee4445d4a2"
+  },
+  "/hi/concepts/sahaja-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1da839e616753bcf"
+  },
+  "/hi/concepts/saptamsha-d7": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1f925c939968372d"
+  },
+  "/hi/concepts/saptavimshamsha-d27": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "cf2acc20bc663d64"
+  },
+  "/hi/concepts/sasa-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "7fba263a13eb5966"
+  },
+  "/hi/concepts/shani": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "21127eb43238a221"
+  },
+  "/hi/concepts/shashtiamsha-d60": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "4758a14e24798831"
+  },
+  "/hi/concepts/shatabhisha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "23db2d60e1e870a9"
+  },
+  "/hi/concepts/shodashamsha-d16": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a168c45662b70849"
+  },
+  "/hi/concepts/shravana": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "13227225c895bc62"
+  },
+  "/hi/concepts/shukra": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "45246a2a3b896101"
+  },
+  "/hi/concepts/simha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "3330cb288c8da4e4"
+  },
+  "/hi/concepts/soul-urge-number": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2e0ccae48168d550"
+  },
+  "/hi/concepts/suit-of-cups": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0a44fedd5da6f143"
+  },
+  "/hi/concepts/suit-of-pentacles": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1aa8daf9e2a47f37"
+  },
+  "/hi/concepts/suit-of-swords": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3865665c58408bce"
+  },
+  "/hi/concepts/suit-of-wands": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "eb24f184c2ae579b"
+  },
+  "/hi/concepts/sukha-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "6ff899a1b5e2d195"
+  },
+  "/hi/concepts/surya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "9b68d1acdfce4e6c"
+  },
+  "/hi/concepts/swati": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "1cdb3393e376ddcb"
+  },
+  "/hi/concepts/tanu-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "683b7633047f1ad9"
+  },
+  "/hi/concepts/tara-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "fa440eaae8f8f739"
+  },
+  "/hi/concepts/tithi/amavasya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "653c57a12a97286e"
+  },
+  "/hi/concepts/tithi/ashtami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "f76ae2ff69eeeb7d"
+  },
+  "/hi/concepts/tithi/chaturdashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "60257a8cff9e5ca4"
+  },
+  "/hi/concepts/tithi/chaturthi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "c0c0d6d7d13c6b9a"
+  },
+  "/hi/concepts/tithi/dashami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "3238360d0cbe6369"
+  },
+  "/hi/concepts/tithi/dwadashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "897dffe4fa1bd459"
+  },
+  "/hi/concepts/tithi/dwitiya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "fdde1e03ace7f077"
+  },
+  "/hi/concepts/tithi/ekadashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1dd27f604de8b601"
+  },
+  "/hi/concepts/tithi/navami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d989912e3fc42e2b"
+  },
+  "/hi/concepts/tithi/panchami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "adb830ee13a209c4"
+  },
+  "/hi/concepts/tithi/pratipada": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "47e31d47df5d2f5b"
+  },
+  "/hi/concepts/tithi/purnima": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "85dcc98790a2dde1"
+  },
+  "/hi/concepts/tithi/saptami": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "e58aabb720fdc5cc"
+  },
+  "/hi/concepts/tithi/shashthi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "d3d479a0c76ec3cd"
+  },
+  "/hi/concepts/tithi/trayodashi": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a7379ec33a91450d"
+  },
+  "/hi/concepts/tithi/tritiya": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "1fa6eed618e0acb5"
+  },
+  "/hi/concepts/trimshamsha-d30": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "2252e79ff64d9028"
+  },
+  "/hi/concepts/tula": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "8b3b471ccda36a79"
+  },
+  "/hi/concepts/uttara-ashadha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "4074f1a9ee18d726"
+  },
+  "/hi/concepts/uttara-bhadrapada": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "80d3669ee6e8e9c5"
+  },
+  "/hi/concepts/uttara-phalguni": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "8bfc9e6a94faae91"
+  },
+  "/hi/concepts/varna-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "12c6ee5104273d19"
+  },
+  "/hi/concepts/vashya-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "6037bb40f4c870ca"
+  },
+  "/hi/concepts/vastu-purusha-mandala": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "48f6e992076be934"
+  },
+  "/hi/concepts/vimshamsha-d20": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "de78eefda0579383"
+  },
+  "/hi/concepts/vipareeta-raja-yoga": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "0f4ebb74daa1b7b0"
+  },
+  "/hi/concepts/vishakha": {
+   "published": "2026-04-19",
+   "modified": "2026-12-28",
+   "words": "8a1827ca366fd846"
+  },
+  "/hi/concepts/vrishabha": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "66a1dd96d3226a50"
+  },
+  "/hi/concepts/vrishchika": {
+   "published": "2026-04-19",
+   "modified": "2026-05-02",
+   "words": "0977c92daa4f78b1"
+  },
+  "/hi/concepts/vyaya-bhava": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "a8f4e76b09598743"
+  },
+  "/hi/concepts/yoni-koota": {
+   "published": "2026-04-19",
+   "modified": "2026-04-19",
+   "words": "46b29a9d5d6c7d5b"
+  },
+  "/hi/privacy": {
+   "published": "2025-12-11",
+   "modified": "2025-12-11",
+   "words": "140efa33e6ca79eb"
+  },
+  "/hi/terms": {
+   "published": "2025-12-11",
+   "modified": "2025-12-11",
+   "words": "45370339c823562f"
+  },
+  "/hi/tools": {
+   "published": "2025-11-29",
+   "modified": "2026-04-25",
+   "words": "79abb66344de1f27"
+  },
+  "/hi/tools/bhagyodaya-year": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "4a1fb0a525a75aa6"
+  },
+  "/hi/tools/business-name": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "a7c58b2b0e90693f"
+  },
+  "/hi/tools/career-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "45ab8f4009930bdd"
+  },
+  "/hi/tools/category/astrology": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "0180b9ae4e7f880f"
+  },
+  "/hi/tools/category/muhurat": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "46e5b14afffda99e"
+  },
+  "/hi/tools/category/numerology": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "44f48b9d1554664b"
+  },
+  "/hi/tools/category/vastu": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "a40f69c6078086e1"
+  },
+  "/hi/tools/chaldean-numerology": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "6de096a540a57c56"
+  },
+  "/hi/tools/child-name": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "abcb4dd336acce3d"
+  },
+  "/hi/tools/destiny-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "939113bfa5599e5e"
+  },
+  "/hi/tools/gemstone-recommender": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "3f07820934b92fe8"
+  },
+  "/hi/tools/house-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "367c15dbca89fc2e"
+  },
+  "/hi/tools/kalsarp-dosha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "be7890da2e3f1dfb"
+  },
+  "/hi/tools/kundli": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "1a7b01beb6ad9dd0"
+  },
+  "/hi/tools/lagna": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "42da40d3848601ed"
+  },
+  "/hi/tools/life-path-number": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "c8c889d022465ae2"
+  },
+  "/hi/tools/life-path-number/1": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "5e4e4aabeb967bee"
+  },
+  "/hi/tools/life-path-number/11": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "9e387fa0363baceb"
+  },
+  "/hi/tools/life-path-number/2": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "25421dbaa081c810"
+  },
+  "/hi/tools/life-path-number/22": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "aeecd7d0f3c6e41e"
+  },
+  "/hi/tools/life-path-number/3": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "99ca890fcbca728e"
+  },
+  "/hi/tools/life-path-number/33": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "a6feaf3002720097"
+  },
+  "/hi/tools/life-path-number/4": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "aa79392f83796b2f"
+  },
+  "/hi/tools/life-path-number/5": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "4e22ccabfbfc8139"
+  },
+  "/hi/tools/life-path-number/6": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "0a8507c36102ff1b"
+  },
+  "/hi/tools/life-path-number/7": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "1c2f78e74f37fd8a"
+  },
+  "/hi/tools/life-path-number/8": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "71f7db249f97b79e"
+  },
+  "/hi/tools/life-path-number/9": {
+   "published": "2026-04-14",
+   "modified": "2026-05-02",
+   "words": "4f222ca9767134ec"
+  },
+  "/hi/tools/lo-shu-grid": {
+   "published": "2025-11-29",
+   "modified": "2026-12-31",
+   "words": "247d938761570605"
+  },
+  "/hi/tools/love-compatibility-numerology": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "410937b084ab4dce"
+  },
+  "/hi/tools/lucky-bank-account-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "a33ea0e42165301d"
+  },
+  "/hi/tools/lucky-color": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "25ce7331c32b54d8"
+  },
+  "/hi/tools/lucky-mobile-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "2c1f782232ec7158"
+  },
+  "/hi/tools/lucky-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "67282c8a550ae4e1"
+  },
+  "/hi/tools/lucky-vehicle-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-31",
+   "words": "7ba008707a1dc628"
+  },
+  "/hi/tools/mahadasha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "7b93d865a22db29b"
+  },
+  "/hi/tools/mahadasha/budh": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "6fd2c3972d1b6e75"
+  },
+  "/hi/tools/mahadasha/chandra": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "386c6434a00a40cc"
+  },
+  "/hi/tools/mahadasha/guru": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "b7e70bb57656ca09"
+  },
+  "/hi/tools/mahadasha/ketu": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "d02a10abfbed4594"
+  },
+  "/hi/tools/mahadasha/mangal": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "029d05505f215723"
+  },
+  "/hi/tools/mahadasha/rahu": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "776cc26ec03ba327"
+  },
+  "/hi/tools/mahadasha/shani": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "311b93793f87f70a"
+  },
+  "/hi/tools/mahadasha/shukra": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "90bd8b96608f54d1"
+  },
+  "/hi/tools/mahadasha/surya": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "efc419f6b6aa53eb"
+  },
+  "/hi/tools/manglik": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "9d75c711f3aac9da"
+  },
+  "/hi/tools/marriage-matching": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "ab99032b5b9b2496"
+  },
+  "/hi/tools/marriage-timing-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "e5110fa66a9be6d2"
+  },
+  "/hi/tools/moon-sign": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "6c0312263b6d20c3"
+  },
+  "/hi/tools/muhurat-finder": {
+   "published": "2025-12-09",
+   "modified": "2026-12-28",
+   "words": "9856858829760cd1"
+  },
+  "/hi/tools/nakshatra": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "2ce6b0a7dd1b2753"
+  },
+  "/hi/tools/name-correction": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "2472dc567f9ff2af"
+  },
+  "/hi/tools/pitra-dosha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "19ea3e453862afb5"
+  },
+  "/hi/tools/raj-yoga": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "2e6cb890a63761da"
+  },
+  "/hi/tools/room-advisor": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "c582ef8e43d3e274"
+  },
+  "/hi/tools/sade-sati": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "44c4a3845449cdc0"
+  },
+  "/hi/tools/wealth-money-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "817b62f4ec41486c"
+  },
+  "/hi/tools/yoga-calculator": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "19dc454e1c6f109c"
+  },
+  "/privacy": {
+   "published": "2025-12-11",
+   "modified": "2025-12-11",
+   "words": "e0bda074daf42fb5"
+  },
+  "/terms": {
+   "published": "2025-12-11",
+   "modified": "2025-12-11",
+   "words": "6ef92110d26e27c9"
+  },
+  "/tools": {
+   "published": "2025-11-29",
+   "modified": "2026-11-11",
+   "words": "b42912701a7eef78"
+  },
+  "/tools/bhagyodaya-year": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "8709f27bbb19ed78"
+  },
+  "/tools/business-name": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "34e791438f33bdb8"
+  },
+  "/tools/career-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "d5310eff07eed637"
+  },
+  "/tools/category/astrology": {
+   "published": "2026-04-20",
+   "modified": "2026-11-11",
+   "words": "9c15097b5ca271f1"
+  },
+  "/tools/category/muhurat": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "ecdd5798ae0f157f"
+  },
+  "/tools/category/numerology": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "43eec9b75dcae9f0"
+  },
+  "/tools/category/vastu": {
+   "published": "2026-04-20",
+   "modified": "2026-04-20",
+   "words": "6a62dd4336d16883"
+  },
+  "/tools/chaldean-numerology": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "2f60b48890ebb0a3"
+  },
+  "/tools/child-name": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "dd01823df939837e"
+  },
+  "/tools/destiny-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "63c198a0aced7838"
+  },
+  "/tools/gemstone-recommender": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "6cb8a741237b8fb4"
+  },
+  "/tools/house-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "42e7a54d4f05502d"
+  },
+  "/tools/kalsarp-dosha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "99fac006b98fcc50"
+  },
+  "/tools/kundli": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "02e313f16ef9b4d5"
+  },
+  "/tools/lagna": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "c6788f009f484304"
+  },
+  "/tools/life-path-number": {
+   "published": "2025-11-29",
+   "modified": "2026-12-28",
+   "words": "9c6f1b16c2cb4f31"
+  },
+  "/tools/life-path-number/1": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "6d174ff071e0d4f2"
+  },
+  "/tools/life-path-number/11": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "3d38fac8dd8eefcc"
+  },
+  "/tools/life-path-number/2": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "d9cbf79d122eccc3"
+  },
+  "/tools/life-path-number/22": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "e50cb49b81e4b74c"
+  },
+  "/tools/life-path-number/3": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "55ffc7462f5ed4de"
+  },
+  "/tools/life-path-number/33": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "6ebf00bdf299ecf7"
+  },
+  "/tools/life-path-number/4": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "91008bb3a0eb1e91"
+  },
+  "/tools/life-path-number/5": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "bc1be303d9a385c7"
+  },
+  "/tools/life-path-number/6": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "299da87a0fe7515d"
+  },
+  "/tools/life-path-number/7": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "9b65b40a46e5dfab"
+  },
+  "/tools/life-path-number/8": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "0b5903ff4e4c90c7"
+  },
+  "/tools/life-path-number/9": {
+   "published": "2026-04-14",
+   "modified": "2026-04-14",
+   "words": "4608b02de1ef0e37"
+  },
+  "/tools/lo-shu-grid": {
+   "published": "2025-11-29",
+   "modified": "2026-12-31",
+   "words": "6ab6018bd960078b"
+  },
+  "/tools/love-compatibility-numerology": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "9c21579354e1670d"
+  },
+  "/tools/lucky-bank-account-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "a752263e17a40a38"
+  },
+  "/tools/lucky-color": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "5f3a9b76dc2c0123"
+  },
+  "/tools/lucky-mobile-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "35d5669832a6992c"
+  },
+  "/tools/lucky-number": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "c97bb5c4ad3c0f82"
+  },
+  "/tools/lucky-vehicle-number": {
+   "published": "2025-12-10",
+   "modified": "2026-12-31",
+   "words": "43ee8b0804ec5a06"
+  },
+  "/tools/mahadasha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "8715517554aefb44"
+  },
+  "/tools/mahadasha/budh": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "639622216f5478b0"
+  },
+  "/tools/mahadasha/chandra": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "71fb6c5810ccb0fe"
+  },
+  "/tools/mahadasha/guru": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "8b149bc22288e1b6"
+  },
+  "/tools/mahadasha/ketu": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "567d46305932febe"
+  },
+  "/tools/mahadasha/mangal": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "02586ba3822fcc2b"
+  },
+  "/tools/mahadasha/rahu": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "25567ad1774a32ce"
+  },
+  "/tools/mahadasha/shani": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "86ecb0b3de802505"
+  },
+  "/tools/mahadasha/shukra": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "e2b623a70f9efc7c"
+  },
+  "/tools/mahadasha/surya": {
+   "published": "2026-05-02",
+   "modified": "2026-12-28",
+   "words": "54d62ef6e5ba9990"
+  },
+  "/tools/manglik": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "74ea223ba76a1bac"
+  },
+  "/tools/marriage-matching": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "9b93186db862e501"
+  },
+  "/tools/marriage-timing-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "6108646c0d9136c5"
+  },
+  "/tools/moon-sign": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "111ceb33a0565bf2"
+  },
+  "/tools/muhurat-finder": {
+   "published": "2025-12-09",
+   "modified": "2026-12-28",
+   "words": "2a490082841f904a"
+  },
+  "/tools/nakshatra": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "728000d810c47a5e"
+  },
+  "/tools/name-correction": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "936fb5ba124e7acb"
+  },
+  "/tools/pitra-dosha": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "74ce0939fcedc5bc"
+  },
+  "/tools/raj-yoga": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "bd3c881797fbacca"
+  },
+  "/tools/room-advisor": {
+   "published": "2025-11-30",
+   "modified": "2026-12-28",
+   "words": "6e6d49d8812394d5"
+  },
+  "/tools/sade-sati": {
+   "published": "2025-12-01",
+   "modified": "2026-12-28",
+   "words": "6c96d7e46c22ce9f"
+  },
+  "/tools/wealth-money-predictor": {
+   "published": "2025-12-10",
+   "modified": "2026-12-28",
+   "words": "2a2f7d19bed326a6"
+  },
+  "/tools/yoga-calculator": {
+   "published": "2025-12-16",
+   "modified": "2026-12-28",
+   "words": "e551630fffd07b55"
+  }
+ }
+}

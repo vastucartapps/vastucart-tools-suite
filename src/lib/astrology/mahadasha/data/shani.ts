@@ -296,6 +296,4 @@ export const SHANI: PlanetRecord = {
     },
   ],
 
-  datePublished: '2026-05-02',
-  dateModified: '2026-05-02',
 };

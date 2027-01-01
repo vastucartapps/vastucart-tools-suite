@@ -30,15 +30,13 @@ export const LOCKED_SOCIAL_LINKS: readonly { network: SocialNetwork; label: stri
 ] as const;
 
 export const LOCKED_ECOSYSTEM_LINKS: readonly EcosystemCardItem[] = [
-  { id: 'portal', label: 'eco.portal.title', subtitle: 'eco.mainPortal', href: 'https://vastucart.in', external: true, icon: 'lotus' },
+  { id: 'portal', label: 'eco.portal.title', subtitle: 'eco.mainPortal', href: 'https://www.vastucart.in', external: true, icon: 'lotus' },
   { id: 'stotra', label: 'eco.stotra.title', subtitle: 'eco.byVastuCart', href: 'https://stotra.vastucart.in', external: true, icon: 'book' },
   { id: 'muhurta', label: 'eco.muhurta.title', subtitle: 'eco.byVastuCart', href: 'https://muhurta.vastucart.in', external: true, icon: 'calendar' },
   { id: 'horoscope', label: 'eco.horoscope.title', subtitle: 'eco.byVastuCart', href: 'https://horoscope.vastucart.in', external: true, icon: 'moon-star' },
   { id: 'blog', label: 'eco.blog.title', subtitle: 'eco.byVastuCart', href: 'https://blog.vastucart.in', external: true, icon: 'pen-line' },
   { id: 'store', label: 'eco.store.title', subtitle: 'eco.byVastuCart', href: 'https://store.vastucart.in', external: true, icon: 'bag' },
-  { id: 'kundali', label: 'eco.kundali.title', subtitle: 'eco.byVastuCart', href: 'https://kundali.vastucart.in', external: true, icon: 'kundali' },
   { id: 'consultations', label: 'eco.consultations.title', subtitle: 'eco.byVastuCart', href: 'https://consultations.vastucart.in', external: true, icon: 'users' },
-  { id: 'wedding', label: 'eco.wedding.title', subtitle: 'eco.byVastuCart', href: 'https://wedding.vastucart.in', external: true, icon: 'rings' },
 ] as const;
 
 export const LOCKED_COPYRIGHT_YEAR = 2027;

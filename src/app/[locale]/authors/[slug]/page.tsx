@@ -15,6 +15,8 @@ import {
   EntityGraph,
   buildOrganizationNode,
   buildWebSiteNode,
+  authorId,
+  buildAuthorNode,
   buildWebPageNode,
   buildBreadcrumbListNode,
   buildSpeakableNode,
@@ -113,27 +115,9 @@ export default async function AuthorProfilePage({ params }: Props) {
   const pageUrl = localeUrl(locale, `/authors/${slug}`);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const speakableId = `${pageUrl}#speakable`;
-  const personId = `${author.profileUrl}#person`;
+  const personId = authorId(author);
 
-  const personNode = {
-    '@type': 'Person',
-    '@id': personId,
-    name: author.name,
-    url: author.profileUrl,
-    sameAs: [author.profileUrl],
-    image: {
-      '@type': 'ImageObject',
-      url: 'https://www.vastucart.in/logo-heritage.png',
-      contentUrl: 'https://www.vastucart.in/logo-heritage.png',
-      width: 240,
-      height: 240,
-      caption: author.name,
-    },
-    jobTitle: author.jobTitle,
-    description: author.bio,
-    knowsAbout: author.knowsAbout,
-    worksFor: { '@id': 'https://www.vastucart.in/#organization' },
-  };
+  const authorNode = buildAuthorNode(author);
 
   const sources = [
     {
@@ -172,28 +156,28 @@ export default async function AuthorProfilePage({ params }: Props) {
 
   const editorialPrinciples = [
     {
-      en: 'Classical primacy — every interpretive claim is grounded in a named, verifiable classical source. Modern restatements are noted as such.',
-      hi: 'शास्त्रीय प्राथमिकता — प्रत्येक व्याख्यात्मक कथन एक नामित, सत्यापन-योग्य शास्त्रीय स्रोत पर आधारित है। आधुनिक पुनर्व्याख्याएँ ऐसा ही चिह्नित।',
+      en: 'Sources by name: where we have read a rule in its original text, we name the book and link to it. Where a rule is only a modern custom, we say that too.',
+      hi: 'स्रोत नाम सहित: जहाँ हमने नियम मूल ग्रंथ में पढ़ा है, वहाँ ग्रंथ का नाम और लिंक देते हैं। जहाँ नियम केवल आधुनिक प्रथा है, वह भी बताते हैं।',
     },
     {
-      en: 'Bilingual symmetry — English and Hindi versions are translated, not auto-generated; both convey the same Sanskrit terminology accurately.',
-      hi: 'द्विभाषी सममिति — अंग्रेज़ी एवं हिन्दी संस्करण अनूदित हैं, स्वतःजनित नहीं; दोनों एक ही संस्कृत शब्दावली को सटीकता से प्रेषित करते हैं।',
+      en: 'Two languages, one rule: every calculator gives the same result in English and Hindi, because both pages use the same calculation.',
+      hi: 'दो भाषाएँ, एक नियम: हर कैलकुलेटर हिंदी और अंग्रेज़ी में एक ही परिणाम देता है, क्योंकि दोनों पेज एक ही गणना पर चलते हैं।',
     },
     {
-      en: 'Health and crisis care — when content touches mental health, marriage crisis, or medical decisions, we recommend professional consultation alongside astrological remedies. Astrology does not replace clinical care.',
-      hi: 'स्वास्थ्य एवं संकट देखभाल — जब सामग्री मानसिक स्वास्थ्य, वैवाहिक संकट, अथवा चिकित्सा निर्णयों को छूती है, हम ज्योतिष उपायों के समानान्तर व्यावसायिक परामर्श की संस्तुति करते हैं। ज्योतिष नैदानिक देखभाल का स्थान नहीं लेता।',
+      en: 'Health and hard times: astrology does not replace a doctor, a lawyer or a counsellor. Where a page touches such a matter, we say so.',
+      hi: 'स्वास्थ्य और कठिन समय: ज्योतिष डॉक्टर, वकील या परामर्शदाता का स्थान नहीं लेता। जहाँ पेज ऐसे विषय को छूता है, हम यह बताते हैं।',
     },
     {
-      en: 'Quarterly review — every long-form article is re-reviewed quarterly. Pages display a "last reviewed" date in their metadata and at the top of the article.',
-      hi: 'त्रैमासिक समीक्षा — प्रत्येक दीर्घ लेख त्रैमासिक रूप से पुनः समीक्षित होता है। पृष्ठ अपने मेटाडेटा में और लेख के शीर्ष पर "अन्तिम समीक्षा" तिथि प्रदर्शित करते हैं।',
+      en: 'True dates: the date on a tool page is the day its words last changed. It does not move unless the words do.',
+      hi: 'सच्ची तारीख़ें: टूल पेज पर लिखी तारीख़ वह दिन है जब उसके शब्द आख़िरी बार बदले। शब्द बदले बिना तारीख़ नहीं बदलती।',
     },
     {
-      en: 'Reader corrections — readers can submit corrections at support@vastucart.in. Corrections that change interpretation are credited and dated.',
-      hi: 'पाठक सुधार — पाठक support@vastucart.in पर सुधार भेज सकते हैं। ऐसे सुधार जो व्याख्या बदलें — श्रेय एवं तिथि सहित प्रकाशित होते हैं।',
+      en: 'Reader corrections: tell us about a mistake on the Report an Error page. We check it and correct the page.',
+      hi: 'पाठकों के सुधार: त्रुटि रिपोर्ट पेज पर गलती बताएँ। हम उसे जाँचकर पेज ठीक करते हैं।',
     },
     {
-      en: 'No undeclared sponsored content — gemstone, remedy, and store recommendations link to the VastuCart store but are not paid placements; they reflect editorial judgment about what is classically appropriate.',
-      hi: 'कोई अघोषित प्रायोजित सामग्री नहीं — रत्न, उपाय, एवं स्टोर अनुशंसाएँ VastuCart स्टोर से जुड़ती हैं किन्तु वे शुल्क-स्थापन नहीं; वे शास्त्रीय रूप से उचित क्या है — इस सम्पादकीय विवेक को प्रतिबिम्बित करती हैं।',
+      en: 'Our own services: links to a store or a consultation lead to VastuCart’s own paid services. You never need them to see a result.',
+      hi: 'हमारी अपनी सेवाएँ: स्टोर और परामर्श के लिंक वास्तुकार्ट की अपनी सशुल्क सेवाओं पर जाते हैं। परिणाम देखने के लिए उनकी ज़रूरत नहीं।',
     },
   ];
 
@@ -212,8 +196,6 @@ export default async function AuthorProfilePage({ params }: Props) {
             breadcrumbId,
             speakableId,
             mainEntityId: personId,
-            datePublished: '2022-01-01',
-            dateModified: '2027-01-01',
           }),
           buildBreadcrumbListNode({
             id: breadcrumbId,
@@ -226,10 +208,10 @@ export default async function AuthorProfilePage({ params }: Props) {
               { name: author.name, url: pageUrl },
             ],
           }),
-          personNode,
+          authorNode,
           buildSpeakableNode({
             id: speakableId,
-            cssSelectors: ['h1', '.editorial-bio'],
+            cssSelectors: ['h1', '#about-the-team'],
           }),
         ]}
       />
@@ -263,7 +245,7 @@ export default async function AuthorProfilePage({ params }: Props) {
         </header>
 
         {/* Bio */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 editorial-bio">
+        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8" id="about-the-team">
           <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
             {locale === 'hi' ? 'सम्पादकीय प्रक्रिया' : 'Editorial Process'}
           </h2>
@@ -280,7 +262,7 @@ export default async function AuthorProfilePage({ params }: Props) {
         {/* Knowledge domains */}
         <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
           <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-            {locale === 'hi' ? 'विशेषज्ञता क्षेत्र' : 'Areas of Expertise'}
+            {locale === 'hi' ? 'हमारे विषय' : 'Subjects We Cover'}
           </h2>
           <div className="flex flex-wrap gap-2">
             {author.knowsAbout.map((domain) => (
@@ -319,12 +301,12 @@ export default async function AuthorProfilePage({ params }: Props) {
         <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
           <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-2">
             <ScrollText className="w-6 h-6 text-warmaccent-500" />
-            {locale === 'hi' ? 'सन्दर्भित शास्त्रीय स्रोत' : 'Classical Sources We Cite'}
+            {locale === 'hi' ? 'परंपरा की मुख्य पुस्तकें' : 'Books Behind the Tradition'}
           </h2>
           <p className="text-gray-600 mb-6">
             {locale === 'hi'
-              ? 'हमारी ज्योतिष एवं अंकशास्त्र सामग्री इन प्राथमिक शास्त्रीय ग्रन्थों के विरुद्ध तथ्य-जाँचित है। प्रत्येक उद्धरण किसी एक नामित अध्याय अथवा सूत्र से प्राप्य है।'
-              : 'Our astrology and numerology content is fact-checked against these primary classical texts. Every interpretive claim should be traceable to a named chapter or sutra.'}
+              ? 'हमारे टूल जिस परंपरा पर चलते हैं, उसकी मुख्य पुस्तकें ये हैं। जिस पेज पर हमने नियम मूल पुस्तक में जाँचा है, वहाँ उसका लिंक दिया है।'
+              : 'These are the main books of the traditions our tools follow. Where we have checked a rule in the original book, the page links to it.'}
           </p>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {sources.map((s, i) => (

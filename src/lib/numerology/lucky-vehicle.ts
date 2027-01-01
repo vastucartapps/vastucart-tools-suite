@@ -3,7 +3,7 @@
  * Numerology-based vehicle number analysis. No number is presented as safer or more dangerous than another.
  */
 
-import type { Rating, RatingLevel } from './core';
+import { CHALDEAN, type Rating, type RatingLevel } from './core';
 import { readOwnedNumber } from './owned-number';
 export interface BilingualText {
   en: string;
@@ -209,17 +209,6 @@ const VEHICLE_MEANINGS: Record<number, {
 };
 
 // Letter to number mapping (Chaldean-based)
-const LETTER_VALUES: Record<string, number> = {
-  A: 1, I: 1, J: 1, Q: 1, Y: 1,
-  B: 2, K: 2, R: 2,
-  C: 3, G: 3, L: 3, S: 3,
-  D: 4, M: 4, T: 4,
-  E: 5, H: 5, N: 5, X: 5,
-  U: 6, V: 6, W: 6,
-  O: 7, Z: 7,
-  F: 8, P: 8,
-};
-
 /**
  * Calculate digit sum with reduction steps
  */
@@ -240,24 +229,9 @@ function calculateDigitSum(values: number[]): { sum: number; steps: number[] } {
   return { sum, steps };
 }
 
-/**
- * Parse vehicle number and extract values
- */
-function parseVehicleNumber(vehicleNumber: string): { digits: number[]; letters: number[] } {
-  const cleanNumber = vehicleNumber.toUpperCase().replace(/[\s\-]/g, '');
-  const digits: number[] = [];
-  const letters: number[] = [];
-
-  for (const char of cleanNumber) {
-    if (/\d/.test(char)) {
-      digits.push(parseInt(char));
-    } else if (/[A-Z]/.test(char)) {
-      letters.push(LETTER_VALUES[char] || 0);
-    }
-  }
-
-  return { digits, letters };
-}
+/** The plate as it is added up: capitals and digits only, with Hindi digits read as the digits they are. */
+const plainPlate = (text: string) =>
+  text.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 /**
  * Analyze vehicle number
@@ -266,12 +240,8 @@ export function analyzeVehicleNumber(
   vehicleNumber: string,
   birthDate?: Date
 ): VehicleNumberResult {
-  const cleanNumber = vehicleNumber.toUpperCase().replace(/[\s\-]/g, '');
-  const { digits, letters } = parseVehicleNumber(vehicleNumber);
-
-  // Combine all values
-  const allValues = [...digits, ...letters];
-  const { sum, steps } = calculateDigitSum(allValues);
+  const cleanNumber = plainPlate(vehicleNumber);
+  const { sum, steps } = calculateDigitSum([...cleanNumber].map((mark) => CHALDEAN[mark] ?? Number(mark)));
   const digitSum = steps[0];
 
   const isMasterNumber = sum === 11 || sum === 22;

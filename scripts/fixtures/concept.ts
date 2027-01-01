@@ -9,7 +9,7 @@
  * single-builder fixture pass.
  */
 import type { ConceptCategory } from '@/lib/concepts';
-import { PRIMARY_AUTHOR } from '@/config/authors';
+import { AUTHOR_IDS } from '@/lib/concept-ids';
 
 export interface ConceptFixture {
   category: ConceptCategory;
@@ -25,7 +25,7 @@ export interface ConceptFixture {
 }
 
 // Every page on this site is by the editorial team; a named person is never used (src/config/authors.ts).
-const EDITORIAL_AUTHOR = `${PRIMARY_AUTHOR.profileUrl}#person`;
+const EDITORIAL_AUTHOR = AUTHOR_IDS.vastucartEditorial;
 
 export const CONCEPT_FIXTURES: ConceptFixture[] = [
   {

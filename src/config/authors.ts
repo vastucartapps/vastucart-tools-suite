@@ -16,6 +16,8 @@
  */
 
 export type Author = {
+  /** 'person' only for a real, named human being whose identity can be checked. */
+  kind: 'person' | 'team';
   slug: string;
   name: string;
   jobTitle: string;
@@ -31,14 +33,15 @@ export type Author = {
 
 /**
  * Primary editorial entity — used as the author for every page on the
- * main site. The profile page describes the editorial process, sources,
- * review cycle, and how readers can submit corrections.
+ * main site. The profile page describes how pages are written,
+ * dated and corrected.
  */
 export const VASTUCART_EDITORIAL: Author = {
+  kind: 'team',
   slug: 'vastucart-editorial',
   name: 'VastuCart Editorial Team',
   jobTitle: 'Editorial Team — Vedic Astrology, Numerology, and Vāstu',
-  bio: 'The VastuCart editorial team curates, reviews, and updates all on-site content against classical sources (Brihat Parashara Hora Shastra, Saravali, Phaladeepika, Brihat Samhita, Vedic numerology and vāstu canon). Reader corrections are welcome at support@vastucart.in.',
+  bio: 'The VastuCart editorial team writes and corrects the pages on this site. The team works from the traditional books of Jyotish, numerology and Vastu, and says where a rule comes from when the source has been checked. Readers can report a mistake on the Report an Error page.',
   profileUrl: 'https://www.vastucart.in/authors/vastucart-editorial',
   image: 'https://www.vastucart.in/logo-heritage.png',
   knowsAbout: [
@@ -50,7 +53,6 @@ export const VASTUCART_EDITORIAL: Author = {
     'Vedic Numerology',
     'Chaldean Numerology',
     'Vāstu Shastra',
-    'Tarot',
   ],
 };
 

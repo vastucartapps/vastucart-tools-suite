@@ -1,5 +1,6 @@
 'use client';
 
+import { LastUpdated } from '@/components/seo/last-updated';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
@@ -452,11 +453,7 @@ export default function BlogContent({ post, locale, relatedPosts = [], children 
           <div className="flex items-center gap-4 text-sm text-gray-600">
             <span className="flex items-center gap-1">
               <Calendar className="w-4 h-4" />
-              {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
+              <LastUpdated locale="en" path={`/blog/${post.slug}`} className="" />
             </span>
             <span className="flex items-center gap-1">
               <Clock className="w-4 h-4" />

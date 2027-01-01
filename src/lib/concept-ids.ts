@@ -2,7 +2,7 @@
  * Concept @id registry.
  *
  * Single source of truth for all 138 concept entity @ids, plus TermSet @ids
- * for Nakshatras (§3.3) and Tithis (§3.4), plus canonical Person @ids per
+ * for Nakshatras (§3.3) and Tithis (§3.4), plus canonical author @ids per
  * shared contracts §2.2 author-assignment rule.
  *
  * Both the concept-route schema emission and the CI fixture validator
@@ -47,17 +47,17 @@ export function termSetIdFor(category: ConceptCategory): string | null {
 }
 
 // =============================================================================
-// Canonical Person @ids per shared contracts §2.2
+// Canonical author @ids per shared contracts §2.2
 // =============================================================================
 
-export const PERSON_IDS = {
+export const AUTHOR_IDS = {
   /**
    * The editorial entity is the canonical author for every page. The
    * profile lives on the main domain, not the blog cluster, so the
    * Person href resolves same-origin and Google can crawl it without a
    * cross-subdomain hop.
    */
-  vastucartEditorial: 'https://www.vastucart.in/authors/vastucart-editorial#person',
+  vastucartEditorial: 'https://www.vastucart.in/authors/vastucart-editorial#team',
 } as const;
 
 /**
@@ -70,7 +70,7 @@ export const PERSON_IDS = {
  * need to change.
  */
 export function authorIdForCategory(_category: ConceptCategory): string {
-  return PERSON_IDS.vastucartEditorial;
+  return AUTHOR_IDS.vastucartEditorial;
 }
 
 // =============================================================================

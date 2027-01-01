@@ -54,7 +54,7 @@ export function getToolsIndexFaqs(locale: Locale): FaqItem[] {
         },
         {
           question: 'Which ayanamsa do the Vedic astrology calculators use?',
-          answer: 'All sidereal astrology calculators use Lahiri (Chitrapaksha) ayanamsa—the standard reference adopted by India’s Positional Astronomy Centre and traditional Jyotish practice—so charts align closely with respected panchang editions.',
+          answer: 'All astrology calculators use the Lahiri (Chitrapaksha) ayanamsa. The Government of India’s Rashtriya Panchang uses it too, so results can be compared with most Indian panchangs.',
         },
         {
           question: 'Which tools work accurately if I do not know my birth time?',
@@ -64,7 +64,7 @@ export function getToolsIndexFaqs(locale: Locale): FaqItem[] {
         },
         {
           question: 'Do the results explain the underlying formulas and cancellation rules?',
-          answer: 'Yes. Every reading exposes the exact planetary positions, house lords, or digit reductions behind its conclusions—including classical dosha cancellations—rather than showing unexplained labels or fear-based scores.',
+          answer: 'Yes. Every result shows the planet positions, house lords or digits it was made from. Dosha checks also show the cancellation rules that apply, so you see both sides.',
         },
         {
           question: 'Can I download, print, or share a reading without exposing my birth details?',
@@ -149,7 +149,7 @@ export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem
           },
           {
             question: 'Are Master Numbers (11, 22, 33) preserved during reduction?',
-            answer: 'Yes. Classical calculations retain 11, 22, and 33 whenever they appear cleanly in major totals while also noting their root single-digit frequencies (2, 4, and 6).',
+            answer: 'When a total comes to 11, 22 or 33, the number tools that use master numbers keep it and also show its single digit: 2, 4 or 6. Master numbers belong to modern numerology.',
           },
         ];
   }
@@ -184,7 +184,7 @@ export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem
           },
           {
             question: 'Which digits matter most in a House or Flat Number check?',
-            answer: 'The unit number itself carries the strongest day-to-day resonance (e.g., Flat 402 reduces to 6). Our calculator lets you weigh the full unit string alongside owner compatibility transparently.',
+            answer: 'Use the number on your own door, because that is the address you live at (Flat 402 adds up to 6). You can check the building number too and compare the two.',
           },
           {
             question: 'Where should I stand when reading a compass direction?',
@@ -244,7 +244,7 @@ export function getAboutFaqs(locale: Locale): FaqItem[] {
         },
         {
           question: 'आप गणनाओं और लेखों की गुणवत्ता कैसे सुनिश्चित करते हैं?',
-          answer: 'हमारी गणनाएँ मानक लाहिड़ी अयनांश, NOAA सूर्योदय सूत्र और पारंपरिक BPHS/अंकशास्त्र नियमों पर आधारित स्वचालित परीक्षणों से सत्यापित होती हैं, और लेख त्रैमासिक रूप से पुनः समीक्षित होते हैं।',
+          answer: 'ग्रहों की स्थिति लाहिड़ी अयनांश के साथ खगोल गणना से निकाली जाती है। हर नए संस्करण से पहले स्वचालित परीक्षण उन्हें मानक संदर्भ से मिलाते हैं और अंकों के नियम दोहराते हैं। अर्थ पारंपरिक नियमों से दिए जाते हैं और जहाँ मत अलग हैं, वहाँ हम बताते हैं।',
           linkLabel: 'संपादकीय प्रक्रिया देखें',
           linkHref: '/hi/authors/vastucart-editorial',
         },
@@ -257,36 +257,36 @@ export function getAboutFaqs(locale: Locale): FaqItem[] {
           answer: 'हाँ। सभी मुख्य कैलकुलेटर, परिणाम व्याख्याएँ, प्रश्नोत्तरी और सहायक पृष्ठ हिंदी (/hi/...) व अंग्रेज़ी दोनों में उपलब्ध हैं ताकि हर पाठक सहजता से पढ़ सके।',
         },
         {
-          question: 'वास्तुकार्ट ब्रांड परिवार की नौ वेबसाइटें कौन-सी हैं?',
-          answer: 'इस परिवार में www.vastucart.in (निशुल्क टूल्स), store.vastucart.in (स्टोर), consultations.vastucart.in (व्यक्तिगत परामर्श), horoscope.vastucart.in (दैनिक राशिफल), stotra.vastucart.in (स्तोत्र-मंत्र), muhurta.vastucart.in (पंचांग-मुहूर्त), kundali.vastucart.in (कुंडली केंद्र), wedding.vastucart.in (विवाह परंपरा), और blog.vastucart.in (शैक्षिक लेख) शामिल हैं।',
+          question: 'वास्तुकार्ट की कौन-कौन सी वेबसाइटें हैं?',
+          answer: 'ये हैं www.vastucart.in (निःशुल्क कैलकुलेटर), store.vastucart.in (पूजा सामग्री और रुद्राक्ष), consultations.vastucart.in (व्यक्तिगत परामर्श), horoscope.vastucart.in (दैनिक राशिफल), stotra.vastucart.in (स्तोत्र), muhurta.vastucart.in (पंचांग और मुहूर्त) और blog.vastucart.in (लेख)।',
         },
       ]
     : [
         {
           question: 'What is VastuCart and when was it founded?',
-          answer: 'Founded in 2022, VastuCart is a connected family of nine Vedic websites spanning free calculators, daily horoscopes, sacred stotras, panchang/muhurat, editorial research, optional store essentials, and private consultations.',
+          answer: 'VastuCart was founded in 2022. This site has the free calculators. Our other sites cover the daily horoscope, stotras, panchang and muhurat, articles, a store and personal consultations.',
         },
         {
           question: 'How do the free tools relate to VastuCart Store and Consultations?',
-          answer: 'All core calculators on www.vastucart.in remain 100% free without accounts or paywalls. Store products (store.vastucart.in) and 1-on-1 readings (consultations.vastucart.in) are strictly optional companion services.',
+          answer: 'All calculators on this site are free, with no account. The store (store.vastucart.in) and personal consultations (consultations.vastucart.in) are paid services, and you never need them to see a result.',
         },
         {
           question: 'How does VastuCart verify astrological and numerological accuracy?',
-          answer: 'Engines run deterministic Lahiri sidereal math, NOAA sunrise/sunset equations, and automated unit tests (667+ checks). Long-form interpretations are cross-checked against classical texts and documented on our Editorial Profile.',
+          answer: 'Planet positions are calculated from astronomy with the Lahiri ayanamsa. Automatic tests compare them with a standard reference and repeat the number rules before every release. Meanings follow traditional rules, and where schools differ we say so.',
           linkLabel: 'Read Editorial Standards',
           linkHref: '/authors/vastucart-editorial',
         },
         {
           question: 'Does VastuCart store or sell my personal birth details?',
-          answer: 'No. Calculations execute locally inside your browser session with zero account creation or birth-data harvesting. Share buttons share only the public tool URL—never your personal chart or name.',
+          answer: 'No. The calculation runs in your own browser, and what you type is not sent to us or saved on our servers. Share buttons share only the address of the tool, never your name or birth details.',
         },
         {
           question: 'Does VastuCart make medical, financial, or fear-based promises?',
           answer: 'Never. We present traditional systems for educational and reflective guidance, always display dosha cancellation rules, and encourage qualified medical, legal, or financial advice for critical decisions.',
         },
         {
-          question: 'Which nine websites belong to the VastuCart ecosystem?',
-          answer: 'The ecosystem includes www.vastucart.in (free calculators), store.vastucart.in (puja & Rudraksha store), consultations.vastucart.in (private sessions), horoscope.vastucart.in (daily rashifal), stotra.vastucart.in (sacred hymns), muhurta.vastucart.in (panchang & muhurat), kundali.vastucart.in (chart guides), wedding.vastucart.in (marriage traditions), and blog.vastucart.in (editorial articles).',
+          question: 'Which websites belong to VastuCart?',
+          answer: 'They are www.vastucart.in (free calculators), store.vastucart.in (puja items and Rudraksha), consultations.vastucart.in (personal sessions), horoscope.vastucart.in (daily rashifal), stotra.vastucart.in (stotras), muhurta.vastucart.in (panchang and muhurat) and blog.vastucart.in (articles).',
         },
       ];
 }
@@ -296,7 +296,7 @@ export function getContactFaqs(locale: Locale): FaqItem[] {
     ? [
         {
           question: 'ईमेल या संपर्क फॉर्म का उत्तर कितने समय में मिलता है?',
-          answer: 'सामान्य सहायता और तकनीकी प्रश्नों का उत्तर आमतौर पर 1–2 कार्य दिवसों के भीतर दिया जाता है। साझेदारी और मीडिया प्रस्तावों के लिए कृपया Business & Partnerships विकल्प चुनें।',
+          answer: 'हर संदेश पढ़ा जाता है। उत्तर आपके दिए ईमेल पते पर भेजा जाता है, इसलिए भेजने से पहले उसे जाँच लें। हम कोई तय समय नहीं बताते।',
         },
         {
           question: 'क्या मैं इस फॉर्म से अपनी व्यक्तिगत कुंडली दिखवा सकता हूँ?',
@@ -320,7 +320,7 @@ export function getContactFaqs(locale: Locale): FaqItem[] {
     : [
         {
           question: 'How quickly does the VastuCart team reply to messages?',
-          answer: 'Support and general enquiries typically receive a reply within 1–2 business days. Use the Business & Partnerships card above for press, collaborations, or bulk store requests.',
+          answer: 'A person reads every message. We reply to the email address you give, so please check it before you send. We do not promise a fixed time.',
         },
         {
           question: 'Can I request a personal Kundli reading through this contact form?',
@@ -370,7 +370,7 @@ export function getReportErrorFaqs(locale: Locale): FaqItem[] {
         },
         {
           question: 'Which types of issues are prioritized fastest?',
-          answer: 'Formula discrepancies, broken internal links (404), unreadable contrast, and mobile button/overflow snags receive highest priority across every release cycle.',
+          answer: 'Wrong calculations come first, then broken links, and then pages that are hard to read or use on a phone.',
         },
       ];
 }
@@ -396,7 +396,7 @@ export function getFeedbackFaqs(locale: Locale): FaqItem[] {
     : [
         {
           question: 'How does reader feedback shape future VastuCart updates?',
-          answer: 'We review feedback directly when prioritizing readability fixes, Hindi phrasing improvements, mobile layout polish, and new explanations inside existing calculators.',
+          answer: 'We read every note and use it to decide what to fix or explain better: words that are unclear, Hindi that could read more naturally, and pages that are hard to use on a phone.',
         },
         {
           question: 'Do I need to provide my email address to share feedback?',

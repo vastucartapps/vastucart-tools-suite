@@ -77,7 +77,7 @@ export const VastuCartFooter: React.FC<VastuCartFooterProps> = ({
         <div className="vc-ftr-main-inner">
           {/* Framed Brand Card — Embossed New Light Medallion Crest Seal */}
           <div className="vc-brand-card">
-            <a href="https://vastucart.in" className="vc-card-crest-seal" aria-label="VastuCart Main Portal">
+            <a href="https://www.vastucart.in" className="vc-card-crest-seal" aria-label="VastuCart Main Portal">
               <img src={LOCKED_BRAND_LOGO.darkSurfaceSrc} alt="" width={48} height={48} loading="lazy" />
             </a>
 
@@ -88,7 +88,7 @@ export const VastuCartFooter: React.FC<VastuCartFooterProps> = ({
                 <>
                   <LinkComponent href={config.site.homeHref} className="vc-card-title">{siteName}</LinkComponent>
                   <div className="vc-card-badge-wrap">
-                    <a href="https://vastucart.in" className="vc-by-badge vc-by-badge--dark" aria-label="Part of VastuCart">
+                    <a href="https://www.vastucart.in" className="vc-by-badge vc-by-badge--dark" aria-label="Part of VastuCart">
                       <span className="vc-by-left">by</span>
                       <span className="vc-by-right">VastuCart <span className="vc-by-arrow" aria-hidden="true">↗</span></span>
                     </a>
@@ -248,7 +248,7 @@ export const VastuCartFooter: React.FC<VastuCartFooterProps> = ({
               siteName
             ) : (
               <>
-                {siteName} by <a href="https://vastucart.in" className="vc-legal-parent-link">VastuCart</a>
+                {siteName} by <a href="https://www.vastucart.in" className="vc-legal-parent-link">VastuCart</a>
               </>
             )}
             . All Rights Reserved.

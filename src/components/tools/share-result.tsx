@@ -99,13 +99,13 @@ export function ShareResult({
       name: 'Twitter',
       icon: Twitter,
       url: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
-      color: 'hover:bg-blue-50 hover:text-blue-500',
+      color: 'hover:bg-deepteal-50 hover:text-deepteal-700',
     },
     {
       name: 'Facebook',
       icon: Facebook,
       url: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
-      color: 'hover:bg-blue-50 hover:text-blue-600',
+      color: 'hover:bg-deepteal-50 hover:text-deepteal-700',
     },
     {
       name: 'WhatsApp',
@@ -121,6 +121,7 @@ export function ShareResult({
         ref={triggerRef}
         variant="secondary"
         size="sm"
+        className="min-h-[44px]"
         onClick={handleNativeShare}
         leftIcon={<Share2 className="w-4 h-4" aria-hidden="true" />}
         aria-haspopup="dialog"

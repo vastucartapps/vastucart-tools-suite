@@ -3,8 +3,8 @@
  *
  * The /tools/mahadasha/[planet] dynamic route reads from this single
  * registry. Each PlanetRecord is a self-contained bilingual long-form
- * article with metadata, periods, antardashas, remedies, FAQs, and HowTo
- * steps — emitted as page content + Article + FAQPage + HowTo JSON-LD.
+ * article with metadata, periods, antardashas, remedies and FAQs — emitted
+ * as page content + Article + FAQPage JSON-LD.
  */
 
 import type { PlanetRecord, PlanetSlug } from './types';

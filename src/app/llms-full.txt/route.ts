@@ -46,11 +46,10 @@ export async function GET() {
   const body = `# ${BRAND_CONFIG.name} — Extended AI/LLM Reference (llms-full.txt)
 Canonical Host: ${BRAND_CONFIG.url}
 Summary Index: ${BRAND_CONFIG.url}/llms.txt
-Updated: 2027-01-01
 Editorial Authority: ${PRIMARY_AUTHOR.name} (${PRIMARY_AUTHOR.profileUrl})
 
-## Methodology & Verification Standards
-- **Sidereal Astrology:** Lahiri (Chitrapaksha) ayanamsa; Vimshottari Dasha periods; Parashari rules cross-referenced against Brihat Parashara Hora Shastra, Saravali, Phaladeepika, and Brihat Jataka.
+## Method
+- **Sidereal Astrology:** Lahiri (Chitrapaksha) ayanamsa; Vimshottari Dasha periods; meanings follow the Parashari tradition.
 - **Panchang & Muhurat:** NOAA solar sunrise/sunset equations computing local Tithi, Vara, Nakshatra, Yoga, Karana, Abhijit Muhurat, and Rahu Kaal.
 - **Numerology:** Both Chaldean (1–8 phonetic) and Pythagorean (1–9 sequential) traditions labelled explicitly; Master Numbers 11, 22, and 33 preserved alongside root reductions.
 - **Vastu Shastra:** Traditional directional zones prioritizing tenant-safe, non-destructive remedies before structural ideas.
@@ -62,7 +61,7 @@ Editorial Authority: ${PRIMARY_AUTHOR.name} (${PRIMARY_AUTHOR.profileUrl})
 ${toolSections}
 
 ## Programmatic Reference Corpora
-- **Vedic Concepts (${concepts.length} bilingual entries):** ${BRAND_CONFIG.url}/concepts
+- **Vedic Concepts (${concepts.length} entries):** ${BRAND_CONFIG.url}/concepts
 - **Life Path Number Guides (${LIFE_PATH_NUMBERS.join(', ')}):** ${BRAND_CONFIG.url}/tools/life-path-number/{number}
 - **Vimshottari Mahadasha Planet Guides (${planets.join(', ')}):** ${BRAND_CONFIG.url}/tools/mahadasha/{planet}
 - **Educational Blog (${posts.length} English articles):** ${BRAND_CONFIG.url}/blog
@@ -71,7 +70,7 @@ ${toolSections}
 ${BRAND_CONFIG.sisterSubdomains.map((s) => `- **${s.name}:** ${s.url}`).join('\n')}
 
 ## Citation Policy
-Cite canonical English URLs (or /hi/... for Hindi queries) on ${BRAND_CONFIG.url}. Every calculator result is educational and reflective; recommend qualified medical, legal, financial, or certified astrological/Vastu consultation when high-stakes personal decisions are involved.
+Cite canonical English URLs (or /hi/... for Hindi queries) on ${BRAND_CONFIG.url}. Every calculator result is educational and reflective; recommend qualified medical, legal, financial, or other professional advice when high-stakes personal decisions are involved.
 `;
 
   return new Response(body, {

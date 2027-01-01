@@ -30,8 +30,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'कुण्डली एवं ज्योतिष गणनाएँ कितनी सटीक हैं?',
     },
     answer: {
-      en: 'Our calculations use standard astronomical algorithms (Lahiri ayanamsa, sidereal zodiac as used in classical Vedic astrology) and the same mathematical engine that professional Jyotish software relies on. For chart casting and dasha computation, accuracy is to the minute. Interpretive content is reviewed by the VastuCart editorial team against classical sources — Brihat Parashara Hora Shastra, Saravali, Phaladeepika, and Brihat Samhita — before publication, and re-reviewed quarterly. Reader corrections are welcome at support@vastucart.in.',
-      hi: 'हमारी गणनाएँ मानक खगोलीय एल्गोरिदम (लाहिड़ी अयनांश, शास्त्रीय वैदिक ज्योतिष की निरयन राशि) पर आधारित हैं — वही गणित-इंजन जिस पर व्यावसायिक ज्योतिष सॉफ़्टवेयर निर्भर करता है। कुण्डली निर्माण एवं दशा गणना में सटीकता मिनट तक। व्याख्यात्मक सामग्री प्रकाशन से पूर्व VastuCart सम्पादकीय टीम द्वारा शास्त्रीय स्रोतों — बृहत् पाराशर होरा शास्त्र, सारावली, फलदीपिका, और बृहत् संहिता — के विरुद्ध समीक्षित होती है, और त्रैमासिक पुनः समीक्षित। पाठक सुधार support@vastucart.in पर भेज सकते हैं।',
+      en: 'Planet positions are calculated from astronomy with the Lahiri ayanamsa, and our tests compare them with a standard reference. The birth time matters most: the lagna changes about every two hours, so a time that is off by even a few minutes can move the lagna near a sign boundary and shift dasha dates. The meanings follow the traditional rules. They describe what the tradition says and are not proven predictions. If you find a mistake, please use the Report an Error page.',
+      hi: 'ग्रहों की स्थिति लाहिड़ी अयनांश के साथ खगोल गणना से निकाली जाती है, और हमारी जाँच उन्हें मानक संदर्भ से मिलाती है। सबसे अहम जन्म समय है: लग्न लगभग हर दो घंटे में बदलता है, इसलिए राशि की सीमा के पास कुछ मिनट का अंतर भी लग्न बदल सकता है और दशा की तिथियाँ खिसका सकता है। अर्थ पारंपरिक नियमों से दिए जाते हैं। वे बताते हैं कि परंपरा क्या कहती है, वे सिद्ध भविष्यवाणी नहीं हैं। कोई गलती मिले तो कृपया त्रुटि रिपोर्ट पेज से बताएँ।',
     },
   },
   {
@@ -40,8 +40,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'टूल्स वैदिक ज्योतिष का उपयोग करते हैं या पाश्चात्य?',
     },
     answer: {
-      en: 'All astrology tools use the Vedic (sidereal) system — the classical Indian framework based on actual constellations, with Lahiri ayanamsa as the standard correction. This is the same system used in the Brihat Parashara Hora Shastra and by every traditional Indian astrologer. The numerology tools support both Vedic (Mulank/Bhagyank) and Chaldean systems; the user can choose.',
-      hi: 'सभी ज्योतिष उपकरण वैदिक (निरयन) पद्धति का उपयोग करते हैं — वास्तविक नक्षत्रों पर आधारित शास्त्रीय भारतीय ढाँचा, मानक संशोधन के रूप में लाहिड़ी अयनांश के साथ। यह वही पद्धति है जिसका प्रयोग बृहत् पाराशर होरा शास्त्र में और प्रत्येक परम्परागत भारतीय ज्योतिषी द्वारा होता है। अंक ज्योतिष उपकरण वैदिक (मूलांक/भाग्यांक) और काल्डियन दोनों पद्धतियों का समर्थन करते हैं; उपयोगकर्ता चुन सकता है।',
+      en: 'All astrology tools use the Vedic (sidereal) zodiac with the Lahiri ayanamsa. It is measured against the fixed stars, while the Western zodiac is measured from the spring equinox. The two are now about 24 degrees apart, which is why your Vedic sign is often one sign earlier than your Western sign. In numerology, each tool names the system it uses: Chaldean letter values for some name tools, Pythagorean values for others.',
+      hi: 'सभी ज्योतिष टूल लाहिड़ी अयनांश के साथ वैदिक (निरयण) राशिचक्र का उपयोग करते हैं। यह स्थिर तारों से नापा जाता है, जबकि पाश्चात्य राशिचक्र वसंत विषुव से। दोनों में अब लगभग 24 अंश का अंतर है, इसलिए आपकी वैदिक राशि अक्सर पाश्चात्य राशि से एक राशि पहले होती है। अंकशास्त्र में हर टूल अपनी पद्धति बताता है: कुछ नाम टूल काल्डियन मान लेते हैं और कुछ पाइथागोरियन।',
     },
   },
   {
@@ -50,8 +50,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'VastuCart पर निःशुल्क कुण्डली में क्या शामिल है?',
     },
     answer: {
-      en: 'Your free kundli includes the rashi (D-1) chart with planetary positions, the navamsha (D-9) chart, full Vimshottari Mahadasha and Antardasha timeline (120 years), key yogas (Gaja-Kesari, Raj Yoga, Manglik check, Sade Sati window), nakshatra at birth, lagna details, and the running planetary period — same scope offered by paid sites. Open the Kundli Calculator at /tools/kundli to generate yours.',
-      hi: 'आपकी निःशुल्क कुण्डली में शामिल हैं — राशि (D-1) चक्र ग्रह स्थितियों के साथ, नवांश (D-9) चक्र, पूर्ण विंशोत्तरी महादशा एवं अन्तर्दशा समय-रेखा (120 वर्ष), प्रमुख योग (गज-केसरी, राज योग, मांगलिक जाँच, साढ़ेसाती खण्ड), जन्म-नक्षत्र, लग्न विवरण, और चालू ग्रह-दशा — वही दायरा जो शुल्क लेने वाली साइटें देती हैं। अपनी कुण्डली बनाने के लिए /tools/kundli पर कुण्डली कैलकुलेटर खोलें।',
+      en: 'Your free kundli includes the rashi (D-1) chart with planetary positions, the navamsha (D-9) chart, full Vimshottari Mahadasha and Antardasha timeline (120 years), key yogas (Gaja-Kesari, Raj Yoga, Manglik check, Sade Sati window), nakshatra at birth, lagna details, and the running planetary period. Open the Kundli Calculator at /tools/kundli to generate yours.',
+      hi: 'आपकी निःशुल्क कुण्डली में शामिल हैं — राशि (D-1) चक्र ग्रह स्थितियों के साथ, नवांश (D-9) चक्र, पूर्ण विंशोत्तरी महादशा एवं अन्तर्दशा समय-रेखा (120 वर्ष), प्रमुख योग (गज-केसरी, राज योग, मांगलिक जाँच, साढ़ेसाती खण्ड), जन्म-नक्षत्र, लग्न विवरण, और चालू ग्रह-दशा। अपनी कुण्डली बनाने के लिए /tools/kundli पर कुण्डली कैलकुलेटर खोलें।',
     },
   },
   {
@@ -60,8 +60,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'क्या VastuCart टूल्स हिन्दी में उपलब्ध हैं?',
     },
     answer: {
-      en: 'Yes. Every page is fully bilingual — English and Hindi (Devanagari) — including all calculations, results, FAQs, and educational content. Switch to Hindi at /hi or use the language toggle in the header. Sanskrit terminology (rashi, nakshatra, dasha, yoga, dosha) is preserved with proper transliteration.',
-      hi: 'हाँ। प्रत्येक पृष्ठ पूर्णतः द्विभाषी है — अंग्रेज़ी एवं हिन्दी (देवनागरी) — समस्त गणनाएँ, परिणाम, प्रश्नोत्तर, और शैक्षिक सामग्री सहित। /hi पर हिन्दी में बदलें अथवा शीर्षलेख के भाषा-स्विच का प्रयोग करें। संस्कृत शब्दावली (राशि, नक्षत्र, दशा, योग, दोष) उचित लिप्यन्तरण के साथ संरक्षित है।',
+      en: 'Yes. Every calculator, its result page and its questions are in English and Hindi. Use the language switch at the top of any page. Blog articles and some of the longer concept guides are in English for now.',
+      hi: 'हाँ। हर कैलकुलेटर, उसका परिणाम और उसके प्रश्नोत्तर हिंदी और अंग्रेज़ी दोनों में हैं। किसी भी पेज के ऊपर दिए भाषा बटन से भाषा बदलें। ब्लॉग लेख और कुछ लंबी मार्गदर्शिकाएँ अभी अंग्रेज़ी में हैं।',
     },
   },
   {
@@ -70,8 +70,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'VastuCart, AstroSage अथवा अन्य ज्योतिष साइटों से कैसे भिन्न है?',
     },
     answer: {
-      en: 'Three differences. (1) Every tool is free — no premium-locked results. (2) Editorial content is hand-reviewed against classical sources (Brihat Parashara Hora Shastra, Saravali, Phaladeepika, Brihat Samhita) rather than AI-generated bulk — each article is fact-checked before publication and re-reviewed quarterly. (3) Long-form bilingual content — our planet pages, rashi guides, and nakshatra references are 1,500–4,000 words each, in both English and Hindi, written for Indian users who want depth rather than 200-word summaries.',
-      hi: 'तीन अन्तर। (1) प्रत्येक उपकरण निःशुल्क — कोई परिणाम-शुल्क नहीं। (2) सम्पादकीय सामग्री AI-जनित ढेर के बजाय शास्त्रीय स्रोतों (बृहत् पाराशर होरा शास्त्र, सारावली, फलदीपिका, बृहत् संहिता) के विरुद्ध हस्त-समीक्षित — प्रत्येक लेख प्रकाशन से पूर्व तथ्य-जाँचित और त्रैमासिक पुनः समीक्षित। (3) दीर्घ द्विभाषी सामग्री — हमारे ग्रह पृष्ठ, राशि मार्गदर्शिकाएँ, और नक्षत्र सन्दर्भ अंग्रेज़ी एवं हिन्दी दोनों में 1,500–4,000 शब्दों के, उन भारतीय उपयोगकर्ताओं के लिए जो 200-शब्द सारांश के बजाय गहराई चाहते हैं।',
+      en: 'Three things. Every calculator is free, and no part of a result is kept behind a payment. Every result shows the planets, houses or digits it was made from, so you can check it yourself. And where traditions disagree, or a rule is only a modern custom, we say so instead of presenting one view as fact.',
+      hi: 'तीन बातें। हर कैलकुलेटर निःशुल्क है और परिणाम का कोई भाग भुगतान के पीछे नहीं छिपा है। हर परिणाम वे ग्रह, भाव या अंक दिखाता है जिनसे वह बना है, ताकि आप स्वयं जाँच सकें। और जहाँ परंपराएँ अलग हैं या कोई नियम केवल आधुनिक प्रथा है, वहाँ हम यह साफ़ बताते हैं।',
     },
   },
   {
@@ -90,8 +90,8 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'टूल्स कितनी बार अद्यतन होते हैं?',
     },
     answer: {
-      en: 'The astronomical engine and underlying ephemeris data are updated continuously to match the actual position of planets. Editorial content (interpretations, FAQs, classical references) is reviewed quarterly by our author panel. Pages display a "last reviewed" date in their metadata. New tools are added based on user requests — the most recent additions are the nine Mahadasha planet guides covering Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, and Ketu in full long-form depth.',
-      hi: 'खगोलीय इंजन एवं ग्रह-गणना डेटा निरन्तर अद्यतन होते हैं। सम्पादकीय सामग्री (व्याख्याएँ, प्रश्नोत्तर, शास्त्रीय सन्दर्भ) हमारे लेखक-दल द्वारा त्रैमासिक समीक्षित होती है। पृष्ठ अपने मेटाडेटा में "अन्तिम समीक्षा" तिथि प्रदर्शित करते हैं। नये उपकरण उपयोगकर्ता अनुरोधों के आधार पर जोड़े जाते हैं — हाल के जोड़ हैं नौ महादशा ग्रह मार्गदर्शिकाएँ — सूर्य, चन्द्र, मंगल, बुध, गुरु, शुक्र, शनि, राहु, और केतु — पूर्ण दीर्घ-रूप गहराई में।',
+      en: 'We update a page when a rule, a calculation or an explanation can be made better, not on a fixed timetable. Tool pages show the date their words last changed. Planet positions need no updating, because they are calculated for your date each time you use a tool. You can ask for a new tool or report a mistake from the links at the foot of every tool page.',
+      hi: 'हम पेज तब बदलते हैं जब कोई नियम, गणना या व्याख्या बेहतर की जा सके, किसी तय समय पर नहीं। टूल पेज पर वह तारीख़ लिखी होती है जब उसके शब्द आख़िरी बार बदले। ग्रहों की स्थिति को अद्यतन करने की ज़रूरत नहीं, क्योंकि वह हर बार आपकी तिथि के लिए निकाली जाती है। नया टूल सुझाने या गलती बताने के लिंक हर टूल पेज के नीचे हैं।',
     },
   },
   {
@@ -100,7 +100,7 @@ export const HOME_FAQS: Array<{ question: LocaleStr; answer: LocaleStr }> = [
       hi: 'वास्तुकार्ट 36-गुण अष्टकूट मिलान और मांगलिक दोष-भंग की संयुक्त जाँच कैसे करता है?',
     },
     answer: {
-      en: 'VastuCart’s Marriage Matching tool scores all eight Ashtakoota factors (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, and Nadi — totaling 36 points) using both partners’ exact Moon nakshatra and rashi, then checks Mars placement from Lagna and Moon alongside classical cancellation rules (including mutual Manglik balance, sign dignity, and Jupiter’s aspect) so families see a balanced reading rather than a single fear-based score.',
+      en: 'VastuCart’s Marriage Matching tool scores all eight Ashtakoota factors (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, and Nadi — totaling 36 points) using both partners’ Moon nakshatra and rashi, then checks Mars placement from Lagna and Moon alongside classical cancellation rules (including mutual Manglik balance, sign dignity, and Jupiter’s aspect) so families see a balanced reading rather than a single fear-based score.',
       hi: 'वास्तुकार्ट का विवाह मिलान टूल दोनों साथियों की चंद्र राशि व नक्षत्र से सभी आठ अष्टकूट कारकों (वर्ण, वश्य, तारा, योनि, ग्रह मैत्री, गण, भकूट और नाड़ी — कुल 36 गुण) की गणना करता है। साथ ही यह लग्न व चंद्र से मंगल की स्थिति और शास्त्रीय दोष-भंग नियम (परस्पर मांगलिक संतुलन, राशि बल व गुरु दृष्टि) दिखाता है ताकि परिवारों को संतुलित मार्गदर्शन मिले।',
     },
   },

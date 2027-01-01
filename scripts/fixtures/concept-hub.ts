@@ -1,4 +1,4 @@
-import { PRIMARY_AUTHOR } from '@/config/authors';
+import { AUTHOR_IDS } from '@/lib/concept-ids';
 
 /**
  * Fixture for buildHubGraphNodes() — the /concepts hub page emission.
@@ -29,7 +29,7 @@ export interface ConceptHubFixture {
 export const CONCEPT_HUB_FIXTURE: ConceptHubFixture = {
   expectedPageUrl: 'https://www.vastucart.in/concepts',
   expectedCollectionPageId: 'https://www.vastucart.in/concepts#webpage',
-  expectedAuthorId: `${PRIMARY_AUTHOR.profileUrl}#person`,
+  expectedAuthorId: AUTHOR_IDS.vastucartEditorial,
   expectedItemListId: 'https://www.vastucart.in/concepts#itemlist-all',
   expectedTotalConcepts: 138,
   expectedFlatConcepts: 122, // 138 minus 16 Tithis

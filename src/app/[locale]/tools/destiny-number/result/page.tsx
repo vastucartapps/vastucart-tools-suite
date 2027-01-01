@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import '../destiny-tool.css';
 import DestinyResultView from './DestinyResultView';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -9,14 +10,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const isHi = locale === 'hi';
-  return {
-    title: isHi ? 'आपका डेस्टिनी नंबर परिणाम' : 'Your Destiny Number Reading',
-    description: isHi
-      ? 'आपके पूरे जन्म नाम का निजी पाइथागोरियन डेस्टिनी नंबर विश्लेषण।'
-      : 'Your private Pythagorean Destiny Number numerology reading.',
-    robots: { index: false, follow: true },
-  };
+  return resultMetadata(locale === 'hi' ? 'आपका डेस्टिनी नंबर परिणाम' : 'Your Destiny Number Reading');
 }
 
 export default async function DestinyResultPage({ params }: Props) {

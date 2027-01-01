@@ -22,7 +22,11 @@
  * provided below for the two most-used shapes.
  */
 
+import { getTranslations } from 'next-intl/server';
+import { getSources } from '@/lib/tools/sources';
 import { getTakeaway } from '@/lib/tools/takeaway';
+import { getToolBySlug } from '@/config/tools';
+import { pageDates, type PageDates } from '@/lib/seo/page-dates';
 import { BRAND_CONFIG, getToolSEOConfig } from '@/config/seo';
 import { PRIMARY_AUTHOR, type Author } from '@/config/authors';
 
@@ -35,15 +39,6 @@ type JsonNode = Record<string, unknown>;
 const ORG_ID = `${BRAND_CONFIG.url}/#organization`;
 const WEBSITE_ID = `${BRAND_CONFIG.url}/#website`;
 const LOGO_ID = `${BRAND_CONFIG.url}/#logo`;
-
-/**
- * Default publication date used by `buildFaqPageNode` for pages that don't
- * carry their own date (tool calculators, category hubs). Anchored to the
- * brand's founding year — a stable, non-fabricated reference point. Pages
- * with real per-post dates (blog posts, number-meaning pages) override.
- */
-const SITE_FAQ_DATE_PUBLISHED = `${BRAND_CONFIG.foundingDate}-01-01`;
-const SITE_LAST_UPDATED = '2027-01-01';
 
 /** Recursively strip `undefined` values so JSON output is tight. */
 function prune<T>(input: T): T {
@@ -133,12 +128,8 @@ export function buildOrganizationNode(): JsonNode {
         areaServed: 'IN',
       },
     ],
-    // Sister subdomains are referenced by @id only — each subdomain is the
-    // canonical owner of its own WebSite/Store/Blog entity (shared contract
-    // §2.3). This root project never redefines those entities.
-    subOrganization: BRAND_CONFIG.sisterSubdomains.map((sub) => ({
-      '@id': sub.id,
-    })),
+    // Sister sites are websites this company publishes, not companies it owns, so they are not listed as
+    // sub-organisations. Each names this @id as its publisher.
   };
 }
 
@@ -159,14 +150,7 @@ export function buildWebSiteNode(): JsonNode {
     description: BRAND_CONFIG.description,
     publisher: { '@id': ORG_ID },
     inLanguage: BRAND_CONFIG.knowsLanguage,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${BRAND_CONFIG.url}/tools?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    // No SearchAction: the site has no working search, and markup must not promise a function that is not there.
   };
 }
 
@@ -188,6 +172,13 @@ export function buildWebPageNode(params: {
   hasPartIds?: string[];
   datePublished?: string;
   dateModified?: string;
+  /** What the page is about. Only the company's own pages are about the company. */
+  aboutId?: string;
+  /** The short answer shown on the page, word for word. */
+  abstract?: string;
+  authorId?: string;
+  /** The sources listed on the page. */
+  citation?: JsonNode[];
 }): JsonNode {
   const pageId = `${params.pageUrl}#webpage`;
   return prune({
@@ -205,7 +196,11 @@ export function buildWebPageNode(params: {
     hasPart: params.hasPartIds?.length ? params.hasPartIds.map((id) => ({ '@id': id })) : undefined,
     datePublished: params.datePublished,
     dateModified: params.dateModified,
-    about: { '@id': ORG_ID },
+    abstract: params.abstract,
+    citation: params.citation,
+    about: params.aboutId ? { '@id': params.aboutId } : undefined,
+    author: params.authorId ? { '@id': params.authorId } : undefined,
+    publisher: { '@id': ORG_ID },
   });
 }
 
@@ -225,6 +220,13 @@ export function buildBreadcrumbListNode(params: {
   };
 }
 
+/** Measured sizes of the picture families the site uses. */
+function measuredSize(url: string): [number, number] {
+  if (url.endsWith('/logo-heritage.png')) return [240, 240];
+  if (url.endsWith('/og-default-heritage.png')) return [1200, 630];
+  return url.endsWith('/hero-wide.webp') ? [1344, 756] : [1200, 800];
+}
+
 export function buildImageObjectNode(params: {
   id: string;
   url: string;
@@ -238,24 +240,13 @@ export function buildImageObjectNode(params: {
     '@id': params.id,
     url: params.url,
     contentUrl: params.url,
-    width: params.width ?? 1200,
-    height: params.height ?? 630,
+    width: params.width ?? measuredSize(params.url)[0],
+    height: params.height ?? measuredSize(params.url)[1],
     caption: params.caption,
     representativeOfPage: params.representativeOfPage,
   });
 }
 
-/**
- * Emit a SpeakableSpecification node. Every selector in `cssSelectors` MUST
- * match at least one element on the page where the node is emitted —
- * Google Search Console reports unmatched selectors as
- * "No matches found for expression <selector>" and downgrades the
- * structured-data credibility of the page. Prefer selectors whose target
- * elements are stable across templates (e.g., `h1`, well-known class
- * hooks). Only include attribute selectors like `[data-speakable]` when
- * the caller guarantees the attribute is rendered on every page using
- * this wrapper.
- */
 /**
  * The short answer, as a thing in the graph rather than only as text on the page.
  *
@@ -275,7 +266,7 @@ export function buildTldrNode(params: {
     '@type': 'WebPageElement',
     '@id': `${params.pageUrl}#tldr`,
     name: 'TL;DR',
-    alternateName: params.locale === 'hi' ? 'संक्षेप में' : 'The short answer',
+    alternateName: params.locale === 'hi' ? 'सीधा जवाब' : 'Quick Answer',
     text: params.text,
     cssSelector: '#tldr',
     inLanguage: params.locale === 'hi' ? 'hi' : 'en',
@@ -284,6 +275,10 @@ export function buildTldrNode(params: {
   });
 }
 
+/**
+ * Every selector MUST match an element on the page that emits it. The 42 number and planet pages once named
+ * `.prose > p:first-of-type`, which matched nothing there, and validators reported each of them.
+ */
 export function buildSpeakableNode(params: {
   id: string;
   cssSelectors: string[];
@@ -299,19 +294,22 @@ export function buildSpeakableNode(params: {
 // Content-type node builders
 // =============================================================================
 
+/** The @id of an author. A team is an organisation; only a named human being may be a Person. */
+export function authorId(author: Author = PRIMARY_AUTHOR): string {
+  return `${author.profileUrl}#${author.kind === 'person' ? 'person' : 'team'}`;
+}
+
 export function buildAuthorNode(author: Author = PRIMARY_AUTHOR): JsonNode {
-  return {
-    '@type': 'Person',
-    '@id': `${author.profileUrl}#person`,
+  const shared = {
+    '@id': authorId(author),
     name: author.name,
     url: author.profileUrl,
-    sameAs: [author.profileUrl],
-    jobTitle: author.jobTitle,
     description: author.bio,
-    image: author.image,
     knowsAbout: author.knowsAbout,
-    worksFor: { '@id': ORG_ID },
   };
+  return author.kind === 'person'
+    ? { '@type': 'Person', ...shared, image: author.image, jobTitle: author.jobTitle, worksFor: { '@id': ORG_ID } }
+    : { '@type': 'Organization', ...shared, parentOrganization: { '@id': ORG_ID } };
 }
 
 export function buildWebApplicationNode(params: {
@@ -384,18 +382,15 @@ export function buildFaqPageNode(params: {
   /** @id of the author entity — Organization for most pages, Person for
    *  blog posts / number-meaning pages. Defaults to the Organization. */
   authorId?: string;
-  /** ISO-8601 publication date. Defaults to the brand founding-year
-   *  anchor (e.g. 2022-01-01) for pages without their own date. */
+  /** The page's own dates. Left out where the page shows no date. */
   datePublished?: string;
-  /** ISO-8601 last-modified date. Defaults to datePublished. */
   dateModified?: string;
 }): JsonNode | null {
   if (!params.faqs || params.faqs.length === 0) return null;
   const authorId = params.authorId ?? ORG_ID;
-  const datePublished = params.datePublished ?? SITE_FAQ_DATE_PUBLISHED;
-  const dateModified = params.dateModified ?? datePublished;
+  const { datePublished, dateModified } = params;
   const authorRef = { '@id': authorId };
-  return {
+  return prune({
     '@type': 'FAQPage',
     '@id': `${params.pageUrl}#faq`,
     datePublished,
@@ -416,7 +411,7 @@ export function buildFaqPageNode(params: {
         author: authorRef,
       },
     })),
-  };
+  });
 }
 
 export function buildBlogPostingNode(params: {
@@ -526,62 +521,6 @@ export function buildItemListNode(params: {
 }
 
 /**
- * HowTo node — Schema.org rich-result eligible procedural content.
- *
- * Google's HowTo rich-snippet rules require: `name`, `step[].name`,
- * `step[].text`. Optional but valuable for ranking: `totalTime` (ISO-8601
- * duration), `image` per step, `tool`, `supply`. We deliberately do NOT
- * emit `estimatedCost` for our calculators — they are free, and Google's
- * documentation discourages a $0 cost (it can be flagged as misleading).
- *
- * Nest this under a tool's `WebApplication` by passing the application's
- * @id as `aboutId`; Google then understands the HowTo describes how to
- * use that specific tool, not a generic process.
- */
-export function buildHowToNode(params: {
-  id: string;
-  name: string;
-  description: string;
-  totalTimeMinutes?: number;
-  primaryImageId?: string;
-  aboutId?: string;
-  steps: Array<{
-    name: string;
-    text: string;
-    imageUrl?: string;
-    url?: string;
-  }>;
-}): JsonNode | null {
-  if (!params.steps || params.steps.length === 0) return null;
-  return prune({
-    '@type': 'HowTo',
-    '@id': params.id,
-    name: params.name,
-    description: params.description,
-    totalTime: params.totalTimeMinutes
-      ? `PT${params.totalTimeMinutes}M`
-      : undefined,
-    image: params.primaryImageId ? { '@id': params.primaryImageId } : undefined,
-    about: params.aboutId ? { '@id': params.aboutId } : undefined,
-    inLanguage: undefined,
-    step: params.steps.map((s, i) => prune({
-      '@type': 'HowToStep',
-      position: i + 1,
-      name: s.name,
-      text: s.text,
-      url: s.url,
-      image: s.imageUrl
-        ? {
-            '@type': 'ImageObject',
-            url: s.imageUrl,
-            contentUrl: s.imageUrl,
-          }
-        : undefined,
-    })),
-  });
-}
-
-/**
  * ItemList whose elements carry full SoftwareApplication entities. Used on
  * category hub pages so each tool card is a rankable software entity with a
  * stable @id shared with the tool's detail page (`${toolUrl}#application`).
@@ -667,28 +606,18 @@ export function EntityGraph({ nodes }: { nodes: Array<JsonNode | null | undefine
  * OG ImageObject, WebApplication+SoftwareApplication, FAQPage (if faqs > 0),
  * SpeakableSpecification.
  */
-export function ToolPageEntityGraph(props: {
+export async function ToolPageEntityGraph(props: {
   locale: string;
   toolSlug: string;
   toolName: string;
   toolDescription: string;
+  /** For a tool that is not in src/config/tools.ts: the page heading and the subject. */
+  heading?: string;
+  topic?: string;
   categoryName: string;
   categorySlug: string;
   faqs: Array<{ question: string; answer: string }>;
   heroImageUrl: string;
-  /**
-   * Optional HowTo procedural content. When provided, emits a HowTo node
-   * scoped to the tool's WebApplication via `about`. Pass 4–7 concrete
-   * steps describing how a user goes from "open the page" to "read the
-   * result." Leave empty for tools where the procedure is trivial
-   * (single-input lookups).
-   */
-  howTo?: {
-    name: string;
-    description: string;
-    totalTimeMinutes?: number;
-    steps: Array<{ name: string; text: string }>;
-  };
 }) {
   const pageUrl = localeUrl(props.locale, `/tools/${props.toolSlug}`);
   const primaryImageId = `${props.heroImageUrl}#primary`;
@@ -696,10 +625,19 @@ export function ToolPageEntityGraph(props: {
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const speakableId = `${pageUrl}#speakable`;
   const applicationId = `${pageUrl}#application`;
-  const howToId = `${pageUrl}#howto`;
   const tldrId = `${pageUrl}#tldr`;
   // The same object the page renders, so the two can never drift apart.
   const takeaway = getTakeaway(props.toolSlug, props.locale);
+  const sources = getSources(props.toolSlug);
+  const dates: PageDates = pageDates(props.locale, `/tools/${props.toolSlug}`);
+  // The names a visitor sees: the page heading, and the subject without the word "calculator". The search
+  // title carries the brand and a promise, so it belongs in neither the breadcrumb nor the tool's name.
+  const tool = getToolBySlug(props.toolSlug);
+  const t = tool && (await getTranslations({ locale: props.locale, namespace: `tools.${tool.category}.${tool.translationKey}` }));
+  const heading = props.heading ?? t?.('title');
+  const topic = props.topic ?? t?.('shortTitle');
+  if (!heading || !topic) throw new Error(`${props.toolSlug} has no heading or subject for its structured data`);
+  const topicId = `${pageUrl}#topic`;
 
   const nodes: Array<JsonNode | null> = [
     buildOrganizationNode(),
@@ -714,8 +652,11 @@ export function ToolPageEntityGraph(props: {
       speakableId,
       mainEntityId: applicationId,
       hasPartIds: takeaway ? [tldrId] : undefined,
-      datePublished: SITE_FAQ_DATE_PUBLISHED,
-      dateModified: SITE_LAST_UPDATED,
+      aboutId: topicId,
+      abstract: takeaway?.lead,
+      citation: sources.length ? sources.map((x) => ({ '@type': 'CreativeWork', name: x.title, author: { '@type': x.byOrganisation ? 'Organization' : 'Person', name: x.by }, datePublished: String(x.year), url: x.url })) : undefined,
+      datePublished: dates.published,
+      dateModified: dates.modified,
     }),
     buildBreadcrumbListNode({
       id: breadcrumbId,
@@ -731,38 +672,28 @@ export function ToolPageEntityGraph(props: {
           // page with its own canonical, title, and ItemList.
           url: localeUrl(props.locale, `/tools/category/${props.categorySlug}`),
         },
-        { name: props.toolName, url: pageUrl },
+        { name: heading, url: pageUrl },
       ],
     }),
+    { '@type': 'DefinedTerm', '@id': topicId, name: topic },
     buildImageObjectNode({
       id: primaryImageId,
       url: props.heroImageUrl,
-      caption: props.toolName,
+      caption: heading,
       representativeOfPage: true,
     }),
     buildImageObjectNode({ id: ogImageId, url: props.heroImageUrl }),
     buildWebApplicationNode({
       pageUrl,
       toolSlug: props.toolSlug,
-      name: props.toolName,
+      name: heading,
       description: props.toolDescription,
       locale: props.locale,
       primaryImageId,
     }),
-    buildFaqPageNode({ pageUrl, faqs: props.faqs }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs, datePublished: dates.published, dateModified: dates.modified }),
     takeaway
-      ? buildTldrNode({ pageUrl, text: takeaway.lead, locale: props.locale, aboutId: applicationId })
-      : null,
-    props.howTo
-      ? buildHowToNode({
-          id: howToId,
-          name: props.howTo.name,
-          description: props.howTo.description,
-          totalTimeMinutes: props.howTo.totalTimeMinutes,
-          primaryImageId,
-          aboutId: applicationId,
-          steps: props.howTo.steps,
-        })
+      ? buildTldrNode({ pageUrl, text: takeaway.lead, locale: props.locale, aboutId: topicId })
       : null,
     buildSpeakableNode({
       id: speakableId,
@@ -783,12 +714,12 @@ export function ToolPageEntityGraph(props: {
 
 /**
  * Mahadasha planet page graph — for the programmatic per-planet pages at
- * /tools/mahadasha/[planet]. Each is a long-form Article + HowTo combo
+ * /tools/mahadasha/[planet]. Each is a long-form Article
  * with its own breadcrumb (Home > Tools > Mahadasha Calculator > Shani
  * Mahadasha) and FAQ. Author is the VastuCart Editorial Team (Person → Organization).
  *
  * Emits: Org, WebSite, WebPage, BreadcrumbList (4), primary ImageObject,
- * OG ImageObject, Article, Person, FAQPage, HowTo, SpeakableSpecification.
+ * OG ImageObject, Article, Person, FAQPage, SpeakableSpecification.
  */
 export function MahadashaPlanetEntityGraph(props: {
   locale: string;
@@ -797,17 +728,13 @@ export function MahadashaPlanetEntityGraph(props: {
   parentToolSlug: string;
   parentToolName: string;
   title: string;
+  /** The heading a visitor sees, without the search-title ending. */
+  headline: string;
   description: string;
   datePublished: string;
   dateModified: string;
   heroImageUrl: string;
   faqs: Array<{ question: string; answer: string }>;
-  howTo: {
-    name: string;
-    description: string;
-    totalTimeMinutes?: number;
-    steps: Array<{ name: string; text: string }>;
-  };
   articleSection?: string;
   keywords?: string | string[];
   wordCount?: number;
@@ -816,7 +743,7 @@ export function MahadashaPlanetEntityGraph(props: {
   author?: Author;
 }) {
   const author = props.author ?? PRIMARY_AUTHOR;
-  const authorId = `${author.profileUrl}#person`;
+  const byId = authorId(author);
   const pagePath = `/tools/${props.parentToolSlug}/${props.planetSlug}`;
   const pageUrl = localeUrl(props.locale, pagePath);
   const primaryImageId = `${props.heroImageUrl}#primary`;
@@ -824,7 +751,6 @@ export function MahadashaPlanetEntityGraph(props: {
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const speakableId = `${pageUrl}#speakable`;
   const articleId = `${pageUrl}#article`;
-  const howToId = `${pageUrl}#howto`;
 
   const nodes: Array<JsonNode | null> = [
     buildOrganizationNode(),
@@ -862,12 +788,12 @@ export function MahadashaPlanetEntityGraph(props: {
     buildImageObjectNode({ id: ogImageId, url: props.heroImageUrl }),
     buildArticleNode({
       pageUrl,
-      headline: props.title,
+      headline: props.headline,
       description: props.description,
       datePublished: props.datePublished,
       dateModified: props.dateModified,
       primaryImageId,
-      authorId,
+      authorId: byId,
       locale: props.locale,
       articleSection: props.articleSection,
       keywords: props.keywords,
@@ -879,22 +805,13 @@ export function MahadashaPlanetEntityGraph(props: {
     buildFaqPageNode({
       pageUrl,
       faqs: props.faqs,
-      authorId,
+      authorId: byId,
       datePublished: props.datePublished,
       dateModified: props.dateModified,
     }),
-    buildHowToNode({
-      id: howToId,
-      name: props.howTo.name,
-      description: props.howTo.description,
-      totalTimeMinutes: props.howTo.totalTimeMinutes,
-      primaryImageId,
-      aboutId: articleId,
-      steps: props.howTo.steps,
-    }),
     buildSpeakableNode({
       id: speakableId,
-      cssSelectors: ['h1', '[data-speakable]', '.prose > p:first-of-type'],
+      cssSelectors: ['h1', 'p[data-speakable]'],
     }),
   ];
 
@@ -923,7 +840,7 @@ export function BlogPostEntityGraph(props: {
   author?: Author;
 }) {
   const author = props.author ?? PRIMARY_AUTHOR;
-  const authorId = `${author.profileUrl}#person`;
+  const byId = authorId(author);
   const pageUrl = localeUrl(props.locale, `/blog/${props.slug}`);
   const primaryImageId = `${props.heroImageUrl}#primary`;
   const ogImageId = `${props.heroImageUrl}#og`;
@@ -968,7 +885,7 @@ export function BlogPostEntityGraph(props: {
       datePublished: props.datePublished,
       dateModified: props.dateModified,
       primaryImageId,
-      authorId,
+      authorId: byId,
       locale: props.locale,
       articleSection: props.articleSection,
       keywords: props.keywords,
@@ -979,7 +896,7 @@ export function BlogPostEntityGraph(props: {
     buildFaqPageNode({
       pageUrl,
       faqs: props.faqs,
-      authorId,
+      authorId: byId,
       datePublished: props.datePublished,
       dateModified: props.dateModified,
     }),
@@ -1009,6 +926,8 @@ export function NumberMeaningEntityGraph(props: {
   numberLabel: string;
   pagePath: string;
   title: string;
+  /** The heading a visitor sees, without the search-title ending. */
+  headline: string;
   description: string;
   datePublished: string;
   dateModified: string;
@@ -1022,7 +941,7 @@ export function NumberMeaningEntityGraph(props: {
   author?: Author;
 }) {
   const author = props.author ?? PRIMARY_AUTHOR;
-  const authorId = `${author.profileUrl}#person`;
+  const byId = authorId(author);
   const pageUrl = localeUrl(props.locale, props.pagePath);
   const primaryImageId = `${props.heroImageUrl}#primary`;
   const ogImageId = `${props.heroImageUrl}#og`;
@@ -1066,12 +985,12 @@ export function NumberMeaningEntityGraph(props: {
     buildImageObjectNode({ id: ogImageId, url: props.heroImageUrl }),
     buildArticleNode({
       pageUrl,
-      headline: props.title,
+      headline: props.headline,
       description: props.description,
       datePublished: props.datePublished,
       dateModified: props.dateModified,
       primaryImageId,
-      authorId,
+      authorId: byId,
       locale: props.locale,
       articleSection: props.articleSection,
       keywords: props.keywords,
@@ -1083,13 +1002,13 @@ export function NumberMeaningEntityGraph(props: {
     buildFaqPageNode({
       pageUrl,
       faqs: props.faqs,
-      authorId,
+      authorId: byId,
       datePublished: props.datePublished,
       dateModified: props.dateModified,
     }),
     buildSpeakableNode({
       id: speakableId,
-      cssSelectors: ['h1', '[data-speakable]', '.prose > p:first-of-type'],
+      cssSelectors: ['h1', 'p[data-speakable]'],
     }),
   ];
 
@@ -1130,14 +1049,10 @@ export function HomePageEntityGraph(props: {
       primaryImageId,
       speakableId,
       mainEntityId: props.tools && props.tools.length > 0 ? itemListId : undefined,
-      datePublished: SITE_FAQ_DATE_PUBLISHED,
-      dateModified: SITE_LAST_UPDATED,
     }),
     buildImageObjectNode({
       id: primaryImageId,
       url: primaryImageUrl,
-      width: props.heroImageUrl ? 1344 : 240,
-      height: props.heroImageUrl ? 756 : 240,
       caption: props.title,
       representativeOfPage: true,
     }),
@@ -1153,7 +1068,7 @@ export function HomePageEntityGraph(props: {
           })),
         })
       : null,
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1193,15 +1108,11 @@ export function ToolsIndexEntityGraph(props: {
       breadcrumbId,
       speakableId,
       mainEntityId: itemListId,
-      datePublished: SITE_FAQ_DATE_PUBLISHED,
-      dateModified: SITE_LAST_UPDATED,
     }),
     props.heroImageUrl && primaryImageId
       ? buildImageObjectNode({
           id: primaryImageId,
           url: props.heroImageUrl,
-          width: 1344,
-          height: 756,
           caption: props.title,
           representativeOfPage: true,
         })
@@ -1221,7 +1132,7 @@ export function ToolsIndexEntityGraph(props: {
         description: t.description,
       })),
     }),
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1279,15 +1190,11 @@ export function ToolsCategoryEntityGraph(props: {
       breadcrumbId,
       speakableId,
       mainEntityId: itemListId,
-      datePublished: SITE_FAQ_DATE_PUBLISHED,
-      dateModified: SITE_LAST_UPDATED,
     }),
     props.heroImageUrl && primaryImageId
       ? buildImageObjectNode({
           id: primaryImageId,
           url: props.heroImageUrl,
-          width: 1344,
-          height: 756,
           caption: props.categoryName,
           representativeOfPage: true,
         })
@@ -1310,7 +1217,7 @@ export function ToolsCategoryEntityGraph(props: {
         applicationSubCategory: t.applicationSubCategory,
       })),
     }),
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1352,17 +1259,14 @@ export function StaticPageEntityGraph(props: {
       locale: props.locale,
       pageType: props.pageType ?? 'WebPage',
       primaryImageId,
+      aboutId: props.pageType === 'AboutPage' ? ORG_ID : undefined,
       breadcrumbId,
       speakableId,
-      datePublished: SITE_FAQ_DATE_PUBLISHED,
-      dateModified: SITE_LAST_UPDATED,
     }),
     props.heroImageUrl && primaryImageId
       ? buildImageObjectNode({
           id: primaryImageId,
           url: props.heroImageUrl,
-          width: 1344,
-          height: 756,
           caption: props.title,
           representativeOfPage: true,
         })
@@ -1371,7 +1275,7 @@ export function StaticPageEntityGraph(props: {
       id: breadcrumbId,
       items: props.breadcrumb,
     }),
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],

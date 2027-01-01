@@ -4,16 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { validateLocale } from '@/lib/utils/translations';
 import { MuhuratResultView } from './MuhuratResultView';
 import '@/components/heritage/batch1-tools.css';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = validateLocale(rawLocale);
-  return {
-    title: { absolute: locale === 'hi' ? 'आपके शुभ मुहूर्त परिणाम | VastuCart' : 'Your Shubh Muhurat Results | VastuCart' },
-    robots: { index: false, follow: true },
-  };
+  const { locale } = await params;
+  return resultMetadata(locale === 'hi' ? 'आपके शुभ मुहूर्त परिणाम' : 'Your Shubh Muhurat Results');
 }
 
 export default async function MuhuratResultPage({ params }: Props) {

@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { HnLotusMark } from '@/components/heritage/StotraPrimitives';
+import { useSendForm } from '@/lib/forms/use-send-form';
+import { FormTrap, trapValue } from '@/components/heritage/FormTrap';
 
 export function ReportErrorForm({ locale }: { locale: 'en' | 'hi' }) {
   const isHi = locale === 'hi';
@@ -11,24 +13,16 @@ export function ReportErrorForm({ locale }: { locale: 'en' | 'hi' }) {
   const [device, setDevice] = useState('mobile');
   const [desc, setDesc] = useState('');
   const [email, setEmail] = useState('');
-  const [err, setErr] = useState('');
-  const [done, setDone] = useState(false);
+  const { state, error: err, setError: setErr, send, reset, text } = useSendForm('report-error', locale);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (desc.trim().length < 10) {
       setErr(isHi ? 'कृपया त्रुटि का संक्षिप्त विवरण लिखें।' : 'Please briefly describe what went wrong (10+ characters).');
       return;
     }
-    try {
-      const prev = JSON.parse(localStorage.getItem('vc-error-reports') || '[]');
-      localStorage.setItem('vc-error-reports', JSON.stringify([{ pageUrl, issueType, device, desc, email, at: new Date().toISOString() }, ...prev].slice(0, 15)));
-    } catch { /* ignore */ }
-    setErr('');
-    setDone(true);
+    void send({ page: pageUrl, issue: issueType, device, email, message: desc, website: trapValue(e.currentTarget) });
   };
-
-  const body = encodeURIComponent(`Page URL: ${pageUrl || 'Not specified'}\nType: ${issueType}\nDevice: ${device}\nReply Email: ${email || 'N/A'}\n\nDetails:\n${desc}`);
 
   return (
     <div className="hn-legal-shell" style={{ marginTop: 26 }}>
@@ -40,19 +34,19 @@ export function ReportErrorForm({ locale }: { locale: 'en' | 'hi' }) {
           </h2>
         </div>
 
-        {done ? (
-          <div style={{ padding: '26px 20px', textAlign: 'center', background: '#f7f1e3', borderRadius: 14, border: '1px solid rgba(176,141,87,0.52)' }}>
-            <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--vc-font-serif)', fontSize: 26, color: '#4e0f13' }}>{isHi ? 'रिपोर्ट तैयार है — धन्यवाद!' : 'Thank You for Flagging This'}</h3>
+        {state === 'sent' ? (
+          <div role="status" style={{ padding: '26px 20px', textAlign: 'center', background: '#f7f1e3', borderRadius: 14, border: '1px solid rgba(176,141,87,0.52)' }}>
+            <h3 style={{ margin: '0 0 8px', fontFamily: 'var(--vc-font-serif)', fontSize: 26, color: '#4e0f13' }}>{isHi ? 'आपकी रिपोर्ट हमें मिल गई' : 'Your report has reached us'}</h3>
             <p style={{ margin: '0 auto 18px', maxWidth: 480, fontSize: 14, color: '#4a3730' }}>
-              {isHi ? 'हमारी इंजीनियरिंग टीम को सीधे ईमेल भेजने के लिए नीचे क्लिक करें।' : 'Saved locally. Send this report straight to support@vastucart.in so our team can verify and fix it.'}
+              {isHi ? 'धन्यवाद। हम इस पेज को जाँचेंगे। ईमेल दिया है तो उत्तर भी देंगे।' : 'Thank you. We will check the page. If you gave an email address, we will also reply.'}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
-              <a className="hn-btn-ox" href={`mailto:support@vastucart.in?subject=${encodeURIComponent('Error Report: ' + issueType)}&body=${body}`}>{isHi ? 'ईमेल से भेजें →' : 'Send via Email →'}</a>
-              <button type="button" className="hn-btn-parch" onClick={() => { setDone(false); setDesc(''); }}>{isHi ? 'अन्य रिपोर्ट' : 'Report Another'}</button>
+              <button type="button" className="hn-btn-parch" onClick={() => { reset(); setDesc(''); }}>{isHi ? 'अन्य रिपोर्ट' : 'Report Another'}</button>
             </div>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="hn-form-grid" noValidate>
+            <FormTrap />
             <div className="hn-field hn-field--full">
               <label htmlFor="re-url">{isHi ? 'प्रभावित पेज या टूल का नाम / लिंक' : 'Affected Page or Tool URL'}</label>
               <input id="re-url" value={pageUrl} onChange={(e) => setPageUrl(e.target.value)} placeholder="e.g. /tools/kundli or /tools/marriage-matching" />
@@ -76,15 +70,15 @@ export function ReportErrorForm({ locale }: { locale: 'en' | 'hi' }) {
             </div>
             <div className="hn-field hn-field--full">
               <label htmlFor="re-desc">{isHi ? 'क्या गलत हुआ और आप क्या उम्मीद कर रहे थे? *' : 'What happened vs what did you expect? *'}</label>
-              <textarea id="re-desc" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={isHi ? 'समस्या संक्षेप में लिखें (संवेदनशील निजी डेटा साझा न करें)…' : 'Describe the issue briefly — please do not paste sensitive private birth data…'} />
+              <textarea id="re-desc" maxLength={2000} value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={isHi ? 'समस्या संक्षेप में लिखें (संवेदनशील निजी डेटा साझा न करें)…' : 'Describe the issue briefly — please do not paste sensitive private birth data…'} />
             </div>
             <div className="hn-field hn-field--full">
               <label htmlFor="re-email">{isHi ? 'आपका ईमेल (वैकल्पिक)' : 'Reply Email (Optional)'}</label>
               <input id="re-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
             </div>
-            {err && <p className="hn-field--full" style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#8b2c2d' }}>{err}</p>}
+            {err && <p role="alert" className="hn-field--full" style={{ margin: 0, fontSize: 13, fontWeight: 700, color: '#8b2c2d' }}>{err}</p>}
             <div className="hn-field hn-field--full" style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
-              <button type="submit" className="hn-btn-ox">{isHi ? 'रिपोर्ट तैयार करें →' : 'Prepare Error Report →'}</button>
+              <button type="submit" disabled={state === 'sending'} className="hn-btn-ox">{state === 'sending' ? text.sending : isHi ? 'रिपोर्ट भेजें →' : 'Send report →'}</button>
             </div>
           </form>
         )}

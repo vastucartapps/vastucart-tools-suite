@@ -8,8 +8,6 @@ export interface BlogPost {
   description: string;
   category: 'numerology' | 'astrology' | 'vastu' | 'general';
   toolSlug: string; // Related tool for linking
-  publishedAt: string;
-  updatedAt: string;
   readingTime: number; // in minutes
   featured: boolean;
   images: {
@@ -118,8 +116,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Create your free Kundli instantly. Enter birth date & time to generate detailed Janam Kundali with planetary positions, houses, Dasha predictions & remedies.',
     category: 'astrology',
     toolSlug: 'kundli',
-    publishedAt: '2025-01-15',
-    updatedAt: '2025-01-15',
     readingTime: 12,
     featured: true,
     images: {
@@ -179,8 +175,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Calculate your Nakshatra (birth star) instantly. Understand your 27 birth star meanings, personality traits, compatibility, and Vedic astrology predictions.',
     category: 'astrology',
     toolSlug: 'nakshatra',
-    publishedAt: '2025-01-16',
-    updatedAt: '2025-01-16',
     readingTime: 15,
     featured: true,
     images: {
@@ -242,8 +236,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Moon Sign Calculator to discover your true Rashi. Understand how your Moon sign shapes emotions, relationships, and decisions in Vedic astrology.',
     category: 'astrology',
     toolSlug: 'moon-sign',
-    publishedAt: '2025-01-17',
-    updatedAt: '2025-01-17',
     readingTime: 14,
     featured: true,
     images: {
@@ -307,8 +299,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Lagna (Ascendant) Calculator to understand your rising sign. Learn how Lagna shapes your personality, first impression, and life approach in Vedic astrology.',
     category: 'astrology',
     toolSlug: 'lagna',
-    publishedAt: '2025-01-18',
-    updatedAt: '2025-01-18',
     readingTime: 16,
     featured: true,
     images: {
@@ -369,8 +359,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Mahadasha Calculator to discover which planetary period you\'re in. Understand how Mahadasha periods shape your life events, opportunities, and challenges.',
     category: 'astrology',
     toolSlug: 'mahadasha',
-    publishedAt: '2025-01-19',
-    updatedAt: '2025-01-19',
     readingTime: 18,
     featured: true,
     images: {
@@ -431,8 +419,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Manglik Dosha Calculator to check if Mars causes marital challenges. Understand Manglik Dosha myths vs reality and effective remedies for marriage.',
     category: 'astrology',
     toolSlug: 'manglik',
-    publishedAt: '2025-01-20',
-    updatedAt: '2025-01-20',
     readingTime: 16,
     featured: true,
     images: {
@@ -493,8 +479,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Sade Sati Calculator to check if you\'re in Saturn\'s 7.5-year cycle. Understand Sade Sati challenges, timeline, and survival strategies for this tough period.',
     category: 'astrology',
     toolSlug: 'sade-sati',
-    publishedAt: '2025-01-21',
-    updatedAt: '2025-01-21',
     readingTime: 17,
     featured: true,
     images: {
@@ -555,8 +539,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Pitra Dosha Calculator to check ancestral debt. Understand family patterns, inherited challenges, and remedies to resolve ancestral karma.',
     category: 'astrology',
     toolSlug: 'pitra-dosha',
-    publishedAt: '2025-01-23',
-    updatedAt: '2025-01-23',
     readingTime: 17,
     featured: true,
     images: {
@@ -617,8 +599,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Kalsarp Dosha Calculator to check serpent affliction. Understand Rahu-Ketu axis effects, 12 types, life impact, and powerful remedies for this dosha.',
     category: 'astrology',
     toolSlug: 'kalsarp-dosha',
-    publishedAt: '2025-01-24',
-    updatedAt: '2025-01-24',
     readingTime: 18,
     featured: true,
     images: {
@@ -679,8 +659,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Life Path Number Calculator to find your destiny number. Understand your life purpose, personality traits, and soul mission from numerology.',
     category: 'numerology',
     toolSlug: 'life-path-number',
-    publishedAt: '2025-01-25',
-    updatedAt: '2025-01-25',
     readingTime: 15,
     featured: true,
     images: {
@@ -739,8 +717,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Destiny Number Calculator to decode your name\'s numerology. Understand your Expression Number, life purpose, and why your name shapes your reality.',
     category: 'numerology',
     toolSlug: 'destiny-number',
-    publishedAt: '2025-01-26',
-    updatedAt: '2025-01-26',
     readingTime: 16,
     featured: true,
     images: {
@@ -799,8 +775,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Lucky Number Calculator to find your personal power numbers. Discover best days, lucky dates, and how to use your numbers for success.',
     category: 'numerology',
     toolSlug: 'lucky-number',
-    publishedAt: '2025-01-27',
-    updatedAt: '2025-01-27',
     readingTime: 14,
     featured: true,
     images: {
@@ -860,8 +834,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Compare Chaldean vs Pythagorean numerology systems. Discover which is more accurate, their differences, and which to use for your readings.',
     category: 'numerology',
     toolSlug: 'destiny-number',
-    publishedAt: '2025-01-28',
-    updatedAt: '2025-01-28',
     readingTime: 15,
     featured: true,
     images: {
@@ -922,8 +894,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Lo Shu Grid Calculator to analyze your 9 life areas. Discover missing numbers, strength arrows, and feng shui remedies for life balance.',
     category: 'numerology',
     toolSlug: 'lo-shu-grid',
-    publishedAt: '2025-01-29',
-    updatedAt: '2025-01-29',
     readingTime: 16,
     featured: true,
     images: {
@@ -983,8 +953,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Bhagyodaya Year Calculator to find your lucky year. Discover your personal year number and when prosperity peaks in your life.',
     category: 'numerology',
     toolSlug: 'bhagyodaya-year',
-    publishedAt: '2025-01-30',
-    updatedAt: '2025-01-30',
     readingTime: 15,
     featured: true,
     images: {
@@ -1044,8 +1012,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover your lucky color based on numerology and birth number. Learn how to wear and use lucky colors for success and prosperity.',
     category: 'numerology',
     toolSlug: 'lucky-color',
-    publishedAt: '2025-02-01',
-    updatedAt: '2025-02-01',
     readingTime: 14,
     featured: true,
     images: {
@@ -1105,8 +1071,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Find your lucky mobile number using numerology. Calculate phone number luck and discover the best number for business or personal use.',
     category: 'numerology',
     toolSlug: 'lucky-mobile-number',
-    publishedAt: '2025-02-03',
-    updatedAt: '2025-02-03',
     readingTime: 13,
     featured: true,
     images: {
@@ -1166,8 +1130,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Find your lucky vehicle number using numerology. Discover safe car number, accident-prone numbers, and remedies for vehicle safety.',
     category: 'numerology',
     toolSlug: 'lucky-vehicle-number',
-    publishedAt: '2025-02-05',
-    updatedAt: '2025-02-05',
     readingTime: 14,
     featured: true,
     images: {
@@ -1227,8 +1189,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover how to choose a bank account number that attracts wealth and financial prosperity using Vedic numerology. Learn which numbers bring money luck and which to avoid.',
     category: 'numerology',
     toolSlug: 'lucky-bank-account-number',
-    publishedAt: '2025-03-28',
-    updatedAt: '2025-03-28',
     readingTime: 14,
     featured: false,
     images: {
@@ -1292,8 +1252,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Analyze your business name using numerology. Discover if your company name attracts success and how to optimize brand vibration for growth.',
     category: 'numerology',
     toolSlug: 'business-name',
-    publishedAt: '2025-03-30',
-    updatedAt: '2025-03-30',
     readingTime: 12,
     featured: false,
     images: {
@@ -1355,8 +1313,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Learn if you need name correction. Discover how to change your name numerologically for better luck, success, and life alignment.',
     category: 'numerology',
     toolSlug: 'name-correction',
-    publishedAt: '2025-04-01',
-    updatedAt: '2025-04-01',
     readingTime: 14,
     featured: false,
     images: {
@@ -1418,8 +1374,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Find lucky baby names using numerology. Discover best names for boys and girls with detailed meaning and future impact analysis.',
     category: 'numerology',
     toolSlug: 'child-name',
-    publishedAt: '2025-04-03',
-    updatedAt: '2025-04-03',
     readingTime: 12,
     featured: false,
     images: {
@@ -1481,8 +1435,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover if you and your partner are numerologically compatible. Learn which Life Path numbers create perfect matches and how to strengthen any relationship.',
     category: 'numerology',
     toolSlug: 'love-compatibility-numerology',
-    publishedAt: '2025-04-04',
-    updatedAt: '2025-04-04',
     readingTime: 14,
     featured: false,
     images: {
@@ -1560,8 +1512,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Discover what your house number means in numerology. Understand home energy, family harmony, and how to enhance your home vibration.',
     category: 'numerology',
     toolSlug: 'house-number',
-    publishedAt: '2025-04-05',
-    updatedAt: '2025-04-05',
     readingTime: 15,
     featured: false,
     images: {
@@ -1623,8 +1573,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Optimize your room layout using Vastu principles. Discover best furniture placement, color schemes, and room energy enhancement.',
     category: 'vastu',
     toolSlug: 'room-advisor',
-    publishedAt: '2025-04-06',
-    updatedAt: '2025-04-06',
     readingTime: 16,
     featured: false,
     images: {
@@ -1686,8 +1634,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Raj Yoga Calculator to check if you have royal yogas. Understand lucky planetary combinations and how to maximize your success potential.',
     category: 'astrology',
     toolSlug: 'raj-yoga',
-    publishedAt: '2025-04-07',
-    updatedAt: '2025-04-07',
     readingTime: 18,
     featured: true,
     images: {
@@ -1749,8 +1695,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Wealth Predictor to check your financial destiny. Understand money houses, Dhana yogas, and when wealth peaks in your astrology chart.',
     category: 'astrology',
     toolSlug: 'wealth-money-predictor',
-    publishedAt: '2025-04-08',
-    updatedAt: '2025-04-08',
     readingTime: 16,
     featured: true,
     images: {
@@ -1812,8 +1756,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Guru Chandal Yoga Calculator to check Jupiter-Rahu conflict. Understand false beliefs, wasted potential, and remedies for this challenging yoga.',
     category: 'astrology',
     toolSlug: 'yoga-calculator',
-    publishedAt: '2025-04-09',
-    updatedAt: '2025-04-09',
     readingTime: 15,
     featured: false,
     images: {
@@ -1874,8 +1816,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Neecha Bhanga Yoga Calculator to check if debilitated planets are canceled. Understand planetary recovery and unleash hidden potential.',
     category: 'astrology',
     toolSlug: 'yoga-calculator',
-    publishedAt: '2025-04-10',
-    updatedAt: '2025-04-10',
     readingTime: 14,
     featured: false,
     images: {
@@ -1936,8 +1876,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Angarak Yoga Calculator to check for Mars with Rahu or Ketu in your birth chart. Understand its effects, what softens it and the traditional remedies.',
     category: 'astrology',
     toolSlug: 'yoga-calculator',
-    publishedAt: '2025-04-11',
-    updatedAt: '2026-12-28',
     readingTime: 6,
     featured: false,
     images: {
@@ -2002,8 +1940,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Parivartan Yoga Calculator to discover planetary exchange yogas in your birth chart. Learn how house lords swapping positions create powerful life-changing combinations.',
     category: 'astrology',
     toolSlug: 'yoga-calculator',
-    publishedAt: '2025-04-12',
-    updatedAt: '2025-04-12',
     readingTime: 14,
     featured: false,
     images: {
@@ -2062,8 +1998,6 @@ export const blogPosts: BlogPost[] = [
     description: 'Use our free Ashlesha Nakshatra Calculator to check serpent nakshatra influence. Understand hidden powers, psychological abilities, and ethical channeling of this powerful nakshatra.',
     category: 'astrology',
     toolSlug: 'nakshatra',
-    publishedAt: '2025-04-13',
-    updatedAt: '2025-04-13',
     readingTime: 15,
     featured: false,
     images: {
@@ -2144,11 +2078,9 @@ export function getRelatedPosts(slug: string, limit: number = 3): BlogPost[] {
     .slice(0, limit);
 }
 
-// Helper function to get all posts sorted by date
+// The list above is in writing order, so the newest articles come first here.
 export function getAllPosts(): BlogPost[] {
-  return [...blogPosts].sort((a, b) =>
-    new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  return [...blogPosts].reverse();
 }
 
 // Helper function to get blog post for a tool

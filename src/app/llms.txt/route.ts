@@ -1,4 +1,5 @@
 import { getActiveTools, TOOL_CATEGORIES, CATEGORY_NAMES } from '@/config/tools';
+import { pageDates } from '@/lib/seo/page-dates';
 import { getAllPosts } from '@/content/blog/posts';
 import { BRAND_CONFIG } from '@/config/seo';
 import { PRIMARY_AUTHOR } from '@/config/authors';
@@ -37,7 +38,7 @@ export async function GET() {
 
   const latestPosts = posts
     .slice()
-    .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
+    .sort((a, b) => (pageDates('en', `/blog/${a.slug}`).modified < pageDates('en', `/blog/${b.slug}`).modified ? 1 : -1))
     .slice(0, 15)
     .map((p) => `- ${BRAND_CONFIG.url}/blog/${p.slug}`)
     .join('\n');
@@ -59,7 +60,7 @@ export async function GET() {
 - Languages: English, Hindi (हिन्दी)
 - Locale prefix policy: English has no prefix (e.g. /tools/life-path-number); Hindi is served under /hi (e.g. /hi/tools/life-path-number).
 
-## Brand Ecosystem (${BRAND_CONFIG.sisterSubdomains.length} sister subdomains)
+## Brand Ecosystem (${BRAND_CONFIG.sisterSubdomains.length} sister sites)
 ${BRAND_CONFIG.sisterSubdomains
   .map((sub) => `- **${sub.name}**: ${sub.url}`)
   .join('\n')}
@@ -95,12 +96,12 @@ ${latestPosts}
 ## Knowledge Domains
 ${BRAND_CONFIG.knowsAbout.map((k) => `- ${k}`).join('\n')}
 
-## Key Features & Privacy Guarantees
-- All ${totalLive} core calculators are 100% free with zero registration or paywalls.
-- Deterministic Lahiri (Chitrapaksha) sidereal math, NOAA sunrise/sunset, and classical BPHS rules.
-- Privacy by architecture: personal birth details, names, phone digits, and room plans run locally in the browser.
+## Key Facts
+- All ${totalLive} core calculators are free, with no account.
+- Sidereal astrology with the Lahiri (Chitrapaksha) ayanamsa. Meanings follow traditional rules.
+- Birth details and names are used in the visitor's browser and are not sent to the server.
 - Balanced, fear-free interpretations showing cancellation rules alongside doshas.
-- Bilingual server-rendered routes in English and Hindi.
+- Every calculator is in English and Hindi. Blog articles are in English.
 
 ## Legal
 - Privacy Policy: ${BRAND_CONFIG.url}/privacy

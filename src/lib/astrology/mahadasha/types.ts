@@ -110,11 +110,6 @@ export interface PlanetRecord {
   casePatterns: LocaleStr;
   /** Page-level FAQs (8–10 entries). */
   faqs: FaqEntry[];
-  /** HowTo steps — for the JSON-LD HowTo node. */
+  /** Reading steps. Not on the page yet, so not in the structured data: show them first, then mark them up. */
   howToSteps: HowToStep[];
-
-  /** ISO date the article was first written. */
-  datePublished: string;
-  /** ISO date the article was last reviewed. */
-  dateModified: string;
 }

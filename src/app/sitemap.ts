@@ -7,9 +7,9 @@ import { LIFE_PATH_NUMBERS } from '@/lib/numerology/life-path-pages';
 import { getAllConceptSlugs } from '@/lib/concepts';
 import { getAllPlanetSlugs } from '@/lib/astrology/mahadasha';
 import { CATEGORY_HERO_ART, getToolArt } from '@/lib/tools/tool-art';
+import { sitemapDate } from '@/lib/seo/page-dates';
 
 const BASE_URL = 'https://www.vastucart.in';
-const SITE_LAST_MODIFIED = new Date('2027-01-01T00:00:00Z');
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
 function verifiedAsset(relPath: string | undefined): string | undefined {
@@ -35,9 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   function pair(
     urlPath: string,
-    changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly',
-    priority: number,
-    lastModified: Date = SITE_LAST_MODIFIED,
     image?: string,
   ): MetadataRoute.Sitemap {
     const enUrl = urlPath ? `${BASE_URL}${urlPath}` : BASE_URL;
@@ -45,21 +42,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const alternates = { languages: { en: enUrl, hi: hiUrl, 'x-default': enUrl } };
     const images = image ? [image] : undefined;
     return [
-      { url: enUrl, changeFrequency, priority, lastModified, alternates, images },
-      { url: hiUrl, changeFrequency, priority, lastModified, alternates, images },
+      { url: enUrl, lastModified: sitemapDate('en', urlPath), alternates, images },
+      { url: hiUrl, lastModified: sitemapDate('hi', urlPath), alternates, images },
     ];
   }
 
   function single(
     urlPath: string,
-    changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly',
-    priority: number,
-    lastModified: Date = SITE_LAST_MODIFIED,
     image?: string,
   ): MetadataRoute.Sitemap {
     const enUrl = urlPath ? `${BASE_URL}${urlPath}` : BASE_URL;
     const images = image ? [image] : undefined;
-    return [{ url: enUrl, changeFrequency, priority, lastModified, images }];
+    return [{ url: enUrl, lastModified: sitemapDate('en', urlPath), images }];
   }
 
   const staticImages: Record<string, string | undefined> = {
@@ -74,34 +68,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   return [
-    ...pair('', 'daily', 1.0, SITE_LAST_MODIFIED, verifiedAsset('/images/dynamic/tools/divisional-charts/hero-wide.webp')),
-    ...pair('/tools', 'daily', 1.0, SITE_LAST_MODIFIED, verifiedAsset('/images/dynamic/tools/ashtakavarga/hero-wide.webp')),
-    ...pair('/tools/category/numerology', 'weekly', 0.9, SITE_LAST_MODIFIED, verifiedAsset(CATEGORY_HERO_ART.numerology)),
-    ...pair('/tools/category/astrology', 'weekly', 0.9, SITE_LAST_MODIFIED, verifiedAsset(CATEGORY_HERO_ART.astrology)),
-    ...pair('/tools/category/vastu', 'weekly', 0.9, SITE_LAST_MODIFIED, verifiedAsset(CATEGORY_HERO_ART.vastu)),
-    ...pair('/tools/category/muhurat', 'weekly', 0.9, SITE_LAST_MODIFIED, verifiedAsset(CATEGORY_HERO_ART.muhurat)),
+    ...pair('', verifiedAsset('/images/dynamic/tools/divisional-charts/hero-wide.webp')),
+    ...pair('/tools', verifiedAsset('/images/dynamic/tools/ashtakavarga/hero-wide.webp')),
+    ...pair('/tools/category/numerology', verifiedAsset(CATEGORY_HERO_ART.numerology)),
+    ...pair('/tools/category/astrology', verifiedAsset(CATEGORY_HERO_ART.astrology)),
+    ...pair('/tools/category/vastu', verifiedAsset(CATEGORY_HERO_ART.vastu)),
+    ...pair('/tools/category/muhurat', verifiedAsset(CATEGORY_HERO_ART.muhurat)),
     ...tools.flatMap((tool) =>
-      pair(`/tools/${tool.slug}`, 'weekly', 0.9, SITE_LAST_MODIFIED, toolSitemapImage(tool.slug)),
+      pair(`/tools/${tool.slug}`, toolSitemapImage(tool.slug)),
     ),
-    ...pair('/tools/yoga-calculator', 'weekly', 0.9, SITE_LAST_MODIFIED, toolSitemapImage('yoga-calculator')),
+    ...pair('/tools/yoga-calculator', toolSitemapImage('yoga-calculator')),
     ...LIFE_PATH_NUMBERS.flatMap((n) =>
-      pair(`/tools/life-path-number/${n}`, 'monthly', 0.8, SITE_LAST_MODIFIED, toolSitemapImage('life-path-number')),
+      pair(`/tools/life-path-number/${n}`, toolSitemapImage('life-path-number')),
     ),
     ...getAllPlanetSlugs().flatMap((slug) =>
-      pair(`/tools/mahadasha/${slug}`, 'monthly', 0.8, SITE_LAST_MODIFIED, toolSitemapImage('mahadasha')),
+      pair(`/tools/mahadasha/${slug}`, toolSitemapImage('mahadasha')),
     ),
-    ...single('/blog', 'daily', 0.8, SITE_LAST_MODIFIED, verifiedAsset('/images/dynamic/reusable/art/editorial-book.webp')),
+    ...single('/blog', verifiedAsset('/images/dynamic/reusable/art/editorial-book.webp')),
     ...posts.flatMap((post) =>
-      single(`/blog/${post.slug}`, 'monthly', 0.7, new Date(post.updatedAt), blogOrConceptImage(post.slug)),
+      single(`/blog/${post.slug}`, blogOrConceptImage(post.slug)),
     ),
-    ...pair('/concepts', 'monthly', 0.8, SITE_LAST_MODIFIED, verifiedAsset('/images/dynamic/accents/astrolabe-books.webp')),
+    ...pair('/concepts', verifiedAsset('/images/dynamic/accents/astrolabe-books.webp')),
     ...getAllConceptSlugs().flatMap(({ slug, category }) => {
       const urlPath = category === 'tithi' ? `/concepts/tithi/${slug}` : `/concepts/${slug}`;
-      return pair(urlPath, 'monthly', 0.8, SITE_LAST_MODIFIED, blogOrConceptImage(slug));
+      return pair(urlPath, blogOrConceptImage(slug));
     }),
     ...['about', 'contact', 'privacy', 'terms', 'disclaimer', 'request-tool', 'report-error', 'feedback'].flatMap((page) =>
-      pair(`/${page}`, 'monthly', page === 'about' || page === 'contact' ? 0.5 : 0.3, SITE_LAST_MODIFIED, staticImages[page]),
+      pair(`/${page}`, staticImages[page]),
     ),
-    ...pair('/authors/vastucart-editorial', 'monthly', 0.5, SITE_LAST_MODIFIED, verifiedAsset('/logo-heritage.png')),
+    ...pair('/authors/vastucart-editorial', verifiedAsset('/logo-heritage.png')),
   ];
 }

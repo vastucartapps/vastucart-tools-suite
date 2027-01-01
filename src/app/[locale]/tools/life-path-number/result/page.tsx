@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import '../life-path-tool.css';
 import LifePathResultView from './LifePathResultView';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -13,17 +14,7 @@ type Props = {
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const isHi = locale === 'hi';
-  return {
-    title: isHi ? 'आपका भाग्यांक परिणाम' : 'Your Life Path Number Reading',
-    description: isHi
-      ? 'आपकी जन्म तिथि का निजी भाग्यांक विश्लेषण।'
-      : 'Your private Life Path Number numerology reading.',
-    robots: {
-      index: false,
-      follow: true,
-    },
-  };
+  return resultMetadata(locale === 'hi' ? 'आपका भाग्यांक परिणाम' : 'Your Life Path Number Reading');
 }
 
 export default async function LifePathResultPage({ params }: Props) {

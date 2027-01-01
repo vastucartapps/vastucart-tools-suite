@@ -37,9 +37,9 @@ export default async function DisclaimerPage({ params }: { params: Promise<{ loc
       ]
     : [
         { eye: '01 · Astronomical Standards', title: 'How Readings Are Computed', body: 'Sidereal Vedic calculations use Lahiri (Chitrapaksha) ayanamsa, standard planetary ephemeris series, Vimshottari dasha hierarchies, and NOAA solar equations for local sunrise/sunset (accurate within roughly 1–2 minutes).' },
-        { eye: '02 · Tradition Transparency', title: 'Why Schools Can Differ', body: 'Classical Indian and numerology traditions—Parashari, Jaimini, Tajika, KP, Chaldean, and Pythagorean—each follow distinct conventions. Every calculator states its exact method and flags any calibration limits openly.' },
-        { eye: '03 · Ethical Guardrails', title: 'Topics We Never Predict', body: 'We do not provide medical diagnoses, lifespan predictions, gambling tips, legal outcomes, or prenatal sex indication (strictly illegal under India’s PCPNDT Act). Distress queries immediately surface 24×7 crisis helplines.' },
-        { eye: '04 · Recommended Next Step', title: 'Consulting a Qualified Professional', body: 'Treat every calculator output as a calm, structured reflection tool for educational and informational purposes only. Before acting on major career, property, family, health, or financial decisions, consult a certified professional alongside a personal expert review.' },
+        { eye: '02 · Tradition Transparency', title: 'Why Schools Can Differ', body: 'Classical Indian and numerology traditions—Parashari, Jaimini, Tajika, KP, Chaldean, and Pythagorean—each follow distinct conventions. Each calculator says which one it follows.' },
+        { eye: '03 · Ethical Guardrails', title: 'Topics We Never Predict', body: 'We do not provide medical diagnoses, lifespan predictions, gambling tips, legal outcomes, or prenatal sex indication (strictly illegal under India’s PCPNDT Act). If you are in distress, please talk to a doctor or someone you trust. In India you can call Tele MANAS on 14416 at any hour.' },
+        { eye: '04 · Recommended Next Step', title: 'Consulting a Qualified Professional', body: 'Treat every calculator output as a calm, structured reflection tool for educational and informational purposes only. Before acting on major career, property, family, health, or financial decisions, speak to a qualified professional.' },
       ];
 
   return (

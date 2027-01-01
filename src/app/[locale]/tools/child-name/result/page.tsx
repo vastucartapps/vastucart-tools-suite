@@ -4,16 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { validateLocale } from '@/lib/utils/translations';
 import { ChildNameResultView } from './ChildNameResultView';
 import '@/components/heritage/batch1-tools.css';
+import { resultMetadata } from '@/lib/seo/result-metadata';
 
 interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = validateLocale(rawLocale);
-  return {
-    title: { absolute: locale === 'hi' ? 'आपके शुभ शिशु नाम | VastuCart' : 'Your Baby Name Suggestions | VastuCart' },
-    robots: { index: false, follow: true },
-  };
+  const { locale } = await params;
+  return resultMetadata(locale === 'hi' ? 'आपके शुभ शिशु नाम' : 'Your Baby Name Suggestions');
 }
 
 export default async function ChildNameResultPage({ params }: Props) {

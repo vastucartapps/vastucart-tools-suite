@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation';
+import { LastUpdated } from '@/components/seo/last-updated';
 import { ChevronRight, ArrowLeft, ArrowRight, BookOpen, HelpCircle } from 'lucide-react';
 import type { Concept } from '@/lib/concepts';
 import { categoryDisplayName, conceptPath, getAdjacentConcepts } from '@/lib/concepts';
@@ -124,6 +125,8 @@ export function ConceptPageContent({
       )}
 
       {/* Category footer */}
+      <LastUpdated locale={locale} path={conceptPath(concept)} className="mt-10 text-sm text-gray-600" />
+
       <footer className="mt-12 pt-8 border-t border-deepteal-100">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           {prev ? (

@@ -1,20 +1,19 @@
 /**
  * Fixture for buildAuthorNode(author?).
  *
- * Person entities are canonically owned by blog.vastucart.in (shared
- * contracts §2.2). The default author (PRIMARY_AUTHOR from @/config/authors)
- * is referenced here as the "full" case. The "missing-required" case
- * simulates a caller passing a stub author with an empty name — the
- * validator will flag the empty name.
+ * The default author is the editorial team, which is an organisation: only a named human being may be a
+ * Person. The "missing-required" case passes an author with an empty name, which the validator must flag.
  */
 export const authorFixture = {
   builderName: 'buildAuthorNode',
-  nodeType: 'Person',
+  nodeType: 'Organization',
   alwaysEmits: true,
   // `input: undefined` → builder uses PRIMARY_AUTHOR default
   full: { input: undefined },
   missingRequired: {
     input: {
+      kind: 'team' as const,
+      slug: 'unknown',
       name: '',
       profileUrl: 'https://blog.vastucart.in/authors/unknown',
       jobTitle: '',

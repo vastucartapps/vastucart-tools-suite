@@ -344,7 +344,7 @@ export const VastuCartHeader: React.FC<VastuCartHeaderProps> = ({
                 </LinkComponent>
               ) : (
                 <div className="vc-brand">
-                  <a href="https://vastucart.in" className="vc-brand-logo-link" title="VastuCart — Main Portal">
+                  <a href="https://www.vastucart.in" className="vc-brand-logo-link" title="VastuCart — Main Portal">
                     <img
                       src={LOCKED_BRAND_LOGO.headerSrc}
                       alt="VastuCart"
@@ -359,7 +359,7 @@ export const VastuCartHeader: React.FC<VastuCartHeaderProps> = ({
                     <LinkComponent href={config.site.homeHref} className="vc-brand-sub">
                       {t(config.site.name)}
                     </LinkComponent>
-                    <a href="https://vastucart.in" className="vc-by-badge" aria-label="Part of VastuCart">
+                    <a href="https://www.vastucart.in" className="vc-by-badge" aria-label="Part of VastuCart">
                       <span className="vc-by-left">by</span>
                       <span className="vc-by-right">VastuCart <span className="vc-by-arrow" aria-hidden="true">↗</span></span>
                     </a>

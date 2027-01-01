@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { toolCategoryPath } from '@/config/routes';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
+import { ToolSources } from '@/components/tools/tool-sources';
 import { FAQSection } from '@/components/tools/faq-section';
 import {
   ContinueExploration,
@@ -160,6 +161,7 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
             <h1 className="veh-title">{t('title')}</h1>
             <p className="veh-subtitle">{t('subtitle')}</p>
           </div>
+          <ToolSources slug="lucky-vehicle-number" locale={locale} />
         </div>
       </div>
 

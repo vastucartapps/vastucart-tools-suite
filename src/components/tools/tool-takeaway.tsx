@@ -1,3 +1,4 @@
+import { LastUpdated } from '@/components/seo/last-updated';
 import { getTakeaway } from '@/lib/tools/takeaway';
 
 /**
@@ -16,8 +17,8 @@ import { getTakeaway } from '@/lib/tools/takeaway';
  */
 
 const LABEL = {
-  en: { heading: 'The short answer' },
-  hi: { heading: 'संक्षेप में' },
+  en: { heading: 'Quick Answer' },
+  hi: { heading: 'सीधा जवाब' },
 } as const;
 
 export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'hi' }) {
@@ -69,6 +70,7 @@ export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'h
           ))}
         </dl>
       </div>
+      <LastUpdated locale={locale} path={`/tools/${slug}`} className="mt-5 text-sm text-[#5b4038]" />
     </section>
   );
 }
