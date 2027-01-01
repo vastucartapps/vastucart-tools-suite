@@ -1,0 +1,5 @@
+Fonts in this folder, each licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Cormorant Garamond: Copyright the Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)
+Inter: Copyright The Inter Project Authors (https://github.com/rsms/inter)
+Noto Sans, Noto Sans Devanagari: Copyright The Noto Project Authors (https://github.com/notofonts)

@@ -1,5 +1,6 @@
 'use client';
 
+import './fonts.css';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -72,9 +73,6 @@ export default function GlobalNotFound() {
       <head>
         <title>{isHi ? 'पृष्ठ नहीं मिला (404) | VastuCart' : 'Page Not Found (404) | VastuCart'}</title>
         <meta name="robots" content="noindex" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${primaryId}`} />
         <script dangerouslySetInnerHTML={{
           __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');gtag('config','${adsId}');`,

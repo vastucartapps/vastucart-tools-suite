@@ -9,3 +9,6 @@ docs
 # Design working files that were never meant for visitors
 public/Tools SEO
 public/Remaining 6 Blog Posts
+# Settings are given to the container when it starts, never stored in the image
+.env
+.env.*

@@ -3,7 +3,8 @@ import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Cormorant_Garamond, Inter, Noto_Sans, Noto_Sans_Devanagari } from 'next/font/google';
+import { preload } from 'react-dom';
+import '../fonts.css';
 import { locales, type Locale } from '@/i18n/request';
 // Direct JSON imports — intentionally NOT via getTranslations. See
 // generateMetadata below for the root-cause explanation.
@@ -22,38 +23,13 @@ import { SameAsLinks } from '@/components/seo/json-ld';
 import { cn } from '@/lib/utils/cn';
 
 // Font configuration — Heritage Noir 2027 serif + sans + Devanagari
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const notoSans = Noto_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-sans',
-  display: 'swap',
-});
-
-const notoSansDevanagari = Noto_Sans_Devanagari({
-  subsets: ['devanagari'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-sans-devanagari',
-  display: 'swap',
-  // Avoid emitting a render-blocking preload on every English page.
-  // The stylesheet is still available — it's applied via `font-hindi` class
-  // on <body> only when locale === 'hi'.
-  preload: false,
-});
+/** Fonts of the first screen, asked for early. The Hindi font loads only where Hindi letters appear. */
+const FIRST_FONTS = [
+  '/fonts/cormorant-7b89a4fd.woff2',
+  '/fonts/cormorant-italic-e18f83c7.woff2',
+  '/fonts/inter-586e57b3.woff2',
+  '/fonts/noto-sans-1755441e.woff2',
+];
 
 // Generate metadata.
 //
@@ -129,6 +105,7 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  for (const href of FIRST_FONTS) preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
 
   // Validate locale
   if (!locales.includes(locale as Locale)) {
@@ -141,7 +118,6 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={cn(cormorantGaramond.variable, inter.variable, notoSans.variable, notoSansDevanagari.variable)}
       suppressHydrationWarning
     >
       {/* No explicit <head> — Next.js generates one and injects metadata

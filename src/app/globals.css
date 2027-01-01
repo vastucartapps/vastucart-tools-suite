@@ -6,8 +6,8 @@
 
 /* Custom CSS Variables */
 :root {
-  --font-noto-sans: 'Noto Sans', system-ui, sans-serif;
-  --font-noto-sans-devanagari: 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-noto-sans: 'Noto Sans', 'Noto Sans Fallback', system-ui, sans-serif;
+  --font-noto-sans-devanagari: 'Noto Sans Devanagari', 'Noto Sans Devanagari Fallback', system-ui, sans-serif;
 
   /* Theme colors as CSS variables */
   --color-cream-50: #f6efe0;
