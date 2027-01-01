@@ -87,7 +87,7 @@ export function SouthIndianChart({
           );
         })}
       </svg>
-      <figcaption className="text-sm text-gray-700 text-center mt-3">{title}</figcaption>
+      <figcaption className="text-sm text-[#4a332a] text-center mt-3">{title}</figcaption>
     </figure>
   );
 }

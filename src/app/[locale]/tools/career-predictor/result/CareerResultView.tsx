@@ -1,5 +1,6 @@
 'use client';
 
+import { getToolArt } from '@/lib/tools/tool-art';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import type { BirthDetails } from '@/lib/astrology';
@@ -184,7 +185,7 @@ export function CareerResultView({ locale }: Props) {
           { id: 'bhagyodaya-year', name: isHi ? 'भाग्योदय वर्ष' : 'Bhagyodaya Year', description: isHi ? 'शुभ उत्कर्ष वर्ष।' : 'Planetary ripening ages.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB' : 'Input: Birth Date', href: isHi ? '/hi/tools/bhagyodaya-year' : '/tools/bhagyodaya-year', imageSrc: '/images/dynamic/tools/bhagyodaya/hero.webp' },
           { id: 'business-name', name: isHi ? 'व्यापार नाम' : 'Business Name', description: isHi ? 'शुभ ब्रांड नाम।' : 'Lucky brand generator.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB + उद्योग' : 'Input: DOB + Sector', href: isHi ? '/hi/tools/business-name' : '/tools/business-name', imageSrc: '/images/dynamic/tools/business-name-numerology/hero.webp' },
           { id: 'mahadasha', name: isHi ? 'महादशा' : 'Mahadasha', description: isHi ? 'विंशोत्तरी दशा क्रम।' : 'Full dasha timeline.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/mahadasha' : '/tools/mahadasha', imageSrc: '/images/dynamic/tools/mahadasha/hero.webp' },
-          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Calculator', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Vedic gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: '/images/blog/gemstone-recommender/hero.webp' },
+          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Calculator', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Vedic gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: getToolArt('gemstone-recommender') },
         ]}
         exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'}
         allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'}
@@ -194,9 +195,6 @@ export function CareerResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

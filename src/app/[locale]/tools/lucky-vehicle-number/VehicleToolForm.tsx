@@ -1,5 +1,6 @@
 'use client';
 
+import { plainPlate } from '@/lib/numerology/lucky-vehicle';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { CHALDEAN, digitsOf, lettersOf, reduce, toDateText } from '@/lib/numerology/core';
@@ -49,7 +50,7 @@ export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
 
   // Live letter-and-digit breakdown while typing
   const liveBreakdown = useMemo(() => {
-    const clean = vehicleNumber.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const clean = plainPlate(vehicleNumber);
     const tokens = [...clean].map((ch) => ({
       ch,
       val: /[A-Z]/.test(ch) ? (CHALDEAN[ch] ?? 0) : Number(ch),

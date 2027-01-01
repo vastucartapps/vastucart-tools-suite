@@ -6,6 +6,7 @@ import { toolCategoryPath } from '@/config/routes';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import { validateLocale } from '@/lib/utils/translations';
 import {
   HowWeCalculate,
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: locale === 'en' ? 'https://www.vastucart.in/tools/chaldean-numerology' : `https://www.vastucart.in/${locale}/tools/chaldean-numerology`,
       siteName: 'VastuCart',
       images: [{
-        url: 'https://www.vastucart.in/images/blog/chaldean-numerology/hero.webp',
+        url: 'https://www.vastucart.in/images/share/chaldean-numerology.jpg',
         width: 1200,
         height: 630,
         alt: t('meta.title'),
@@ -78,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/chaldean-numerology/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/chaldean-numerology.jpg'],
     },
   };
 }
@@ -106,7 +107,7 @@ export default async function ChaldeanNumerologyPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/chaldean-numerology/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/chaldean-numerology.jpg"
       />
 
       {/* Full-Width Heritage Noir Hero */}
@@ -264,8 +265,8 @@ export default async function ChaldeanNumerologyPage({ params }: Props) {
               <h3>{isHi ? 'पारंपरिक व्याख्या' : 'Traditional Interpretation'}</h3>
               <p>
                 {isHi
-                  ? 'प्राचीन बैबिलोनियन ध्वनि-सिद्धांत से नाम सुधार और करियर मिलान की स्पष्ट समझ।'
-                  : 'Rooted in ancient Babylonian sound-value mapping used widely in name correction.'}
+                  ? 'परंपरा इसे बैबिलोन से जोड़ती है। नाम सुधार में इसका बहुत उपयोग होता है।'
+                  : 'Tradition traces it to Babylon. It is widely used for name correction.'}
               </p>
             </div>
           </div>
@@ -393,9 +394,10 @@ export default async function ChaldeanNumerologyPage({ params }: Props) {
         <ToolTakeaway slug="chaldean-numerology" locale={locale} />
       </div>
 
+      <ToolGuide slug="chaldean-numerology" locale={locale} />
+
       {/* LOCKED Component 03: Heritage FAQ Guide */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -508,13 +510,6 @@ export default async function ChaldeanNumerologyPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं और पेशेवर सलाह का विकल्प नहीं हैं। महत्वपूर्ण निर्णयों के लिए योग्य विशेषज्ञ से परामर्श लें।'
-            : 'For educational and informational purposes only. These calculations are based on traditional numerology principles and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

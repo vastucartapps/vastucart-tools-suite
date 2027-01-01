@@ -227,8 +227,8 @@ export function calculateChildNameSuggestions(input: ChildNameInput): ChildNameR
   const fatherLifePath = lifePathOf(father.day, father.month, father.year);
   const motherLifePath = lifePathOf(mother.day, mother.month, mother.year);
   const rate = (n: number) => rateAgainst(n, [
-    { number: fatherLifePath, what: { en: 'the father’s Life Path', hi: 'पिता के भाग्यांक' } },
-    { number: motherLifePath, what: { en: 'the mother’s Life Path', hi: 'माता के भाग्यांक' } },
+    { number: fatherLifePath, what: { en: 'the father’s Life Path', hi: 'पिता के भाग्यांक', whose: 'someone else' } },
+    { number: motherLifePath, what: { en: 'the mother’s Life Path', hi: 'माता के भाग्यांक', whose: 'someone else' } },
   ]);
 
   const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];

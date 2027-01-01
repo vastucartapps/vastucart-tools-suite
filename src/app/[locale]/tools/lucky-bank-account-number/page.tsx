@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -68,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : `https://www.vastucart.in/${locale}/tools/lucky-bank-account-number`,
       siteName: 'VastuCart',
       images: [{
-        url: 'https://www.vastucart.in/images/blog/lucky-bank-account-number/hero.webp',
+        url: 'https://www.vastucart.in/images/share/lucky-bank-account-number.jpg',
         width: 1200,
         height: 630,
         alt: t('meta.title'),
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/lucky-bank-account-number/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/lucky-bank-account-number.jpg'],
     },
   };
 }
@@ -109,7 +110,7 @@ export default async function LuckyBankAccountPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/lucky-bank-account-number/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/lucky-bank-account-number.jpg"
       />
 
       {/* Full-Width Hero */}
@@ -325,9 +326,10 @@ export default async function LuckyBankAccountPage({ params }: Props) {
         <ToolTakeaway slug="lucky-bank-account-number" locale={locale} />
       </div>
 
+      <ToolGuide slug="lucky-bank-account-number" locale={locale} />
+
       {/* LOCKED Component 03: Heritage FAQ Guide */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -432,13 +434,6 @@ export default async function LuckyBankAccountPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं और पेशेवर वित्तीय सलाह का विकल्प नहीं हैं।'
-            : 'For educational and informational purposes only. These calculations are based on traditional numerology principles and should not replace professional financial advice.'
-        }
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

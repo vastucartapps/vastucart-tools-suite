@@ -182,9 +182,6 @@ export function GemstoneResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। प्रमाणित लैब रिपोर्ट वाले रत्न ही खरीदें।' : 'For educational and informational purposes only. Verify natural stones with a certified lab report.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

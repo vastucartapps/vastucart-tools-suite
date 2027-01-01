@@ -1,3 +1,5 @@
+import { DirectoryGuideBlock } from '@/components/tools/tool-guide';
+import { allToolsGuide } from '@/content/tool-guides/directory';
 import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
@@ -160,6 +162,8 @@ export default async function ToolsPage({ params }: Props) {
           </div>
         </section>
       </div>
+
+      <DirectoryGuideBlock guide={allToolsGuide(locale)} />
 
       <ToolFaqGuide
         eyebrow={isHi ? 'सहायता व प्रश्नोत्तरी' : 'Calculator Directory FAQ'}

@@ -11,12 +11,12 @@ export const revalidate = 86400;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const isHi = locale === 'hi';
-  const title = isHi ? 'गोपनीयता नीति — जन्म डेटा की सुरक्षा' : 'Privacy Policy — How We Protect Your Birth Data';
+  const title = isHi ? 'गोपनीयता नीति — आपकी जन्म-तिथि डेटा की सुरक्षा | VastuCart' : 'Privacy Policy — How We Protect Your Birth Data | VastuCart';
   const description = isHi
-    ? 'आपके जन्म विवरण, नाम और स्थान पूरी तरह आपके ब्राउज़र में निजी रूप से प्रोसेस होते हैं। कोई तृतीय-पक्ष बिक्री नहीं।'
-    : 'Your birth date, time, name, and place are calculated locally in your browser and never sold or stored on our servers.';
+    ? 'वास्तुकार्ट गोपनीयता नीति — आपकी जन्म तिथि, समय और स्थान की जानकारी कैसे सुरक्षित रखते हैं। किसी तीसरे पक्ष को बिक्री नहीं।'
+    : 'VastuCart privacy policy — how we handle your birth date, time and place data. No third-party sale, no email required for calculators.';
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: isHi ? '/hi/privacy' : '/privacy',

@@ -16,4 +16,10 @@ services:
       - NEXT_PUBLIC_SITE_URL=https://www.vastucart.in
       # Server-side only: the key for the ads catalog (related products and consultations). Empty = nothing shows.
       - ECOSYSTEM_API_KEY=${ECOSYSTEM_API_KEY:-}
+      # Server-side only: where the contact, feedback and report forms are sent. Values live in the server's .env.
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - FORM_DELIVERY_TO=${FORM_DELIVERY_TO:-}
     restart: unless-stopped

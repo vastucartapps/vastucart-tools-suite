@@ -19,9 +19,6 @@ export interface CategoryDefinition {
   id: ToolCategory;
   translationKey: string;
   icon: string;
-  color: string;
-  bgColor: string;
-  textColor: string;
   tools: ToolDefinition[];
 }
 
@@ -33,9 +30,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
     id: 'numerology',
     translationKey: 'numerology',
     icon: 'Calculator',
-    color: 'from-deepteal-500 to-deepteal-600',
-    bgColor: 'bg-deepteal-50',
-    textColor: 'text-deepteal-700',
     tools: [
       {
         slug: 'life-path-number',
@@ -148,9 +142,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
     id: 'astrology',
     translationKey: 'astrology',
     icon: 'Star',
-    color: 'from-warmaccent-500 to-warmaccent-600',
-    bgColor: 'bg-warmaccent-50',
-    textColor: 'text-warmaccent-700',
     tools: [
       {
         slug: 'moon-sign',
@@ -256,9 +247,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
     id: 'vastu',
     translationKey: 'vastu',
     icon: 'Home',
-    color: 'from-warmaccent-500 to-warmaccent-600',
-    bgColor: 'bg-warmaccent-50',
-    textColor: 'text-warmaccent-700',
     tools: [
       {
         slug: 'room-advisor',
@@ -280,9 +268,6 @@ export const TOOL_CATEGORIES: CategoryDefinition[] = [
     id: 'muhurat',
     translationKey: 'muhurat',
     icon: 'Calendar',
-    color: 'from-amber-500 to-amber-600',
-    bgColor: 'bg-amber-50',
-    textColor: 'text-amber-700',
     tools: [
       {
         slug: 'muhurat-finder',
@@ -419,7 +404,7 @@ export const CATEGORY_SEO: Record<
       hi: 'मुफ्त अंक ज्योतिष कैलकुलेटर — जन्म तिथि से | VastuCart',
     },
     description: {
-      en: 'Free numerology tools — life path number (mulank), destiny number (bhagyank), lucky number, Lo Shu grid, Chaldean name numerology. Hindi & English.',
+      en: 'Free numerology tools — mulank, life path number (bhagyank), destiny number (namank), lucky number, Lo Shu grid, Chaldean name numerology. Hindi & English.',
       hi: 'मुफ्त अंक ज्योतिष टूल्स — मूलांक, भाग्यांक, शुभ अंक, लो शू ग्रिड, नाम अंक ज्योतिष (चैल्डियन)। जन्म तिथि से तुरंत परिणाम हिंदी और अंग्रेजी में।',
     },
     heading: {
@@ -433,11 +418,11 @@ export const CATEGORY_SEO: Record<
     intro: {
       en: [
         'Vedic numerology (aṅka-śāstra) links each of the single digits 1–9 to one of the nine classical grahas — Sūrya, Chandra, Maṅgala, Budha, Bṛhaspati, Śukra, Śani, Rāhu, Ketu. Your birth date and name reduce, through classical rules, into three root numbers: the Mūlāṅka (from the birth day alone), the Bhāgyāṅka (from the full date of birth), and the Nāmāṅka (from the written name). Reading these together is the standard Indian method for assessing personal tendencies and auspicious direction.',
-        'Alongside the Vedic framework these tools expose the two Western systems used widely in modern practice: Chaldean (the earliest surviving letter-value system) and Pythagorean (the 1–9 letter table most commonly taught). Use the Life Path calculator for the root number from your birth date, the Destiny Number for the numeric signature of your full legal name, the Lo Shu Grid for the 3×3 distribution across digits 1–9, and the lucky-number family for specific applications — mobile, vehicle, account number, business name.',
+        'Alongside the Vedic framework these tools expose the two Western systems used widely in modern practice: Chaldean (letter values from 1 to 8) and Pythagorean (the 1–9 letter table most commonly taught). Use the Life Path calculator for the root number from your birth date, the Destiny Number for the numeric signature of your full legal name, the Lo Shu Grid for the 3×3 distribution across digits 1–9, and the lucky-number family for specific applications — mobile, vehicle, account number, business name.',
       ],
       hi: [
         'अंकशास्त्र में नौ एकल-अंकों को नौ शास्त्रीय ग्रहों — सूर्य, चन्द्र, मंगल, बुध, बृहस्पति, शुक्र, शनि, राहु, केतु — से जोड़ा जाता है। जन्म-तिथि और नाम को शास्त्रीय नियमों से घटाकर तीन मूल संख्याएँ निकाली जाती हैं: मूलांक (जन्म दिवस से), भाग्यांक (पूर्ण तिथि से) और नामांक (लिखित नाम से)। इन तीनों को एक साथ पढ़ना व्यक्तिगत प्रवृत्तियों और शुभ दिशा का आकलन करने की मानक भारतीय विधि है।',
-        'वैदिक ढांचे के अलावा ये टूल्स दो पश्चिमी प्रणालियाँ भी दिखाते हैं: चैल्डियन (सबसे प्राचीन अक्षर-मान प्रणाली) और पाइथागोरियन (1–9 अक्षर-मान सारणी)। जन्म-तिथि से मूलांक के लिए लाइफ-पाथ कैलकुलेटर, पूर्ण नाम की संख्यात्मक हस्ताक्षर के लिए भाग्यांक, 1–9 अंकों के वितरण के लिए लो-शू ग्रिड, और मोबाइल, वाहन, खाता संख्या या व्यवसाय-नाम जैसे विशिष्ट अनुप्रयोगों के लिए शुभ-अंक टूल्स का उपयोग करें।',
+        'वैदिक ढांचे के अलावा ये टूल्स दो पश्चिमी प्रणालियाँ भी दिखाते हैं: चैल्डियन (1 से 8 तक अक्षर-मान) और पाइथागोरियन (1–9 अक्षर-मान सारणी)। जन्म-तिथि से मूलांक के लिए लाइफ-पाथ कैलकुलेटर, पूर्ण नाम की संख्यात्मक हस्ताक्षर के लिए भाग्यांक, 1–9 अंकों के वितरण के लिए लो-शू ग्रिड, और मोबाइल, वाहन, खाता संख्या या व्यवसाय-नाम जैसे विशिष्ट अनुप्रयोगों के लिए शुभ-अंक टूल्स का उपयोग करें।',
       ],
     },
     faqs: {

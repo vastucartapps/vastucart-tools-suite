@@ -4,7 +4,8 @@ import { pageDates } from '@/lib/seo/page-dates';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
-import { ArrowRight, BookOpen, Calculator, Calendar, Gem, Heart, ScrollText, Sparkles, Users } from 'lucide-react';
+import { ReadingBody, ReadingByline, ReadingChips, ReadingCta, ReadingFacts, ReadingFaq, ReadingHero, ReadingPanel } from '@/components/heritage/Reading';
+import { TOOL_CARD_ART } from '@/lib/tools/tool-art';
 
 import { MahadashaPlanetEntityGraph } from '@/components/seo/entity-graph';
 import { PRIMARY_AUTHOR } from '@/config/authors';
@@ -19,7 +20,7 @@ import {
 } from '@/lib/astrology/mahadasha';
 import { PLANET_DISPLAY_ORDER } from '@/lib/astrology/mahadasha';
 
-const HERO_IMAGE = 'https://www.vastucart.in/og-default-heritage.png';
+const HERO_IMAGE = 'https://www.vastucart.in/images/share/mahadasha.jpg';
 
 type Props = {
   params: Promise<{ locale: string; planet: string }>;
@@ -145,6 +146,7 @@ export default async function MahadashaPlanetPage({ params }: Props) {
 
   const planet = getPlanet(rawPlanet as PlanetSlug);
   const planetName = planet.displayName[locale];
+  const hi = locale === 'hi';
   const title = pageTitleFor(planetName, locale);
   const description = metaDescriptionFor(planetName, planet.periodYears, locale);
   const wordCount = estimateWordCount(planet, locale);
@@ -174,7 +176,7 @@ export default async function MahadashaPlanetPage({ params }: Props) {
       : `${planetName} (${planet.westernName})`;
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       <MahadashaPlanetEntityGraph
         locale={locale}
         planetSlug={planet.slug}
@@ -199,354 +201,98 @@ export default async function MahadashaPlanetPage({ params }: Props) {
         }
       />
 
-      {/* Breadcrumb */}
-      <nav className="container mx-auto px-4 py-4" aria-label="Breadcrumb">
-        <ol className="flex items-center gap-2 text-sm text-gray-600 flex-wrap">
-          <li className="flex items-center gap-2">
-            <Link href={locale === 'en' ? '/' : '/hi'} className="hover:text-deepteal-600">
-              {locale === 'hi' ? 'होम' : 'Home'}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <Link href="/tools" className="hover:text-deepteal-600">
-              {locale === 'hi' ? 'टूल्स' : 'Tools'}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <Link href={calculatorHref} className="hover:text-deepteal-600">
-              {parentToolName}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li aria-current="page" className="text-deepteal-700 font-medium">
-            {planetName}
-          </li>
-        </ol>
-      </nav>
+      <ReadingHero
+        image={TOOL_CARD_ART.mahadasha}
+        crumbs={[{ label: hi ? 'होम' : 'Home', href: '/' }, { label: hi ? 'टूल्स' : 'Tools', href: '/tools' }, { label: parentToolName, href: calculatorHref }, { label: planetName }]}
+        eyebrow={`${hi ? 'विंशोत्तरी महादशा' : 'Vimshottari Mahadasha'} · ${planet.periodYears} ${hi ? 'वर्ष' : 'years'}`}
+        title={namePair}
+        lead={`${planet.intro[locale].split(hi ? '। ' : '. ')[0].replace(/[.।]$/, '')}${hi ? '।' : '.'}`}
+      >
+        <span>{hi ? `${readingTimeMinutes} मिनट का पाठ` : `${readingTimeMinutes} min read`}</span>
+        <LastUpdated locale={locale} path={`/tools/mahadasha/${planet.slug}`} className="" />
+      </ReadingHero>
 
-      <div className="container mx-auto px-4 pb-16 max-w-4xl">
-        {/* Hero */}
-        <header className="mb-10 text-center">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 border rounded-full text-sm font-semibold"
-            style={{
-              backgroundColor: `${planet.themeColor.primary}1A`,
-              borderColor: planet.themeColor.accent,
-              color: planet.themeColor.primary,
-            }}
-          >
-            <Sparkles className="w-4 h-4" />
-            {locale === 'hi' ? 'विंशोत्तरी महादशा' : 'Vimshottari Mahadasha'} ·{' '}
-            {planet.periodYears} {locale === 'hi' ? 'वर्ष' : 'years'}
-          </div>
-          <h1
-            data-speakable
-            className="text-3xl md:text-5xl font-bold text-deepteal-900 leading-tight mb-3"
-          >
-            {namePair}
-          </h1>
-          <p data-speakable className="text-lg text-gray-600 max-w-2xl mx-auto mb-4">
-            {planet.intro[locale].split('. ')[0]}.
-          </p>
-          {/* Reading-time + word-count signals — also emitted as Article
-              wordCount and timeRequired in the JSON-LD graph. */}
-          <div className="inline-flex items-center gap-3 text-sm text-gray-500 flex-wrap justify-center">
-            <span className="inline-flex items-center gap-1.5">
-              <BookOpen className="w-4 h-4" />
-              {locale === 'hi'
-                ? `${readingTimeMinutes} मिनट का पाठ`
-                : `${readingTimeMinutes} min read`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {locale === 'hi'
-                ? `${wordCount.toLocaleString('hi-IN')} शब्द`
-                : `${wordCount.toLocaleString('en-IN')} words`}
-            </span>
-            <span aria-hidden="true">·</span>
-            <LastUpdated locale={locale} path={`/tools/mahadasha/${planet.slug}`} className="text-sm text-gray-500" />
-          </div>
-        </header>
+      <ReadingBody>
+        <ReadingByline
+          locale={locale}
+          note={hi
+            ? 'अवधि और क्रम विंशोत्तरी पद्धति के अनुसार, जो बृहत् पाराशर होरा शास्त्र में दी गई है।'
+            : 'Periods and their order follow the Vimshottari system, as given in Brihat Parashara Hora Shastra.'}
+        />
+        <ReadingFacts facts={[
+          { label: hi ? 'अवधि' : 'Period', value: `${planet.periodYears} ${hi ? 'वर्ष' : 'yrs'}` },
+          { label: hi ? 'दिवस' : 'Day', value: planet.weekday[locale] },
+          { label: hi ? 'रत्न' : 'Gem', value: planet.gemstone[locale] },
+          { label: hi ? 'देवता' : 'Deity', value: planet.deity[locale] },
+        ]} />
 
-        {/* Editorial byline + source attribution. The article is reviewed
-            by the VastuCart editorial team (Person entity) against the
-            named classical sources. We deliberately do not attribute to a
-            single person without verifiable credentials. */}
-        <div className="flex items-start gap-4 mb-10 p-4 bg-white border border-deepteal-100 rounded-xl shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-deepteal-100 to-cream-50 border border-deepteal-200 flex items-center justify-center flex-shrink-0">
-            <Users className="w-6 h-6 text-deepteal-700" aria-hidden="true" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-xs uppercase tracking-wide text-gray-500 mb-0.5">
-              {locale === 'hi' ? 'समीक्षित' : 'Reviewed by'}
-            </div>
-            <Link
-              href="/authors/vastucart-editorial"
-              rel="author"
-              className="text-deepteal-800 font-bold hover:text-warmaccent-700 inline-flex items-center gap-1"
-            >
-              {locale === 'hi' ? 'VastuCart सम्पादकीय टीम' : 'VastuCart Editorial Team'}
-            </Link>
-            <div className="text-sm text-gray-600 inline-flex items-center gap-1.5 mt-0.5">
-              <ScrollText className="w-3.5 h-3.5 opacity-60" />
-              <span>
-                {locale === 'hi'
-                  ? 'स्रोत: बृहत् पाराशर होरा शास्त्र, सारावली, फलदीपिका'
-                  : 'Sources: Brihat Parashara Hora Shastra, Saravali, Phaladeepika'}
-              </span>
-            </div>
-          </div>
-        </div>
+        <ReadingPanel title={hi ? 'अवलोकन' : 'Overview'}>
+          <p>{planet.intro[locale]}</p>
+          <p>{planet.periodOverview[locale]}</p>
+        </ReadingPanel>
 
-        {/* Quick facts grid */}
-        <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-10">
-          <FactCard
-            label={locale === 'hi' ? 'अवधि' : 'Period'}
-            value={`${planet.periodYears} ${locale === 'hi' ? 'वर्ष' : 'yrs'}`}
-          />
-          <FactCard
-            label={locale === 'hi' ? 'दिवस' : 'Day'}
-            value={planet.weekday[locale]}
-          />
-          <FactCard
-            label={locale === 'hi' ? 'रत्न' : 'Gem'}
-            value={planet.gemstone[locale]}
-          />
-          <FactCard
-            label={locale === 'hi' ? 'देवता' : 'Deity'}
-            value={planet.deity[locale]}
-          />
-        </section>
+        <ReadingPanel title={hi ? 'कारकत्व एवं स्थिति-बल' : 'Karaka & Positional Strength'}>
+          <h3>{hi ? 'कारक' : 'Significations'}</h3>
+          <ReadingChips items={planet.karaka[locale]} />
+          <h3>{hi ? 'स्थिति विशेष' : 'Dignity Reference'}</h3>
+          <ul className="rd-list">
+            <li><span><strong>{hi ? 'स्वराशि' : 'Own Sign'}:</strong> {planet.ownSigns.join(', ')}</span></li>
+            <li><span><strong>{hi ? 'उच्च' : 'Exalted'}:</strong> {planet.exaltation.sign} {planet.exaltation.degree}°</span></li>
+            <li><span><strong>{hi ? 'नीच' : 'Debilitated'}:</strong> {planet.debilitation.sign} {planet.debilitation.degree}°</span></li>
+          </ul>
+        </ReadingPanel>
 
-        <div className="prose prose-lg max-w-none">
-          {/* Overview */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4 not-prose">
-              {locale === 'hi' ? 'अवलोकन' : 'Overview'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed mb-4">{planet.intro[locale]}</p>
-            <p className="text-gray-700 leading-relaxed">{planet.periodOverview[locale]}</p>
-          </section>
+        <ReadingPanel title={hi ? 'बलवान स्थिति में फल' : 'When the Planet is Well-Placed'}><p>{planet.wellPlacedEffects[locale]}</p></ReadingPanel>
+        <ReadingPanel title={hi ? 'पीड़ित स्थिति में फल' : 'When the Planet is Afflicted'}><p>{planet.afflictedEffects[locale]}</p></ReadingPanel>
 
-          {/* Karaka and dignity */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-              {locale === 'hi' ? 'कारकत्व एवं स्थिति-बल' : 'Karaka & Positional Strength'}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-semibold text-deepteal-700 mb-2">
-                  {locale === 'hi' ? 'कारक' : 'Significations'}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {planet.karaka[locale].map((k) => (
-                    <span
-                      key={k}
-                      className="px-3 py-1 bg-deepteal-50 text-deepteal-800 rounded-full text-sm border border-deepteal-200"
-                    >
-                      {k}
-                    </span>
-                  ))}
-                </div>
+        <ReadingPanel title={hi ? 'बारह भावों में फल' : 'Effects in Each of the Twelve Houses'}>
+          <div className="rd-two">
+            {planet.houseEffects.map((h) => (
+              <div key={h.house}>
+                <h3>{hi ? `${ordinalHi(h.house, 'direct')} भाव` : `House ${h.house}`}</h3>
+                <p>{h.effect[locale]}</p>
               </div>
-              <div>
-                <h3 className="font-semibold text-deepteal-700 mb-2">
-                  {locale === 'hi' ? 'स्थिति विशेष' : 'Dignity Reference'}
-                </h3>
-                <ul className="text-sm text-gray-700 space-y-1">
-                  <li>
-                    <strong>{locale === 'hi' ? 'स्वराशि' : 'Own Sign'}:</strong>{' '}
-                    {planet.ownSigns.join(', ')}
-                  </li>
-                  <li>
-                    <strong>{locale === 'hi' ? 'उच्च' : 'Exalted'}:</strong>{' '}
-                    {planet.exaltation.sign} {planet.exaltation.degree}°
-                  </li>
-                  <li>
-                    <strong>{locale === 'hi' ? 'नीच' : 'Debilitated'}:</strong>{' '}
-                    {planet.debilitation.sign} {planet.debilitation.degree}°
-                  </li>
-                </ul>
-              </div>
+            ))}
+          </div>
+        </ReadingPanel>
+
+        <ReadingPanel title={hi ? 'अंतर्दशा-दर-अंतर्दशा विश्लेषण' : 'Antardasha-by-Antardasha Analysis'}>
+          <p>{hi ? 'महादशा के भीतर नौ उप-काल — प्रत्येक का अपना ग्रह-स्वामी और स्वर।' : 'Within the mahadasha there are nine sub-periods — each carries its own planetary lord and mood.'}</p>
+          {planet.antardashas.map((a) => (
+            <div key={a.subRuler} className="rd-card">
+              <h3>{a.label[locale]}</h3>
+              <p className="rd-small"><strong>{a.duration[locale]}</strong></p>
+              <p>{a.effect[locale]}</p>
             </div>
-          </section>
+          ))}
+        </ReadingPanel>
 
-          {/* Well-placed */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-green-200 mb-8">
-            <h2 className="text-2xl font-bold text-green-800 mb-4 not-prose">
-              {locale === 'hi' ? 'बलवान स्थिति में फल' : 'When the Planet is Well-Placed'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed">{planet.wellPlacedEffects[locale]}</p>
-          </section>
+        <ReadingPanel title={hi ? 'शास्त्रीय उपाय' : 'Classical Remedies'}>
+          <p>{hi ? 'मन्त्र, रत्न, दान, व्रत, और जीवन-शैली — पाँच परस्पर मिश्रित परतें।' : 'Mantra, gemstone, donation, observance, and lifestyle — five layered practices.'}</p>
+          {planet.remedies.map((r) => <div key={r.title.en}><h3>{r.title[locale]}</h3><p>{r.body[locale]}</p></div>)}
+        </ReadingPanel>
 
-          {/* Afflicted */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 mb-8">
-            <h2 className="text-2xl font-bold text-amber-800 mb-4 not-prose">
-              {locale === 'hi' ? 'पीड़ित स्थिति में फल' : 'When the Planet is Afflicted'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed">{planet.afflictedEffects[locale]}</p>
-          </section>
+        <ReadingPanel title={hi ? 'परंपरा में बताए गए स्वरूप' : 'Patterns Described in the Tradition'}><p>{planet.casePatterns[locale]}</p></ReadingPanel>
 
-          {/* House-by-house */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-6">
-              {locale === 'hi' ? 'बारह भावों में फल' : 'Effects in Each of the Twelve Houses'}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {planet.houseEffects.map((h) => (
-                <div key={h.house} className="border-l-4 border-deepteal-300 pl-4 py-2">
-                  <h3 className="font-bold text-deepteal-700 mb-1">
-                    {locale === 'hi' ? `${ordinalHi(h.house, 'direct')} भाव` : `House ${h.house}`}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{h.effect[locale]}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+        <ReadingCta
+          title={hi ? 'अपनी विंशोत्तरी समय-रेखा देखें' : 'See Your Own Vimshottari Timeline'}
+          text={hi
+            ? `अपनी जन्म तिथि से देखें कि आपकी ${planetName} कब आरम्भ होगी, कब समाप्त, और भीतर कौन-सी अंतर्दशाएँ चलेंगी।`
+            : `Use your date, time, and place of birth to see exactly when your ${planetName} begins, ends, and which antardashas you will run within it.`}
+          href={calculatorHref}
+          label={hi ? 'कैलकुलेटर खोलें' : 'Open the Calculator'}
+        />
 
-          {/* Antardashas */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-2">
-              {locale === 'hi' ? 'अंतर्दशा-दर-अंतर्दशा विश्लेषण' : 'Antardasha-by-Antardasha Analysis'}
-            </h2>
-            <p className="text-gray-600 mb-6 text-sm">
-              {locale === 'hi'
-                ? 'महादशा के भीतर नौ उप-काल — प्रत्येक का अपना ग्रह-स्वामी और स्वर।'
-                : 'Within the mahadasha there are nine sub-periods — each carries its own planetary lord and mood.'}
-            </p>
-            <div className="space-y-5">
-              {planet.antardashas.map((a) => (
-                <div
-                  key={a.subRuler}
-                  className="border border-deepteal-100 rounded-xl p-5 bg-cream-50/30"
-                >
-                  <div className="flex items-baseline justify-between gap-3 mb-2 flex-wrap">
-                    <h3 className="font-bold text-deepteal-800 text-lg">
-                      {a.label[locale]}
-                    </h3>
-                    <span className="text-xs uppercase tracking-wide text-deepteal-600 bg-white px-2 py-0.5 rounded border border-deepteal-200">
-                      <Calendar className="w-3 h-3 inline mr-1 -mt-0.5" />
-                      {a.duration[locale]}
-                    </span>
-                  </div>
-                  <p className="text-gray-700 text-sm leading-relaxed">{a.effect[locale]}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+        <ReadingPanel title={hi ? 'अन्य ग्रहों की महादशा' : 'Other Planet Mahadashas'}>
+          <ul className="rd-links">
+            {siblings.map((s) => (
+              <li key={s.slug}><Link href={`/tools/mahadasha/${s.slug}`}><strong>{s.displayName[locale]}</strong><span>{s.periodYears} {hi ? 'वर्ष' : 'yrs'}</span></Link></li>
+            ))}
+          </ul>
+        </ReadingPanel>
 
-          {/* Remedies */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-2 flex items-center gap-2">
-              <Gem className="w-6 h-6 text-warmaccent-500" />
-              {locale === 'hi' ? 'शास्त्रीय उपाय' : 'Classical Remedies'}
-            </h2>
-            <p className="text-gray-600 mb-6 text-sm">
-              {locale === 'hi'
-                ? 'मन्त्र, रत्न, दान, व्रत, और जीवन-शैली — पाँच परस्पर मिश्रित परतें।'
-                : 'Mantra, gemstone, donation, observance, and lifestyle — five layered practices.'}
-            </p>
-            <div className="space-y-6">
-              {planet.remedies.map((r) => (
-                <div key={r.title.en} className="border-l-4 border-warmaccent-300 pl-5">
-                  <h3 className="font-bold text-warmaccent-800 mb-2 text-lg">
-                    {r.title[locale]}
-                  </h3>
-                  <p className="text-gray-700 text-sm leading-relaxed">{r.body[locale]}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Case patterns */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4 not-prose flex items-center gap-2">
-              <Heart className="w-6 h-6 text-warmaccent-500" />
-              {locale === 'hi' ? 'अनुभव से देखे गए स्वरूप' : 'Patterns Observed in Practice'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed">{planet.casePatterns[locale]}</p>
-          </section>
-
-          {/* CTA back to calculator */}
-          <section className="bg-gradient-to-br from-deepteal-600 to-deepteal-800 rounded-2xl p-8 md:p-10 text-white text-center shadow-xl mb-8 not-prose">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              {locale === 'hi'
-                ? 'अपनी विंशोत्तरी समय-रेखा देखें'
-                : 'See Your Own Vimshottari Timeline'}
-            </h2>
-            <p className="text-deepteal-100 mb-6 max-w-xl mx-auto">
-              {locale === 'hi'
-                ? `अपनी जन्म तिथि से देखें कि आपकी ${planetName} कब आरम्भ होगी, कब समाप्त, और भीतर कौन-सी अंतर्दशाएँ चलेंगी।`
-                : `Use your date, time, and place of birth to see exactly when your ${planetName} begins, ends, and which antardashas you will run within it.`}
-            </p>
-            <Link
-              href={calculatorHref}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-deepteal-800 font-bold rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-            >
-              <Calculator className="w-5 h-5" />
-              {locale === 'hi' ? 'कैलकुलेटर खोलें' : 'Open the Calculator'}
-            </Link>
-          </section>
-
-          {/* Sibling planets — internal link rail */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-              {locale === 'hi' ? 'अन्य ग्रहों की महादशा' : 'Other Planet Mahadashas'}
-            </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {siblings.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/tools/mahadasha/${s.slug}`}
-                  className="group flex items-center justify-between gap-2 px-4 py-3 rounded-xl border-2 border-deepteal-200 bg-cream-50 hover:border-warmaccent-400 hover:bg-white hover:shadow-md transition-all"
-                >
-                  <div className="min-w-0">
-                    <div className="font-bold text-deepteal-700 group-hover:text-warmaccent-600 truncate">
-                      {s.displayName[locale]}
-                    </div>
-                    <div className="text-xs text-gray-500">
-                      {s.periodYears} {locale === 'hi' ? 'वर्ष' : 'yrs'}
-                    </div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-warmaccent-600 group-hover:translate-x-0.5 transition-transform flex-shrink-0" />
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-6">
-              {locale === 'hi' ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
-            </h2>
-            <div className="space-y-4">
-              {planet.faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group border-b border-deepteal-100 pb-4 last:border-0 last:pb-0"
-                >
-                  <summary className="cursor-pointer font-semibold text-deepteal-800 py-2 list-none flex items-center justify-between gap-4">
-                    <span>{faq.question[locale]}</span>
-                    <ArrowRight className="w-4 h-4 text-deepteal-400 transition-transform group-open:rotate-90 flex-shrink-0" />
-                  </summary>
-                  <p className="text-gray-700 leading-relaxed mt-3">{faq.answer[locale]}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FactCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="bg-white rounded-xl p-3 border border-deepteal-100 shadow-sm">
-      <div className="text-xs uppercase tracking-wide text-gray-500 mb-1">{label}</div>
-      <div className="font-semibold text-deepteal-800 text-sm">{value}</div>
+        <ReadingFaq locale={locale} faqs={faqsForGraph} />
+      </ReadingBody>
     </div>
   );
 }

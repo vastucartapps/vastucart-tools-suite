@@ -5,6 +5,7 @@
  *   node scripts/page-dates.mjs --check [--base http://localhost:3000]
  *   node scripts/page-dates.mjs --write [--date YYYY-MM-DD]
  *   node scripts/page-dates.mjs --write --minor      accept small corrections without a new date
+ *   node scripts/page-dates.mjs --add /contact,/hi/contact       give new pages a first record, so they can be built
  *   node scripts/page-dates.mjs --write --only /tools/kundli     only pages whose address contains this
  *
  * Reads every page of a running build and takes a fingerprint of the words inside <main>, leaving out the
@@ -43,6 +44,15 @@ export function wordsOf(html) {
 const fingerprint = (words) => createHash('sha256').update(words).digest('hex').slice(0, 16);
 
 async function main() {
+  // A page without a record stops the build, and --write needs a finished build. This is the way in.
+  const adding = arg('--add');
+  if (adding) {
+    const record = JSON.parse(readFileSync(FILE, 'utf8'));
+    for (const p of adding.split(',')) record.pages[p] ??= { published: today, modified: today, words: '' };
+    writeFileSync(FILE, `${JSON.stringify(record, null, 1)}\n`);
+    console.log(`First record written for ${adding}. Build, then run --write.`);
+    return;
+  }
   const map = await (await fetch(`${base}/sitemap.xml`)).text();
   const paths = [...new Set([...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname))].sort();
   if (paths.length < 100) throw new Error(`Only ${paths.length} pages in the sitemap at ${base}; refusing to go on.`);

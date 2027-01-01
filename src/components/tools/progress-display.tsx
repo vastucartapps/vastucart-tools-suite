@@ -45,17 +45,17 @@ export const CompatibilityBar = memo(function CompatibilityBar({
   return (
     <div className="space-y-2">
       <div className="flex justify-between items-center text-sm">
-        <span className="font-medium text-gray-700">{label}</span>
+        <span className="font-medium text-[#4a332a]">{label}</span>
         <span className={cn('font-bold', getTextColor())}>
           {score}/{maxScore}
           {showPercentage && (
-            <span className="text-gray-500 font-normal ml-1">
+            <span className="text-[#4a332a] font-normal ml-1">
               ({Math.round(percentage)}%)
             </span>
           )}
         </span>
       </div>
-      <div className={cn('bg-gray-100 rounded-full overflow-hidden', heights[size])}>
+      <div className={cn('bg-[#f6e9cf] rounded-full overflow-hidden', heights[size])}>
         <div
           className={cn(
             'h-full bg-gradient-to-r rounded-full',
@@ -76,7 +76,7 @@ interface ScoreMeterProps {
   value: number;
   max: number;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'deepteal' | 'warmaccent' | 'auto';
+  color?: 'wine' | 'gold' | 'auto';
   label?: string;
   showValue?: boolean;
 }
@@ -93,7 +93,7 @@ export const ScoreMeter = memo(function ScoreMeter({
 
   const getColor = () => {
     if (color !== 'auto') {
-      return color === 'deepteal' ? 'stroke-deepteal-500' : 'stroke-warmaccent-500';
+      return color === 'wine' ? 'stroke-[#6d181c]' : 'stroke-[#9c621d]';
     }
     if (percentage >= 70) return 'stroke-green-500';
     if (percentage >= 40) return 'stroke-yellow-500';
@@ -102,7 +102,7 @@ export const ScoreMeter = memo(function ScoreMeter({
 
   const getTextColor = () => {
     if (color !== 'auto') {
-      return color === 'deepteal' ? 'text-deepteal-600' : 'text-warmaccent-600';
+      return color === 'wine' ? 'text-[#6d181c]' : 'text-[#9c621d]';
     }
     if (percentage >= 70) return 'text-green-600';
     if (percentage >= 40) return 'text-yellow-600';
@@ -135,7 +135,7 @@ export const ScoreMeter = memo(function ScoreMeter({
             fill="none"
             stroke="currentColor"
             strokeWidth={config.stroke}
-            className="text-gray-100"
+            className="text-[#e6d5b4]"
           />
           {/* Progress circle */}
           <circle
@@ -160,7 +160,7 @@ export const ScoreMeter = memo(function ScoreMeter({
         )}
       </div>
       {label && (
-        <span className="text-sm font-medium text-gray-600 text-center">
+        <span className="text-sm font-medium text-[#4a332a] text-center">
           {label}
         </span>
       )}
@@ -206,8 +206,8 @@ export const StepProgress = memo(function StepProgress({
                 className={cn(
                   'absolute left-4 top-8 w-0.5 h-full -ml-px',
                   step.status === 'complete'
-                    ? 'bg-deepteal-300'
-                    : 'bg-gray-200'
+                    ? 'bg-[#b08d57]'
+                    : 'bg-[#dcc79c]'
                 )}
               />
             )}
@@ -220,10 +220,10 @@ export const StepProgress = memo(function StepProgress({
                   config.circle,
                   config.text,
                   step.status === 'complete'
-                    ? 'bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white shadow-glow-deepteal'
+                    ? 'bg-gradient-to-br from-[#6b2227] to-[#3d1417] text-white'
                     : step.status === 'current'
-                    ? 'bg-deepteal-100 text-deepteal-700 border-2 border-deepteal-400'
-                    : 'bg-gray-100 text-gray-400 border-2 border-gray-200'
+                    ? 'bg-[#f6e9cf] text-[#6d181c] border-2 border-[#b08d57]/50'
+                    : 'bg-[#f6e9cf] text-[#4a332a] border-2 border-[#b08d57]/50'
                 )}
               >
                 {step.status === 'complete' ? (
@@ -239,7 +239,7 @@ export const StepProgress = memo(function StepProgress({
               <p
                 className={cn(
                   'font-semibold',
-                  step.status === 'pending' ? 'text-gray-400' : 'text-gray-900'
+                  step.status === 'pending' ? 'text-[#4a332a]' : 'text-[#2b1a16]'
                 )}
               >
                 {step.title}
@@ -248,7 +248,7 @@ export const StepProgress = memo(function StepProgress({
                 <p
                   className={cn(
                     'text-sm mt-1',
-                    step.status === 'pending' ? 'text-gray-400' : 'text-gray-600'
+                    step.status === 'pending' ? 'text-[#4a332a]' : 'text-[#4a332a]'
                   )}
                 >
                   {step.description}
@@ -270,7 +270,7 @@ interface ProgressRingProps {
   max: number;
   size?: number;
   strokeWidth?: number;
-  color?: 'deepteal' | 'warmaccent' | 'green' | 'red';
+  color?: 'wine' | 'gold' | 'green' | 'red';
 }
 
 export const ProgressRing = memo(function ProgressRing({
@@ -278,7 +278,7 @@ export const ProgressRing = memo(function ProgressRing({
   max,
   size = 40,
   strokeWidth = 4,
-  color = 'deepteal',
+  color = 'wine',
 }: ProgressRingProps) {
   const percentage = Math.min((value / max) * 100, 100);
   const radius = (size - strokeWidth) / 2;
@@ -286,8 +286,8 @@ export const ProgressRing = memo(function ProgressRing({
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   const colors = {
-    deepteal: 'stroke-deepteal-500',
-    warmaccent: 'stroke-warmaccent-500',
+    wine: 'stroke-[#6d181c]',
+    gold: 'stroke-[#9c621d]',
     green: 'stroke-green-500',
     red: 'stroke-red-500',
   };
@@ -306,7 +306,7 @@ export const ProgressRing = memo(function ProgressRing({
         fill="none"
         stroke="currentColor"
         strokeWidth={strokeWidth}
-        className="text-gray-100"
+        className="text-[#e6d5b4]"
       />
       <circle
         cx={size / 2}

@@ -10,10 +10,10 @@ export const revalidate = 86400;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const isHi = locale === 'hi';
-  const title = isHi ? 'सटीकता, पद्धति एवं अस्वीकरण | VastuCart' : 'Methodology, Accuracy & Disclaimer | VastuCart';
+  const title = isHi ? 'सटीकता, पद्धति एवं अस्वीकरण' : 'Methodology, Accuracy & Disclaimer';
   const description = isHi
     ? 'लाहिड़ी अयनांश, पंचांग गणना, अंकशास्त्र परंपरा, नैतिक सुरक्षा नियम और योग्य विशेषज्ञ से परामर्श लेने का मार्गदर्शन।'
-    : 'How VastuCart calculates readings (Lahiri ayanamsa, NOAA sunrise, classical BPHS tables), honest limits, ethical guardrails, and when to consult a qualified professional.';
+    : 'How VastuCart works out its readings, where the rules come from, what the tools cannot tell you, and when to speak to a qualified professional.';
   return {
     title,
     description,

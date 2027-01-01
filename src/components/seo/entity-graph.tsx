@@ -223,7 +223,7 @@ export function buildBreadcrumbListNode(params: {
 /** Measured sizes of the picture families the site uses. */
 function measuredSize(url: string): [number, number] {
   if (url.endsWith('/logo-heritage.png')) return [240, 240];
-  if (url.endsWith('/og-default-heritage.png')) return [1200, 630];
+  if (url.endsWith('/og-default-heritage.png') || url.includes('/images/share/')) return [1200, 630];
   return url.endsWith('/hero-wide.webp') ? [1344, 756] : [1200, 800];
 }
 
@@ -902,7 +902,7 @@ export function BlogPostEntityGraph(props: {
     }),
     buildSpeakableNode({
       id: speakableId,
-      cssSelectors: ['h1', '.prose > p:first-of-type', '.prose h2'],
+      cssSelectors: ['h1', '.hn-hero-sub', '.rd-article h2'],
     }),
   ];
 

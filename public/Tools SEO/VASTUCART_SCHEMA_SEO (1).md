@@ -28,7 +28,7 @@ Subdomains:
 - E-commerce Store: https://store.vastucart.in
 
 Customer Support:
-- Email: vastucartcare@gmail.com
+- Email: support@vastucart.in
 
 Global Delivery:
 - Worldwide shipping (Store)

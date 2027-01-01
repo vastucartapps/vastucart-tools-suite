@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Link } from '@/i18n/navigation';
 import { Banknote, Calculator, TrendingUp, AlertTriangle, Star, Zap, Check, Crown, Sparkles, Lightbulb, Target, Award, XCircle, PiggyBank, Building, Briefcase, Heart, Users, Wallet, ArrowUpRight, ArrowDownRight } from 'lucide-react';
@@ -8,7 +6,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   StatsCard
 } from '../blog-content';
 
@@ -18,43 +15,43 @@ interface LuckyBankAccountPostProps {
 
 export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostProps) {
   return (
-    <article className="prose prose-lg max-w-none">
+    <article>
       {/* Opening Hook */}
-      <div className="bg-gradient-to-r from-deepteal-50 to-warmaccent-50 rounded-2xl p-8 mb-10 border border-deepteal-100">
-        <p className="text-xl md:text-2xl font-medium text-deepteal-800 mb-4 italic">
+      <div className="rd-card mb-10">
+        <p>
           &quot;Does my bank account number affect my wealth? Can I choose a better one?&quot;
         </p>
-        <p className="text-gray-700 mb-4">
-          Your <strong className="text-deepteal-700">Bank Account Number</strong> isn&apos;t random. Numerology adds it up and compares it with your birth date. What it can and cannot tell you:
+        <p>
+          Your <strong>Bank Account Number</strong> isn&apos;t random. Numerology adds it up and compares it with your birth date. What it can and cannot tell you:
         </p>
         <div className="grid md:grid-cols-2 gap-4 mb-4">
-          <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-            <p className="text-green-700 font-medium flex items-center gap-2 mb-0">
+          <div className="rd-card rd-card--good">
+            <p className="rd-yes flex items-center gap-2">
               <Check className="w-5 h-5" />
               Whether the total agrees with your birth date
             </p>
           </div>
-          <div className="bg-red-50 rounded-xl p-4 border border-red-200">
-            <p className="text-red-700 font-medium flex items-center gap-2 mb-0">
+          <div className="rd-card rd-card--warn">
+            <p className="rd-no flex items-center gap-2">
               <XCircle className="w-5 h-5" />
               Whether you will gain or lose money. No number can show that
             </p>
           </div>
         </div>
-        <div className="bg-white/80 rounded-xl p-4 border border-warmaccent-200">
-          <p className="text-warmaccent-700 font-semibold mb-0">
+        <div className="rd-card">
+          <p>
              An account number does not make money grow. Saving regularly does. Numerology only shows whether the total agrees with your birth date.
           </p>
         </div>
       </div>
 
       {/* Prominent CTA to Free Lucky Bank Account Calculator */}
-      <div className="not-prose rounded-2xl p-6 mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style={{ background: 'linear-gradient(120deg, #3a1619 0%, #240c0f 100%)', border: '1.5px solid #dfbe83' }}>
+      <div className="rd-card rd-card--dark mb-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#f0d7a0' }}>
+          <p className="rd-eye">
             {locale === 'hi' ? 'निशुल्क व गोपनीय टूल' : 'Free & Private Tool'}
           </p>
-          <p className="text-lg font-bold m-0" style={{ color: '#fdf6e8', fontFamily: 'Georgia, serif' }}>
+          <p>
             {locale === 'hi'
               ? 'अपना बैंक खाता नंबर योग जाँचें — केवल अंतिम 4 अंक दिखते हैं'
               : 'Check Your Lucky Bank Account Number Privately'}
@@ -62,15 +59,14 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
         </div>
         <Link
           href="/tools/lucky-bank-account-number"
-          className="inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-sm shrink-0 no-underline"
-          style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#2b0d10', border: '1px solid #fff3d6' }}
-        >
+          className="rd-btn"
+         >
           {locale === 'hi' ? 'खाता नंबर जाँचें →' : 'Check My Number →'}
         </Link>
       </div>
 
       {/* What You'll Learn */}
-      <InfoCard title="What You&apos;ll Learn" variant="deepteal">
+      <InfoCard title="What You&apos;ll Learn">
         <div className="grid md:grid-cols-2 gap-3">
           {[
             'Work out the total of your account number',
@@ -80,8 +76,8 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
             'Learn account opening strategy',
           ].map((item, i) => (
             <div key={i} className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-deepteal-600 flex-shrink-0" />
-              <span className="text-sm text-gray-700">{item}</span>
+              <Check className="w-4 h-4" />
+              <span className="rd-small">{item}</span>
             </div>
           ))}
         </div>
@@ -90,62 +86,62 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 1: What is Lucky Bank Account Number */}
-      <section id="what-is-account-numerology" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="what-is-account-numerology">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Banknote className="w-5 h-5" />
           </span>
           What is a Lucky Bank Account Number?
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Your <strong>Bank Account Number&apos;s</strong> luck is calculated by reducing all digits to a single number (1-9). This number determines your account&apos;s financial vibration.
         </p>
 
         {/* How It Works */}
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 mb-6 border border-deepteal-200">
-          <h3 className="font-bold text-deepteal-800 text-lg mb-4 flex items-center gap-2">
-            <Zap className="w-5 h-5 text-warmaccent-600" />
+        <div className="rd-card mb-6">
+          <h3 className="flex items-center gap-2">
+            <Zap className="w-5 h-5" />
             How It Works
           </h3>
-          <p className="text-gray-700 mb-4">Your account number vibrates at a frequency that either attracts or repels money:</p>
+          <p>Your account number vibrates at a frequency that either attracts or repels money:</p>
           <div className="grid md:grid-cols-3 gap-3">
-            <div className="bg-white/80 rounded-lg p-3 text-center border border-green-200">
-              <div className="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-2">6</div>
-              <p className="text-sm font-medium text-gray-800">Wealth Harmony</p>
-              <p className="text-xs text-green-600">Steady financial growth</p>
+            <div className="rd-card rd-card--good text-center">
+              <div className="rd-seal mx-auto mb-2">6</div>
+              <p className="rd-small">Wealth Harmony</p>
+              <p className="rd-small rd-yes">Steady financial growth</p>
             </div>
-            <div className="bg-white/80 rounded-lg p-3 text-center border border-amber-300">
-              <div className="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-2">8</div>
-              <p className="text-sm font-medium text-gray-800">Abundance</p>
-              <p className="text-xs text-amber-600">Money multiplication</p>
+            <div className="rd-card text-center">
+              <div className="rd-seal mx-auto mb-2">8</div>
+              <p className="rd-small">Abundance</p>
+              <p className="rd-small">Money multiplication</p>
             </div>
-            <div className="bg-white/80 rounded-lg p-3 text-center border border-red-200">
-              <div className="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-2">2</div>
-              <p className="text-sm font-medium text-gray-800">Division</p>
-              <p className="text-xs text-red-600">Money loss &amp; scattering</p>
+            <div className="rd-card rd-card--warn text-center">
+              <div className="rd-seal mx-auto mb-2">2</div>
+              <p className="rd-small">Division</p>
+              <p className="rd-small rd-no">Money loss &amp; scattering</p>
             </div>
           </div>
         </div>
 
         {/* The Logic */}
-        <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 mb-6 border border-amber-200">
-          <h3 className="font-bold text-amber-800 text-lg mb-4 flex items-center gap-2">
-            <Lightbulb className="w-5 h-5 text-amber-600" />
+        <div className="rd-card mb-6">
+          <h3 className="flex items-center gap-2">
+            <Lightbulb className="w-5 h-5" />
             The Logic
           </h3>
-          <p className="text-gray-700 mb-4">Every transaction through that account carries its vibrational frequency:</p>
+          <p>Every transaction through that account carries its vibrational frequency:</p>
           <ul className="space-y-2">
-            <li className="flex items-start gap-2 text-sm text-gray-700">
-              <ArrowUpRight className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+            <li className="rd-small flex items-start gap-2">
+              <ArrowUpRight className="rd-yes w-4 h-4 mt-0.5" />
               Lucky numbers multiply money energy
             </li>
-            <li className="flex items-start gap-2 text-sm text-gray-700">
-              <ArrowDownRight className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+            <li className="rd-small flex items-start gap-2">
+              <ArrowDownRight className="rd-no w-4 h-4 mt-0.5" />
               Unlucky numbers divide money energy
             </li>
-            <li className="flex items-start gap-2 text-sm text-gray-700">
-              <Check className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+            <li className="rd-small flex items-start gap-2">
+              <Check className="w-4 h-4 mt-0.5" />
               Your account becomes a magnet for matching frequencies
             </li>
           </ul>
@@ -153,11 +149,11 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
 
         {/* Hinglish Box */}
         <HighlightBox type="tip">
-          <p className="font-bold text-deepteal-800 mb-2">समझें हिंदी में</p>
-          <p className="text-gray-700 italic">
+          <p>समझें हिंदी में</p>
+          <p>
             &quot;Bank account number ka vibration matlab aapka financial channel. Agar number lucky hai toh paise accumulate hote hain, savings increase hote hain, returns better aate hain. Agar unlucky hai toh unexpected expenses aate hain, savings drain hote hain.&quot;
           </p>
-          <p className="text-sm text-gray-600 mt-2">
+          <p className="rd-small mt-2">
             (Bank account number vibration is your financial channel. If the number is lucky, money accumulates, savings increase, returns are better. If unlucky, unexpected expenses occur, savings drain away.)
           </p>
         </HighlightBox>
@@ -166,69 +162,63 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 2: How to Calculate */}
-      <section id="how-to-calculate" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="how-to-calculate">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Calculator className="w-5 h-5" />
           </span>
           How to Calculate Your Number
         </h2>
 
-        <p className="text-gray-700 mb-6">
-          Simple formula: <strong>Add all digits in account number, reduce to single number (1-9)</strong>. Use our <Link href="/tools/lucky-bank-account-number" className="text-warmaccent-600 hover:underline">Lucky Bank Account Calculator</Link> for instant results.
+        <p>
+          Simple formula: <strong>Add all digits in account number, reduce to single number (1-9)</strong>. Use our <Link href="/tools/lucky-bank-account-number">Lucky Bank Account Calculator</Link> for instant results.
         </p>
 
-        <BlogImage
-          src="/images/blog/lucky-bank-account-number/process.webp"
-          alt="Bank account number calculation process"
-          caption="Step-by-step process to calculate your account number's luck score"
-        />
 
         {/* Calculation Examples */}
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           {/* Example 1 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200">
-            <h3 className="font-bold text-deepteal-800 text-lg mb-3">Example 1: #12345678901234</h3>
-            <div className="bg-white/80 rounded-xl p-4 font-mono text-sm space-y-2 border border-deepteal-100">
-              <p className="text-gray-700">1+2+3+4+5+6+7+8+9+0+1+2+3+4 = <span className="text-deepteal-700 font-bold">55</span></p>
-              <p className="text-gray-700">5 + 5 = <span className="text-deepteal-700 font-bold">10</span></p>
-              <p className="text-gray-700">1 + 0 = <span className="text-deepteal-700 font-bold">1</span></p>
+          <div className="rd-card">
+            <h3>Example 1: #12345678901234</h3>
+            <div className="rd-card space-y-2">
+              <p>1+2+3+4+5+6+7+8+9+0+1+2+3+4 = <span>55</span></p>
+              <p>5 + 5 = <span>10</span></p>
+              <p>1 + 0 = <span>1</span></p>
             </div>
             <div className="mt-3 flex items-center gap-2">
-              <div className="w-10 h-10 bg-deepteal-600 text-white rounded-full flex items-center justify-center font-bold text-xl">1</div>
+              <div className="rd-seal">1</div>
               <div>
-                <p className="font-bold text-deepteal-800">Account Number = 1</p>
-                <p className="text-xs text-gray-600">New beginnings, fresh starts</p>
+                <p>Account Number = 1</p>
+                <p className="rd-small">New beginnings, fresh starts</p>
               </div>
             </div>
           </div>
 
           {/* Example 2 */}
-          <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-6 border border-red-200">
-            <h3 className="font-bold text-red-800 text-lg mb-3">Example 2: #98765432109876</h3>
-            <div className="bg-white/80 rounded-xl p-4 font-mono text-sm space-y-2 border border-red-100">
-              <p className="text-gray-700">9+8+7+6+5+4+3+2+1+0+9+8+7+6 = <span className="text-red-700 font-bold">92</span></p>
-              <p className="text-gray-700">9 + 2 = <span className="text-red-700 font-bold">11</span></p>
-              <p className="text-gray-700">1 + 1 = <span className="text-red-700 font-bold">2</span></p>
+          <div className="rd-card rd-card--warn">
+            <h3>Example 2: #98765432109876</h3>
+            <div className="rd-card rd-card--warn space-y-2">
+              <p>9+8+7+6+5+4+3+2+1+0+9+8+7+6 = <span className="rd-no">92</span></p>
+              <p>9 + 2 = <span className="rd-no">11</span></p>
+              <p>1 + 1 = <span className="rd-no">2</span></p>
             </div>
             <div className="mt-3 flex items-center gap-2">
-              <div className="w-10 h-10 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-xl">2</div>
+              <div className="rd-seal">2</div>
               <div>
-                <p className="font-bold text-red-800">Account Number = 2</p>
-                <p className="text-xs text-red-600">Division, separation (Avoid!)</p>
+                <p className="rd-no">Account Number = 2</p>
+                <p className="rd-small rd-no">Division, separation (Avoid!)</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Calculator CTA */}
-        <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-600 rounded-2xl p-6 text-center text-white">
-          <h3 className="text-xl font-bold mb-2"> Calculate Your Bank Account Luck</h3>
-          <p className="text-deepteal-100 mb-4">See how your account number agrees with your birth date</p>
+        <div className="rd-card rd-card--dark text-center">
+          <h3> Calculate Your Bank Account Luck</h3>
+          <p>See how your account number agrees with your birth date</p>
           <Link
             href="/tools/lucky-bank-account-number"
-            className="inline-block bg-white text-deepteal-700 font-bold px-6 py-3 rounded-xl hover:bg-cream-50 transition-colors shadow-lg"
-          >
+            className="rd-btn">
             Check Account Number Luck →
           </Link>
         </div>
@@ -237,221 +227,216 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 3: Wealth Numbers Explained */}
-      <section id="number-rankings" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="number-rankings">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Star className="w-5 h-5" />
           </span>
           Wealth Numbers Explained
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Each number (1-9) has specific meaning for bank accounts. Find your number&apos;s financial effect below.
         </p>
 
-        <BlogImage
-          src="/images/blog/lucky-bank-account-number/reference.webp"
-          alt="Bank account wealth numbers reference chart"
-          caption="Complete wealth reference guide for all account numbers"
-        />
 
         {/* Number Cards */}
         <div className="space-y-4">
           {/* Number 1 - Good */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-5 border border-deepteal-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-deepteal-600 text-white font-bold text-xl flex-shrink-0 shadow-md">1</div>
+              <div className="rd-seal rd-seal--l">1</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-deepteal-800 text-lg">New Wealth Beginning</h3>
-                  <span className="text-xs bg-deepteal-500 text-white px-2 py-0.5 rounded-full">GOOD</span>
+                  <h3>New Wealth Beginning</h3>
+                  <span className="rd-chip">GOOD</span>
                 </div>
-                <p className="text-xs text-deepteal-600 mb-2">Vibration: Fresh start, opportunity, new money</p>
+                <p className="rd-small">Vibration: Fresh start, opportunity, new money</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['New income sources', 'Investment opportunities', 'Business ventures succeed', 'Money growth initiation'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-deepteal-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <Check className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Best for:</strong> Starting new financial journey, investments</p>
+                <p className="rd-small"><strong>Best for:</strong> Starting new financial journey, investments</p>
               </div>
             </div>
           </div>
 
           {/* Number 2 - Avoid */}
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-5 border border-red-300 shadow-sm">
+          <div className="rd-card rd-card--warn">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-red-500 text-white font-bold text-xl flex-shrink-0 shadow-md">2</div>
+              <div className="rd-seal rd-seal--l">2</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-red-800 text-lg">Money Division</h3>
-                  <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">AVOID</span>
+                  <h3>Money Division</h3>
+                  <span className="rd-chip">AVOID</span>
                 </div>
-                <p className="text-xs text-red-600 mb-2">Vibration: Division, separation, loss</p>
+                <p className="rd-small rd-no">Vibration: Division, separation, loss</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Money scattered', 'Joint account issues', 'Partner conflicts', 'Unexpected expenses'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <XCircle className="w-3 h-3 text-red-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <XCircle className="rd-no w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-red-700 font-medium">Growth Rate: SLOW (money tends to divide)</p>
+                <p className="rd-small rd-no">Growth Rate: SLOW (money tends to divide)</p>
               </div>
             </div>
           </div>
 
           {/* Number 3 - Risky */}
-          <div className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-5 border border-orange-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-orange-500 text-white font-bold text-xl flex-shrink-0 shadow-md">3</div>
+              <div className="rd-seal rd-seal--l">3</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-orange-800 text-lg">Scattered Finances</h3>
-                  <span className="text-xs bg-orange-500 text-white px-2 py-0.5 rounded-full">RISKY</span>
+                  <h3>Scattered Finances</h3>
+                  <span className="rd-chip">RISKY</span>
                 </div>
-                <p className="text-xs text-orange-600 mb-2">Vibration: Creativity, communication, scattered</p>
+                <p className="rd-small">Vibration: Creativity, communication, scattered</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Impulsive spending', 'Entertainment expenses', 'Social spending', 'Difficulty saving'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <AlertTriangle className="w-3 h-3 text-orange-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <AlertTriangle className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Avoid for:</strong> Long-term savings</p>
+                <p className="rd-small"><strong>Avoid for:</strong> Long-term savings</p>
               </div>
             </div>
           </div>
 
           {/* Number 4 - Excellent */}
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-5 border border-green-200 shadow-sm">
+          <div className="rd-card rd-card--good">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-green-600 text-white font-bold text-xl flex-shrink-0 shadow-md">4</div>
+              <div className="rd-seal rd-seal--l">4</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-green-800 text-lg">Stable &amp; Reliable</h3>
-                  <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full">EXCELLENT</span>
+                  <h3>Stable &amp; Reliable</h3>
+                  <span className="rd-chip">EXCELLENT</span>
                 </div>
-                <p className="text-xs text-green-600 mb-2">Vibration: Stability, foundation, long-term</p>
+                <p className="rd-small rd-yes">Vibration: Stability, foundation, long-term</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Steady savings', 'Reliable returns', 'Emergency fund', 'Long-term security'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-green-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <Check className="rd-yes w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Best for:</strong> Savings, fixed deposits, safety</p>
+                <p className="rd-small"><strong>Best for:</strong> Savings, fixed deposits, safety</p>
               </div>
             </div>
           </div>
 
           {/* Number 5 - Variable */}
-          <div className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-5 border border-amber-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-amber-500 text-white font-bold text-xl flex-shrink-0 shadow-md">5</div>
+              <div className="rd-seal rd-seal--l">5</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-amber-800 text-lg">Variable Income</h3>
-                  <span className="text-xs bg-amber-500 text-white px-2 py-0.5 rounded-full">VARIABLE</span>
+                  <h3>Variable Income</h3>
+                  <span className="rd-chip">VARIABLE</span>
                 </div>
-                <p className="text-xs text-amber-600 mb-2">Vibration: Change, variety, unpredictability</p>
+                <p className="rd-small">Vibration: Change, variety, unpredictability</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Income fluctuates', 'Unexpected gains/losses', 'Travel expenses', 'Variable returns'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <AlertTriangle className="w-3 h-3 text-amber-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <AlertTriangle className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Use for:</strong> Active trading, variable income</p>
+                <p className="rd-small"><strong>Use for:</strong> Active trading, variable income</p>
               </div>
             </div>
           </div>
 
           {/* Number 6 - Good */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-cyan-50 rounded-2xl p-5 border border-deepteal-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-deepteal-600 text-white font-bold text-xl flex-shrink-0 shadow-md">6</div>
+              <div className="rd-seal rd-seal--l">6</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-deepteal-800 text-lg">Comfortable Wealth</h3>
-                  <span className="text-xs bg-deepteal-500 text-white px-2 py-0.5 rounded-full">GOOD</span>
+                  <h3>Comfortable Wealth</h3>
+                  <span className="rd-chip">GOOD</span>
                 </div>
-                <p className="text-xs text-deepteal-600 mb-2">Vibration: Harmony, balance, comfort</p>
+                <p className="rd-small">Vibration: Harmony, balance, comfort</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Comfortable lifestyle', 'Balanced spending', 'Family wealth', 'Smooth finances'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-deepteal-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <Check className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Best for:</strong> Family accounts, household savings</p>
+                <p className="rd-small"><strong>Best for:</strong> Family accounts, household savings</p>
               </div>
             </div>
           </div>
 
           {/* Number 7 - Good */}
-          <div className="bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl p-5 border border-violet-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-violet-600 text-white font-bold text-xl flex-shrink-0 shadow-md">7</div>
+              <div className="rd-seal rd-seal--l">7</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-violet-800 text-lg">Wise Investments</h3>
-                  <span className="text-xs bg-violet-500 text-white px-2 py-0.5 rounded-full">GOOD</span>
+                  <h3>Wise Investments</h3>
+                  <span className="rd-chip">GOOD</span>
                 </div>
-                <p className="text-xs text-violet-600 mb-2">Vibration: Wisdom, analysis, research</p>
+                <p className="rd-small">Vibration: Wisdom, analysis, research</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Strategic investments', 'Thoughtful planning', 'Research-backed', 'Long-term building'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-violet-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <Check className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Best for:</strong> Investment accounts, retirement</p>
+                <p className="rd-small"><strong>Best for:</strong> Investment accounts, retirement</p>
               </div>
             </div>
           </div>
 
           {/* Number 8 - HIGHEST */}
-          <div className="bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-5 border-2 border-amber-400 shadow-lg">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 text-white font-bold text-2xl flex-shrink-0 shadow-md">8</div>
+              <div className="rd-seal rd-seal--l">8</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-amber-800 text-lg">Wealth &amp; Abundance</h3>
-                  <span className="text-xs bg-amber-500 text-white px-2 py-0.5 rounded-full">HIGHEST LUCK</span>
-                  <Crown className="w-4 h-4 text-amber-600" />
+                  <h3>Wealth &amp; Abundance</h3>
+                  <span className="rd-chip">HIGHEST LUCK</span>
+                  <Crown className="w-4 h-4" />
                 </div>
-                <p className="text-xs text-amber-600 mb-2">Vibration: Money, power, abundance</p>
+                <p className="rd-small">Vibration: Money, power, abundance</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Money multiplication', 'Business success', 'High returns', 'Wealth accumulation'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-amber-600" /><Check className="w-3 h-3 text-amber-600" />{item}
+                    <span key={i} className="rd-chip">
+                      <Check className="w-3 h-3" /><Check className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-amber-700 font-medium"><strong>Best for:</strong> Business, investments, wealth accounts | Growth Rate: RAPID &amp; ABUNDANT</p>
+                <p className="rd-small"><strong>Best for:</strong> Business, investments, wealth accounts | Growth Rate: RAPID &amp; ABUNDANT</p>
               </div>
             </div>
           </div>
 
           {/* Number 9 - Avoid */}
-          <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl p-5 border border-gray-300 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gray-600 text-white font-bold text-xl flex-shrink-0 shadow-md">9</div>
+              <div className="rd-seal rd-seal--l">9</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="font-bold text-gray-800 text-lg">Completion &amp; Closure</h3>
-                  <span className="text-xs bg-gray-500 text-white px-2 py-0.5 rounded-full">AVOID</span>
+                  <h3>Completion &amp; Closure</h3>
+                  <span className="rd-chip">AVOID</span>
                 </div>
-                <p className="text-xs text-gray-600 mb-2">Vibration: Endings, completion, closure</p>
+                <p className="rd-small">Vibration: Endings, completion, closure</p>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-2">
                   {['Account closures', 'Business endings', 'Financial transitions', 'Cycle completions'].map((item, i) => (
-                    <span key={i} className="text-xs bg-white/70 rounded px-2 py-1 text-gray-700 flex items-center gap-1">
-                      <AlertTriangle className="w-3 h-3 text-gray-500" />{item}
+                    <span key={i} className="rd-chip">
+                      <AlertTriangle className="w-3 h-3" />{item}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-gray-600"><strong>Use only for:</strong> Closing old accounts, settlements</p>
+                <p className="rd-small"><strong>Use only for:</strong> Closing old accounts, settlements</p>
               </div>
             </div>
           </div>
@@ -461,101 +446,101 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 4: Best Numbers Rankings */}
-      <section id="account-type-guide" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="account-type-guide">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Award className="w-5 h-5" />
           </span>
           Best Numbers for Financial Growth
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Choose the right number based on your financial goals. Here&apos;s the ranking from best to worst.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           {/* Rank 1 */}
-          <div className="bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-5 border-2 border-amber-400">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-3">
               
-              <span className="font-bold text-amber-800">RANK 1</span>
-              <div className="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">8</div>
+              <span>RANK 1</span>
+              <div className="rd-seal">8</div>
             </div>
-            <ul className="space-y-1 text-sm text-gray-700 mb-3">
+            <ul className="space-y-1 mb-3">
               <li>• Wealth multiplication</li>
               <li>• Business success</li>
               <li>• Rapid growth</li>
               <li>• Maximum returns</li>
             </ul>
-            <p className="text-xs text-amber-700 font-medium bg-white/60 rounded-lg p-2">
+            <p className="rd-card">
               <strong>Recommendation:</strong> Open business account with 8
             </p>
           </div>
 
           {/* Rank 2 */}
-          <div className="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-5 border border-green-300">
+          <div className="rd-card rd-card--good">
             <div className="flex items-center gap-2 mb-3">
               
-              <span className="font-bold text-green-800">RANK 2</span>
-              <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
+              <span className="rd-yes">RANK 2</span>
+              <div className="rd-seal">4</div>
             </div>
-            <ul className="space-y-1 text-sm text-gray-700 mb-3">
+            <ul className="space-y-1 mb-3">
               <li>• Stable savings</li>
               <li>• Reliable growth</li>
               <li>• Emergency funds</li>
               <li>• Security building</li>
             </ul>
-            <p className="text-xs text-green-700 font-medium bg-white/60 rounded-lg p-2">
+            <p className="rd-card">
               <strong>Recommendation:</strong> Savings account for stability
             </p>
           </div>
 
           {/* Rank 3 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-5 border border-deepteal-300">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-3">
               
-              <span className="font-bold text-deepteal-800">RANK 3</span>
-              <div className="w-8 h-8 bg-deepteal-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+              <span>RANK 3</span>
+              <div className="rd-seal">1</div>
             </div>
-            <ul className="space-y-1 text-sm text-gray-700 mb-3">
+            <ul className="space-y-1 mb-3">
               <li>• New opportunities</li>
               <li>• Investment growth</li>
               <li>• Fresh income</li>
               <li>• Expansion</li>
             </ul>
-            <p className="text-xs text-deepteal-700 font-medium bg-white/60 rounded-lg p-2">
+            <p className="rd-card">
               <strong>Recommendation:</strong> Investment account for growth
             </p>
           </div>
 
           {/* Rank 4 */}
-          <div className="bg-white rounded-2xl p-5 border border-gray-200">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-3">
-              <span className="font-bold text-gray-600">RANK 4</span>
-              <div className="w-8 h-8 bg-deepteal-500 text-white rounded-full flex items-center justify-center font-bold">6</div>
+              <span>RANK 4</span>
+              <div className="rd-seal">6</div>
             </div>
-            <ul className="space-y-1 text-sm text-gray-700 mb-3">
+            <ul className="space-y-1 mb-3">
               <li>• Comfortable growth</li>
               <li>• Family wealth</li>
               <li>• Balanced living</li>
             </ul>
-            <p className="text-xs text-gray-600 bg-gray-50 rounded-lg p-2">
+            <p className="rd-card">
               <strong>Recommendation:</strong> Family joint account
             </p>
           </div>
 
           {/* Rank 5 */}
-          <div className="bg-white rounded-2xl p-5 border border-gray-200">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-3">
-              <span className="font-bold text-gray-600">RANK 5</span>
-              <div className="w-8 h-8 bg-violet-600 text-white rounded-full flex items-center justify-center font-bold">7</div>
+              <span>RANK 5</span>
+              <div className="rd-seal">7</div>
             </div>
-            <ul className="space-y-1 text-sm text-gray-700 mb-3">
+            <ul className="space-y-1 mb-3">
               <li>• Wise investments</li>
               <li>• Strategic growth</li>
               <li>• Long-term planning</li>
             </ul>
-            <p className="text-xs text-gray-600 bg-gray-50 rounded-lg p-2">
+            <p className="rd-card">
               <strong>Recommendation:</strong> Retirement/pension account
             </p>
           </div>
@@ -565,15 +550,15 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 5: Numbers to Avoid */}
-      <section id="numbers-to-avoid" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-600">
+      <section id="numbers-to-avoid">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <AlertTriangle className="w-5 h-5" />
           </span>
           Do Some Numbers Cause Losses?
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           No. An account number cannot cause a loss, and you do not need to close an account because of its total. Numerology gives each number a theme, nothing more. These habits do protect your money:
         </p>
 
@@ -591,23 +576,18 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       <SectionDivider />
 
       {/* Section 6: Account Opening Strategy */}
-      <section id="bank-selection" className="mb-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="bank-selection">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Sparkles className="w-5 h-5" />
           </span>
           Account Opening Strategy
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Follow this strategy to open a lucky bank account and maximize your financial growth.
         </p>
 
-        <BlogImage
-          src="/images/blog/lucky-bank-account-number/remedy.webp"
-          alt="Strategy for opening lucky bank account"
-          caption="Step-by-step strategy to open a lucky account number"
-        />
 
         {/* Steps */}
         <div className="space-y-4 mb-6">
@@ -624,9 +604,9 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
                     { goal: 'Family wealth', num: '6' },
                     { goal: 'Wise retirement', num: '7' },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between bg-white/70 rounded-lg p-2 text-sm">
-                      <span className="text-gray-700">{item.goal}</span>
-                      <span className="font-bold text-deepteal-700">→ Choose {item.num}</span>
+                    <div key={i} className="rd-card flex items-center justify-between">
+                      <span>{item.goal}</span>
+                      <span>→ Choose {item.num}</span>
                     </div>
                   ))}
                 </div>
@@ -635,20 +615,20 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
             {
               step: 2,
               title: 'Request Account Number',
-              content: <p className="text-sm text-gray-700">Most banks allow requesting specific account numbers (or ranges). Ask your banker: <em>&quot;Do you have available account numbers starting with 8/4/1?&quot;</em></p>
+              content: <p className="rd-small">Most banks allow requesting specific account numbers (or ranges). Ask your banker: <em>&quot;Do you have available account numbers starting with 8/4/1?&quot;</em></p>
             },
             {
               step: 3,
               title: 'Verify Luck Score',
-              content: <p className="text-sm text-gray-700">Before finalizing, calculate the full number&apos;s luck score. Sometimes the bank&apos;s suggested number reduces to lucky digits.</p>
+              content: <p className="rd-small">Before finalizing, calculate the full number&apos;s luck score. Sometimes the bank&apos;s suggested number reduces to lucky digits.</p>
             },
             {
               step: 4,
               title: 'Open & Activate',
               content: (
                 <div className="space-y-1">
-                  <p className="text-sm text-gray-700">Once opened:</p>
-                  <ol className="list-decimal list-inside text-sm text-gray-600 space-y-1 ml-2">
+                  <p className="rd-small">Once opened:</p>
+                  <ol className="list-decimal list-inside space-y-1 ml-2">
                     <li>Make first deposit with gratitude</li>
                     <li>Set wealth intention for account</li>
                     <li>Visualize money flowing in</li>
@@ -658,13 +638,13 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
               )
             },
           ].map((item) => (
-            <div key={item.step} className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-5 border border-deepteal-200">
+            <div key={item.step} className="rd-card">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-deepteal-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="rd-seal">
                   {item.step}
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-bold text-deepteal-800 mb-2">{item.title}</h4>
+                  <h4>{item.title}</h4>
                   {item.content}
                 </div>
               </div>
@@ -674,23 +654,23 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
 
         {/* Smart Wealth Builder Tip */}
         <HighlightBox type="important">
-          <p className="font-bold text-amber-800 mb-2">Smart Wealth Builder Tip</p>
-          <p className="text-gray-700 mb-2">Maintain multiple accounts for different purposes:</p>
+          <p>Smart Wealth Builder Tip</p>
+          <p>Maintain multiple accounts for different purposes:</p>
           <div className="grid md:grid-cols-3 gap-2">
-            <div className="bg-white/70 rounded-lg p-2 text-center">
-              <div className="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-1">8</div>
-              <p className="text-xs text-gray-700">Business/Investment</p>
-              <p className="text-xs text-amber-600">(Rapid growth)</p>
+            <div className="rd-card text-center">
+              <div className="rd-seal mx-auto mb-1">8</div>
+              <p className="rd-small">Business/Investment</p>
+              <p className="rd-small">(Rapid growth)</p>
             </div>
-            <div className="bg-white/70 rounded-lg p-2 text-center">
-              <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-1">4</div>
-              <p className="text-xs text-gray-700">Savings</p>
-              <p className="text-xs text-green-600">(Stability)</p>
+            <div className="rd-card text-center">
+              <div className="rd-seal mx-auto mb-1">4</div>
+              <p className="rd-small">Savings</p>
+              <p className="rd-small rd-yes">(Stability)</p>
             </div>
-            <div className="bg-white/70 rounded-lg p-2 text-center">
-              <div className="w-8 h-8 bg-deepteal-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-1">1</div>
-              <p className="text-xs text-gray-700">New Ventures</p>
-              <p className="text-xs text-deepteal-600">(Opportunities)</p>
+            <div className="rd-card text-center">
+              <div className="rd-seal mx-auto mb-1">1</div>
+              <p className="rd-small">New Ventures</p>
+              <p className="rd-small">(Opportunities)</p>
             </div>
           </div>
         </HighlightBox>
@@ -708,22 +688,21 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
       />
 
       {/* Final CTA */}
-      <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-600 rounded-2xl p-8 text-center text-white mt-10">
-        <h3 className="text-2xl font-bold mb-3"> Optimize Your Banking Luck</h3>
-        <p className="text-deepteal-100 mb-6 max-w-xl mx-auto">
+      <div className="rd-card rd-card--dark text-center mt-10">
+        <h3> Optimize Your Banking Luck</h3>
+        <p className="max-w-xl mx-auto">
           See the total of your account number and how it agrees with your birth date.
         </p>
         <Link
           href="/tools/lucky-bank-account-number"
-          className="inline-block bg-white text-deepteal-700 font-bold px-8 py-4 rounded-xl hover:bg-cream-50 transition-colors shadow-lg text-lg"
-        >
+          className="rd-btn">
           Calculate Bank Account Luck →
         </Link>
       </div>
 
       {/* Related Tools */}
       <div className="mt-12">
-        <h3 className="text-xl font-bold text-deepteal-800 mb-6">Related Numerology Tools</h3>
+        <h3>Related Numerology Tools</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { name: 'Lucky Number', slug: 'lucky-number', desc: 'Personal luck', icon: <Star className="w-5 h-5" /> },
@@ -734,15 +713,14 @@ export default function LuckyBankAccountPost({ locale }: LuckyBankAccountPostPro
             <Link
               key={i}
               href={`/tools/${tool.slug}`}
-              className="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:shadow-md hover:border-deepteal-300 transition-all group"
-            >
+              className="rd-card">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-deepteal-100 text-deepteal-600 group-hover:bg-deepteal-600 group-hover:text-white transition-colors">
+                <div className="rd-seal">
                   {tool.icon}
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-800 group-hover:text-deepteal-700 transition-colors">{tool.name}</h4>
-                  <p className="text-xs text-gray-600">{tool.desc}</p>
+                  <h4>{tool.name}</h4>
+                  <p className="rd-small">{tool.desc}</p>
                 </div>
               </div>
             </Link>

@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/name-correction' : `https://www.vastucart.in/${locale}/tools/name-correction`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/name-correction/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/name-correction.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/name-correction/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/name-correction.jpg'] },
   };
 }
 
@@ -63,7 +64,7 @@ export default async function NameCorrectionPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/name-correction/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/name-correction.jpg"
       />
 
       <section className="b1-hero">
@@ -162,8 +163,9 @@ export default async function NameCorrectionPage({ params }: Props) {
         <ToolTakeaway slug="name-correction" locale={locale} />
       </div>
 
+      <ToolGuide slug="name-correction" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'नाम सुधार, स्पेलिंग बदलाव और जन्म तिथि तालमेल से जुड़े प्रश्न।' : 'Common questions about numerology name correction and spelling tweaks.'}
@@ -202,9 +204,6 @@ export default async function NameCorrectionPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional numerology principles — not legal or professional advice.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

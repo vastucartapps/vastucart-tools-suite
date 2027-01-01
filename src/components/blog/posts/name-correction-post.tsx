@@ -1,7 +1,6 @@
-'use client';
-
 import React from 'react';
 import { Link } from '@/i18n/navigation';
+import { ReadingTable } from '@/components/heritage/ReadingTable';
 import {
   Sparkles,
   Calculator,
@@ -33,7 +32,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   StatsCard
 } from '../blog-content';
 
@@ -43,35 +41,35 @@ interface NameCorrectionPostProps {
 
 export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) {
   return (
-    <article className="prose prose-lg max-w-none">
+    <article>
       {/* Introduction */}
-      <div className="bg-gradient-to-br from-deepteal-50 to-warmaccent-50 rounded-2xl p-8 mb-12 border border-deepteal-100">
-        <p className="text-xl text-gray-700 mb-6 leading-relaxed">
-          <strong className="text-deepteal-800">&quot;Is my name holding me back? Should I change it?&quot;</strong>
+      <div className="rd-card mb-12">
+        <p>
+          <strong>&quot;Is my name holding me back? Should I change it?&quot;</strong>
         </p>
-        <p className="text-gray-700 mb-6">
-          Here&apos;s what successful people know: <strong className="text-deepteal-700">Your name&apos;s numerology directly influences your life outcomes, opportunities, and success levels.</strong>
+        <p>
+          Here&apos;s what successful people know: <strong>Your name&apos;s numerology directly influences your life outcomes, opportunities, and success levels.</strong>
         </p>
 
         <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <div className="bg-red-50 rounded-xl p-4 border border-red-200">
-            <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+          <div className="rd-card rd-card--warn">
+            <h4 className="flex items-center gap-2">
               <XCircle className="w-5 h-5" />
               If Your Name is Unlucky
             </h4>
-            <ul className="text-sm text-gray-700 space-y-1">
+            <ul className="space-y-1">
               <li>Working against your natural vibration</li>
               <li>Attracting misaligned opportunities</li>
               <li>Facing unnecessary obstacles</li>
               <li>Limiting your potential</li>
             </ul>
           </div>
-          <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-            <h4 className="font-bold text-green-800 mb-2 flex items-center gap-2">
+          <div className="rd-card rd-card--good">
+            <h4 className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5" />
               Name Correction Involves
             </h4>
-            <ul className="text-sm text-gray-700 space-y-1">
+            <ul className="space-y-1">
               <li>Calculating current name&apos;s vibration</li>
               <li>Identifying unlucky number problems</li>
               <li>Choosing a new lucky name</li>
@@ -81,8 +79,8 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
         </div>
 
         <HighlightBox type="tip">
-          <p className="font-bold text-deepteal-800 mb-2">The Power of Name Correction</p>
-          <p className="text-gray-700">A new spelling does not change your life by itself. Some people find it gives them a fresh start.</p>
+          <p>The Power of Name Correction</p>
+          <p>A new spelling does not change your life by itself. Some people find it gives them a fresh start.</p>
         </HighlightBox>
       </div>
 
@@ -96,139 +94,134 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       />
 
       {/* Do You Need Name Correction */}
-      <section id="need-correction" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="need-correction">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Search className="w-5 h-5" />
           </span>
           Do You Need Name Correction?
         </h2>
 
-        <p className="text-gray-700 mb-6">
-          Signs you may need <Link href="/tools/name-correction" className="text-warmaccent-600 hover:underline font-semibold">name correction</Link>:
+        <p>
+          Signs you may need <Link href="/tools/name-correction">name correction</Link>:
         </p>
 
-        <BlogImage
-          src="/images/blog/name-correction/hero.webp"
-          alt="Name Correction - Transform Your Life Through Numerology"
-          caption="Your name shapes your destiny - learn when correction is needed"
-        />
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
           {/* Red Flag 1 */}
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 border border-red-200">
+          <div className="rd-card rd-card--warn">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-red-500 text-white">
+              <div className="rd-seal">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-red-800">RED FLAG #1: Constant Struggle</h3>
+              <h3>RED FLAG #1: Constant Struggle</h3>
             </div>
-            <p className="text-gray-700 text-sm mb-3">Despite hard work and intelligence:</p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-red-500" />
+            <p className="rd-small">Despite hard work and intelligence:</p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2">
+                <XCircle className="rd-no w-4 h-4" />
                 Promotions pass you by
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-red-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="rd-no w-4 h-4" />
                 Relationships don&apos;t work out
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-red-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="rd-no w-4 h-4" />
                 Money doesn&apos;t stick
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-red-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="rd-no w-4 h-4" />
                 Nothing seems easy
               </li>
             </ul>
-            <p className="text-xs text-red-600 mt-3 italic font-medium">Possible cause: Unlucky name number blocking natural flow</p>
+            <p className="rd-small rd-no mt-3">Possible cause: Unlucky name number blocking natural flow</p>
           </div>
 
           {/* Red Flag 2 */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200">
+          <div className="rd-card">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-amber-500 text-white">
+              <div className="rd-seal">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-amber-800">RED FLAG #2: Misalignment Feeling</h3>
+              <h3>RED FLAG #2: Misalignment Feeling</h3>
             </div>
-            <p className="text-gray-700 text-sm mb-3">You feel:</p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-amber-500" />
+            <p className="rd-small">You feel:</p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Name doesn&apos;t fit your personality
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-amber-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Like you&apos;re swimming upstream
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-amber-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Underestimated by others
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-amber-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Unfulfilled despite achievements
               </li>
             </ul>
-            <p className="text-xs text-amber-600 mt-3 italic font-medium">Possible cause: Name vibration mismatched with core number</p>
+            <p className="rd-small mt-3">Possible cause: Name vibration mismatched with core number</p>
           </div>
 
           {/* Red Flag 3 */}
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
+          <div className="rd-card">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-orange-500 text-white">
+              <div className="rd-seal">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-orange-800">RED FLAG #3: Repeated Patterns</h3>
+              <h3>RED FLAG #3: Repeated Patterns</h3>
             </div>
-            <p className="text-gray-700 text-sm mb-3">Same problems keep happening:</p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-orange-500" />
+            <p className="rd-small">Same problems keep happening:</p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Relationship issues (number 2 = codependency)
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-orange-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Career instability (number 5 = change)
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-orange-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Financial loss (number 9 = endings)
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <XCircle className="w-4 h-4 text-orange-500" />
+              <li className="flex items-center gap-2">
+                <XCircle className="w-4 h-4" />
                 Scattered focus (number 3 = scattered)
               </li>
             </ul>
-            <p className="text-xs text-orange-600 mt-3 italic font-medium">Possible cause: Name keeps attracting pattern-matching circumstances</p>
+            <p className="rd-small mt-3">Possible cause: Name keeps attracting pattern-matching circumstances</p>
           </div>
 
           {/* Red Flag 4 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200">
+          <div className="rd-card">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 flex items-center justify-center rounded-full bg-deepteal-500 text-white">
+              <div className="rd-seal">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-deepteal-800">RED FLAG #4: Unlucky Name Numbers</h3>
+              <h3>RED FLAG #4: Unlucky Name Numbers</h3>
             </div>
-            <p className="text-gray-700 text-sm mb-3">If your name reduces to:</p>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-start gap-2 text-gray-700">
-                <span className="w-5 h-5 flex items-center justify-center rounded bg-deepteal-200 text-deepteal-800 text-xs font-bold flex-shrink-0">2</span>
+            <p className="rd-small">If your name reduces to:</p>
+            <ul className="space-y-2">
+              <li className="flex items-start gap-2">
+                <span className="rd-seal rd-seal--s">2</span>
                 Hypersensitivity, dependency, lack of assertion
               </li>
-              <li className="flex items-start gap-2 text-gray-700">
-                <span className="w-5 h-5 flex items-center justify-center rounded bg-deepteal-200 text-deepteal-800 text-xs font-bold flex-shrink-0">5</span>
+              <li className="flex items-start gap-2">
+                <span className="rd-seal rd-seal--s">5</span>
                 Instability, scattered energy, constant change
               </li>
-              <li className="flex items-start gap-2 text-gray-700">
-                <span className="w-5 h-5 flex items-center justify-center rounded bg-deepteal-200 text-deepteal-800 text-xs font-bold flex-shrink-0">9</span>
+              <li className="flex items-start gap-2">
+                <span className="rd-seal rd-seal--s">9</span>
                 Endings, incompleteness, cycle closure
               </li>
             </ul>
-            <p className="text-xs text-deepteal-600 mt-3 italic font-medium">These aren&apos;t &quot;bad&quot; but attract specific challenges</p>
+            <p className="rd-small mt-3">These aren&apos;t &quot;bad&quot; but attract specific challenges</p>
           </div>
         </div>
       </section>
@@ -236,103 +229,98 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       <SectionDivider />
 
       {/* How to Calculate Current Name */}
-      <section id="calculate-current" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="calculate-current">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Calculator className="w-5 h-5" />
           </span>
           How to Calculate Your Current Name
         </h2>
 
-        <BlogImage
-          src="/images/blog/name-correction/diagnosis.webp"
-          alt="Name Number Calculation Process"
-          caption="Step-by-step process to calculate your name's numerological value"
-        />
 
         <div className="space-y-6 my-8">
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-6 border border-deepteal-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-deepteal-500 text-white font-bold flex-shrink-0">1</span>
+              <span className="rd-seal">1</span>
               <div>
-                <h4 className="font-bold text-deepteal-800 mb-2">Write Your Full Name</h4>
-                <p className="text-gray-700 text-sm">Include first, middle (if used), and last name.</p>
-                <div className="bg-white/80 rounded-lg p-3 mt-2">
-                  <p className="text-sm text-gray-600">Example: <strong>John Michael Smith</strong></p>
+                <h4>Write Your Full Name</h4>
+                <p className="rd-small">Include first, middle (if used), and last name.</p>
+                <div className="rd-card mt-2">
+                  <p className="rd-small">Example: <strong>John Michael Smith</strong></p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-6 border border-amber-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-amber-500 text-white font-bold flex-shrink-0">2</span>
+              <span className="rd-seal">2</span>
               <div>
-                <h4 className="font-bold text-amber-800 mb-2">Convert Letters to Numbers</h4>
-                <p className="text-gray-700 text-sm mb-2">A=1, B=2, C=3... Z=26</p>
-                <div className="bg-white/80 rounded-lg p-3 font-mono text-sm">
-                  <p className="text-gray-700">JOHN = J(10) + O(15) + H(8) + N(14)</p>
-                  <p className="text-gray-700">= 10 + 15 + 8 + 14 = <strong>47</strong></p>
+                <h4>Convert Letters to Numbers</h4>
+                <p className="rd-small">A=1, B=2, C=3... Z=26</p>
+                <div className="rd-card">
+                  <p>JOHN = J(10) + O(15) + H(8) + N(14)</p>
+                  <p>= 10 + 15 + 8 + 14 = <strong>47</strong></p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-6 border border-warmaccent-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-500 text-white font-bold flex-shrink-0">3</span>
+              <span className="rd-seal">3</span>
               <div>
-                <h4 className="font-bold text-warmaccent-800 mb-2">Reduce to Single Digit</h4>
-                <p className="text-gray-700 text-sm mb-2">Add digits repeatedly until single digit (1-9):</p>
-                <div className="bg-white/80 rounded-lg p-3 font-mono text-sm">
-                  <p className="text-gray-700">47 = 4 + 7 = 11 = 1 + 1 = <strong className="text-warmaccent-700">2</strong></p>
-                  <p className="text-warmaccent-700 font-bold mt-1">JOHN = Number 2</p>
+                <h4>Reduce to Single Digit</h4>
+                <p className="rd-small">Add digits repeatedly until single digit (1-9):</p>
+                <div className="rd-card">
+                  <p>47 = 4 + 7 = 11 = 1 + 1 = <strong>2</strong></p>
+                  <p className="mt-1">JOHN = Number 2</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-green-200">
+          <div className="rd-card rd-card--good">
             <div className="flex items-start gap-4">
-              <span className="w-10 h-10 flex items-center justify-center rounded-full bg-green-500 text-white font-bold flex-shrink-0">4</span>
+              <span className="rd-seal">4</span>
               <div>
-                <h4 className="font-bold text-green-800 mb-2">Interpret the Number</h4>
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">1</span>
-                    <p className="text-gray-600">Leadership</p>
+                <h4>Interpret the Number</h4>
+                <div className="rd-small grid grid-cols-3 gap-2">
+                  <div className="rd-card text-center">
+                    <span>1</span>
+                    <p>Leadership</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">2</span>
-                    <p className="text-gray-600">Sensitivity</p>
+                  <div className="rd-card text-center">
+                    <span>2</span>
+                    <p>Sensitivity</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">3</span>
-                    <p className="text-gray-600">Creativity</p>
+                  <div className="rd-card text-center">
+                    <span>3</span>
+                    <p>Creativity</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">4</span>
-                    <p className="text-gray-600">Stability</p>
+                  <div className="rd-card text-center">
+                    <span>4</span>
+                    <p>Stability</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">5</span>
-                    <p className="text-gray-600">Change</p>
+                  <div className="rd-card text-center">
+                    <span>5</span>
+                    <p>Change</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">6</span>
-                    <p className="text-gray-600">Care</p>
+                  <div className="rd-card text-center">
+                    <span>6</span>
+                    <p>Care</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">7</span>
-                    <p className="text-gray-600">Wisdom</p>
+                  <div className="rd-card text-center">
+                    <span>7</span>
+                    <p>Wisdom</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">8</span>
-                    <p className="text-gray-600">Power</p>
+                  <div className="rd-card text-center">
+                    <span>8</span>
+                    <p>Power</p>
                   </div>
-                  <div className="bg-white/80 rounded p-2 text-center">
-                    <span className="font-bold text-deepteal-700">9</span>
-                    <p className="text-gray-600">Completion</p>
+                  <div className="rd-card text-center">
+                    <span>9</span>
+                    <p>Completion</p>
                   </div>
                 </div>
               </div>
@@ -341,13 +329,12 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
         </div>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-center my-8">
-          <h3 className="text-2xl font-bold text-white mb-3">Calculate Your Name Number</h3>
-          <p className="text-deepteal-50 mb-6">Instantly discover if your name needs correction</p>
+        <div className="rd-card text-center my-8">
+          <h3>Calculate Your Name Number</h3>
+          <p>Instantly discover if your name needs correction</p>
           <Link
             href="/tools/name-correction"
-            className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-3 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg"
-          >
+            className="rd-btn">
             Check Your Name Now
             <ArrowRight className="w-5 h-5" />
           </Link>
@@ -357,64 +344,59 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       <SectionDivider />
 
       {/* Problems From Unlucky Names */}
-      <section id="problems" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-600">
+      <section id="problems">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <AlertTriangle className="w-5 h-5" />
           </span>
           Problems From Unlucky Names
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Different numbers create different life patterns. Understanding your name&apos;s challenges helps you find the right solution.
         </p>
 
-        <BlogImage
-          src="/images/blog/name-correction/comparison.webp"
-          alt="Name Number Problems Comparison"
-          caption="How different name numbers create specific life challenges"
-        />
 
         <div className="space-y-6 my-8">
           {/* Number 2 Problem */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-amber-500 text-white text-2xl font-bold flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 2
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-amber-800 text-lg mb-2">Number 2 Problem: Hypersensitivity</h3>
+                <h3>Number 2 Problem: Hypersensitivity</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-white/80 rounded-xl p-4">
-                    <h4 className="font-semibold text-gray-800 mb-2 text-sm">What happens:</h4>
-                    <ul className="space-y-1 text-sm text-gray-700">
+                  <div className="rd-card">
+                    <h4>What happens:</h4>
+                    <ul className="space-y-1">
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-amber-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Overly sensitive to criticism
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-amber-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Difficulty asserting yourself
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-amber-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Partnerships control you
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-amber-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Lack confidence in decisions
                       </li>
                     </ul>
                   </div>
-                  <div className="bg-white/80 rounded-xl p-4">
+                  <div className="rd-card">
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-amber-800">Career:</strong> <span className="text-gray-700">Missed promotions, underestimated</span></p>
+                      <p className="rd-small"><strong>Career:</strong> <span>Missed promotions, underestimated</span></p>
                     </div>
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-amber-800">Relationships:</strong> <span className="text-gray-700">Codependency, losing yourself</span></p>
+                      <p className="rd-small"><strong>Relationships:</strong> <span>Codependency, losing yourself</span></p>
                     </div>
-                    <div className="bg-green-50 rounded-lg p-2 mt-3">
-                      <p className="text-sm text-green-800 font-medium">Solution: Change to 1, 4, or 8 for strength</p>
+                    <div className="rd-card rd-card--good mt-3">
+                      <p className="rd-small rd-yes">Solution: Change to 1, 4, or 8 for strength</p>
                     </div>
                   </div>
                 </div>
@@ -423,44 +405,44 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
           </div>
 
           {/* Number 5 Problem */}
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-orange-500 text-white text-2xl font-bold flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 5
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-orange-800 text-lg mb-2">Number 5 Problem: Instability</h3>
+                <h3>Number 5 Problem: Instability</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-white/80 rounded-xl p-4">
-                    <h4 className="font-semibold text-gray-800 mb-2 text-sm">What happens:</h4>
-                    <ul className="space-y-1 text-sm text-gray-700">
+                  <div className="rd-card">
+                    <h4>What happens:</h4>
+                    <ul className="space-y-1">
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-orange-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Constant life changes
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-orange-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Career hopping
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-orange-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Relationship instability
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-orange-500" />
+                        <CheckCircle2 className="w-4 h-4" />
                         Money inconsistency
                       </li>
                     </ul>
                   </div>
-                  <div className="bg-white/80 rounded-xl p-4">
+                  <div className="rd-card">
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-orange-800">Career:</strong> <span className="text-gray-700">Never settle, always restless</span></p>
+                      <p className="rd-small"><strong>Career:</strong> <span>Never settle, always restless</span></p>
                     </div>
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-orange-800">Relationships:</strong> <span className="text-gray-700">Partner instability</span></p>
+                      <p className="rd-small"><strong>Relationships:</strong> <span>Partner instability</span></p>
                     </div>
-                    <div className="bg-green-50 rounded-lg p-2 mt-3">
-                      <p className="text-sm text-green-800 font-medium">Solution: Change to 4 or 6 for stability</p>
+                    <div className="rd-card rd-card--good mt-3">
+                      <p className="rd-small rd-yes">Solution: Change to 4 or 6 for stability</p>
                     </div>
                   </div>
                 </div>
@@ -469,44 +451,44 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
           </div>
 
           {/* Number 9 Problem */}
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 border border-red-200">
+          <div className="rd-card rd-card--warn">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-red-500 text-white text-2xl font-bold flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 9
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-red-800 text-lg mb-2">Number 9 Problem: Endings</h3>
+                <h3>Number 9 Problem: Endings</h3>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-white/80 rounded-xl p-4">
-                    <h4 className="font-semibold text-gray-800 mb-2 text-sm">What happens:</h4>
-                    <ul className="space-y-1 text-sm text-gray-700">
+                  <div className="rd-card">
+                    <h4>What happens:</h4>
+                    <ul className="space-y-1">
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-red-500" />
+                        <CheckCircle2 className="rd-no w-4 h-4" />
                         Cycles completing frequently
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-red-500" />
+                        <CheckCircle2 className="rd-no w-4 h-4" />
                         Frequent endings (jobs, relationships)
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-red-500" />
+                        <CheckCircle2 className="rd-no w-4 h-4" />
                         Feeling of incompleteness
                       </li>
                       <li className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-red-500" />
+                        <CheckCircle2 className="rd-no w-4 h-4" />
                         Constant transitions
                       </li>
                     </ul>
                   </div>
-                  <div className="bg-white/80 rounded-xl p-4">
+                  <div className="rd-card">
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-red-800">Career:</strong> <span className="text-gray-700">Frequent job changes</span></p>
+                      <p className="rd-small"><strong>Career:</strong> <span>Frequent job changes</span></p>
                     </div>
                     <div className="mb-3">
-                      <p className="text-sm"><strong className="text-red-800">Relationships:</strong> <span className="text-gray-700">Relationship endings</span></p>
+                      <p className="rd-small"><strong>Relationships:</strong> <span>Relationship endings</span></p>
                     </div>
-                    <div className="bg-green-50 rounded-lg p-2 mt-3">
-                      <p className="text-sm text-green-800 font-medium">Solution: Change to 1 or 8 for new beginnings</p>
+                    <div className="rd-card rd-card--good mt-3">
+                      <p className="rd-small rd-yes">Solution: Change to 1 or 8 for new beginnings</p>
                     </div>
                   </div>
                 </div>
@@ -519,68 +501,63 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       <SectionDivider />
 
       {/* Finding Your Lucky Name */}
-      <section id="lucky-name" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="lucky-name">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Sparkles className="w-5 h-5" />
           </span>
           Finding Your Lucky Name
         </h2>
 
-        <BlogImage
-          src="/images/blog/name-correction/guide.webp"
-          alt="Lucky Name Selection Guide"
-          caption="Step-by-step guide to finding your perfect lucky name"
-        />
 
-        <InfoCard title="Step 1: Choose Desired Number" variant="deepteal">
-          <p className="text-gray-700 mb-4">What do you want more of in life?</p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+        <InfoCard title="Step 1: Choose Desired Number">
+          <p>What do you want more of in life?</p>
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b border-deepteal-200">
-                  <th className="text-left py-2 text-deepteal-800">Goal</th>
-                  <th className="text-left py-2 text-deepteal-800">Choose Number</th>
+                <tr>
+                  <th>Goal</th>
+                  <th>Choose Number</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-deepteal-100">
-                  <td className="py-2 text-gray-700">Confidence & leadership</td>
-                  <td className="py-2 font-bold text-deepteal-700">1 or 8</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="py-2 text-gray-700">Stability & security</td>
-                  <td className="py-2 font-bold text-deepteal-700">4</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="py-2 text-gray-700">Creativity & joy</td>
-                  <td className="py-2 font-bold text-deepteal-700">3</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="py-2 text-gray-700">Responsibility & care</td>
-                  <td className="py-2 font-bold text-deepteal-700">6</td>
+                <tr>
+                  <td>Confidence & leadership</td>
+                  <td>1 or 8</td>
                 </tr>
                 <tr>
-                  <td className="py-2 text-gray-700">Wisdom & insight</td>
-                  <td className="py-2 font-bold text-deepteal-700">7</td>
+                  <td>Stability & security</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>Creativity & joy</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>Responsibility & care</td>
+                  <td>6</td>
+                </tr>
+                <tr>
+                  <td>Wisdom & insight</td>
+                  <td>7</td>
                 </tr>
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </InfoCard>
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
-          <InfoCard title="Step 2: Create Name Options" variant="amber">
-            <p className="text-gray-700 mb-3">Generate names that reduce to desired number. Use our calculator to test names quickly.</p>
-            <div className="bg-white/80 rounded-lg p-3">
-              <p className="text-sm text-gray-600"><strong>Example:</strong> Want number 1</p>
-              <p className="text-sm text-gray-600 mt-1">Test: Albert = 4, Alexander = 3</p>
-              <p className="text-sm text-gray-600">Keep testing until you find a name = 1</p>
+          <InfoCard title="Step 2: Create Name Options">
+            <p>Generate names that reduce to desired number. Use our calculator to test names quickly.</p>
+            <div className="rd-card">
+              <p className="rd-small"><strong>Example:</strong> Want number 1</p>
+              <p className="rd-small mt-1">Test: Albert = 4, Alexander = 3</p>
+              <p className="rd-small">Keep testing until you find a name = 1</p>
             </div>
           </InfoCard>
 
-          <InfoCard title="Step 3: Verify Multiple Systems" variant="warmaccent">
-            <p className="text-gray-700 mb-3">Check if name also works through:</p>
+          <InfoCard title="Step 3: Verify Multiple Systems">
+            <p>Check if name also works through:</p>
             <FeatureList
               items={[
                 'Astrological compatibility',
@@ -590,44 +567,44 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
               ]}
               variant="check"
             />
-            <p className="text-xs text-gray-500 mt-2 italic">Best names align across multiple systems</p>
+            <p className="rd-small mt-2">Best names align across multiple systems</p>
           </InfoCard>
         </div>
 
-        <InfoCard title="Step 4: Test the Name" variant="highlight">
-          <p className="text-gray-700 mb-3">Before committing, try the name:</p>
+        <InfoCard title="Step 4: Test the Name">
+          <p>Before committing, try the name:</p>
           <div className="grid md:grid-cols-2 gap-4">
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-gray-700">
-                <CheckCircle2 className="w-4 h-4 text-warmaccent-500" />
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4" />
                 Write it repeatedly
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <CheckCircle2 className="w-4 h-4 text-warmaccent-500" />
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4" />
                 Say it aloud
               </li>
             </ul>
-            <ul className="space-y-2 text-sm">
-              <li className="flex items-center gap-2 text-gray-700">
-                <CheckCircle2 className="w-4 h-4 text-warmaccent-500" />
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4" />
                 Ask close friends&apos; opinion
               </li>
-              <li className="flex items-center gap-2 text-gray-700">
-                <CheckCircle2 className="w-4 h-4 text-warmaccent-500" />
+              <li className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4" />
                 Meditate on it
               </li>
             </ul>
           </div>
-          <p className="text-deepteal-700 mt-4 font-medium">Your intuition will know if it&apos;s right.</p>
+          <p className="mt-4">Your intuition will know if it&apos;s right.</p>
         </InfoCard>
       </section>
 
       <SectionDivider />
 
       {/* The Name Change Process */}
-      <section id="process" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="process">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <FileText className="w-5 h-5" />
           </span>
           The Name Change Process
@@ -635,99 +612,99 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
           {/* India Process */}
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border border-warmaccent-200">
+          <div className="rd-card">
             <div className="flex items-center gap-3 mb-4">
-              <Globe className="w-6 h-6 text-warmaccent-600" />
-              <h3 className="font-bold text-warmaccent-800 text-lg">In India</h3>
+              <Globe className="w-6 h-6" />
+              <h3>In India</h3>
             </div>
-            <ol className="space-y-2 text-sm text-gray-700 mb-4">
+            <ol className="space-y-2 mb-4">
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0">1</span>
+                <span className="rd-seal rd-seal--s">1</span>
                 Apply through District Court
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0">2</span>
+                <span className="rd-seal rd-seal--s">2</span>
                 File Form for Deed Poll
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0">3</span>
+                <span className="rd-seal rd-seal--s">3</span>
                 Publish in local newspaper
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0">4</span>
+                <span className="rd-seal rd-seal--s">4</span>
                 Submit evidence
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-xs flex-shrink-0">5</span>
+                <span className="rd-seal rd-seal--s">5</span>
                 Receive official certificate
               </li>
             </ol>
-            <div className="bg-white/80 rounded-lg p-3">
-              <p className="text-sm"><strong>Cost:</strong> ₹5,000-15,000</p>
-              <p className="text-sm"><strong>Time:</strong> 4-6 weeks</p>
+            <div className="rd-card">
+              <p className="rd-small"><strong>Cost:</strong> ₹5,000-15,000</p>
+              <p className="rd-small"><strong>Time:</strong> 4-6 weeks</p>
             </div>
           </div>
 
           {/* USA Process */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200">
+          <div className="rd-card">
             <div className="flex items-center gap-3 mb-4">
-              <Globe className="w-6 h-6 text-deepteal-600" />
-              <h3 className="font-bold text-deepteal-800 text-lg">In USA</h3>
+              <Globe className="w-6 h-6" />
+              <h3>In USA</h3>
             </div>
-            <ol className="space-y-2 text-sm text-gray-700 mb-4">
+            <ol className="space-y-2 mb-4">
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-deepteal-500 text-white text-xs flex-shrink-0">1</span>
+                <span className="rd-seal rd-seal--s">1</span>
                 File in local court
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-deepteal-500 text-white text-xs flex-shrink-0">2</span>
+                <span className="rd-seal rd-seal--s">2</span>
                 Publish notice (if required)
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-deepteal-500 text-white text-xs flex-shrink-0">3</span>
+                <span className="rd-seal rd-seal--s">3</span>
                 Obtain court order
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-deepteal-500 text-white text-xs flex-shrink-0">4</span>
+                <span className="rd-seal rd-seal--s">4</span>
                 Update Social Security
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-5 h-5 flex items-center justify-center rounded-full bg-deepteal-500 text-white text-xs flex-shrink-0">5</span>
+                <span className="rd-seal rd-seal--s">5</span>
                 Update license, passport
               </li>
             </ol>
-            <div className="bg-white/80 rounded-lg p-3">
-              <p className="text-sm"><strong>Cost:</strong> $200-500</p>
-              <p className="text-sm"><strong>Time:</strong> 2-4 weeks</p>
+            <div className="rd-card">
+              <p className="rd-small"><strong>Cost:</strong> $200-500</p>
+              <p className="rd-small"><strong>Time:</strong> 2-4 weeks</p>
             </div>
           </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-4 my-8">
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-5 border border-amber-200">
-            <Briefcase className="w-8 h-8 text-amber-600 mb-3" />
-            <h4 className="font-bold text-amber-800 mb-2">Professional Announcement</h4>
-            <ul className="text-sm text-gray-700 space-y-1">
+          <div className="rd-card">
+            <Briefcase className="w-8 h-8 mb-3" />
+            <h4>Professional Announcement</h4>
+            <ul className="space-y-1">
               <li>• Email contacts</li>
               <li>• Update LinkedIn</li>
               <li>• Inform employer</li>
               <li>• New business cards</li>
             </ul>
           </div>
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-5 border border-deepteal-200">
-            <Users className="w-8 h-8 text-deepteal-600 mb-3" />
-            <h4 className="font-bold text-deepteal-800 mb-2">Personal Announcement</h4>
-            <ul className="text-sm text-gray-700 space-y-1">
+          <div className="rd-card">
+            <Users className="w-8 h-8 mb-3" />
+            <h4>Personal Announcement</h4>
+            <ul className="space-y-1">
               <li>• Family & friends</li>
               <li>• Social media</li>
               <li>• New email/phone</li>
               <li>• Personal letters</li>
             </ul>
           </div>
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-5 border border-warmaccent-200">
-            <CreditCard className="w-8 h-8 text-warmaccent-600 mb-3" />
-            <h4 className="font-bold text-warmaccent-800 mb-2">Critical Documents</h4>
-            <ul className="text-sm text-gray-700 space-y-1">
+          <div className="rd-card">
+            <CreditCard className="w-8 h-8 mb-3" />
+            <h4>Critical Documents</h4>
+            <ul className="space-y-1">
               <li>• Passport</li>
               <li>• Driver&apos;s license</li>
               <li>• Bank accounts</li>
@@ -740,32 +717,26 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       <SectionDivider />
 
       {/* Transition & Results */}
-      <section id="transition" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="transition">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Clock className="w-5 h-5" />
           </span>
           Transition & Results Timeline
         </h2>
 
-        <BlogImage
-          src="/images/blog/name-correction/timeline.webp"
-          alt="Name Change Results Timeline"
-          caption="What to expect after changing your name - a realistic timeline"
-        />
 
         <div className="relative my-8">
-          <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-deepteal-500 via-warmaccent-500 to-green-500 rounded-full"></div>
 
           <div className="space-y-8">
             {/* Weeks 1-2 */}
             <div className="relative pl-20">
-              <div className="absolute left-5 w-7 h-7 bg-deepteal-500 rounded-full flex items-center justify-center text-white">
+              <div className="rd-seal rd-seal--s">
                 <Calendar className="w-4 h-4" />
               </div>
-              <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-5 border border-deepteal-200">
-                <h4 className="font-bold text-deepteal-800 mb-2">Weeks 1-2: Energy Shift Begins</h4>
-                <ul className="text-sm text-gray-700 space-y-1">
+              <div className="rd-card">
+                <h4>Weeks 1-2: Energy Shift Begins</h4>
+                <ul className="space-y-1">
                   <li>• Subtle changes in how people treat you</li>
                   <li>• Increased confidence</li>
                   <li>• New opportunities appear</li>
@@ -775,12 +746,12 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
             {/* Weeks 3-8 */}
             <div className="relative pl-20">
-              <div className="absolute left-5 w-7 h-7 bg-amber-500 rounded-full flex items-center justify-center text-white">
+              <div className="rd-seal rd-seal--s">
                 <TrendingUp className="w-4 h-4" />
               </div>
-              <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-5 border border-amber-200">
-                <h4 className="font-bold text-amber-800 mb-2">Weeks 3-8: Momentum Builds</h4>
-                <ul className="text-sm text-gray-700 space-y-1">
+              <div className="rd-card">
+                <h4>Weeks 3-8: Momentum Builds</h4>
+                <ul className="space-y-1">
                   <li>• More noticeable changes</li>
                   <li>• Opportunities clarify</li>
                   <li>• Life starts flowing</li>
@@ -790,12 +761,12 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
             {/* Months 3-6 */}
             <div className="relative pl-20">
-              <div className="absolute left-5 w-7 h-7 bg-warmaccent-500 rounded-full flex items-center justify-center text-white">
+              <div className="rd-seal rd-seal--s">
                 <Zap className="w-4 h-4" />
               </div>
-              <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-5 border border-warmaccent-200">
-                <h4 className="font-bold text-warmaccent-800 mb-2">Months 3-6: Major Transformation</h4>
-                <ul className="text-sm text-gray-700 space-y-1">
+              <div className="rd-card">
+                <h4>Months 3-6: Major Transformation</h4>
+                <ul className="space-y-1">
                   <li>• Career improvements visible</li>
                   <li>• Relationship dynamics shift</li>
                   <li>• Financial opportunities appear</li>
@@ -805,12 +776,12 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
 
             {/* Months 6-12 */}
             <div className="relative pl-20">
-              <div className="absolute left-5 w-7 h-7 bg-green-500 rounded-full flex items-center justify-center text-white">
+              <div className="rd-seal rd-seal--s">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
-              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
-                <h4 className="font-bold text-green-800 mb-2">Months 6-12: Full Alignment</h4>
-                <ul className="text-sm text-gray-700 space-y-1">
+              <div className="rd-card rd-card--good">
+                <h4>Months 6-12: Full Alignment</h4>
+                <ul className="space-y-1">
                   <li>• Life flowing with new name</li>
                   <li>• Opportunities abundant</li>
                   <li>• Success indicators visible</li>
@@ -821,8 +792,8 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border border-green-200">
-            <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+          <div className="rd-card rd-card--good">
+            <h4 className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5" />
               Positive Changes
             </h4>
@@ -837,22 +808,19 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
               variant="check"
             />
           </div>
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-6 border border-amber-200">
-            <h4 className="font-bold text-amber-800 mb-3 flex items-center gap-2">
+          <div className="rd-card">
+            <h4 className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
               Adjustment Period
             </h4>
-            <ul className="space-y-2 text-sm text-gray-700">
+            <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 flex-shrink-0"></span>
                 2-4 weeks for new name to feel natural
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 flex-shrink-0"></span>
                 Some people may forget your new name
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-amber-500 flex-shrink-0"></span>
                 Mild self-consciousness initially
               </li>
             </ul>
@@ -863,65 +831,64 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       <SectionDivider />
 
       {/* Conclusion */}
-      <section id="conclusion" className="mb-16 scroll-mt-24">
-        <div className="bg-gradient-to-br from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-white">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3">
+      <section id="conclusion">
+        <div className="rd-card rd-card--dark">
+          <h2 className="flex items-center gap-3">
             <RefreshCw className="w-8 h-8" />
             Activate Your Luck
           </h2>
 
-          <p className="text-deepteal-50 mb-6 text-lg">
-            <strong className="text-white">Your name shapes your destiny.</strong>
+          <p>
+            <strong>Your name shapes your destiny.</strong>
           </p>
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">
-            <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-              <p className="flex items-center gap-2 text-white mb-2">
-                <CheckCircle2 className="w-5 h-5 text-green-300" />
+            <div className="rd-card">
+              <p className="flex items-center gap-2">
+                <CheckCircle2 className="rd-yes w-5 h-5" />
                 <strong>If your name feels right & supports you</strong>
               </p>
-              <p className="text-deepteal-100 text-sm">Keep it - you&apos;re already aligned!</p>
+              <p className="rd-small">Keep it - you&apos;re already aligned!</p>
             </div>
-            <div className="bg-white/10 backdrop-blur rounded-xl p-4">
-              <p className="flex items-center gap-2 text-white mb-2">
-                <XCircle className="w-5 h-5 text-red-300" />
+            <div className="rd-card">
+              <p className="flex items-center gap-2">
+                <XCircle className="rd-no w-5 h-5" />
                 <strong>If your name creates struggle & limitation</strong>
               </p>
-              <p className="text-deepteal-100 text-sm">Consider changing - unlock your potential!</p>
+              <p className="rd-small">Consider changing - unlock your potential!</p>
             </div>
           </div>
 
-          <div className="bg-white/10 backdrop-blur rounded-xl p-6 mb-6">
-            <p className="text-white mb-4">Name correction isn&apos;t about rejecting who you are. It&apos;s about:</p>
+          <div className="rd-card mb-6">
+            <p>Name correction isn&apos;t about rejecting who you are. It&apos;s about:</p>
             <ul className="space-y-2">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>Aligning with your true potential</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>Removing invisible obstacles</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>Attracting aligned opportunities</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>Living in harmony with your frequency</span>
               </li>
             </ul>
           </div>
 
-          <p className="text-deepteal-50 mb-6 italic">
+          <p>
             Successful people often don&apos;t realize their names support them. Struggling people often don&apos;t realize their names oppose them. Now you know. Now you can change it.
           </p>
 
           <div className="text-center">
             <Link
               href="/tools/name-correction"
-              className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-4 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg text-lg"
-            >
+              className="rd-btn">
               <Sparkles className="w-6 h-6" />
               Check & Correct Your Name
               <ArrowRight className="w-5 h-5" />
@@ -931,33 +898,33 @@ export default function NameCorrectionPost({ locale }: NameCorrectionPostProps) 
       </section>
 
       {/* Related Tools */}
-      <section className="mb-8">
-        <h3 className="text-xl font-bold text-deepteal-800 mb-4">Related Numerology Tools</h3>
+      <section>
+        <h3>Related Numerology Tools</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <Link href="/tools/child-name" className="block bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-4 border border-warmaccent-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-warmaccent-800 mb-1">Child Name Suggester</h4>
-            <p className="text-sm text-gray-600">Find lucky baby names based on numerology</p>
+          <Link href="/tools/child-name" className="rd-card block">
+            <h4>Child Name Suggester</h4>
+            <p className="rd-small">Find lucky baby names based on numerology</p>
           </Link>
-          <Link href="/tools/life-path-number" className="block bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-deepteal-800 mb-1">Life Path Number</h4>
-            <p className="text-sm text-gray-600">Discover your life purpose through numbers</p>
+          <Link href="/tools/life-path-number" className="rd-card block">
+            <h4>Life Path Number</h4>
+            <p className="rd-small">Discover your life purpose through numbers</p>
           </Link>
-          <Link href="/tools/destiny-number" className="block bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-amber-800 mb-1">Destiny Number</h4>
-            <p className="text-sm text-gray-600">Calculate your life destiny from your name</p>
+          <Link href="/tools/destiny-number" className="rd-card block">
+            <h4>Destiny Number</h4>
+            <p className="rd-small">Calculate your life destiny from your name</p>
           </Link>
-          <Link href="/tools/business-name" className="block bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-green-800 mb-1">Business Name Analyzer</h4>
-            <p className="text-sm text-gray-600">Optimize your brand name for success</p>
+          <Link href="/tools/business-name" className="rd-card block">
+            <h4>Business Name Analyzer</h4>
+            <p className="rd-small">Optimize your brand name for success</p>
           </Link>
         </div>
       </section>
 
-      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #2b0f13 0%, #4a181e 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(32,10,12,0.2)' }}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Numerology Tool</p>
-        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Your Name &amp; Spelling Suggestions</h3>
-        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#f2e4ca' }}>Compare your current name against your birth date in both Pythagorean and Chaldean systems and test alternate spellings live.</p>
-        <Link href="/tools/name-correction" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#2b0d10', border: '1px solid #fff3d6' }}>
+      <div className="rd-card rd-card--dark my-10 text-center">
+        <p className="rd-eye">Free Numerology Tool</p>
+        <h3>Check Your Name &amp; Spelling Suggestions</h3>
+        <p className="rd-small max-w-xl mx-auto">Compare your current name against your birth date in both Pythagorean and Chaldean systems and test alternate spellings live.</p>
+        <Link href="/tools/name-correction" className="rd-btn">
           Open Name Correction Calculator →
         </Link>
       </div>

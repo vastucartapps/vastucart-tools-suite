@@ -505,7 +505,6 @@
   .lp-grid12, .lp-act-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-steps-3, .lp-eq-flow, .lp-phases-3, .lp-split2, .lp-media-card, .lp-fam-3, .lp-guide-strip, .lp-vs-card { grid-template-columns: minmax(0, 1fr); }
   .lp-hero-num-row { flex-direction: column; text-align: center; }
-  .vc-crumb a:nth-of-type(2), .vc-crumb a:nth-of-type(2) + span[aria-hidden="true"] { display: none; }
 }
 
 @media print {

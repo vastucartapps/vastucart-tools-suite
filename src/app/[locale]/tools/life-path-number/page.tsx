@@ -8,6 +8,7 @@ import { toolCategoryPath } from '@/config/routes';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import { LotusFlourish } from '@/components/heritage/HeritageOrnaments';
 import { HowWeCalculate } from '@/components/heritage/HowWeCalculate';
 import { ShareToolOrResult } from '@/components/heritage/ShareToolOrResult';
@@ -67,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : `https://www.vastucart.in/${locale}/tools/life-path-number`,
       siteName: 'VastuCart',
       images: [{
-        url: 'https://www.vastucart.in/images/blog/life-path-number/hero.webp',
+        url: 'https://www.vastucart.in/images/share/life-path-number.jpg',
         width: 1200,
         height: 630,
         alt: t('meta.title'),
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/life-path-number/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/life-path-number.jpg'],
     },
   };
 }
@@ -105,7 +106,7 @@ export default async function LifePathNumberPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/life-path-number/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/life-path-number.jpg"
       />
 
       {/* Full-Bleed Heritage Noir Hero */}
@@ -356,9 +357,10 @@ export default async function LifePathNumberPage({ params }: Props) {
         </div>
       </section>
 
+      <ToolGuide slug="life-path-number" locale={locale} />
+
       {/* LOCKED Component 03: Heritage FAQ Guide */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -471,13 +473,6 @@ export default async function LifePathNumberPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस पठन के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह जानकारी केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ प्राचीन वैदिक परंपराओं पर आधारित हैं और पेशेवर सलाह का स्थान नहीं लेतीं। महत्वपूर्ण निर्णय योग्य विशेषज्ञ की सलाह से लें।'
-            : 'For educational and informational purposes only. These calculations are based on ancient Vedic traditions and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूरा अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

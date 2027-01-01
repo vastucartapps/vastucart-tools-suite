@@ -1,3 +1,4 @@
+import { getToolArt } from '@/lib/tools/tool-art';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -7,6 +8,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -50,9 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/bhagyodaya-year' : `https://www.vastucart.in/${locale}/tools/bhagyodaya-year`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/bhagyodaya-year/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/bhagyodaya-year.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/bhagyodaya-year/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/bhagyodaya-year.jpg'] },
   };
 }
 
@@ -75,7 +77,7 @@ export default async function BhagyodayaPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/bhagyodaya-year/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/bhagyodaya-year.jpg"
       />
 
       <section className="b1-hero">
@@ -157,17 +159,15 @@ export default async function BhagyodayaPage({ params }: Props) {
         considers={isHi ? ['मूलांक व भाग्यांक ग्रह परिपक्वता', '9-वर्षीय व्यक्तिगत वर्ष चक्र', 'शनि व बृहस्पति आयु चक्र'] : ['Planetary maturity ages (16–48)', '9-year Personal Year repeats', 'Pinnacles, challenges & Saturn/Jupiter']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। यह प्रवृत्ति व दिशा दर्शाता है, किसी निश्चित तिथि पर लाभ की गारंटी नहीं।' : 'For educational and informational purposes only — highlights supportive life phases rather than fixed guaranteed events.'}
-        samplePlate="14·05·1992"
-        sampleTiles={[{ ch: 'M', val: 5 }, { ch: 'B', val: 4 }, { ch: 'A', val: 32 }, { ch: '2', val: 42 }]}
-        sampleCoreNumber="32"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="bhagyodaya-year" locale={locale} />
       </div>
 
+      <ToolGuide slug="bhagyodaya-year" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'भाग्योदय आयु, शनि वापसी और जीवन शिखर से जुड़े सामान्य प्रश्न।' : 'Common questions on Bhagyodaya years, pinnacles & Saturn Return.'}
@@ -193,7 +193,7 @@ export default async function BhagyodayaPage({ params }: Props) {
         subtitle={isHi ? 'करियर भविष्यवाणी, लाइफ पाथ नंबर, शुभ अंक और महादशा भी देखें।' : 'Explore Career Predictor, Life Path, Lucky Number & Mahadasha.'}
         variant="four-up"
         items={[
-          { id: 'career-predictor', name: isHi ? 'करियर भविष्यवाणी' : 'Career Predictor', description: isHi ? 'दसवें भाव और दशा से करियर समय।' : 'Job vs business & career timing windows.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/career-predictor' : '/tools/career-predictor', imageSrc: '/images/blog/career-predictor/hero.webp' },
+          { id: 'career-predictor', name: isHi ? 'करियर भविष्यवाणी' : 'Career Predictor', description: isHi ? 'दसवें भाव और दशा से करियर समय।' : 'Job vs business & career timing windows.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/career-predictor' : '/tools/career-predictor', imageSrc: getToolArt('career-predictor') },
           { id: 'life-path-number', name: isHi ? 'लाइफ पाथ नंबर' : 'Life Path Number', description: isHi ? 'मूलांक व भाग्यांक का पूर्ण पाठ।' : 'Read your Mulank & Bhagyank blueprint.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB' : 'Input: Birth Date', href: isHi ? '/hi/tools/life-path-number' : '/tools/life-path-number', imageSrc: '/images/dynamic/tools/life-path-number/hero.webp' },
           { id: 'lucky-number', name: isHi ? 'शुभ अंक कैलकुलेटर' : 'Lucky Number', description: isHi ? 'पर्सनल ईयर और 1–31 शुभ तारीखें।' : 'Personal year, month & lucky calendar.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB' : 'Input: Birth Date', href: isHi ? '/hi/tools/lucky-number' : '/tools/lucky-number', imageSrc: '/images/dynamic/tools/lucky-number/hero.webp' },
           { id: 'mahadasha', name: isHi ? 'महादशा कैलकुलेटर' : 'Mahadasha Calculator', description: isHi ? 'चल रही ग्रह दशा व अंतर्दशा।' : 'Track your Vimshottari planetary periods.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/mahadasha' : '/tools/mahadasha', imageSrc: '/images/dynamic/tools/mahadasha/hero.webp' },
@@ -206,9 +206,6 @@ export default async function BhagyodayaPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional numerology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

@@ -1,5 +1,3 @@
-'use client';
-
 import { Link } from '@/i18n/navigation';
 import { Flame, Shield, Target, AlertTriangle, Users, Zap, Scale, CircleDot } from 'lucide-react';
 import {
@@ -7,7 +5,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   RelatedToolCard,
   StatsCard,
   ComparisonTable,
@@ -17,12 +14,11 @@ interface AngarakYogaPostProps {
   locale: string;
 }
 
-const link = 'text-warmaccent-600 underline hover:text-warmaccent-800';
 
 function Heading({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-      <span className="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+    <h2 className="flex items-center gap-3">
+      <span className="rd-seal">
         {icon}
       </span>
       {children}
@@ -31,7 +27,7 @@ function Heading({ icon, children }: { icon: React.ReactNode; children: React.Re
 }
 
 function Text({ children }: { children: React.ReactNode }) {
-  return <p className="text-gray-700 mb-6 leading-relaxed">{children}</p>;
+  return <p>{children}</p>;
 }
 
 /*
@@ -63,26 +59,21 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
         <Heading icon={<Flame className="w-5 h-5" />}>What Is Angarak Yoga?</Heading>
 
         <Text>
-          <strong className="text-deepteal-700">Angaraka</strong> is a Sanskrit word for a burning coal, and it is also one
+          <strong>Angaraka</strong> is a Sanskrit word for a burning coal, and it is also one
           of the old names of Mars. The yoga takes its name from that picture: an ember that gives heat when it is looked
           after, and burns when it is not.
         </Text>
 
-        <BlogImage
-          src="/images/blog/angarak-yoga/hero.webp"
-          alt="A dark shadow meeting the red planet Mars in a burst of fire"
-          caption="Angarak Yoga: the shadow of Rahu falls on fiery Mars"
-        />
 
         <Text>
           Mars stands for courage, energy, anger and the will to act. Rahu is not a physical planet. It is the point where
           the Moon&apos;s path crosses the Sun&apos;s path going north, and tradition calls it a shadow planet that enlarges
           whatever it touches and makes it restless. Put the two together in one house of your{' '}
-          <Link href="/tools/kundli" className={link}>birth chart</Link> and the fire of Mars is fanned. That is the whole idea
+          <Link href="/tools/kundli">birth chart</Link> and the fire of Mars is fanned. That is the whole idea
           behind Angarak Yoga.
         </Text>
 
-        <InfoCard title="How common is it?" variant="highlight">
+        <InfoCard title="How common is it?">
           Not rare at all. A chart has twelve signs, so Mars shares a sign with Rahu in roughly one chart out of twelve, and
           with either Rahu or Ketu in roughly one out of six. Having it does not make a chart unlucky.
         </InfoCard>
@@ -116,14 +107,9 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
           href="/tools/yoga-calculator"
         />
 
-        <h3 className="font-bold text-deepteal-800 text-lg mt-8 mb-2">What makes it stronger or softer</h3>
-        <BlogImage
-          src="/images/blog/angarak-yoga/concept.webp"
-          alt="Birth chart wheel on an old scroll with fiery planets in one line"
-          caption="The house, the sign and the other planets decide how strongly it is felt"
-        />
+        <h3>What makes it stronger or softer</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <InfoCard title="Felt more strongly" variant="warmaccent">
+          <InfoCard title="Felt more strongly">
             <ul className="list-disc pl-5 space-y-1">
               <li>Mars and Rahu are only a few degrees apart</li>
               <li>They sit in the 1st, 4th, 7th or 10th house</li>
@@ -131,7 +117,7 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
               <li>A Mars or Rahu period is running</li>
             </ul>
           </InfoCard>
-          <InfoCard title="Felt more gently" variant="deepteal">
+          <InfoCard title="Felt more gently">
             <ul className="list-disc pl-5 space-y-1">
               <li>Jupiter looks at the pair or sits with it</li>
               <li>Mars is in Aries, Scorpio or Capricorn, where it is strong and steady</li>
@@ -142,7 +128,7 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
         </div>
         <Text>
           You can see which period you are in with the{' '}
-          <Link href="/tools/mahadasha" className={link}>Mahadasha Calculator</Link>. A 10th house placement appears on both
+          <Link href="/tools/mahadasha">Mahadasha Calculator</Link>. A 10th house placement appears on both
           sides for a reason: it is powerful there, and usually shows as ambition at work.
         </Text>
       </section>
@@ -204,25 +190,20 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
       <section id="impact">
         <Heading icon={<Users className="w-5 h-5" />}>How It Can Show Up in Life</Heading>
 
-        <BlogImage
-          src="/images/blog/angarak-yoga/analysis.webp"
-          alt="Close view of a birth chart wheel with a glowing centre"
-          caption="The house that holds the pair shows where the energy goes"
-        />
 
         <div className="grid md:grid-cols-2 gap-4">
-          <InfoCard title="At work" variant="deepteal">
+          <InfoCard title="At work">
             Quick decisions, courage under pressure and a taste for competition. It suits sport, surgery, engineering,
             defence and starting a business. The risk is quarrels with seniors and leaving in anger.
           </InfoCard>
-          <InfoCard title="In relationships" variant="warmaccent">
+          <InfoCard title="In relationships">
             Warmth and passion, along with sharp words that are regretted later. Small matters can turn into arguments when
             both people are tired.
           </InfoCard>
-          <InfoCard title="With money" variant="amber">
+          <InfoCard title="With money">
             A readiness to take risks. Gains can come quickly, and so can losses, when a choice is made in excitement.
           </InfoCard>
-          <InfoCard title="Body and safety" variant="highlight">
+          <InfoCard title="Body and safety">
             Tradition links the pair with heat, cuts and accidents, so it advises care with driving, tools and fire. This is
             traditional guidance and not medical advice. For any health worry, please see a doctor.
           </InfoCard>
@@ -258,21 +239,16 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
       <section id="remedies">
         <Heading icon={<Shield className="w-5 h-5" />}>Angarak Yoga Remedies</Heading>
 
-        <BlogImage
-          src="/images/blog/angarak-yoga/remedy.webp"
-          alt="A glowing lamp-lit deity symbol with offering bowls and a red stone"
-          caption="Traditional remedies aim to steady the fire, not to put it out"
-        />
 
         <Text>
           These are the remedies tradition gives most often. They are matters of faith and habit, and nobody can honestly
           promise how much they will change.
         </Text>
 
-        <InfoCard title="1. Worship of Hanuman" variant="warmaccent">
+        <InfoCard title="1. Worship of Hanuman">
           Hanuman is the picture of strength under control. Many people read the Hanuman Chalisa on Tuesdays, the day of Mars.
         </InfoCard>
-        <InfoCard title="2. Mantras for the two planets" variant="deepteal">
+        <InfoCard title="2. Mantras for the two planets">
           <ul className="space-y-2">
             <li><strong>Mars, on Tuesday:</strong> Om Kram Kreem Kraum Sah Bhaumaya Namah</li>
             <li><strong>Rahu, on Saturday:</strong> Om Bhram Bhreem Bhroum Sah Rahave Namah</li>
@@ -280,14 +256,14 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
           </ul>
           <p className="mt-2">Each is usually repeated 108 times.</p>
         </InfoCard>
-        <InfoCard title="3. Giving on Tuesday" variant="amber">
+        <InfoCard title="3. Giving on Tuesday">
           Red lentils, jaggery or red cloth, given quietly to someone who needs them.
         </InfoCard>
-        <InfoCard title="4. Daily physical effort" variant="deepteal">
+        <InfoCard title="4. Daily physical effort">
           Running, strength training, yoga or a martial art. Mars needs somewhere to go, and hard exercise is the simplest
           healthy outlet.
         </InfoCard>
-        <InfoCard title="5. A pause before acting" variant="warmaccent">
+        <InfoCard title="5. A pause before acting">
           Wait a day before sending an angry message, signing something large or leaving a job. If it is still right tomorrow,
           nothing is lost.
         </InfoCard>
@@ -306,11 +282,6 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
       <section id="conclusion">
         <Heading icon={<Zap className="w-5 h-5" />}>Channel Your Power</Heading>
 
-        <BlogImage
-          src="/images/blog/angarak-yoga/warning.webp"
-          alt="A golden shield beside a birth chart wheel"
-          caption="Guided well, the same fire protects"
-        />
 
         <Text>
           Angarak Yoga is heat, and heat is useful. With a goal, a routine and a short pause before big decisions, it becomes
@@ -324,10 +295,10 @@ export default function AngarakYogaPost({ locale: _locale }: AngarakYogaPostProp
           href="/tools/yoga-calculator"
         />
 
-        <p className="text-gray-700 mt-6 leading-relaxed">
-          You may also like the <Link href="/tools/raj-yoga" className={link}>Raj Yoga Calculator</Link>, the{' '}
-          <Link href="/tools/lagna" className={link}>Lagna Calculator</Link>, and our guide to{' '}
-          <Link href="/blog/guru-chandal-yoga-calculator-jupiter-rahu" className={link}>Guru Chandal Yoga</Link>, which forms
+        <p className="mt-6">
+          You may also like the <Link href="/tools/raj-yoga">Raj Yoga Calculator</Link>, the{' '}
+          <Link href="/tools/lagna">Lagna Calculator</Link>, and our guide to{' '}
+          <Link href="/blog/guru-chandal-yoga-calculator-jupiter-rahu">Guru Chandal Yoga</Link>, which forms
           when Rahu or Ketu joins Jupiter.
         </p>
       </section>

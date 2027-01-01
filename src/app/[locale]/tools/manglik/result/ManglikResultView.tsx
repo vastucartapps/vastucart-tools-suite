@@ -1,10 +1,13 @@
 'use client';
 
+import { getToolArt } from '@/lib/tools/tool-art';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { calculateFullChart, type BirthDetails } from '@/lib/astrology';
-import { MANGLIK_TEXT, manglikOf } from '@/lib/astrology/manglik';
+import { MANGLIK_HOUSES, MANGLIK_TEXT, manglikOf } from '@/lib/astrology/manglik';
 import { planetImage } from '@/lib/astrology/dynamic-art';
+import { RASHI_NAMES } from '@/lib/astrology/data/kundli-data';
+import { ResultExplain } from '@/components/heritage/ResultExplain';
 import { loadToolInputs } from '@/lib/tools/result-session';
 import { ShareToolOrResult, ContinueExploration, LegalDisclaimerBanner, LotusFlourish, EcosystemPlacements } from '@/components/heritage';
 
@@ -101,14 +104,35 @@ export function ManglikResultView({ locale }: Props) {
         </div>
       </div></section>
 
+      <ResultExplain
+        title={isHi ? 'हमने क्या जाँचा' : 'What We Checked'}
+        rows={[
+          { label: isHi ? 'आपकी कुंडली में मंगल की राशि' : 'Sign of Mars in your chart', value: RASHI_NAMES[data.chart.planets.mars.sign.index][locale] },
+          { label: isHi ? 'जो भाव गिने जाते हैं' : 'Houses that count', value: MANGLIK_HOUSES.join(', ') },
+          ...manglik.marks.map((m) => ({ label: isHi ? `${FROM_LABELS[m.from].hi} मंगल का भाव` : `Mars counted ${FROM_LABELS[m.from].en.replace('From', 'from').replace(/ \(.*/, '')}`, value: isHi ? `भाव ${m.house}` : `House ${m.house}`, yes: m.counts })),
+          { label: isHi ? 'दोष हटाने वाली स्थितियाँ' : 'Conditions that cancel it', value: String(manglik.cancellations.length) },
+          { label: isHi ? 'दोष घटाने वाली स्थितियाँ' : 'Conditions that soften it', value: String(manglik.softenings.length) },
+        ]}
+        heading={isHi ? 'इस परिणाम का अर्थ' : 'What This Result Means'}
+        paragraphs={isHi ? [
+          'मंगल को साहस, ऊर्जा और क्रोध का ग्रह माना जाता है। जब वह पहले, दूसरे, चौथे, सातवें, आठवें या बारहवें भाव में हो, तो परंपरा विवाह में अधिक गर्मी या जल्दबाज़ी की बात करती है। हम इसे लग्न, चंद्र और शुक्र तीनों से गिनते हैं।',
+          'तीन में से एक से गिने तो हल्का, दो से मध्यम और तीनों से पूर्ण मांगलिक। मंगल अपनी या उच्च राशि में हो, या गुरु उसके साथ हो या उसे देखता हो, तो दोष निरस्त माना जाता है।',
+          'बारह में से छह भाव गिने जाते हैं, इसलिए यह स्थिति बहुत आम है। इससे विवाह का टूटना या किसी के स्वास्थ्य की हानि सिद्ध नहीं होती। निर्णय से पहले दोनों कुंडलियाँ साथ देखें और एक-दूसरे को समय देकर जानें।',
+        ] : [
+          'Mars is read as the planet of courage, energy and temper. When it is in the 1st, 2nd, 4th, 7th, 8th or 12th house, tradition speaks of more heat or haste in marriage. We count it from the Ascendant, the Moon and Venus.',
+          'One of the three makes it mild, two make it medium, and all three make it full. It is treated as cancelled when Mars is in its own or exalted sign, or when Jupiter is with Mars or looks at it.',
+          'Six of the twelve houses count, so this placement is very common. It does not prove that a marriage will fail or that anyone will come to harm. Before you decide, look at both charts together and take time to know each other.',
+        ]}
+      />
+
       <div className="b1-act-row b1-no-print">
         <button type="button" className="b1-act-btn" onClick={() => window.print()}>{isHi ? 'प्रिंट / PDF सहेजें' : 'Download / Print PDF'}</button>
         <Link href="/tools/marriage-matching" className="b1-act-btn dark">{isHi ? 'कुंडली मिलान खोलें →' : 'Compare Both Charts →'}</Link>
       </div>
       <ShareToolOrResult mode="result" heading={isHi ? 'यह टूल साझा करें' : 'Share This Tool'} subtitle={isHi ? 'केवल टूल लिंक साझा होता है — आपके जन्म विवरण गोपनीय रहते हैं।' : 'Shares only the tool link — birth details remain private.'} cardEyebrow="VastuCart" cardTitle={info.title[locale]} cardSub={isHi ? 'मांगलिक दोष जाँच' : '3-Reference Manglik Check'} cardImageSrc="/images/dynamic/tools/manglik-dosha/hero.webp" shareUrl={toolUrl} shareText={isHi ? 'दोष भंग नियमों सहित मांगलिक दोष निशुल्क जाँचें:' : 'Check Manglik dosha with classical cancellations free:'} labels={{ copy: isHi ? 'लिंक कॉपी' : 'Copy link', copied: isHi ? 'कॉपी हो गया' : 'Copied', whatsapp: 'WhatsApp', facebook: 'Facebook', pinterest: 'Pinterest', email: isHi ? 'ईमेल' : 'Email', nativeShare: isHi ? 'शेयर' : 'Share' }} />
       <EcosystemPlacements slug="manglik" locale={locale} context="manglik" />
-      <ContinueExploration heading={isHi ? 'अपनी खोज जारी रखें' : 'Explore Further'} subtitle={isHi ? 'काल सर्प, पितृ दोष, साढ़े साती और कुंडली मिलान।' : 'Explore Kaal Sarp, Pitra Dosha, Sade Sati & Marriage Matching.'} variant="four-up" items={[{ id: 'kalsarp-dosha', name: isHi ? 'काल सर्प दोष' : 'Kaal Sarp Dosha', description: isHi ? '12 प्रकार जाँच।' : 'Degree-exact check.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/kalsarp-dosha' : '/tools/kalsarp-dosha', imageSrc: '/images/dynamic/tools/kaal-sarp-dosha/hero.webp' }, { id: 'pitra-dosha', name: isHi ? 'पितृ दोष' : 'Pitra Dosha', description: isHi ? 'कारण व उपाय।' : 'Signs & rites.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/pitra-dosha' : '/tools/pitra-dosha', imageSrc: '/images/blog/pitra-dosha/hero.webp' }, { id: 'sade-sati', name: isHi ? 'साढ़े साती' : 'Sade Sati', description: isHi ? 'शनि साढ़े साती।' : 'Saturn transit.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/sade-sati' : '/tools/sade-sati', imageSrc: '/images/dynamic/tools/sade-sati/hero.webp' }, { id: 'marriage-matching', name: isHi ? 'कुंडली मिलान' : 'Marriage Matching', description: isHi ? '36 गुण मिलान।' : '36-guna match.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: दोनों जन्म विवरण' : 'Input: Both Births', href: isHi ? '/hi/tools/marriage-matching' : '/tools/marriage-matching', imageSrc: '/images/dynamic/tools/kundali/hero.webp' }]} exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'} allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'} allToolsHref={isHi ? '/hi/tools' : '/tools'} />
-      <LegalDisclaimerBanner imageSrc="/images/dynamic/reusable/art/legal-scales.webp" heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'} body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है।' : 'For educational and informational purposes only.'} linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'} linkHref={isHi ? '/hi/terms' : '/terms'} />
+      <ContinueExploration heading={isHi ? 'अपनी खोज जारी रखें' : 'Explore Further'} subtitle={isHi ? 'काल सर्प, पितृ दोष, साढ़े साती और कुंडली मिलान।' : 'Explore Kaal Sarp, Pitra Dosha, Sade Sati & Marriage Matching.'} variant="four-up" items={[{ id: 'kalsarp-dosha', name: isHi ? 'काल सर्प दोष' : 'Kaal Sarp Dosha', description: isHi ? '12 प्रकार जाँच।' : 'Degree-exact check.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/kalsarp-dosha' : '/tools/kalsarp-dosha', imageSrc: '/images/dynamic/tools/kaal-sarp-dosha/hero.webp' }, { id: 'pitra-dosha', name: isHi ? 'पितृ दोष' : 'Pitra Dosha', description: isHi ? 'कारण व उपाय।' : 'Signs & rites.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/pitra-dosha' : '/tools/pitra-dosha', imageSrc: getToolArt('pitra-dosha') }, { id: 'sade-sati', name: isHi ? 'साढ़े साती' : 'Sade Sati', description: isHi ? 'शनि साढ़े साती।' : 'Saturn transit.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/sade-sati' : '/tools/sade-sati', imageSrc: '/images/dynamic/tools/sade-sati/hero.webp' }, { id: 'marriage-matching', name: isHi ? 'कुंडली मिलान' : 'Marriage Matching', description: isHi ? '36 गुण मिलान।' : '36-guna match.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: दोनों जन्म विवरण' : 'Input: Both Births', href: isHi ? '/hi/tools/marriage-matching' : '/tools/marriage-matching', imageSrc: '/images/dynamic/tools/kundali/hero.webp' }]} exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'} allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'} allToolsHref={isHi ? '/hi/tools' : '/tools'} />
+      <LegalDisclaimerBanner imageSrc="/images/dynamic/reusable/art/legal-scales.webp" heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'} />
     </div>
   );
 }

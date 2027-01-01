@@ -31,12 +31,12 @@ export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'h
   // out pulls apart conjuncts that are meant to touch, so the Hindi labels are set plainly instead.
   const labelType =
     locale === 'hi'
-      ? 'text-caption font-semibold text-deepteal-500'
-      : 'text-caption font-semibold uppercase tracking-[0.14em] text-deepteal-500';
+      ? 'text-caption font-semibold text-[#7c5824]'
+      : 'text-caption font-semibold uppercase tracking-[0.14em] text-[#7c5824]';
   const factLabelType =
     locale === 'hi'
-      ? 'text-caption font-semibold text-earth-400'
-      : 'text-caption font-semibold uppercase tracking-[0.1em] text-earth-400';
+      ? 'text-caption font-semibold text-[#6b4f2a]'
+      : 'text-caption font-semibold uppercase tracking-[0.1em] text-[#6b4f2a]';
 
   return (
     <section

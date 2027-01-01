@@ -223,7 +223,7 @@ export default function LoveCompatibilityCalculator({ locale }: LoveCompatibilit
                   value={result.points}
                   max={result.outOf}
                   size="lg"
-                  color="warmaccent"
+                  color="gold"
                   label={locale === 'en' ? `out of ${result.outOf}` : `${result.outOf} में से`}
                   showValue
                 />

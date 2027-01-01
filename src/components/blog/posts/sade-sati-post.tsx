@@ -1,6 +1,5 @@
-'use client';
-
 import { Link } from '@/i18n/navigation';
+import { ReadingTable } from '@/components/heritage/ReadingTable';
 import { SATURN_SIGNS, showDate } from '@/content/saturn-signs';
 import { Calculator, Clock, TrendingDown, TrendingUp, Activity, Heart, Briefcase, Shield, Sparkles, AlertTriangle, CheckCircle } from 'lucide-react';
 import {
@@ -8,7 +7,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   RelatedToolCard,
   StatsCard,
   ComparisonTable,
@@ -23,8 +21,8 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
     <div className="space-y-8">
       {/* Opening Warning Box */}
       <HighlightBox type="important">
-        <h4 className="font-bold text-warmaccent-800 mb-2">Sade Sati is NOT a Curse—It's a Teacher</h4>
-        <p className="text-gray-700 text-sm">
+        <h4>Sade Sati is NOT a Curse—It's a Teacher</h4>
+        <p className="rd-small">
           Saturn's 7.5-year cycle is the most feared period in Vedic astrology. But here's the truth: People who FEAR
           Sade Sati suffer most. People who UNDERSTAND it and ALIGN with Saturn's energy actually thrive through it.
           This period teaches discipline, responsibility, and hard lessons—but those who learn emerge stronger, wiser,
@@ -43,124 +41,124 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 1: What Is Sade Sati */}
       <section id="what-is-sade-sati">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <AlertTriangle className="w-5 h-5" />
           </span>
           What Is Sade Sati?
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
-          <strong className="text-deepteal-700">Sade Sati literally means "7.5 years"</strong> in Hindi-Sanskrit. It's the
-          period when <strong>Saturn transits over your <Link href="/tools/moon-sign" className="text-warmaccent-600 hover:underline">Moon sign</Link></strong>, creating the most challenging phase of your life.
+        <p>
+          <strong>Sade Sati literally means "7.5 years"</strong> in Hindi-Sanskrit. It's the
+          period when <strong>Saturn transits over your <Link href="/tools/moon-sign">Moon sign</Link></strong>, creating the most challenging phase of your life.
         </p>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
+        <p>
           Saturn takes approximately <strong>29.5 years to orbit the zodiac</strong>. During this orbit, Saturn passes
-          through three phases relative to your Moon sign: Ascending (2.5 years) → Peak (2.5 years) → Descending (2.5 years) = <strong className="text-warmaccent-700">Total 7.5 years</strong>. After this cycle completes, you get approximately 22 years of relative ease until Saturn approaches again.
+          through three phases relative to your Moon sign: Ascending (2.5 years) → Peak (2.5 years) → Descending (2.5 years) = <strong>Total 7.5 years</strong>. After this cycle completes, you get approximately 22 years of relative ease until Saturn approaches again.
         </p>
 
         {/* Saturn vs Moon explanation */}
         <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm">
-            <h3 className="font-bold text-deepteal-800 text-lg mb-3 flex items-center gap-2">
+          <div className="rd-card">
+            <h3 className="flex items-center gap-2">
               <Activity className="w-5 h-5" />
               Moon Represents
             </h3>
-            <ul className="text-sm text-gray-700 space-y-1">
+            <ul className="space-y-1">
               <li className="flex items-start gap-2">
-                <CheckCircle className="w-4 h-4 text-deepteal-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 mt-0.5" />
                 <span>Mind, emotions, mental peace</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle className="w-4 h-4 text-deepteal-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 mt-0.5" />
                 <span>Comfort zone, habits, security</span>
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle className="w-4 h-4 text-deepteal-600 flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-4 h-4 mt-0.5" />
                 <span>Mother, home, nurturing</span>
               </li>
             </ul>
           </div>
 
-          <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm">
-            <h3 className="font-bold text-warmaccent-800 text-lg mb-3 flex items-center gap-2">
+          <div className="rd-card">
+            <h3 className="flex items-center gap-2">
               <Shield className="w-5 h-5" />
               Saturn Represents
             </h3>
-            <ul className="text-sm text-gray-700 space-y-1">
+            <ul className="space-y-1">
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-warmaccent-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 <span>Discipline, karma, responsibility</span>
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-warmaccent-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 <span>Obstacles, delays, hard lessons</span>
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-warmaccent-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 <span>Maturity, wisdom through struggle</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <p className="text-gray-700 mb-6 leading-relaxed italic bg-amber-50 border-l-4 border-amber-500 p-4 rounded">
-          <strong className="text-amber-800">When Saturn transits your Moon sign:</strong> "Your comfort zone is over.
+        <p className="rd-card mb-6">
+          <strong>When Saturn transits your Moon sign:</strong> "Your comfort zone is over.
           Time to grow up and get serious." - Saturn essentially forces you out of complacency into growth.
         </p>
 
         {/* Sade Sati vs Regular Saturn Comparison */}
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm mb-6">
-          <h3 className="font-bold text-deepteal-800 text-xl mb-4">Sade Sati vs Regular Saturn Transit</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+        <div className="rd-card mb-6">
+          <h3>Sade Sati vs Regular Saturn Transit</h3>
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b-2 border-deepteal-200">
-                  <th className="text-left p-2 font-bold text-deepteal-800">Aspect</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Sade Sati</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Regular Saturn</th>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Sade Sati</th>
+                  <th>Regular Saturn</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Duration</td>
-                  <td className="p-2 text-gray-700">7.5 years</td>
-                  <td className="p-2 text-gray-700">Continuous from birth</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Intensity</td>
-                  <td className="p-2 font-bold text-warmaccent-700">MAXIMUM</td>
-                  <td className="p-2 text-gray-700">Varies</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Target</td>
-                  <td className="p-2 text-gray-700">Moon sign specifically</td>
-                  <td className="p-2 text-gray-700">All planets/houses</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Life Impact</td>
-                  <td className="p-2 text-gray-700">Most disruptive period</td>
-                  <td className="p-2 text-gray-700">Some challenges, some growth</td>
-                </tr>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Frequency</td>
-                  <td className="p-2 text-gray-700">Once every 29.5 years</td>
-                  <td className="p-2 text-gray-700">Always present</td>
+                <tr>
+                  <td>Duration</td>
+                  <td>7.5 years</td>
+                  <td>Continuous from birth</td>
                 </tr>
                 <tr>
-                  <td className="p-2 font-bold text-deepteal-700">Emotional Toll</td>
-                  <td className="p-2 font-bold text-orange-700">Highest</td>
-                  <td className="p-2 text-gray-700">Moderate</td>
+                  <td>Intensity</td>
+                  <td>MAXIMUM</td>
+                  <td>Varies</td>
+                </tr>
+                <tr>
+                  <td>Target</td>
+                  <td>Moon sign specifically</td>
+                  <td>All planets/houses</td>
+                </tr>
+                <tr>
+                  <td>Life Impact</td>
+                  <td>Most disruptive period</td>
+                  <td>Some challenges, some growth</td>
+                </tr>
+                <tr>
+                  <td>Frequency</td>
+                  <td>Once every 29.5 years</td>
+                  <td>Always present</td>
+                </tr>
+                <tr>
+                  <td>Emotional Toll</td>
+                  <td>Highest</td>
+                  <td>Moderate</td>
                 </tr>
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
 
         <HighlightBox type="note">
-          <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Hinglish Reality:</strong> "Log kehte hain 'Sade Sati mein sab kuch kharab ho jata hai.'
+          <p className="rd-small">
+            <strong>Hinglish Reality:</strong> "Log kehte hain 'Sade Sati mein sab kuch kharab ho jata hai.'
             Sach toh yeh hai: Sade Sati Saturn apko apne discipline aur hard work ka lesson sikhata hai. Agar aap samajh
             jate ho Saturn ka message, toh yeh 7.5 saal aapka character badal dega—suffering nahi, transformation."
           </p>
@@ -171,63 +169,58 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 2: How to Check */}
       <section id="how-to-check">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-deepteal-100 text-deepteal-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Calculator className="w-5 h-5" />
           </span>
           How to Check If You're in Sade Sati
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
-          You need to know your <strong className="text-deepteal-700">Moon sign</strong> (not Sun sign!) and the current Saturn position.
-          Get your Moon sign from your <Link href="/tools/kundli" className="text-warmaccent-600 hover:underline">Kundli (Birth Chart)</Link> or <Link href="/tools/moon-sign" className="text-warmaccent-600 hover:underline">Moon Sign Calculator</Link>.
+        <p>
+          You need to know your <strong>Moon sign</strong> (not Sun sign!) and the current Saturn position.
+          Get your Moon sign from your <Link href="/tools/kundli">Kundli (Birth Chart)</Link> or <Link href="/tools/moon-sign">Moon Sign Calculator</Link>.
         </p>
 
-        <BlogImage
-          src="/images/blog/sade-sati/guide.webp"
-          alt="How to Check Sade Sati Status - Step by Step Guide"
-          caption="Step-by-step process: Find your Moon sign → Check Saturn's current position → Determine your Sade Sati phase"
-        />
 
         {/* Step-by-step cards */}
         <div className="grid md:grid-cols-3 gap-4 mb-6">
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md text-lg font-bold">
+              <div className="rd-seal rd-seal--l">
                 1
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-deepteal-800 text-lg mb-2">Find Moon Sign</h3>
-                <p className="text-gray-700 text-sm">
-                  Use <Link href="/tools/moon-sign" className="font-semibold text-deepteal-700 hover:text-warmaccent-600 transition-colors">Moon Sign Calculator</Link> with your exact birth date, time, and location.
+                <h3>Find Moon Sign</h3>
+                <p className="rd-small">
+                  Use <Link href="/tools/moon-sign">Moon Sign Calculator</Link> with your exact birth date, time, and location.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-orange-500 text-white flex-shrink-0 shadow-md text-lg font-bold">
+              <div className="rd-seal rd-seal--l">
                 2
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Check Saturn Position</h3>
-                <p className="text-gray-700 text-sm">
+                <h3>Check Saturn Position</h3>
+                <p className="rd-small">
                   Saturn moves slowly, about 2.5 years per zodiac sign. It entered Pisces on {showDate(SATURN_SIGNS[0].from)} and first leaves it on {showDate(SATURN_SIGNS[0].to)}.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md text-lg font-bold">
+              <div className="rd-seal rd-seal--l">
                 3
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-amber-800 text-lg mb-2">Use Calculator</h3>
-                <p className="text-gray-700 text-sm">
-                  Our <Link href="/tools/sade-sati" className="font-semibold text-amber-700 hover:text-warmaccent-600 transition-colors">Sade Sati Calculator</Link> instantly shows your phase, start/end dates, and time remaining.
+                <h3>Use Calculator</h3>
+                <p className="rd-small">
+                  Our <Link href="/tools/sade-sati">Sade Sati Calculator</Link> instantly shows your phase, start/end dates, and time remaining.
                 </p>
               </div>
             </div>
@@ -238,12 +231,11 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
           title="Sade Sati Calculator"
           description="Check if you're in Saturn's 7.5-year cycle: Get your exact phase, timeline, and when it ends"
           icon={<Calculator className="w-6 h-6" />}
-          href="/tools/sade-sati"
-        />
+          href="/tools/sade-sati" />
 
         <HighlightBox type="tip">
-          <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Pro Tip:</strong> Combine with <Link href="/tools/mahadasha" className="text-warmaccent-600 hover:underline">Mahadasha Calculator</Link> to
+          <p className="rd-small">
+            <strong>Pro Tip:</strong> Combine with <Link href="/tools/mahadasha">Mahadasha Calculator</Link> to
             see if Saturn Dasha overlaps with Sade Sati. If both happen simultaneously, the intensity DOUBLES. This
             requires extra spiritual practice and remedies.
           </p>
@@ -254,42 +246,37 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 3: The 3 Phases */}
       <section id="three-phases">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Clock className="w-5 h-5" />
           </span>
           The 3 Phases of Saturn's Cycle
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
+        <p>
           Each phase lasts approximately <strong>2.5 years</strong> and has distinct characteristics. Understanding which
           phase you're in helps you apply the right strategies.
         </p>
 
-        <BlogImage
-          src="/images/blog/sade-sati/timeline.webp"
-          alt="3 Phases of Sade Sati Timeline - Ascending, Peak, Descending"
-          caption="Complete 7.5-year cycle: Ascending (building pressure) → Peak (maximum intensity) → Descending (gradual relief)"
-        />
 
         {/* Phase 1: Ascending */}
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow mb-4">
+        <div className="rd-card mb-4">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
+            <div className="rd-seal rd-seal--l">
               <TrendingUp className="w-7 h-7" />
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-deepteal-800 text-xl mb-2">Phase 1: Sade Sati Ascending (First 2.5 Years)</h3>
-              <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-3 border border-deepteal-100">
-                <p className="text-sm text-gray-700">
-                  <strong className="text-deepteal-700">What's Happening:</strong> Saturn approaches your Moon sign
+              <h3>Phase 1: Sade Sati Ascending (First 2.5 Years)</h3>
+              <div className="rd-card space-y-3">
+                <p className="rd-small">
+                  <strong>What's Happening:</strong> Saturn approaches your Moon sign
                 </p>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-deepteal-700">Intensity Level:</strong> <span className="text-amber-600">Moderate (building)</span>
+                <p className="rd-small">
+                  <strong>Intensity Level:</strong> <span>Moderate (building)</span>
                 </p>
                 <div>
-                  <p className="text-sm font-bold text-deepteal-700 mb-1">What You Feel:</p>
-                  <ul className="text-sm text-gray-700 space-y-1 ml-4">
+                  <p className="rd-small">What You Feel:</p>
+                  <ul className="space-y-1 ml-4">
                     <li>• Increasing obstacles and delays</li>
                     <li>• Plans taking longer to materialize</li>
                     <li>• Relationships begin straining</li>
@@ -298,12 +285,12 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                     <li>• Subtle anxiety, mood shifts</li>
                   </ul>
                 </div>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-deepteal-700">Key Challenge:</strong> Most people don't recognize this phase—they think it's just "bad luck"
+                <p className="rd-small">
+                  <strong>Key Challenge:</strong> Most people don't recognize this phase—they think it's just "bad luck"
                 </p>
-                <div className="bg-deepteal-50 rounded-lg p-3 mt-2">
-                  <p className="text-sm font-bold text-deepteal-700 mb-1">Survival Strategy:</p>
-                  <ul className="text-xs text-gray-700 space-y-1">
+                <div className="rd-card mt-2">
+                  <p className="rd-small">Survival Strategy:</p>
+                  <ul className="space-y-1">
                     <li> Increase discipline and routine (Saturn respects this)</li>
                     <li> Start laying groundwork for new projects</li>
                     <li> Strengthen family relationships before peak phase</li>
@@ -317,26 +304,26 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
         </div>
 
         {/* Phase 2: Peak - MAXIMUM INTENSITY */}
-        <div className="bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-6 border-2 border-orange-400 shadow-lg mb-4">
+        <div className="rd-card mb-4">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white flex-shrink-0 shadow-md">
+            <div className="rd-seal rd-seal--l">
               <AlertTriangle className="w-7 h-7" />
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-orange-800 text-xl mb-2 flex items-center gap-2">
+              <h3 className="flex items-center gap-2">
                 Phase 2: Sade Sati Peak (Middle 2.5 Years)
-                <span className="text-xs bg-orange-500 text-white px-2 py-1 rounded-full">HARDEST PHASE</span>
+                <span className="rd-chip">HARDEST PHASE</span>
               </h3>
-              <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-3 border border-orange-200">
-                <p className="text-sm text-gray-700">
-                  <strong className="text-orange-700">What's Happening:</strong> Saturn directly over your Moon sign
+              <div className="rd-card space-y-3">
+                <p className="rd-small">
+                  <strong>What's Happening:</strong> Saturn directly over your Moon sign
                 </p>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-orange-700">Intensity Level:</strong> <span className="font-bold text-orange-700">Usually the most demanding phase</span>
+                <p className="rd-small">
+                  <strong>Intensity Level:</strong> <span>Usually the most demanding phase</span>
                 </p>
                 <div>
-                  <p className="text-sm font-bold text-orange-700 mb-1">What You Feel:</p>
-                  <ul className="text-sm text-gray-700 space-y-1 ml-4">
+                  <p className="rd-small">What You Feel:</p>
+                  <ul className="space-y-1 ml-4">
                     <li>• Several duties at once</li>
                     <li>• Plans that take longer than hoped</li>
                     <li>• Less patience in relationships</li>
@@ -346,12 +333,12 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                     <li>• Feeling isolated or misunderstood</li>
                   </ul>
                 </div>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-orange-700">Key Challenge:</strong> This feels like the worst period of your life
+                <p className="rd-small">
+                  <strong>Key Challenge:</strong> This feels like the worst period of your life
                 </p>
-                <div className="bg-orange-50 rounded-lg p-3 mt-2 border border-orange-200">
-                  <p className="text-sm font-bold text-orange-700 mb-1">Critical Survival Strategy:</p>
-                  <ul className="text-xs text-gray-700 space-y-1">
+                <div className="rd-card mt-2">
+                  <p className="rd-small">Critical Survival Strategy:</p>
+                  <ul className="space-y-1">
                     <li> Accept what you cannot change (non-negotiable)</li>
                     <li> Focus on duty and responsibility</li>
                     <li> Accept smaller victories; expect slow progress</li>
@@ -361,7 +348,7 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                     <li> Build support network</li>
                   </ul>
                 </div>
-                <p className="text-xs text-orange-600 italic font-medium mt-2">
+                <p className="rd-small mt-2">
                    The peak within this phase is approximately 1 year—the first 6-12 months are typically the hardest
                 </p>
               </div>
@@ -370,23 +357,23 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
         </div>
 
         {/* Phase 3: Descending */}
-        <div className="bg-gradient-to-br from-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
+        <div className="rd-card">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-amber-500 text-white flex-shrink-0 shadow-md">
+            <div className="rd-seal rd-seal--l">
               <TrendingDown className="w-7 h-7" />
             </div>
             <div className="flex-1">
-              <h3 className="font-bold text-warmaccent-800 text-xl mb-2">Phase 3: Sade Sati Descending (Last 2.5 Years)</h3>
-              <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-3 border border-warmaccent-100">
-                <p className="text-sm text-gray-700">
-                  <strong className="text-warmaccent-700">What's Happening:</strong> Saturn moves away from your Moon sign
+              <h3>Phase 3: Sade Sati Descending (Last 2.5 Years)</h3>
+              <div className="rd-card space-y-3">
+                <p className="rd-small">
+                  <strong>What's Happening:</strong> Saturn moves away from your Moon sign
                 </p>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-warmaccent-700">Intensity Level:</strong> <span className="text-deepteal-600">Moderate (easing)</span>
+                <p className="rd-small">
+                  <strong>Intensity Level:</strong> <span>Moderate (easing)</span>
                 </p>
                 <div>
-                  <p className="text-sm font-bold text-warmaccent-700 mb-1">What You Feel:</p>
-                  <ul className="text-sm text-gray-700 space-y-1 ml-4">
+                  <p className="rd-small">What You Feel:</p>
+                  <ul className="space-y-1 ml-4">
                     <li>• Relief begins appearing</li>
                     <li>• Old obstacles start dissolving</li>
                     <li>• New opportunities emerge</li>
@@ -396,12 +383,12 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
                     <li>• Confidence slowly returns</li>
                   </ul>
                 </div>
-                <p className="text-sm text-gray-700">
-                  <strong className="text-warmaccent-700">Key Challenge:</strong> You're not fully out yet—impatience can cause setback
+                <p className="rd-small">
+                  <strong>Key Challenge:</strong> You're not fully out yet—impatience can cause setback
                 </p>
-                <div className="bg-warmaccent-50 rounded-lg p-3 mt-2">
-                  <p className="text-sm font-bold text-warmaccent-700 mb-1">Consolidation Strategy:</p>
-                  <ul className="text-xs text-gray-700 space-y-1">
+                <div className="rd-card mt-2">
+                  <p className="rd-small">Consolidation Strategy:</p>
+                  <ul className="space-y-1">
                     <li> Don't celebrate prematurely</li>
                     <li> Consolidate gains from phase 2 (Saturn rewards you here)</li>
                     <li> Build for long-term (think 10+ years ahead)</li>
@@ -419,50 +406,50 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 4: Timeline */}
       <section id="timeline">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-amber-100 text-amber-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Clock className="w-5 h-5" />
           </span>
           Timeline: When Sade Sati Starts & Ends
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
+        <p>
           Saturn spends about 2.5 years in each zodiac sign, but it turns back for part of every year and can return to the sign it has just left. These are its real dates, in Indian time.
         </p>
 
         {/* Saturn Transit Timeline */}
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm mb-6">
-          <h3 className="font-bold text-deepteal-800 text-xl mb-4">Saturn Transit Timeline (2025-2032)</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+        <div className="rd-card mb-6">
+          <h3>Saturn Transit Timeline (2025-2032)</h3>
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b-2 border-deepteal-200">
-                  <th className="text-left p-2 font-bold text-deepteal-800">Saturn in Sign</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Dates</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Moon Signs Affected</th>
+                <tr>
+                  <th>Saturn in Sign</th>
+                  <th>Dates</th>
+                  <th>Moon Signs Affected</th>
                 </tr>
               </thead>
               <tbody>
                 {SATURN_SIGNS.map((stay) => (
-                  <tr key={stay.from} className="border-b border-deepteal-100 last:border-b-0">
-                    <td className="p-2 font-bold text-deepteal-700">{stay.sign}</td>
-                    <td className="p-2 text-gray-700">{showDate(stay.from)} to {showDate(stay.to)}</td>
-                    <td className="p-2 text-gray-700">{stay.moon}</td>
+                  <tr key={stay.from}>
+                    <td>{stay.sign}</td>
+                    <td>{showDate(stay.from)} to {showDate(stay.to)}</td>
+                    <td>{stay.moon}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
-          <p className="text-xs text-deepteal-600 mt-3 italic font-medium">
+          <p className="rd-small mt-3">
             Each Saturn transit affects 3 consecutive Moon signs: one before, one during, and one after
           </p>
         </div>
 
         <HighlightBox type="important">
-          <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Example:</strong> If your Moon is in Aquarius, Sade Sati began when Saturn entered Capricorn in
+          <p className="rd-small">
+            <strong>Example:</strong> If your Moon is in Aquarius, Sade Sati began when Saturn entered Capricorn in
             January 2020. The last phase runs while Saturn is in Pisces. Saturn leaves Pisces on {showDate(SATURN_SIGNS[0].to)}, but
-            it comes back on {showDate(SATURN_SIGNS[2].from)}, so your Sade Sati truly ends on {showDate(SATURN_SIGNS[2].to)}. Use our <Link href="/tools/sade-sati" className="text-warmaccent-600 hover:underline">Sade Sati Calculator</Link> for YOUR exact timeline.
+            it comes back on {showDate(SATURN_SIGNS[2].from)}, so your Sade Sati truly ends on {showDate(SATURN_SIGNS[2].to)}. Use our <Link href="/tools/sade-sati">Sade Sati Calculator</Link> for YOUR exact timeline.
           </p>
         </HighlightBox>
       </section>
@@ -471,143 +458,138 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 5: Effects */}
       <section id="effects">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Activity className="w-5 h-5" />
           </span>
           Sade Sati Effects: What to Expect
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
+        <p>
           Sade Sati affects all major life areas. Here's the breakdown by domain and phase.
         </p>
 
-        <BlogImage
-          src="/images/blog/sade-sati/impact.webp"
-          alt="Sade Sati Effects on Health, Relationships, and Career"
-          caption="Comprehensive impact analysis: How Saturn's 7.5-year cycle affects health, relationships, career, and mental well-being"
-        />
 
         {/* Health Effects Table */}
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm mb-4">
-          <h3 className="font-bold text-deepteal-800 text-lg mb-3 flex items-center gap-2">
+        <div className="rd-card mb-4">
+          <h3 className="flex items-center gap-2">
             <Activity className="w-5 h-5" />
             Health During Sade Sati
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b-2 border-deepteal-200">
-                  <th className="text-left p-2 font-bold text-deepteal-800">Phase</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Common Issues</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Root Cause</th>
-                  <th className="text-left p-2 font-bold text-deepteal-800">Prevention</th>
+                <tr>
+                  <th>Phase</th>
+                  <th>Common Issues</th>
+                  <th>Root Cause</th>
+                  <th>Prevention</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-deepteal-100">
-                  <td className="p-2 font-bold text-deepteal-700">Ascending</td>
-                  <td className="p-2 text-gray-700">Minor illness, stress</td>
-                  <td className="p-2 text-gray-700">Building pressure</td>
-                  <td className="p-2 text-gray-700">Exercise, sleep</td>
-                </tr>
-                <tr className="border-b border-deepteal-100 bg-orange-50">
-                  <td className="p-2 font-bold text-orange-700">Peak</td>
-                  <td className="p-2 text-gray-700">Major illness, chronic issues</td>
-                  <td className="p-2 text-gray-700">Maximum stress</td>
-                  <td className="p-2 text-gray-700">Medical care, diet</td>
+                <tr>
+                  <td>Ascending</td>
+                  <td>Minor illness, stress</td>
+                  <td>Building pressure</td>
+                  <td>Exercise, sleep</td>
                 </tr>
                 <tr>
-                  <td className="p-2 font-bold text-deepteal-700">Descending</td>
-                  <td className="p-2 text-gray-700">Recovery begins</td>
-                  <td className="p-2 text-gray-700">Easing pressure</td>
-                  <td className="p-2 text-gray-700">Consolidate health</td>
+                  <td>Peak</td>
+                  <td>Major illness, chronic issues</td>
+                  <td>Maximum stress</td>
+                  <td>Medical care, diet</td>
+                </tr>
+                <tr>
+                  <td>Descending</td>
+                  <td>Recovery begins</td>
+                  <td>Easing pressure</td>
+                  <td>Consolidate health</td>
                 </tr>
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
-          <p className="text-xs text-deepteal-600 mt-3 italic">
+          <p className="rd-small mt-3">
             Note: Sade Sati does not cause illness. For any symptom, see a doctor
           </p>
         </div>
 
         {/* Relationships Effects Table */}
-        <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm mb-4">
-          <h3 className="font-bold text-warmaccent-800 text-lg mb-3 flex items-center gap-2">
+        <div className="rd-card mb-4">
+          <h3 className="flex items-center gap-2">
             <Heart className="w-5 h-5" />
             Relationships During Sade Sati
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b-2 border-warmaccent-200">
-                  <th className="text-left p-2 font-bold text-warmaccent-800">Phase</th>
-                  <th className="text-left p-2 font-bold text-warmaccent-800">What Happens</th>
-                  <th className="text-left p-2 font-bold text-warmaccent-800">Why</th>
-                  <th className="text-left p-2 font-bold text-warmaccent-800">Response</th>
+                <tr>
+                  <th>Phase</th>
+                  <th>What Happens</th>
+                  <th>Why</th>
+                  <th>Response</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-warmaccent-100">
-                  <td className="p-2 font-bold text-warmaccent-700">Ascending</td>
-                  <td className="p-2 text-gray-700">Tension builds</td>
-                  <td className="p-2 text-gray-700">Mood becoming serious</td>
-                  <td className="p-2 text-gray-700">Communicate more</td>
-                </tr>
-                <tr className="border-b border-warmaccent-100 bg-orange-50">
-                  <td className="p-2 font-bold text-orange-700">Peak</td>
-                  <td className="p-2 text-gray-700">Separation/conflict possible</td>
-                  <td className="p-2 text-gray-700">Both stressed, misunderstand</td>
-                  <td className="p-2 text-gray-700">Seek counseling</td>
+                <tr>
+                  <td>Ascending</td>
+                  <td>Tension builds</td>
+                  <td>Mood becoming serious</td>
+                  <td>Communicate more</td>
                 </tr>
                 <tr>
-                  <td className="p-2 font-bold text-warmaccent-700">Descending</td>
-                  <td className="p-2 text-gray-700">Healing or closure</td>
-                  <td className="p-2 text-gray-700">Acceptance of change</td>
-                  <td className="p-2 text-gray-700">Accept outcome</td>
+                  <td>Peak</td>
+                  <td>Separation/conflict possible</td>
+                  <td>Both stressed, misunderstand</td>
+                  <td>Seek counseling</td>
+                </tr>
+                <tr>
+                  <td>Descending</td>
+                  <td>Healing or closure</td>
+                  <td>Acceptance of change</td>
+                  <td>Accept outcome</td>
                 </tr>
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
 
         {/* Career Effects Table */}
-        <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm">
-          <h3 className="font-bold text-amber-800 text-lg mb-3 flex items-center gap-2">
+        <div className="rd-card">
+          <h3 className="flex items-center gap-2">
             <Briefcase className="w-5 h-5" />
             Career During Sade Sati
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="border-b-2 border-amber-200">
-                  <th className="text-left p-2 font-bold text-amber-800">Phase</th>
-                  <th className="text-left p-2 font-bold text-amber-800">Typical Experience</th>
-                  <th className="text-left p-2 font-bold text-amber-800">Saturn's Lesson</th>
-                  <th className="text-left p-2 font-bold text-amber-800">Action</th>
+                <tr>
+                  <th>Phase</th>
+                  <th>Typical Experience</th>
+                  <th>Saturn's Lesson</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-amber-100">
-                  <td className="p-2 font-bold text-amber-700">Ascending</td>
-                  <td className="p-2 text-gray-700">Stagnation, delays</td>
-                  <td className="p-2 text-gray-700">Work harder for gains</td>
-                  <td className="p-2 text-gray-700">Increase effort</td>
-                </tr>
-                <tr className="border-b border-amber-100 bg-orange-50">
-                  <td className="p-2 font-bold text-orange-700">Peak</td>
-                  <td className="p-2 text-gray-700">Job loss, major setback possible</td>
-                  <td className="p-2 text-gray-700">Redirect your path</td>
-                  <td className="p-2 text-gray-700">Rebuild differently</td>
+                <tr>
+                  <td>Ascending</td>
+                  <td>Stagnation, delays</td>
+                  <td>Work harder for gains</td>
+                  <td>Increase effort</td>
                 </tr>
                 <tr>
-                  <td className="p-2 font-bold text-amber-700">Descending</td>
-                  <td className="p-2 text-gray-700">New opportunities</td>
-                  <td className="p-2 text-gray-700">Reap what you sowed</td>
-                  <td className="p-2 text-gray-700">Consolidate</td>
+                  <td>Peak</td>
+                  <td>Job loss, major setback possible</td>
+                  <td>Redirect your path</td>
+                  <td>Rebuild differently</td>
+                </tr>
+                <tr>
+                  <td>Descending</td>
+                  <td>New opportunities</td>
+                  <td>Reap what you sowed</td>
+                  <td>Consolidate</td>
                 </tr>
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
       </section>
@@ -616,109 +598,104 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Section 6: Survival Strategies & Remedies */}
       <section id="survival">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Shield className="w-5 h-5" />
           </span>
           Survival Strategies & Remedies
         </h2>
 
-        <p className="text-gray-700 mb-6 leading-relaxed">
+        <p>
           Here's how to not just survive Sade Sati, but actually thrive through it. These remedies are done for
           steadiness and patience, the qualities Saturn asks for.
         </p>
 
-        <BlogImage
-          src="/images/blog/sade-sati/remedy.webp"
-          alt="Sade Sati Remedies and Survival Strategies"
-          caption="5 common remedies to navigate Saturn's cycle: Blue Sapphire, Saturn Mantra, Donations, Spiritual Practice, and Professional Support"
-        />
 
         {/* Universal Remedies */}
         <div className="space-y-4 mb-6">
           {/* Remedy 1: Blue Sapphire */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Sparkles className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-deepteal-800 text-lg mb-2">Remedy #1: Wear Blue Sapphire (Neelam)</h3>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-100">
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How it helps:</strong> Strengthens Saturn, channels energy into wisdom rather than suffering</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> ₹2,000-10,000 (depending on quality)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">How to wear:</strong> Silver/platinum ring on middle finger of right hand, Saturday</p>
-                  <p className="text-xs text-orange-600 italic mt-2"> Must consult astrologer; can backfire if wrongly placed</p>
+                <h3>Remedy #1: Wear Blue Sapphire (Neelam)</h3>
+                <div className="rd-card space-y-2">
+                  <p className="rd-small"><strong>How it helps:</strong> Strengthens Saturn, channels energy into wisdom rather than suffering</p>
+                  <p className="rd-small"><strong>Cost:</strong> ₹2,000-10,000 (depending on quality)</p>
+                  <p className="rd-small"><strong>How to wear:</strong> Silver/platinum ring on middle finger of right hand, Saturday</p>
+                  <p className="rd-small mt-2"> Must consult astrologer; can backfire if wrongly placed</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Remedy 2: Saturn Mantra */}
-          <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-orange-500 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Sparkles className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Remedy #2: Perform Saturn Mantra</h3>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Main Mantra:</strong> Om Sham Shani Shanaischharaya Namah</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">How to chant:</strong> 108 times on Saturday mornings, facing West, meditation posture</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> FREE</p>
+                <h3>Remedy #2: Perform Saturn Mantra</h3>
+                <div className="rd-card space-y-2">
+                  <p className="rd-small"><strong>Main Mantra:</strong> Om Sham Shani Shanaischharaya Namah</p>
+                  <p className="rd-small"><strong>How to chant:</strong> 108 times on Saturday mornings, facing West, meditation posture</p>
+                  <p className="rd-small"><strong>Cost:</strong> FREE</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Remedy 3: Donations */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Heart className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-amber-800 text-lg mb-2">Remedy #3: Donate on Saturdays</h3>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">What to donate:</strong> Black mustard seeds, black cloth, iron items, sesame oil</p>
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">How to donate:</strong> Give to temples or needy on Saturdays with gratitude, not desperation</p>
-                  <p className="text-sm text-gray-700"><strong className="text-amber-700">Cost:</strong> Minimal (₹100-500)</p>
+                <h3>Remedy #3: Donate on Saturdays</h3>
+                <div className="rd-card space-y-2">
+                  <p className="rd-small"><strong>What to donate:</strong> Black mustard seeds, black cloth, iron items, sesame oil</p>
+                  <p className="rd-small"><strong>How to donate:</strong> Give to temples or needy on Saturdays with gratitude, not desperation</p>
+                  <p className="rd-small"><strong>Cost:</strong> Minimal (₹100-500)</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Remedy 4: Spiritual Practice - MOST IMPORTANT */}
-          <div className="bg-gradient-to-br from-deepteal-100 to-deepteal-200 rounded-2xl p-6 border-2 border-deepteal-400 shadow-lg">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Sparkles className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-deepteal-800 text-lg mb-2 flex items-center gap-2">
+                <h3 className="flex items-center gap-2">
                   Remedy #4: Spiritual Practice
-                  <span className="text-xs bg-deepteal-500 text-white px-2 py-1 rounded-full">MOST IMPORTANT</span>
+                  <span className="rd-chip">MOST IMPORTANT</span>
                 </h3>
-                <div className="bg-white/90 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-200">
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">What to do:</strong> Meditation (30 min daily minimum), Yoga (slow, grounding practices), Journaling (process emotions), Service to others (shift focus outward)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-deepteal-700">Cost:</strong> FREE</p>
-                  <p className="text-xs text-deepteal-600 font-bold mt-2"> Saturn respects discipline and inner work above all</p>
+                <div className="rd-card space-y-2">
+                  <p className="rd-small"><strong>What to do:</strong> Meditation (30 min daily minimum), Yoga (slow, grounding practices), Journaling (process emotions), Service to others (shift focus outward)</p>
+                  <p className="rd-small"><strong>Cost:</strong> FREE</p>
+                  <p className="rd-small mt-2"> Saturn respects discipline and inner work above all</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Remedy 5: Professional Support */}
-          <div className="bg-gradient-to-br from-warmaccent-50 to-amber-50 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-amber-500 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Shield className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Remedy #5: Professional Support</h3>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">What helps:</strong> Therapy/counseling (process stress), Mentor/guide (gain perspective), Community (reduce isolation)</p>
-                  <p className="text-sm text-gray-700"><strong className="text-warmaccent-700">Cost:</strong> Varies</p>
+                <h3>Remedy #5: Professional Support</h3>
+                <div className="rd-card space-y-2">
+                  <p className="rd-small"><strong>What helps:</strong> Therapy/counseling (process stress), Mentor/guide (gain perspective), Community (reduce isolation)</p>
+                  <p className="rd-small"><strong>Cost:</strong> Varies</p>
                 </div>
               </div>
             </div>
@@ -726,8 +703,8 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
         </div>
 
         <HighlightBox type="important">
-          <p className="text-sm text-gray-700">
-            <strong className="text-deepteal-700">Most Effective Approach:</strong> Prayer and practice together with
+          <p className="rd-small">
+            <strong>Most Effective Approach:</strong> Prayer and practice together with
             practical action. Don't rely solely on gemstones or rituals—Saturn demands inner transformation and
             disciplined action.
           </p>
@@ -738,25 +715,25 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
 
       {/* Conclusion */}
       <section id="conclusion">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <CheckCircle className="w-5 h-5" />
           </span>
           Use Saturn's Lessons
         </h2>
 
-        <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-8 border-2 border-deepteal-300 shadow-lg mb-6">
-          <h3 className="font-bold text-deepteal-800 text-xl mb-4">The Truth About Sade Sati:</h3>
-          <p className="text-gray-700 mb-4 leading-relaxed">
-            It's not a curse. It's <strong className="text-warmaccent-700">Saturn's gift wrapped in difficulty</strong>.
+        <div className="rd-card mb-6">
+          <h3>The Truth About Sade Sati:</h3>
+          <p>
+            It's not a curse. It's <strong>Saturn's gift wrapped in difficulty</strong>.
           </p>
-          <p className="text-gray-700 mb-4 leading-relaxed">
+          <p>
             For 7.5 years, Saturn forces you to: Drop illusions and see reality clearly • Develop discipline and
             responsibility • Learn patience and persistence • Build character through struggle • Create lasting,
             solid foundations
           </p>
-          <div className="bg-white/80 backdrop-blur rounded-xl p-6 border border-deepteal-200">
-            <h4 className="font-bold text-deepteal-700 mb-3">People who complete Sade Sati emerge:</h4>
+          <div className="rd-card">
+            <h4>People who complete Sade Sati emerge:</h4>
             <FeatureList
               items={[
                 'More mature and wise',
@@ -770,21 +747,21 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-warmaccent-50 to-orange-50 rounded-2xl p-8 border-2 border-warmaccent-300 shadow-lg mb-6">
-          <p className="text-lg text-gray-700 mb-4 leading-relaxed">
-            <strong className="text-warmaccent-800">The difference between those who suffer and those who thrive in Sade Sati is simple:</strong>
+        <div className="rd-card mb-6">
+          <p>
+            <strong>The difference between those who suffer and those who thrive in Sade Sati is simple:</strong>
           </p>
-          <p className="text-xl font-bold text-gray-700 mb-2">Sufferers fight Saturn.</p>
-          <p className="text-xl font-bold text-deepteal-700">Thrivers learn from Saturn.</p>
+          <p>Sufferers fight Saturn.</p>
+          <p>Thrivers learn from Saturn.</p>
         </div>
 
-        <p className="text-gray-700 text-lg leading-relaxed mb-6">
+        <p>
           Your Sade Sati is not punishment—it's evolution. The 7.5 years will pass whether you understand them or not.
-          The difference is: <strong className="text-deepteal-700">Will you emerge stronger, or just older?</strong>
+          The difference is: <strong>Will you emerge stronger, or just older?</strong>
         </p>
 
-        <p className="text-gray-700 text-xl leading-relaxed font-bold text-center mb-6">
-          Choose understanding. Choose growth. <span className="text-warmaccent-700">Choose Saturn's wisdom.</span>
+        <p className="text-center">
+          Choose understanding. Choose growth. <span>Choose Saturn's wisdom.</span>
         </p>
       </section>
 
@@ -794,33 +771,29 @@ export default function SadeSatiPost({ locale }: SadeSatiPostProps) {
           title="Kundli Generator"
           description="See Saturn's position in your full birth chart and understand all planetary influences"
           icon={<Calculator className="w-6 h-6" />}
-          href="/tools/kundli"
-        />
+          href="/tools/kundli" />
         <RelatedToolCard
           title="Moon Sign Calculator"
           description="Find your Moon sign—the basis of Sade Sati calculation"
           icon={<Activity className="w-6 h-6" />}
-          href="/tools/moon-sign"
-        />
+          href="/tools/moon-sign" />
         <RelatedToolCard
           title="Mahadasha Calculator"
           description="Check if Saturn Dasha overlaps with Sade Sati (double intensity)"
           icon={<Clock className="w-6 h-6" />}
-          href="/tools/mahadasha"
-        />
+          href="/tools/mahadasha" />
         <RelatedToolCard
           title="Lagna Calculator"
           description="Understand how Sade Sati affects your approach to life and personality"
           icon={<TrendingUp className="w-6 h-6" />}
-          href="/tools/lagna"
-        />
+          href="/tools/lagna" />
       </div>
 
-      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #141d26 0%, #233443 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(14,22,30,0.24)' }}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Retrograde-Aware Shani Transit</p>
-        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Your Shani Sade Sati &amp; Small Panoti</h3>
-        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6ebf0' }}>See exact Rising, Peak, and Setting phase dates, retrograde re-entries, Dhaiya status, and practical Saturday remedies.</p>
-        <Link href="/tools/sade-sati" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#1b1d20', border: '1px solid #fff3d6' }}>
+      <div className="rd-card rd-card--dark my-10 text-center">
+        <p className="rd-eye">Retrograde-Aware Shani Transit</p>
+        <h3>Check Your Shani Sade Sati &amp; Small Panoti</h3>
+        <p className="rd-small max-w-xl mx-auto">See exact Rising, Peak, and Setting phase dates, retrograde re-entries, Dhaiya status, and practical Saturday remedies.</p>
+        <Link href="/tools/sade-sati" className="rd-btn">
           Open Free Sade Sati Calculator →
         </Link>
       </div>

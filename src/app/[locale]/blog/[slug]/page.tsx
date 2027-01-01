@@ -190,7 +190,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     : `https://www.vastucart.in${post.images.hero}`;
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       {/* Full @graph: Organization, Brand, WebSite, WebPage, BreadcrumbList,
           2 ImageObjects, BlogPosting, Person (author), FAQPage, Speakable. */}
       <BlogPostEntityGraph
@@ -207,50 +207,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         readingTimeMinutes={post.readingTime}
       />
 
-      {/* Breadcrumb — English has no /en prefix under as-needed localePrefix.
-          Separators are rendered inside each non-last <li> as aria-hidden
-          decoration so screen readers announce only "Home, Blog, <title>". */}
-      <nav className="container mx-auto px-4 py-4" aria-label="Breadcrumb">
-        <ol className="flex items-center gap-2 text-sm text-gray-600">
-          <li className="flex items-center gap-2">
-            <a
-              href={locale === 'en' ? '/' : '/hi'}
-              className="hover:text-deepteal-600 transition-colors"
-            >
-              {locale === 'hi' ? 'होम' : 'Home'}
-            </a>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <a
-              href="/blog"
-              className="hover:text-deepteal-600 transition-colors"
-            >
-              {locale === 'hi' ? 'ब्लॉग' : 'Blog'}
-            </a>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li
-            aria-current="page"
-            className="text-deepteal-700 font-medium truncate max-w-[200px]"
-          >
-            {post.title}
-          </li>
-        </ol>
-      </nav>
-
-      {/* Main Content */}
-      <div className="container mx-auto px-4 py-8">
-        <BlogContent post={post} locale={locale} relatedPosts={relatedPosts}>
-          {PostContent ? (
-            <PostContent locale={locale} />
-          ) : (
-            <div className="text-center py-12 text-gray-600">
-              <p>Content coming soon...</p>
-            </div>
-          )}
-        </BlogContent>
-      </div>
+      <BlogContent post={post} locale={locale} relatedPosts={relatedPosts}>
+        {PostContent ? <PostContent locale={locale} /> : null}
+      </BlogContent>
     </div>
   );
 }

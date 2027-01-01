@@ -6,6 +6,7 @@ import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { ToolSources } from '@/components/tools/tool-sources';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   ContinueExploration,
   HowWeCalculate,
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: locale === 'en' ? 'https://www.vastucart.in/tools/lucky-vehicle-number' : `https://www.vastucart.in/${locale}/tools/lucky-vehicle-number`,
       siteName: 'VastuCart',
       images: [{
-        url: 'https://www.vastucart.in/images/blog/lucky-vehicle-number/hero.webp',
+        url: 'https://www.vastucart.in/images/share/lucky-vehicle-number.jpg',
         width: 1200,
         height: 630,
         alt: t('meta.title'),
@@ -69,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/lucky-vehicle-number/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/lucky-vehicle-number.jpg'],
     },
   };
 }
@@ -132,7 +133,7 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/lucky-vehicle-number/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/lucky-vehicle-number.jpg"
       />
 
       {/* Full-Bleed Luxury Sedan Hero (Exact 1:1 Approved Mockup Craft!) */}
@@ -161,7 +162,6 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
             <h1 className="veh-title">{t('title')}</h1>
             <p className="veh-subtitle">{t('subtitle')}</p>
           </div>
-          <ToolSources slug="lucky-vehicle-number" locale={locale} />
         </div>
       </div>
 
@@ -407,9 +407,14 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
         </div>
       </section>
 
+      <ToolGuide slug="lucky-vehicle-number" locale={locale} />
+
+      <div className="ts-wrap" style={{ paddingBottom: 34 }}>
+        <ToolSources slug="lucky-vehicle-number" locale={locale} />
+      </div>
+
       {/* Component 03: Approved FAQ Guide */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -522,13 +527,6 @@ export default async function LuckyVehicleNumberPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस पठन के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह जानकारी केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ प्राचीन वैदिक परंपराओं पर आधारित हैं और पेशेवर सलाह का स्थान नहीं लेतीं। महत्वपूर्ण निर्णय योग्य विशेषज्ञ की सलाह से लें।'
-            : 'For educational and informational purposes only. These calculations are based on ancient Vedic traditions and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूरा अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

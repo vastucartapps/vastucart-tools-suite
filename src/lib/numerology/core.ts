@@ -111,19 +111,22 @@ const FEELING_TEXT: Record<Feeling, BilingualText> = {
 };
 export const POINTS: Record<Feeling, number> = { friend: 2, neutral: 1, enemy: 0 };
 
-function compare(n: number, other: number, what: BilingualText) {
+/** `whose` is left out when the other number belongs to the reader, and set when `what` already says whose it is. */
+export type Compared = BilingualText & { whose?: 'someone else' };
+
+function compare(n: number, other: number, what: Compared) {
   const feeling = relationOfNumbers(n, other);
   return {
     points: POINTS[feeling],
     reason: {
-      en: `${reduce(n)} (${planetNameOf(n).en}) is ${FEELING_TEXT[feeling].en} your ${what.en} ${other} (${planetNameOf(other).en}): ${POINTS[feeling]} of 2`,
-      hi: `${reduce(n)} (${planetNameOf(n).hi}) आपके ${what.hi} ${other} (${planetNameOf(other).hi}) ${FEELING_TEXT[feeling].hi}: 2 में से ${POINTS[feeling]}`,
+      en: `${reduce(n)} (${planetNameOf(n).en}) is ${FEELING_TEXT[feeling].en} ${what.whose ? '' : 'your '}${what.en} ${other} (${planetNameOf(other).en}): ${POINTS[feeling]} of 2`,
+      hi: `${reduce(n)} (${planetNameOf(n).hi}) ${what.whose ? '' : 'आपके '}${what.hi} ${other} (${planetNameOf(other).hi}) ${FEELING_TEXT[feeling].hi}: 2 में से ${POINTS[feeling]}`,
     },
   };
 }
 
 /** Any number of comparisons made into one rating. `base` is where the count begins. */
-export function rateCompared(pairs: { n: number; number: number; what: BilingualText }[], base = 0): Rating {
+export function rateCompared(pairs: { n: number; number: number; what: Compared }[], base = 0): Rating {
   const compared = pairs.map((pair) => compare(pair.n, pair.number, pair.what));
   const points = base + compared.reduce((sum, c) => sum + c.points, 0);
   const outOf = base + 2 * pairs.length;
@@ -131,7 +134,7 @@ export function rateCompared(pairs: { n: number; number: number; what: Bilingual
 }
 
 /** Friend 2, neutral 1, unfriendly 0, for the number against each of the others; 1 to begin with. */
-export const rateAgainst = (n: number, others: { number: number; what: BilingualText }[]): Rating =>
+export const rateAgainst = (n: number, others: { number: number; what: Compared }[]): Rating =>
   rateCompared(others.map((other) => ({ n, ...other })), 1);
 
 export const MULANK: BilingualText = { en: 'birth number', hi: 'मूलांक' };

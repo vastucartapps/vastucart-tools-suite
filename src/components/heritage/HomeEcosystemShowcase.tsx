@@ -89,11 +89,11 @@ export function HomeEcosystemShowcase({ locale }: { locale: 'en' | 'hi' }) {
   const products: FeedItem[] = liveProducts ?? [
     {
       id: 'cat-rudraksha',
-      badge: isHi ? 'प्रयोगशाला प्रमाणित' : 'Lab-Certified',
-      title: isHi ? 'प्रमाणित रुद्राक्ष व माला' : 'Rudraksha & Malas',
-      description: isHi ? 'प्रयोगशाला-प्रमाणित नेपाली रुद्राक्ष व जप माला संग्रह।' : 'Authentic Nepalese beads & daily prayer malas.',
+      badge: isHi ? 'पूजा हेतु' : 'For Worship',
+      title: isHi ? 'रुद्राक्ष व माला' : 'Rudraksha & Malas',
+      description: isHi ? 'रुद्राक्ष और जप माला का संग्रह।' : 'Rudraksha beads and malas for daily prayer.',
       url: 'https://store.vastucart.in',
-      image: { src: '/images/dynamic/reusable/store/rudraksha-mala.webp', alt: 'Certified Nepalese Rudraksha mala' },
+      image: { src: '/images/dynamic/reusable/store/rudraksha-mala.webp', alt: 'Rudraksha mala' },
     },
     {
       id: 'cat-diya',

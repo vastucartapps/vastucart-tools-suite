@@ -1450,3 +1450,22 @@ select.b1-select::picker-icon { display: none !important; }
   .fg-open-list > li { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
   .fg-open-num { font-size: 22px; }
 }
+
+/* Facts checked in a result */
+.b1-facts { margin: 0; }
+.b1-facts > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid rgba(176, 141, 87, 0.34); }
+.b1-facts > div:last-child { border-bottom: 0; }
+.b1-facts dt { color: #4a342b; font-size: 15px; line-height: 1.5; }
+.b1-facts dd { margin: 0; color: #2b1a16; font-size: 15px; line-height: 1.5; font-weight: 700; overflow-wrap: anywhere; }
+.b1-facts .is-yes dd { color: #8a1f26; }
+
+/* The planet table becomes cards on a phone, so nothing scrolls sideways */
+.b1-planets { width: 100%; border-collapse: collapse; font-size: 14px; }
+@media (max-width: 720px) {
+  .b1-planets, .b1-planets tbody { display: block; }
+  .b1-planets thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .b1-planets tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 12px; padding: 8px 14px 12px; border: 1px solid rgba(176, 141, 87, 0.54); border-radius: 14px; }
+  .b1-planets td { padding: 6px 0 !important; overflow-wrap: anywhere; }
+  .b1-planets td:first-child { grid-column: 1 / -1; font-size: 16px; border-bottom: 1px solid rgba(176, 141, 87, 0.34); }
+  .b1-planets td:not(:first-child)::before { content: attr(data-label); display: block; color: #6b4f2a; font-size: 12.5px; font-weight: 600; }
+}

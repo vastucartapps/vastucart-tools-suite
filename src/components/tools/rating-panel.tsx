@@ -5,7 +5,7 @@ type Locale = 'en' | 'hi';
 
 const LEVEL: Record<RatingLevel, { en: string; hi: string; tag: string }> = {
   excellent: { en: 'Excellent', hi: 'उत्कृष्ट', tag: 'text-green-800 bg-green-100' },
-  good: { en: 'Good', hi: 'अच्छा', tag: 'text-deepteal-800 bg-deepteal-100' },
+  good: { en: 'Good', hi: 'अच्छा', tag: 'text-[#6d181c] bg-[#f6e9cf]' },
   average: { en: 'Average', hi: 'सामान्य', tag: 'text-amber-900 bg-amber-100' },
   challenging: { en: 'Not a good fit', hi: 'उपयुक्त नहीं', tag: 'text-red-800 bg-red-100' },
 };
@@ -30,7 +30,7 @@ export function RatingPanel({ rating, level, locale }: { rating: Rating | null; 
       )}
       <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold ${LEVEL[level].tag}`}>{LEVEL[level][locale]}</span>
       {rating && (
-        <ul className="mt-4 space-y-1 text-sm text-gray-700">
+        <ul className="mt-4 space-y-1 text-sm text-[#4a332a]">
           {rating.reasons.map((reason) => <li key={reason.en}>{reason[locale]}</li>)}
           <li>{locale === 'en' ? 'Every number starts with 1' : 'हर अंक 1 से शुरू होता है'}</li>
         </ul>

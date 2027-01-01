@@ -8,6 +8,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -51,9 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/room-advisor' : `https://www.vastucart.in/${locale}/tools/room-advisor`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/room-advisor/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/room-advisor.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/room-advisor/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/room-advisor.jpg'] },
   };
 }
 
@@ -77,7 +78,7 @@ export default async function RoomAdvisorPage({ params }: Props) {
         categoryName={isHi ? 'वास्तु शास्त्र' : 'Vastu Shastra'}
         categorySlug="vastu"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/room-advisor/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/room-advisor.jpg"
       />
 
       <section className="b1-hero b1-hero--emerald">
@@ -152,17 +153,15 @@ export default async function RoomAdvisorPage({ params }: Props) {
         considers={isHi ? ['9 मुख्य कक्ष और 9 दिशाएँ', 'पंचतत्व रंग संतुलन', 'प्राथमिकता अनुसार वास्तु उपाय'] : ['9 room types × 9 compass zones', 'Element-aligned colour palettes', 'Item-by-item placement & dos/don’ts']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। बड़े निर्माण से पहले वास्तु विशेषज्ञ से नक्शा दिखाएँ।' : 'For educational and informational purposes only — physical sunlight, airflow & structural plans should always be considered.'}
-        samplePlate="SE · FIRE"
-        sampleTiles={[{ ch: 'K', val: 1 }, { ch: 'I', val: 2 }, { ch: 'T', val: 3 }]}
-        sampleCoreNumber="SE"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="room-advisor" locale={locale} />
       </div>
 
+      <ToolGuide slug="room-advisor" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'बेडरूम, किचन, पूजा घर और मुख्य द्वार वास्तु से जुड़े प्रश्न।' : 'Common questions about bedroom, kitchen, pooja room & entrance Vastu.'}
@@ -201,9 +200,6 @@ export default async function RoomAdvisorPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये सुझाव पारंपरिक वास्तु शास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vastu Shastra principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

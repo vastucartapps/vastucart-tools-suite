@@ -167,7 +167,7 @@ export function HowWeCalculate({
                         <span style={{ color: 'var(--vc-antique-gold)', display: 'inline-flex' }}>
                           <LotusFlourish size={30} />
                         </span>
-                        <div className="vchwc-ogee-label">— Core Number —</div>
+                        <div className="vchwc-ogee-label">— {/[\u0900-\u097F]/.test(heading) ? 'मुख्य अंक' : 'Core Number'} —</div>
                         <div className="vchwc-ogee-num">{sampleCoreNumber}</div>
                       </div>
                     </div>

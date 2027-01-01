@@ -4,3 +4,8 @@ node_modules
 npm-debug.log
 *.tgz
 reports
+docs
+*.md
+# Design working files that were never meant for visitors
+public/Tools SEO
+public/Remaining 6 Blog Posts

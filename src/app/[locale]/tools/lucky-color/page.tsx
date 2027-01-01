@@ -6,6 +6,7 @@ import { toolCategoryPath } from '@/config/routes';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import { validateLocale } from '@/lib/utils/translations';
 import {
   HowWeCalculate,
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: locale === 'en' ? 'https://www.vastucart.in/tools/lucky-color' : `https://www.vastucart.in/${locale}/tools/lucky-color`,
       siteName: 'VastuCart',
       images: [{
-        url: 'https://www.vastucart.in/images/blog/lucky-color/hero.webp',
+        url: 'https://www.vastucart.in/images/share/lucky-color.jpg',
         width: 1200,
         height: 630,
         alt: t('meta.title'),
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/lucky-color/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/lucky-color.jpg'],
     },
   };
 }
@@ -104,7 +105,7 @@ export default async function LuckyColorPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/lucky-color/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/lucky-color.jpg"
       />
 
       {/* Full-Width Hero */}
@@ -325,12 +326,6 @@ export default async function LuckyColorPage({ params }: Props) {
             ? 'अंकशास्त्र रंग मार्गदर्शन पारंपरिक और शैक्षिक उद्देश्यों के लिए है — किसी भी रंग का उपयोग आपकी पसंद और सुविधा पर निर्भर है।'
             : 'Numerology colour guidance is traditional and educational — always adapt colours thoughtfully to your comfort and preference.'
         }
-        samplePlate="14051992"
-        sampleTiles={[
-          { ch: '1', val: 1 }, { ch: '4', val: 4 }, { ch: '0', val: 0 }, { ch: '5', val: 5 },
-          { ch: '1', val: 1 }, { ch: '9', val: 9 }, { ch: '9', val: 9 }, { ch: '2', val: 2 },
-        ]}
-        sampleCoreNumber="4"
       />
 
       {/* Balanced 2-Column SSR BLUF Takeaway */}
@@ -338,9 +333,10 @@ export default async function LuckyColorPage({ params }: Props) {
         <ToolTakeaway slug="lucky-color" locale={locale} />
       </div>
 
+      <ToolGuide slug="lucky-color" locale={locale} />
+
       {/* LOCKED Component 03: Heritage FAQ Guide */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -445,13 +441,6 @@ export default async function LuckyColorPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं और पेशेवर सलाह का विकल्प नहीं हैं। महत्वपूर्ण निर्णयों के लिए योग्य विशेषज्ञ से परामर्श लें।'
-            : 'For educational and informational purposes only. These calculations are based on traditional numerology principles and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

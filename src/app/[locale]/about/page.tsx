@@ -1,7 +1,7 @@
+import { buildSocialMetadata } from '@/lib/seo/social-metadata';
 import { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { buildSocialMetadata, pickTitle, clampDescription } from '@/lib/seo/social-metadata';
 import { StaticPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolFaqGuide } from '@/components/heritage';
 import { getAboutFaqs } from '@/lib/seo/site-page-faqs';
@@ -16,17 +16,10 @@ interface Props { params: Promise<{ locale: string }>; }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: raw } = await params;
   const locale = raw === 'hi' ? 'hi' : 'en';
-  const title = pickTitle(
-    locale === 'hi'
-      ? ['वास्तुकार्ट के बारे में — मुफ्त वैदिक ज्योतिष प्लेटफॉर्म', 'वास्तुकार्ट के बारे में']
-      : ['About VastuCart — Free Vedic Astrology & Vastu Platform', 'About VastuCart'],
-  );
-  const description = clampDescription(
-    locale === 'hi'
-      ? 'वास्तुकार्ट की कहानी, गणना सटीकता, निजता सिद्धांत और हमारा संपूर्ण वैदिक ब्रांड इकोसिस्टम।'
-      : 'Our mission, story, Lahiri astronomical accuracy, privacy-by-architecture commitment, and the full VastuCart ecosystem of Vedic sites.',
-    160,
-  );
+  const title = locale === 'hi' ? 'वास्तुकार्ट के बारे में — मुफ्त वैदिक ज्योतिष प्लेटफॉर्म' : 'About VastuCart — Free Indian Vedic Astrology Platform';
+  const description = locale === 'hi'
+    ? 'वास्तुकार्ट — भारत का मुफ्त वैदिक ज्योतिष, अंक ज्योतिष और वास्तु प्लेटफॉर्म। शास्त्रीय आधारित कैलकुलेटर हिंदी एवं अंग्रेज़ी में।'
+    : 'About VastuCart — India\'s free Vedic astrology, numerology and vastu platform. Classically grounded calculators in Hindi & English.';
   return {
     title: { absolute: title },
     description,

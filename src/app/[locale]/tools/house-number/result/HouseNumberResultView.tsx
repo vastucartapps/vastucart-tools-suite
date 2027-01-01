@@ -1,5 +1,6 @@
 'use client';
 
+import { getToolArt } from '@/lib/tools/tool-art';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { analyzeHouseNumber } from '@/lib/vastu/house-number';
@@ -202,7 +203,7 @@ export function HouseNumberResultView({ locale }: Props) {
         subtitle={isHi ? 'रूम वास्तु सलाहकार, वाहन संख्या, लो शु ग्रिड और शुभ नंबर भी देखें।' : 'Explore Room Advisor, Lucky Vehicle, Lo Shu Grid & Lucky Number.'}
         variant="four-up"
         items={[
-          { id: 'room-advisor', name: isHi ? 'रूम वास्तु सलाहकार' : 'Vastu Room Advisor', description: isHi ? 'हर कमरे की आदर्श दिशा जानें।' : 'Placement & colours for every room.', categoryLabel: isHi ? 'श्रेणी: वास्तु' : 'Category: Vastu', inputLabel: isHi ? 'इनपुट: कमरा + दिशा' : 'Input: Room + Facing', href: isHi ? '/hi/tools/room-advisor' : '/tools/room-advisor', imageSrc: '/images/blog/house-number/remedy.webp' },
+          { id: 'room-advisor', name: isHi ? 'रूम वास्तु सलाहकार' : 'Vastu Room Advisor', description: isHi ? 'हर कमरे की आदर्श दिशा जानें।' : 'Placement & colours for every room.', categoryLabel: isHi ? 'श्रेणी: वास्तु' : 'Category: Vastu', inputLabel: isHi ? 'इनपुट: कमरा + दिशा' : 'Input: Room + Facing', href: isHi ? '/hi/tools/room-advisor' : '/tools/room-advisor', imageSrc: getToolArt('room-advisor') },
           { id: 'lucky-vehicle-number', name: isHi ? 'शुभ वाहन संख्या' : 'Lucky Vehicle Number', description: isHi ? 'गाड़ी नंबर की अनुकूलता जाँचें।' : 'Score your vehicle registration plate.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: नंबर + DOB' : 'Input: Plate + DOB', href: isHi ? '/hi/tools/lucky-vehicle-number' : '/tools/lucky-vehicle-number', imageSrc: '/images/dynamic/tools/vehicle/hero.webp' },
           { id: 'lo-shu-grid', name: isHi ? 'लो शु ग्रिड' : 'Lo Shu Grid', description: isHi ? 'अनुपस्थित अंक व उपाय देखें।' : '3×3 birth matrix & remedies.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB' : 'Input: Birth Date', href: isHi ? '/hi/tools/lo-shu-grid' : '/tools/lo-shu-grid', imageSrc: '/images/dynamic/tools/loshu/hero-board.webp' },
           { id: 'lucky-number', name: isHi ? 'शुभ अंक' : 'Lucky Number', description: isHi ? 'मूलांक, भाग्यांक और शुभ दिन।' : 'Personal lucky numbers & dates.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB' : 'Input: Birth Date', href: isHi ? '/hi/tools/lucky-number' : '/tools/lucky-number', imageSrc: '/images/dynamic/tools/lucky-number/hero.webp' },
@@ -215,9 +216,6 @@ export function HouseNumberResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये सुझाव पारंपरिक वास्तु व अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vastu & numerology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

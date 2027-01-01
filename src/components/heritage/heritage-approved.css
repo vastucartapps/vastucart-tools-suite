@@ -256,7 +256,7 @@
       background: #fcf9f2; border: 1px solid rgba(176,141,87,0.62);
       box-shadow: inset 0 1px 3px rgba(32,24,23,0.06);
     }
-.vcsh-banner-pill span { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vcsh-banner-pill span { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
 .vcsh-copied-chip {
       padding: 8px 16px; border-radius: 999px;
       background: #efe2c8; border: 1px solid var(--vc-champagne);
@@ -346,7 +346,7 @@
       min-width: 0; max-width: 100%; overflow: hidden;
       border-radius: 10px; background: #efe1c6; border: 1px solid rgba(176,141,87,0.45);
     }
-.vtsx-url { flex: 1 1 0; width: 0; min-width: 0; font-size: 12.5px; color: var(--vc-espresso); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtsx-url { flex: 1 1 0; width: 0; min-width: 0; font-size: 12.5px; color: var(--vc-espresso); overflow-wrap: anywhere; }
 .vtsx-copy-btn {
       height: 32px; padding: 0 14px; border-radius: 7px; border: 1px solid var(--vc-antique-gold);
       background: linear-gradient(180deg, #5e1d22 0%, #3b1316 100%); color: #f5dfb0;
@@ -3672,32 +3672,29 @@
   font-weight: 700;
 }
 
-@media (max-width: 639.98px) {
-  .vc-crumb,
-  .lsh-breadcrumb,
-  .veh-breadcrumb {
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 10px;
-    gap: 3px 4px;
-    flex-wrap: nowrap;
+/* Phones: one breadcrumb for every page. Always one line; a long last name ends in dots, and
+   "Tools" steps aside when there are three links before it. */
+@media (max-width: 767.98px) {
+  nav:is(.vc-crumb, .hn-crumbs, .lsh-breadcrumb, .veh-breadcrumb) {
+    display: inline-flex !important; flex-wrap: nowrap; align-items: center; gap: 7px;
+    width: fit-content; max-width: 100%; min-width: 0; margin: 0 0 14px; padding: 7px 14px 7px 11px;
+    border: 1px solid rgba(215, 189, 145, 0.42); border-radius: 999px;
+    background: linear-gradient(180deg, rgba(46, 16, 19, 0.86) 0%, rgba(28, 9, 11, 0.9) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.14);
+    font-family: var(--vc-font-sans); font-size: 12px; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: #f8f3ea;
   }
-  .vc-crumb a,
-  .lsh-breadcrumb a,
-  .veh-breadcrumb a,
-  .vc-crumb > span:last-child:not([aria-hidden="true"]),
-  .lsh-breadcrumb > span:last-child:not([aria-hidden="true"]),
-  .veh-breadcrumb > span:last-child:not([aria-hidden="true"]) {
-    white-space: nowrap;
+  nav:is(.vc-crumb, .hn-crumbs, .lsh-breadcrumb, .veh-breadcrumb) a { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; color: #f8f3ea; font-weight: 500; white-space: nowrap; }
+  nav:is(.vc-crumb, .hn-crumbs, .lsh-breadcrumb, .veh-breadcrumb) > span:last-child:not([aria-hidden="true"]) {
+    flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: var(--vc-font-sans); font-size: 12px; font-weight: 700; line-height: 1.35; color: #f3dfad;
   }
-  .vc-crumb a:nth-of-type(2),
-  .lsh-breadcrumb a:nth-of-type(2),
-  .veh-breadcrumb a:nth-of-type(2),
-  .vc-crumb a:nth-of-type(2) + span[aria-hidden="true"],
-  .lsh-breadcrumb a:nth-of-type(2) + span[aria-hidden="true"],
-  .veh-breadcrumb a:nth-of-type(2) + span[aria-hidden="true"] {
-    display: none;
-  }
+  nav:is(.vc-crumb, .hn-crumbs, .lsh-breadcrumb, .veh-breadcrumb):has(> a:nth-of-type(3)) > a:nth-of-type(2),
+  nav:is(.vc-crumb, .hn-crumbs, .lsh-breadcrumb, .veh-breadcrumb):has(> a:nth-of-type(3)) > a:nth-of-type(2) + span[aria-hidden="true"] { display: none; }
+  nav.hn-crumbs a svg { color: #dfbe83; }
+  nav.hn-crumbs .sep { width: 5px; height: 5px; margin: 0 2px 0 0; border: 0; border-top: 1.4px solid #dfbe83; border-right: 1.4px solid #dfbe83; background: none; }
+
+  /* Words cover the whole width of a phone header, so the whole photo is shaded, not only its left side. */
+  main [class*="-hero"] > [class*="-hero-scrim"]:not(.hn-hero-scrim) { background: linear-gradient(180deg, rgba(28, 8, 11, 0.74) 0%, rgba(28, 8, 11, 0.8) 100%); }
 }
 
 /* ============================================================================
@@ -4810,17 +4807,19 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 15%, #000 34%, #000 100%) !important;
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.42) 15%, #000 34%, #000 100%) !important;
 }
-:is(
-  .veh-hero-scrim, .lsh-hero-scrim, .lp-hero-scrim, .ch-hero-scrim,
-  .dn-hero-scrim, .lc-hero-scrim, .lm-hero-scrim, .ba-hero-scrim, .ln-hero-scrim
-) {
-  background: linear-gradient(
-    90deg,
-    rgba(28, 8, 11, 0.92) 0%,
-    rgba(36, 10, 14, 0.72) 30%,
-    rgba(40, 12, 16, 0.14) 56%,
-    rgba(24, 7, 10, 0) 78%
-  ) !important;
+@media (min-width: 768px) {
+  :is(
+    .veh-hero-scrim, .lsh-hero-scrim, .lp-hero-scrim, .ch-hero-scrim,
+    .dn-hero-scrim, .lc-hero-scrim, .lm-hero-scrim, .ba-hero-scrim, .ln-hero-scrim
+  ) {
+    background: linear-gradient(
+      90deg,
+      rgba(28, 8, 11, 0.92) 0%,
+      rgba(36, 10, 14, 0.72) 30%,
+      rgba(40, 12, 16, 0.14) 56%,
+      rgba(24, 7, 10, 0) 78%
+    ) !important;
+  }
 }
 @media (max-width: 1023.98px) {
   :is(
@@ -4861,4 +4860,12 @@
 ) button:focus-visible {
   outline: none !important;
   box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.28) !important;
+}
+
+/* The smallest phones: the whole year must be readable in its box */
+@media (max-width: 360px) {
+  .vcbp-trigger { padding: 8px 6px 8px 8px; gap: 3px; }
+  .vcbp-trigger-val, .vcbp-trigger-val.is-empty { font-size: 13px; letter-spacing: 0; }
+  .vcbp-trigger-kicker { letter-spacing: 0.06em; }
+  .vcbp-trigger > svg { width: 12px; height: 12px; }
 }

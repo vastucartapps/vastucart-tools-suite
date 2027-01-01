@@ -716,13 +716,6 @@ export default function LoShuResultView({ locale }: { locale: 'en' | 'hi' }) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस पठन के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह जानकारी केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ प्राचीन परंपराओं पर आधारित हैं और पेशेवर सलाह का स्थान नहीं लेतीं। महत्वपूर्ण निर्णय योग्य विशेषज्ञ की सलाह से लें।'
-            : 'For educational and informational purposes only. These calculations are based on ancient traditions and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूरा अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/nakshatra' : `https://www.vastucart.in/${locale}/tools/nakshatra`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/nakshatra/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/nakshatra.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/nakshatra/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/nakshatra.jpg'] },
   };
 }
 
@@ -63,7 +64,7 @@ export default async function NakshatraPage({ params }: Props) {
         categoryName={isHi ? 'वैदिक ज्योतिष' : 'Vedic Astrology'}
         categorySlug="astrology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/nakshatra/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/nakshatra.jpg"
       />
 
       <section className="b1-hero">
@@ -144,17 +145,15 @@ export default async function NakshatraPage({ params }: Props) {
         considers={isHi ? ['लाहिरी अयनांश 27 नक्षत्र', 'पाद (1–4) विभाजन', 'अधिष्ठात्री देवता व ग्रह'] : ['Lahiri 27-star lunar zodiac', 'Exact 3°20′ pada quarter', 'Ruling deity & dasha lord']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। पाद लगभग हर 6 घंटे में बदलता है।' : 'For educational and informational purposes only — each pada shifts roughly every 6 hours.'}
-        samplePlate="ROHINI"
-        sampleTiles={[{ ch: 'N', val: 4 }, { ch: 'P', val: 2 }, { ch: 'G', val: 2 }]}
-        sampleCoreNumber="4"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="nakshatra" locale={locale} />
       </div>
 
+      <ToolGuide slug="nakshatra" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'जन्म नक्षत्र, पाद, नाम अक्षर और विवाह मिलान से जुड़े प्रश्न।' : 'Common questions about birth nakshatra, pada & naming syllables.'}
@@ -193,9 +192,6 @@ export default async function NakshatraPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

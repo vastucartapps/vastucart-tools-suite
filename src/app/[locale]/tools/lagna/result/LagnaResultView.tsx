@@ -1,5 +1,6 @@
 'use client';
 
+import { getToolArt } from '@/lib/tools/tool-art';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { calculateFullChart, type BirthDetails } from '@/lib/astrology';
@@ -201,7 +202,7 @@ export function LagnaResultView({ locale }: Props) {
           { id: 'kundli', name: isHi ? 'जन्म कुंडली' : 'Free Janam Kundli', description: isHi ? 'पूर्ण वैदिक चार्ट।' : 'D-1, D-9, D-10 & dashas.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/kundli' : '/tools/kundli', imageSrc: '/images/dynamic/tools/kundali/hero.webp' },
           { id: 'moon-sign', name: isHi ? 'चंद्र राशि' : 'Moon Sign', description: isHi ? 'जन्म चंद्र राशि।' : 'Vedic Rashi & traits.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/moon-sign' : '/tools/moon-sign', imageSrc: '/images/dynamic/tools/moon-sign/hero.webp' },
           { id: 'nakshatra', name: isHi ? 'नक्षत्र' : 'Nakshatra', description: isHi ? 'जन्म नक्षत्र व पाद।' : 'Birth star & deity.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/nakshatra' : '/tools/nakshatra', imageSrc: '/images/dynamic/tools/nakshatra/hero.webp' },
-          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Recommender', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Ascendant stone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: '/images/blog/gemstone-recommender/hero.webp' },
+          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Recommender', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Ascendant stone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: getToolArt('gemstone-recommender') },
         ]}
         exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'}
         allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'}
@@ -211,9 +212,6 @@ export function LagnaResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

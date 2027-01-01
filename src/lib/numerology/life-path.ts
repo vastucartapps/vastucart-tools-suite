@@ -109,7 +109,7 @@ export const LIFE_PATH_MEANINGS: Record<number, LifePathMeaning> = {
     ],
     compatibleNumbers: [1, 5, 7],
     celebrities: [
-      { name: 'Elon Musk', profession: 'Entrepreneur' },
+      { name: 'Tom Hanks', profession: 'Actor' },
       { name: 'Martin Luther King Jr.', profession: 'Activist' },
       { name: 'Lady Gaga', profession: 'Singer' },
     ],
@@ -405,7 +405,7 @@ export const LIFE_PATH_MEANINGS: Record<number, LifePathMeaning> = {
     compatibleNumbers: [3, 6, 9],
     celebrities: [
       { name: 'John Lennon', profession: 'Musician' },
-      { name: 'Meryl Streep', profession: 'Actress' },
+      { name: 'Albert Einstein', profession: 'Physicist' },
       { name: 'Eddie Murphy', profession: 'Actor/Comedian' },
     ],
     lifePhases: {
@@ -640,7 +640,7 @@ export const LIFE_PATH_MEANINGS: Record<number, LifePathMeaning> = {
     ],
     compatibleNumbers: [2, 4, 6],
     celebrities: [
-      { name: 'Barack Obama', profession: 'President' },
+      { name: 'Bill Clinton', profession: 'President' },
       { name: 'Orlando Bloom', profession: 'Actor' },
       { name: 'Mozart', profession: 'Composer' },
     ],
@@ -700,7 +700,7 @@ export const LIFE_PATH_MEANINGS: Record<number, LifePathMeaning> = {
     compatibleNumbers: [4, 6, 8],
     celebrities: [
       { name: 'Paul McCartney', profession: 'Musician' },
-      { name: 'Bill Clinton', profession: 'President' },
+      { name: 'Dalai Lama', profession: 'Spiritual Leader' },
       { name: 'Dean Martin', profession: 'Entertainer' },
     ],
     lifePhases: {
@@ -758,9 +758,7 @@ export const LIFE_PATH_MEANINGS: Record<number, LifePathMeaning> = {
     ],
     compatibleNumbers: [6, 9, 11],
     celebrities: [
-      { name: 'Albert Einstein', profession: 'Physicist' },
-      { name: 'Dalai Lama', profession: 'Spiritual Leader' },
-      { name: 'Stephen King', profession: 'Author' },
+      { name: 'Meryl Streep', profession: 'Actress' },
     ],
     lifePhases: {
       youth: {

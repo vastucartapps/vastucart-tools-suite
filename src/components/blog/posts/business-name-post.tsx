@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Link } from '@/i18n/navigation';
 import {
@@ -31,7 +29,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   StatsCard
 } from '../blog-content';
 
@@ -41,35 +38,35 @@ interface BusinessNamePostProps {
 
 export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
   return (
-    <article className="prose prose-lg max-w-none">
+    <article>
       {/* Introduction */}
-      <div className="bg-gradient-to-br from-deepteal-50 to-warmaccent-50 rounded-2xl p-8 mb-12 border border-deepteal-100">
-        <p className="text-xl text-gray-700 mb-6 leading-relaxed">
-          <strong className="text-deepteal-800">&quot;Does my business name affect my success? Should I change it?&quot;</strong>
+      <div className="rd-card mb-12">
+        <p>
+          <strong>&quot;Does my business name affect my success? Should I change it?&quot;</strong>
         </p>
-        <p className="text-gray-700 mb-6">
-          Here&apos;s what successful entrepreneurs know: <strong className="text-deepteal-700">Your business name carries numerological vibration that directly influences company growth, profitability, and market success.</strong>
+        <p>
+          Here&apos;s what successful entrepreneurs know: <strong>Your business name carries numerological vibration that directly influences company growth, profitability, and market success.</strong>
         </p>
-        <p className="text-gray-700 mb-4">
+        <p>
           Your <strong>Business Name</strong> isn&apos;t arbitrary. Every letter vibrates at a frequency that either:
         </p>
         <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-            <p className="text-green-800 font-medium flex items-center gap-2">
+          <div className="rd-card rd-card--good">
+            <p className="rd-yes flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5" />
               Attracts customers, success, rapid growth (lucky names)
             </p>
           </div>
-          <div className="bg-red-50 rounded-xl p-4 border border-red-200">
-            <p className="text-red-800 font-medium flex items-center gap-2">
+          <div className="rd-card rd-card--warn">
+            <p className="rd-no flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
               Repels customers, creates obstacles, limits growth (unlucky names)
             </p>
           </div>
         </div>
         <HighlightBox type="tip">
-          <p className="font-bold text-deepteal-800 mb-2">The Power of Business Numerology</p>
-          <p className="text-gray-700">A good name is easy to say, spell and remember. Numerology adds a check of its total against your birth date.</p>
+          <p>The Power of Business Numerology</p>
+          <p>A good name is easy to say, spell and remember. Numerology adds a check of its total against your birth date.</p>
         </HighlightBox>
       </div>
 
@@ -83,26 +80,21 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       />
 
       {/* What is Business Name Numerology */}
-      <section id="what-is-business" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="what-is-business">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Building2 className="w-5 h-5" />
           </span>
           What is Business Name Numerology?
         </h2>
 
-        <p className="text-gray-700 mb-6">
-          Your <Link href="/tools/business-name" className="text-warmaccent-600 hover:underline font-semibold">Business Name&apos;s</Link> luck is calculated by reducing all letters to a single number (1-9).
+        <p>
+          Your <Link href="/tools/business-name">Business Name&apos;s</Link> luck is calculated by reducing all letters to a single number (1-9).
         </p>
 
-        <BlogImage
-          src="/images/blog/business-name/hero.webp"
-          alt="Business Name Numerology - Company Success Through Name Vibration"
-          caption="Your business name broadcasts a frequency that attracts or repels success"
-        />
 
-        <InfoCard title="How It Works" variant="deepteal">
-          <p className="text-gray-700 mb-4">
+        <InfoCard title="How It Works">
+          <p>
             Your company name vibrates at a frequency. That frequency either attracts or repels:
           </p>
           <FeatureList
@@ -117,108 +109,102 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
         </InfoCard>
 
         <div className="grid md:grid-cols-3 gap-4 my-8">
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-5 border border-amber-200 text-center">
-            <Megaphone className="w-8 h-8 text-amber-600 mx-auto mb-2" />
-            <h4 className="font-bold text-amber-800 mb-1">Radio Broadcast</h4>
-            <p className="text-sm text-gray-700">Your business name broadcasts a frequency</p>
+          <div className="rd-card text-center">
+            <Megaphone className="w-8 h-8 mx-auto mb-2" />
+            <h4>Radio Broadcast</h4>
+            <p className="rd-small">Your business name broadcasts a frequency</p>
           </div>
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-5 border border-deepteal-200 text-center">
-            <Target className="w-8 h-8 text-deepteal-600 mx-auto mb-2" />
-            <h4 className="font-bold text-deepteal-800 mb-1">Magnet</h4>
-            <p className="text-sm text-gray-700">That frequency attracts aligned customers</p>
+          <div className="rd-card text-center">
+            <Target className="w-8 h-8 mx-auto mb-2" />
+            <h4>Magnet</h4>
+            <p className="rd-small">That frequency attracts aligned customers</p>
           </div>
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-5 border border-warmaccent-200 text-center">
-            <Zap className="w-8 h-8 text-warmaccent-600 mx-auto mb-2" />
-            <h4 className="font-bold text-warmaccent-800 mb-1">Energy</h4>
-            <p className="text-sm text-gray-700">The vibe influences business outcomes</p>
+          <div className="rd-card text-center">
+            <Zap className="w-8 h-8 mx-auto mb-2" />
+            <h4>Energy</h4>
+            <p className="rd-small">The vibe influences business outcomes</p>
           </div>
         </div>
 
         <HighlightBox type="note">
-          <p className="font-bold text-deepteal-800 mb-2">समझें हिंदी में</p>
-          <p className="text-gray-700 italic">&quot;Business name ka vibration matlab aapke brand ki personality. Agar name lucky hai toh customers naturally attract hote hain, sales aasan hote hain, growth natural rehti hai. Agar unlucky hai toh constant struggle rehta hai.&quot;</p>
+          <p>समझें हिंदी में</p>
+          <p>&quot;Business name ka vibration matlab aapke brand ki personality. Agar name lucky hai toh customers naturally attract hote hain, sales aasan hote hain, growth natural rehti hai. Agar unlucky hai toh constant struggle rehta hai.&quot;</p>
         </HighlightBox>
       </section>
 
       <SectionDivider />
 
       {/* How to Calculate */}
-      <section id="how-to-calculate" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="how-to-calculate">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Calculator className="w-5 h-5" />
           </span>
           How to Calculate Your Business Name Number
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Simple formula: Add all letters (A=1, Z=26), reduce to single number (1-9).
         </p>
 
-        <BlogImage
-          src="/images/blog/business-name/process.webp"
-          alt="Business Name Calculation Process"
-          caption="Step-by-step process to calculate your business name number"
-        />
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-6 border border-deepteal-200">
-            <h4 className="font-bold text-deepteal-800 mb-3 flex items-center gap-2">
+          <div className="rd-card">
+            <h4 className="flex items-center gap-2">
               <Hash className="w-5 h-5" />
               Example 1: APPLE
             </h4>
-            <div className="bg-white/80 rounded-lg p-4 font-mono text-sm">
-              <p className="text-gray-700">A(1) + P(7) + P(7) + L(3) + E(5)</p>
-              <p className="text-gray-700">= 1 + 7 + 7 + 3 + 5 = 23</p>
-              <p className="text-deepteal-700 font-bold">= 2 + 3 = 5</p>
+            <div className="rd-card">
+              <p>A(1) + P(7) + P(7) + L(3) + E(5)</p>
+              <p>= 1 + 7 + 7 + 3 + 5 = 23</p>
+              <p>= 2 + 3 = 5</p>
             </div>
           </div>
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-6 border border-amber-200">
-            <h4 className="font-bold text-amber-800 mb-3 flex items-center gap-2">
+          <div className="rd-card">
+            <h4 className="flex items-center gap-2">
               <Hash className="w-5 h-5" />
               Example 2: AMAZON
             </h4>
-            <div className="bg-white/80 rounded-lg p-4 font-mono text-sm">
-              <p className="text-gray-700">A(1) + M(4) + A(1) + Z(8) + O(6) + N(5)</p>
-              <p className="text-gray-700">= 1 + 4 + 1 + 8 + 6 + 5 = 25</p>
-              <p className="text-amber-700 font-bold">= 2 + 5 = 7</p>
+            <div className="rd-card">
+              <p>A(1) + M(4) + A(1) + Z(8) + O(6) + N(5)</p>
+              <p>= 1 + 4 + 1 + 8 + 6 + 5 = 25</p>
+              <p>= 2 + 5 = 7</p>
             </div>
           </div>
         </div>
 
-        <InfoCard title="Step-by-Step Process" variant="highlight">
+        <InfoCard title="Step-by-Step Process">
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-sm font-bold flex-shrink-0">1</span>
-              <p className="text-gray-700">Write your company name</p>
+              <span className="rd-seal rd-seal--s">1</span>
+              <p>Write your company name</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-sm font-bold flex-shrink-0">2</span>
-              <p className="text-gray-700">Convert each letter to number (A=1, B=2... Z=26)</p>
+              <span className="rd-seal rd-seal--s">2</span>
+              <p>Convert each letter to number (A=1, B=2... Z=26)</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-sm font-bold flex-shrink-0">3</span>
-              <p className="text-gray-700">Reduce two-digit numbers (16→1+6=7)</p>
+              <span className="rd-seal rd-seal--s">3</span>
+              <p>Reduce two-digit numbers (16→1+6=7)</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-sm font-bold flex-shrink-0">4</span>
-              <p className="text-gray-700">Add all numbers together</p>
+              <span className="rd-seal rd-seal--s">4</span>
+              <p>Add all numbers together</p>
             </div>
             <div className="flex items-start gap-3">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full bg-warmaccent-500 text-white text-sm font-bold flex-shrink-0">5</span>
-              <p className="text-gray-700">Reduce to single digit (1-9)</p>
+              <span className="rd-seal rd-seal--s">5</span>
+              <p>Reduce to single digit (1-9)</p>
             </div>
           </div>
         </InfoCard>
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-center my-8">
-          <h3 className="text-2xl font-bold text-white mb-3">Analyze Your Business Name</h3>
-          <p className="text-deepteal-50 mb-6">Discover your company name&apos;s success vibration instantly</p>
+        <div className="rd-card text-center my-8">
+          <h3>Analyze Your Business Name</h3>
+          <p>Discover your company name&apos;s success vibration instantly</p>
           <Link
             href="/tools/business-name"
-            className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-3 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg"
-          >
+            className="rd-btn">
             Analyze Business Name Now
             <ArrowRight className="w-5 h-5" />
           </Link>
@@ -228,276 +214,271 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       <SectionDivider />
 
       {/* Business Numbers 1-9 Explained */}
-      <section id="business-numbers" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="business-numbers">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Hash className="w-5 h-5" />
           </span>
           Business Numbers 1-9 Explained
         </h2>
 
-        <p className="text-gray-700 mb-8">
+        <p>
           Each number creates different business dynamics. Understanding your name&apos;s number helps optimize growth strategy.
         </p>
 
-        <BlogImage
-          src="/images/blog/business-name/reference.webp"
-          alt="Business Number Reference Chart"
-          caption="Complete reference guide for business name numbers 1-9"
-        />
 
         <div className="grid gap-6 my-8">
           {/* Number 1 */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Crown className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-amber-800 text-lg mb-2">Number 1: Leadership & Innovation</h3>
-                <p className="text-gray-700 text-sm mb-4">First mover, innovation, independence - market leaders are born under this number.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Market leadership & pioneer status</span>
+                <h3>Number 1: Leadership & Innovation</h3>
+                <p className="rd-small">First mover, innovation, independence - market leaders are born under this number.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Market leadership & pioneer status</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Innovation recognition & authority</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Innovation recognition & authority</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-amber-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Tech, startups, consulting, coaching</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Tech, startups, consulting, coaching</span>
                   </div>
                 </div>
-                <p className="text-xs text-amber-600 mt-3 italic font-medium">Growth: Fast initiation with competitive advantage</p>
+                <p className="rd-small mt-3">Growth: Fast initiation with competitive advantage</p>
               </div>
             </div>
           </div>
 
           {/* Number 2 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Users className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-deepteal-800 text-lg mb-2">Number 2: Partnership & Collaboration</h3>
-                <p className="text-gray-700 text-sm mb-4">Cooperation, partnerships, relationships - thrives through connections.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Strong partnerships & network growth</span>
+                <h3>Number 2: Partnership & Collaboration</h3>
+                <p className="rd-small">Cooperation, partnerships, relationships - thrives through connections.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Strong partnerships & network growth</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Customer loyalty & team harmony</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Customer loyalty & team harmony</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-deepteal-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> HR, events, consulting, networking</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> HR, events, consulting, networking</span>
                   </div>
                 </div>
-                <p className="text-xs text-deepteal-600 mt-3 italic font-medium">Growth: Steady through partnerships</p>
+                <p className="rd-small mt-3">Growth: Steady through partnerships</p>
               </div>
             </div>
           </div>
 
           {/* Number 3 */}
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border border-warmaccent-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-warmaccent-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Megaphone className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-warmaccent-800 text-lg mb-2">Number 3: Marketing & Visibility</h3>
-                <p className="text-gray-700 text-sm mb-4">Communication, marketing, visibility - natural brand builders.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-warmaccent-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Marketing success & social media presence</span>
+                <h3>Number 3: Marketing & Visibility</h3>
+                <p className="rd-small">Communication, marketing, visibility - natural brand builders.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Marketing success & social media presence</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Brand visibility & customer engagement</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Brand visibility & customer engagement</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-warmaccent-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Creative agencies, entertainment, social media</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Creative agencies, entertainment, social media</span>
                   </div>
                 </div>
-                <p className="text-xs text-warmaccent-600 mt-3 italic font-medium">Growth: Rapid through marketing (Rank #4)</p>
+                <p className="rd-small mt-3">Growth: Rapid through marketing (Rank #4)</p>
               </div>
             </div>
           </div>
 
           {/* Number 4 */}
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-gray-500 to-gray-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Shield className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-gray-800 text-lg mb-2">Number 4: Stability & Systems</h3>
-                <p className="text-gray-700 text-sm mb-4">Foundation, systems, reliability - built to last.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-gray-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">System efficiency & reliable operations</span>
+                <h3>Number 4: Stability & Systems</h3>
+                <p className="rd-small">Foundation, systems, reliability - built to last.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>System efficiency & reliable operations</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Customer trust & long-term stability</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Customer trust & long-term stability</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-gray-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Construction, finance, operations, manufacturing</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Construction, finance, operations, manufacturing</span>
                   </div>
                 </div>
-                <p className="text-xs text-gray-600 mt-3 italic font-medium">Growth: Steady and sustainable (Rank #3)</p>
+                <p className="rd-small mt-3">Growth: Steady and sustainable (Rank #3)</p>
               </div>
             </div>
           </div>
 
           {/* Number 5 */}
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Shuffle className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-orange-800 text-lg mb-2">Number 5: Flexibility & Expansion</h3>
-                <p className="text-gray-700 text-sm mb-4">Change, variety, expansion - adaptable and dynamic.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-orange-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Multiple revenue streams & market expansion</span>
+                <h3>Number 5: Flexibility & Expansion</h3>
+                <p className="rd-small">Change, variety, expansion - adaptable and dynamic.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Multiple revenue streams & market expansion</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <AlertTriangle className="w-4 h-4 text-orange-600" />
-                    <span className="text-gray-700">Can be unstable, focus may scatter</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4" />
+                    <span>Can be unstable, focus may scatter</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-orange-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Trading, e-commerce, consulting, services</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Trading, e-commerce, consulting, services</span>
                   </div>
                 </div>
-                <p className="text-xs text-orange-600 mt-3 italic font-medium">Growth: Variable but expansive (Challenging)</p>
+                <p className="rd-small mt-3">Growth: Variable but expansive (Challenging)</p>
               </div>
             </div>
           </div>
 
           {/* Number 6 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Heart className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-deepteal-800 text-lg mb-2">Number 6: Service & Customer Care</h3>
-                <p className="text-gray-700 text-sm mb-4">Service, responsibility, care - customer-first businesses.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-deepteal-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Customer loyalty & service reputation</span>
+                <h3>Number 6: Service & Customer Care</h3>
+                <p className="rd-small">Service, responsibility, care - customer-first businesses.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Customer loyalty & service reputation</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Community support & ethical image</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Community support & ethical image</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-deepteal-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Hospitality, healthcare, retail, beauty</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Hospitality, healthcare, retail, beauty</span>
                   </div>
                 </div>
-                <p className="text-xs text-deepteal-600 mt-3 italic font-medium">Growth: Through customer satisfaction</p>
+                <p className="rd-small mt-3">Growth: Through customer satisfaction</p>
               </div>
             </div>
           </div>
 
           {/* Number 7 */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Brain className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-amber-800 text-lg mb-2">Number 7: Expertise & Analysis</h3>
-                <p className="text-gray-700 text-sm mb-4">Knowledge, expertise, analysis - premium positioning.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-amber-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Expert positioning & research credibility</span>
+                <h3>Number 7: Expertise & Analysis</h3>
+                <p className="rd-small">Knowledge, expertise, analysis - premium positioning.</p>
+                <div className="rd-card space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Expert positioning & research credibility</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700">Quality reputation & premium pricing possible</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <CheckCircle2 className="rd-yes w-4 h-4" />
+                    <span>Quality reputation & premium pricing possible</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-amber-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Consulting, education, research, analysis</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    <span><strong>Best for:</strong> Consulting, education, research, analysis</span>
                   </div>
                 </div>
-                <p className="text-xs text-amber-600 mt-3 italic font-medium">Growth: Through reputation building (niche market)</p>
+                <p className="rd-small mt-3">Growth: Through reputation building (niche market)</p>
               </div>
             </div>
           </div>
 
           {/* Number 8 - HIGHEST */}
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border-2 border-green-400 shadow-md hover:shadow-lg transition-shadow relative overflow-hidden">
-            <div className="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+          <div className="rd-card rd-card--good relative">
+            <div className="rd-chip">
               RANK #1 - HIGHEST
             </div>
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-green-500 to-green-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <DollarSign className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-green-800 text-lg mb-2">Number 8: Wealth & Power</h3>
-                <p className="text-gray-700 text-sm mb-4">Money, power, success - the ultimate business number.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-green-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Star className="w-4 h-4 text-green-600 fill-green-600" />
-                    <span className="text-gray-700 font-semibold">Profit maximization & financial success</span>
+                <h3>Number 8: Wealth & Power</h3>
+                <p className="rd-small">Money, power, success - the ultimate business number.</p>
+                <div className="rd-card rd-card--good space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <Star className="rd-yes w-4 h-4" />
+                    <span>Profit maximization & financial success</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Star className="w-4 h-4 text-green-600 fill-green-600" />
-                    <span className="text-gray-700 font-semibold">Market dominance & rapid scaling</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Star className="rd-yes w-4 h-4" />
+                    <span>Market dominance & rapid scaling</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-green-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Finance, real estate, commerce, trading</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="rd-yes w-4 h-4" />
+                    <span><strong>Best for:</strong> Finance, real estate, commerce, trading</span>
                   </div>
                 </div>
-                <p className="text-xs text-green-600 mt-3 italic font-bold">Growth: RAPID growth and profitability - BEST for business!</p>
+                <p className="rd-small rd-yes mt-3">Growth: RAPID growth and profitability - BEST for business!</p>
               </div>
             </div>
           </div>
 
           {/* Number 9 */}
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 border border-red-200 shadow-sm hover:shadow-md transition-shadow">
+          <div className="rd-card rd-card--warn">
             <div className="flex items-start gap-4">
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-red-600 text-white flex-shrink-0 shadow-md">
+              <div className="rd-seal rd-seal--l">
                 <Sparkles className="w-7 h-7" />
               </div>
               <div className="flex-1">
-                <h3 className="font-bold text-red-800 text-lg mb-2">Number 9: Vision & Transformation</h3>
-                <p className="text-gray-700 text-sm mb-4">Vision, completion, transformation - disruptive innovators.</p>
-                <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-2 border border-red-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <AlertTriangle className="w-4 h-4 text-red-600" />
-                    <span className="text-gray-700">Innovative vision but constant transformation</span>
+                <h3>Number 9: Vision & Transformation</h3>
+                <p className="rd-small">Vision, completion, transformation - disruptive innovators.</p>
+                <div className="rd-card rd-card--warn space-y-2">
+                  <div className="rd-small flex items-center gap-2">
+                    <AlertTriangle className="rd-no w-4 h-4" />
+                    <span>Innovative vision but constant transformation</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <AlertTriangle className="w-4 h-4 text-red-600" />
-                    <span className="text-gray-700">Cycle completion - major changes expected</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <AlertTriangle className="rd-no w-4 h-4" />
+                    <span>Cycle completion - major changes expected</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    <Target className="w-4 h-4 text-red-600" />
-                    <span className="text-gray-700"><strong>Best for:</strong> Tech disruption, innovation, consulting</span>
+                  <div className="rd-small flex items-center gap-2">
+                    <Target className="rd-no w-4 h-4" />
+                    <span><strong>Best for:</strong> Tech disruption, innovation, consulting</span>
                   </div>
                 </div>
-                <p className="text-xs text-red-600 mt-3 italic font-medium">Growth: Transformational but unstable (Challenging)</p>
+                <p className="rd-small rd-no mt-3">Growth: Transformational but unstable (Challenging)</p>
               </div>
             </div>
           </div>
@@ -507,25 +488,20 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       <SectionDivider />
 
       {/* Best Names for Business Growth */}
-      <section id="best-names" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="best-names">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <TrendingUp className="w-5 h-5" />
           </span>
           Best Numbers for Business Growth
         </h2>
 
-        <BlogImage
-          src="/images/blog/business-name/case-study.webp"
-          alt="Successful Business Name Case Studies"
-          caption="Real examples of businesses thriving with lucky name numbers"
-        />
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
-          <div className="bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-6 border-2 border-green-400">
+          <div className="rd-card rd-card--good">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 text-white font-bold">1</span>
-              <h4 className="font-bold text-green-800 text-lg">RANK 1: Number 8</h4>
+              <span className="rd-seal">1</span>
+              <h4>RANK 1: Number 8</h4>
             </div>
             <FeatureList
               items={[
@@ -538,10 +514,10 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
             />
           </div>
 
-          <div className="bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl p-6 border-2 border-amber-400">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-amber-500 text-white font-bold">2</span>
-              <h4 className="font-bold text-amber-800 text-lg">RANK 2: Number 1</h4>
+              <span className="rd-seal">2</span>
+              <h4>RANK 2: Number 1</h4>
             </div>
             <FeatureList
               items={[
@@ -554,10 +530,10 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
             />
           </div>
 
-          <div className="bg-gradient-to-br from-deepteal-100 to-deepteal-200 rounded-2xl p-6 border-2 border-deepteal-400">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-deepteal-500 text-white font-bold">3</span>
-              <h4 className="font-bold text-deepteal-800 text-lg">RANK 3: Number 4</h4>
+              <span className="rd-seal">3</span>
+              <h4>RANK 3: Number 4</h4>
             </div>
             <FeatureList
               items={[
@@ -570,10 +546,10 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
             />
           </div>
 
-          <div className="bg-gradient-to-br from-warmaccent-100 to-warmaccent-200 rounded-2xl p-6 border-2 border-warmaccent-400">
+          <div className="rd-card">
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 flex items-center justify-center rounded-full bg-warmaccent-500 text-white font-bold">4</span>
-              <h4 className="font-bold text-warmaccent-800 text-lg">RANK 4: Number 3</h4>
+              <span className="rd-seal">4</span>
+              <h4>RANK 4: Number 3</h4>
             </div>
             <FeatureList
               items={[
@@ -591,78 +567,78 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       <SectionDivider />
 
       {/* Names That Limit Growth */}
-      <section id="limiting-names" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-red-100 text-red-600">
+      <section id="limiting-names">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <TrendingDown className="w-5 h-5" />
           </span>
           Numbers That May Limit Growth
         </h2>
 
         <HighlightBox type="warning">
-          <p className="font-bold text-amber-800 mb-2">Not Disastrous - Just Challenging</p>
-          <p className="text-gray-700">These numbers aren&apos;t bad, they just require more effort and specific strategies to succeed. Many businesses thrive with these numbers by leveraging their unique strengths.</p>
+          <p>Not Disastrous - Just Challenging</p>
+          <p>These numbers aren&apos;t bad, they just require more effort and specific strategies to succeed. Many businesses thrive with these numbers by leveraging their unique strengths.</p>
         </HighlightBox>
 
         <div className="grid md:grid-cols-3 gap-6 my-8">
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-6 border border-amber-200">
+          <div className="rd-card">
             <div className="text-center mb-4">
-              <span className="w-12 h-12 flex items-center justify-center rounded-full bg-amber-500 text-white text-xl font-bold mx-auto">2</span>
+              <span className="rd-seal rd-seal--l mx-auto">2</span>
             </div>
-            <h4 className="font-bold text-amber-800 text-center mb-3">Number 2</h4>
-            <ul className="text-sm text-gray-700 space-y-2">
+            <h4 className="text-center">Number 2</h4>
+            <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Partnership dependent
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Slower independent growth
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Collaborative but not dominant
               </li>
             </ul>
           </div>
 
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-6 border border-orange-200">
+          <div className="rd-card">
             <div className="text-center mb-4">
-              <span className="w-12 h-12 flex items-center justify-center rounded-full bg-orange-500 text-white text-xl font-bold mx-auto">5</span>
+              <span className="rd-seal rd-seal--l mx-auto">5</span>
             </div>
-            <h4 className="font-bold text-orange-800 text-center mb-3">Number 5</h4>
-            <ul className="text-sm text-gray-700 space-y-2">
+            <h4 className="text-center">Number 5</h4>
+            <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Variable, unpredictable
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Scattered focus
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="w-4 h-4 mt-0.5" />
                 Growth inconsistency
               </li>
             </ul>
           </div>
 
-          <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border border-red-200">
+          <div className="rd-card rd-card--warn">
             <div className="text-center mb-4">
-              <span className="w-12 h-12 flex items-center justify-center rounded-full bg-red-500 text-white text-xl font-bold mx-auto">9</span>
+              <span className="rd-seal rd-seal--l mx-auto">9</span>
             </div>
-            <h4 className="font-bold text-red-800 text-center mb-3">Number 9</h4>
-            <ul className="text-sm text-gray-700 space-y-2">
+            <h4 className="text-center">Number 9</h4>
+            <ul className="space-y-2">
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="rd-no w-4 h-4 mt-0.5" />
                 Constant transformation
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="rd-no w-4 h-4 mt-0.5" />
                 Endings/completions
               </li>
               <li className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                <AlertTriangle className="rd-no w-4 h-4 mt-0.5" />
                 Instability risk
               </li>
             </ul>
@@ -673,36 +649,31 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       <SectionDivider />
 
       {/* Name Optimization Strategy */}
-      <section id="optimization" className="mb-16 scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="optimization">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Lightbulb className="w-5 h-5" />
           </span>
           Name Optimization Strategies
         </h2>
 
-        <p className="text-gray-700 mb-8">
+        <p>
           If your current business name has a challenging number, here are common strategies to optimize without completely rebranding.
         </p>
 
-        <BlogImage
-          src="/images/blog/business-name/guide.webp"
-          alt="Business Name Optimization Guide"
-          caption="Four strategies to optimize your business name for success"
-        />
 
         <div className="space-y-6 my-8">
           {/* Strategy 1 */}
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-2xl p-6 border border-deepteal-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-deepteal-500 text-white font-bold text-lg flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 1
               </div>
               <div>
-                <h4 className="font-bold text-deepteal-800 text-lg mb-2">Analyze Current Name</h4>
-                <p className="text-gray-700 mb-3">Calculate your business name&apos;s number using our <Link href="/tools/business-name" className="text-warmaccent-600 hover:underline">Business Name Calculator</Link>.</p>
-                <div className="bg-white/80 rounded-lg p-4">
-                  <p className="text-sm text-gray-700">
+                <h4>Analyze Current Name</h4>
+                <p>Calculate your business name&apos;s number using our <Link href="/tools/business-name">Business Name Calculator</Link>.</p>
+                <div className="rd-card">
+                  <p className="rd-small">
                     <strong>If 8 or 1:</strong> Keep it (already optimal)<br />
                     <strong>If 2, 5, or 9:</strong> Consider optimization strategies below
                   </p>
@@ -712,14 +683,14 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
           </div>
 
           {/* Strategy 2 */}
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 border border-amber-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-amber-500 text-white font-bold text-lg flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 2
               </div>
               <div>
-                <h4 className="font-bold text-amber-800 text-lg mb-2">Change Business Name</h4>
-                <p className="text-gray-700 mb-3">If your current name limits growth, consider full rebranding:</p>
+                <h4>Change Business Name</h4>
+                <p>If your current name limits growth, consider full rebranding:</p>
                 <FeatureList
                   items={[
                     'Brainstorm new names aligned with your brand',
@@ -734,33 +705,33 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
           </div>
 
           {/* Strategy 3 */}
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-2xl p-6 border border-warmaccent-200">
+          <div className="rd-card">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-warmaccent-500 text-white font-bold text-lg flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 3
               </div>
               <div>
-                <h4 className="font-bold text-warmaccent-800 text-lg mb-2">Use Brand Alias</h4>
-                <p className="text-gray-700 mb-3">Keep legal name, add a trading name with lucky number:</p>
-                <div className="bg-white/80 rounded-lg p-4">
-                  <p className="text-sm text-gray-700 mb-2"><strong>Example:</strong></p>
-                  <p className="text-sm text-gray-600">Legal: ABC Corporation (any number)</p>
-                  <p className="text-sm text-gray-600">Brand: Zenith Solutions (Number 8)</p>
-                  <p className="text-sm text-deepteal-700 mt-2 italic">Customers know the brand name with the lucky vibration!</p>
+                <h4>Use Brand Alias</h4>
+                <p>Keep legal name, add a trading name with lucky number:</p>
+                <div className="rd-card">
+                  <p className="rd-small"><strong>Example:</strong></p>
+                  <p className="rd-small">Legal: ABC Corporation (any number)</p>
+                  <p className="rd-small">Brand: Zenith Solutions (Number 8)</p>
+                  <p className="rd-small mt-2">Customers know the brand name with the lucky vibration!</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Strategy 4 */}
-          <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 border border-green-200">
+          <div className="rd-card rd-card--good">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-green-500 text-white font-bold text-lg flex-shrink-0">
+              <div className="rd-seal rd-seal--l">
                 4
               </div>
               <div>
-                <h4 className="font-bold text-green-800 text-lg mb-2">Enhance Current Name</h4>
-                <p className="text-gray-700 mb-3">If changing is difficult, try these modifications:</p>
+                <h4>Enhance Current Name</h4>
+                <p>If changing is difficult, try these modifications:</p>
                 <FeatureList
                   items={[
                     'Add tagline with letters that change total to lucky number',
@@ -779,44 +750,43 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       <SectionDivider />
 
       {/* Conclusion */}
-      <section id="conclusion" className="mb-16 scroll-mt-24">
-        <div className="bg-gradient-to-br from-deepteal-600 to-warmaccent-500 rounded-2xl p-8 text-white">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3">
+      <section id="conclusion">
+        <div className="rd-card rd-card--dark">
+          <h2 className="flex items-center gap-3">
             <RefreshCw className="w-8 h-8" />
             Your Brand Power Starts Here
           </h2>
 
-          <p className="text-deepteal-50 mb-6 text-lg">
-            <strong className="text-white">Your business name is your brand&apos;s frequency.</strong> It either amplifies your message (lucky names) or limits your reach (unlucky names).
+          <p>
+            <strong>Your business name is your brand&apos;s frequency.</strong> It either amplifies your message (lucky names) or limits your reach (unlucky names).
           </p>
 
-          <div className="bg-white/10 backdrop-blur rounded-xl p-6 mb-6">
-            <p className="text-white mb-4">Successful businesses understand this:</p>
+          <div className="rd-card mb-6">
+            <p>Successful businesses understand this:</p>
             <ul className="space-y-2">
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>They choose names that attract their target market</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>They align name vibration with business goals</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-warmaccent-300" />
+                <CheckCircle2 className="w-5 h-5" />
                 <span>They use numerology as strategic advantage</span>
               </li>
             </ul>
           </div>
 
-          <p className="text-deepteal-50 mb-6">
+          <p>
             You now have this knowledge. If your name is unlucky, rebranding might be the best investment you make. If your name is lucky, protect and leverage it.
           </p>
 
           <div className="text-center">
             <Link
               href="/tools/business-name"
-              className="inline-flex items-center gap-2 bg-white text-deepteal-700 px-8 py-4 rounded-xl font-bold hover:bg-cream-50 transition-colors shadow-lg text-lg"
-            >
+              className="rd-btn">
               <Building2 className="w-6 h-6" />
               Analyze Your Business Name Now
               <ArrowRight className="w-5 h-5" />
@@ -826,33 +796,33 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
       </section>
 
       {/* Related Tools */}
-      <section className="mb-8">
-        <h3 className="text-xl font-bold text-deepteal-800 mb-4">Related Business Tools</h3>
+      <section>
+        <h3>Related Business Tools</h3>
         <div className="grid md:grid-cols-2 gap-4">
-          <Link href="/tools/destiny-number" className="block bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-4 border border-amber-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-amber-800 mb-1">Destiny Number Calculator</h4>
-            <p className="text-sm text-gray-600">Align your personal destiny with business goals</p>
+          <Link href="/tools/destiny-number" className="rd-card block">
+            <h4>Destiny Number Calculator</h4>
+            <p className="rd-small">Align your personal destiny with business goals</p>
           </Link>
-          <Link href="/tools/lucky-mobile-number" className="block bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-deepteal-800 mb-1">Lucky Mobile Number</h4>
-            <p className="text-sm text-gray-600">Optimize your business contact number</p>
+          <Link href="/tools/lucky-mobile-number" className="rd-card block">
+            <h4>Lucky Mobile Number</h4>
+            <p className="rd-small">Optimize your business contact number</p>
           </Link>
-          <Link href="/tools/lucky-number" className="block bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-4 border border-warmaccent-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-warmaccent-800 mb-1">Lucky Number Calculator</h4>
-            <p className="text-sm text-gray-600">Find your personal lucky numbers</p>
+          <Link href="/tools/lucky-number" className="rd-card block">
+            <h4>Lucky Number Calculator</h4>
+            <p className="rd-small">Find your personal lucky numbers</p>
           </Link>
-          <Link href="/tools/name-correction" className="block bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4 border border-green-200 hover:shadow-md transition-shadow">
-            <h4 className="font-bold text-green-800 mb-1">Name Correction Tool</h4>
-            <p className="text-sm text-gray-600">Optimize personal or business names</p>
+          <Link href="/tools/name-correction" className="rd-card block">
+            <h4>Name Correction Tool</h4>
+            <p className="rd-small">Optimize personal or business names</p>
           </Link>
         </div>
       </section>
 
-      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #102a21 0%, #173b2f 100%)', border: '1.5px solid #d4bd87', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(14,34,27,0.22)' }}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Brand Numerology Tool</p>
-        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Generate or Validate Your Business Name</h3>
-        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6eee9' }}>Check any existing brand name or generate up to 150 lucky suggestions tailored to your birth date and 15 industry profiles.</p>
-        <Link href="/tools/business-name" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#102a21', border: '1px solid #fff3d6' }}>
+      <div className="rd-card rd-card--dark my-10 text-center">
+        <p className="rd-eye">Free Brand Numerology Tool</p>
+        <h3>Generate or Validate Your Business Name</h3>
+        <p className="rd-small max-w-xl mx-auto">Check any existing brand name or generate up to 150 lucky suggestions tailored to your birth date and 15 industry profiles.</p>
+        <Link href="/tools/business-name" className="rd-btn">
           Open Business Name Calculator →
         </Link>
       </div>

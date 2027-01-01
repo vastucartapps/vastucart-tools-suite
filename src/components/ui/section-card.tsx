@@ -83,18 +83,18 @@ const SectionCard = forwardRef<HTMLDivElement, SectionCardProps>(
             <div className="mb-4">
               <div className="flex items-center gap-3">
                 {icon && (
-                  <div className="p-2 bg-deepteal-50 rounded-lg text-deepteal-600">
+                  <div className="p-2 bg-[#f6e9cf] rounded-lg text-[#6d181c]">
                     {icon}
                   </div>
                 )}
                 <div>
                   {title && (
-                    <h2 className="text-lg font-semibold text-gray-900">
+                    <h2 className="text-lg font-semibold text-[#2b1a16]">
                       {title}
                     </h2>
                   )}
                   {subtitle && (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-[#4a332a]">
                       {subtitle}
                     </p>
                   )}
@@ -129,16 +129,16 @@ const SectionInfoRow = forwardRef<HTMLDivElement, SectionInfoRowProps>(
         ref={ref}
         className={cn(
           'flex justify-between items-center py-2',
-          'border-b border-gray-100 last:border-0',
-          highlight && 'bg-deepteal-50/50 -mx-2 px-2 rounded',
+          'border-b border-[#b08d57]/50 last:border-0',
+          highlight && 'bg-[#f6e9cf] -mx-2 px-2 rounded',
           className
         )}
         {...props}
       >
-        <span className="text-gray-600 text-sm">{label}</span>
+        <span className="text-[#4a332a] text-sm">{label}</span>
         <span className={cn(
           'font-medium',
-          highlight ? 'text-deepteal-700' : 'text-gray-900'
+          highlight ? 'text-[#6d181c]' : 'text-[#2b1a16]'
         )}>
           {value}
         </span>
@@ -166,7 +166,7 @@ const SectionDivider = forwardRef<HTMLDivElement, SectionDividerProps>(
           {...props}
         >
           <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gray-200" />
-          <span className="text-xs text-gray-500 uppercase tracking-wide">{label}</span>
+          <span className="text-xs text-[#4a332a] uppercase tracking-wide">{label}</span>
           <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gray-200" />
         </div>
       );

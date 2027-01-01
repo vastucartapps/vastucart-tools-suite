@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.vastucart.in'),
   title: 'VastuCart — Vedic Astrology, Numerology & Vastu Tools',
   description:
-    'Free, transparent calculators for Numerology, Vedic Astrology, Vastu Shastra, and Muhurat, grounded in classical texts and practitioner review.',
+    'Free, transparent calculators for Numerology, Vedic Astrology, Vastu Shastra, and Muhurat, with the rules and the working shown.',
   icons: {
     icon: '/favicon-heritage.png',
     shortcut: '/favicon-heritage.png',

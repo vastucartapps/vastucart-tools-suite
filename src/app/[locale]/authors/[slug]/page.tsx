@@ -1,13 +1,6 @@
+import { ReadingBody, ReadingChips, ReadingCta, ReadingHero, ReadingPanel } from '@/components/heritage/Reading';
 import type { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Mail,
-  ScrollText,
-} from 'lucide-react';
 
 import { VASTUCART_EDITORIAL, type Author } from '@/config/authors';
 import { validateLocale } from '@/lib/utils/translations';
@@ -111,6 +104,7 @@ export default async function AuthorProfilePage({ params }: Props) {
   const locale = validateLocale(rawLocale) as 'en' | 'hi';
   const author = KNOWN_AUTHORS[slug];
   if (!author) notFound();
+  const hi = locale === 'hi';
 
   const pageUrl = localeUrl(locale, `/authors/${slug}`);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -182,7 +176,7 @@ export default async function AuthorProfilePage({ params }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       <EntityGraph
         nodes={[
           buildOrganizationNode(),
@@ -216,135 +210,44 @@ export default async function AuthorProfilePage({ params }: Props) {
         ]}
       />
 
-      <div className="max-w-3xl mx-auto px-4 py-10">
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="text-sm text-gray-600 mb-6">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-deepteal-700">
-                {locale === 'hi' ? 'होम' : 'Home'}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-deepteal-700 font-medium">{author.name}</li>
-          </ol>
-        </nav>
+      <ReadingHero
+        image="/images/dynamic/reusable/art/editorial-book.webp"
+        crumbs={[{ label: hi ? 'होम' : 'Home', href: '/' }, { label: author.name }]}
+        eyebrow={hi ? 'लेखक' : 'Authors'}
+        title={author.name}
+        lead={author.jobTitle}
+      />
 
-        {/* Hero */}
-        <header className="mb-10 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-full overflow-hidden border-2 border-[#c9a15a] bg-[#fffaf0] shadow-md">
-            <img src="/logo-heritage.png" alt={author.name} width={80} height={80} className="w-full h-full object-contain" />
-          </div>
-          <h1
-            data-speakable
-            className="text-3xl md:text-5xl font-bold text-deepteal-900 leading-tight mb-3"
-          >
-            {author.name}
-          </h1>
-          <p className="text-lg text-gray-600 max-w-xl mx-auto">{author.jobTitle}</p>
-        </header>
+      <ReadingBody>
+        <ReadingPanel id="about-the-team" title={hi ? 'सम्पादकीय प्रक्रिया' : 'Editorial Process'}>
+          <p>{author.bio}</p>
+          <p><a href="mailto:support@vastucart.in" className="rd-btn">{hi ? 'सुधार भेजें' : 'Send a correction'}</a></p>
+        </ReadingPanel>
 
-        {/* Bio */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8" id="about-the-team">
-          <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-            {locale === 'hi' ? 'सम्पादकीय प्रक्रिया' : 'Editorial Process'}
-          </h2>
-          <p className="text-gray-700 leading-relaxed mb-4">{author.bio}</p>
-          <a
-            href="mailto:support@vastucart.in"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-deepteal-600 text-white rounded-lg hover:bg-deepteal-700 transition-colors text-sm font-medium"
-          >
-            <Mail className="w-4 h-4" />
-            {locale === 'hi' ? 'सुधार भेजें' : 'Send a correction'}
-          </a>
-        </section>
+        <ReadingPanel title={hi ? 'हमारे विषय' : 'Subjects We Cover'}><ReadingChips items={[...author.knowsAbout]} /></ReadingPanel>
 
-        {/* Knowledge domains */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-          <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-            {locale === 'hi' ? 'हमारे विषय' : 'Subjects We Cover'}
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {author.knowsAbout.map((domain) => (
-              <span
-                key={domain}
-                className="px-4 py-1.5 bg-deepteal-50 text-deepteal-800 rounded-full text-sm font-medium border border-deepteal-200"
-              >
-                {domain}
-              </span>
-            ))}
-          </div>
-        </section>
+        <ReadingPanel title={hi ? 'सम्पादकीय सिद्धान्त' : 'Editorial Principles'}>
+          <ol className="rd-list rd-list--n">{editorialPrinciples.map((p) => <li key={p.en}><span>{p[locale]}</span></li>)}</ol>
+        </ReadingPanel>
 
-        {/* Editorial principles */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-          <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-2">
-            <CheckCircle2 className="w-6 h-6 text-warmaccent-500" />
-            {locale === 'hi' ? 'सम्पादकीय सिद्धान्त' : 'Editorial Principles'}
-          </h2>
-          <ul className="space-y-4">
-            {editorialPrinciples.map((p, i) => (
-              <li key={i} className="flex gap-3 text-gray-700 leading-relaxed">
-                <span
-                  className="flex-shrink-0 w-6 h-6 rounded-full bg-deepteal-100 text-deepteal-700 text-sm font-bold flex items-center justify-center mt-0.5"
-                  aria-hidden="true"
-                >
-                  {i + 1}
-                </span>
-                <span>{p[locale]}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Classical sources */}
-        <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-          <h2 className="text-2xl font-bold text-deepteal-800 mb-6 flex items-center gap-2">
-            <ScrollText className="w-6 h-6 text-warmaccent-500" />
-            {locale === 'hi' ? 'परंपरा की मुख्य पुस्तकें' : 'Books Behind the Tradition'}
-          </h2>
-          <p className="text-gray-600 mb-6">
-            {locale === 'hi'
+        <ReadingPanel title={hi ? 'परंपरा की मुख्य पुस्तकें' : 'Books Behind the Tradition'}>
+          <p>
+            {hi
               ? 'हमारे टूल जिस परंपरा पर चलते हैं, उसकी मुख्य पुस्तकें ये हैं। जिस पेज पर हमने नियम मूल पुस्तक में जाँचा है, वहाँ उसका लिंक दिया है।'
               : 'These are the main books of the traditions our tools follow. Where we have checked a rule in the original book, the page links to it.'}
           </p>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {sources.map((s, i) => (
-              <li
-                key={i}
-                className="flex items-start gap-3 p-3 bg-cream-50 rounded-xl border border-deepteal-100"
-              >
-                <BookOpen className="w-5 h-5 text-deepteal-600 flex-shrink-0 mt-0.5" />
-                <div className="min-w-0">
-                  <div className="font-semibold text-deepteal-800">
-                    {s[locale]}
-                  </div>
-                  <div className="text-sm text-gray-600">{s.author}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <div className="rd-two">{sources.map((s) => <div key={s.en}><h3>{s[locale]}</h3><p className="rd-small">{s.author}</p></div>)}</div>
+        </ReadingPanel>
 
-        {/* Back to home */}
-        <section className="bg-gradient-to-br from-deepteal-600 to-deepteal-800 rounded-2xl p-8 md:p-10 text-white text-center shadow-xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
-            {locale === 'hi' ? 'सामग्री देखें' : 'Explore Our Content'}
-          </h2>
-          <p className="text-deepteal-100 mb-6 max-w-xl mx-auto">
-            {locale === 'hi'
-              ? 'हमारी सम्पादकीय टीम द्वारा समीक्षित — 32 निःशुल्क उपकरण, 9 महादशा ग्रह मार्गदर्शिकाएँ, 39 राशि एवं नक्षत्र सन्दर्भ, और बहुत कुछ।'
-              : 'Reviewed by our editorial team — 32 free calculators, 9 Mahadasha planet guides, 39 rashi and nakshatra references, and more.'}
-          </p>
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-deepteal-800 font-bold rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-          >
-            {locale === 'hi' ? 'सभी उपकरण देखें' : 'Browse All Tools'}
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </section>
-      </div>
+        <ReadingCta
+          title={hi ? 'सामग्री देखें' : 'Explore Our Content'}
+          text={hi
+            ? 'हमारी सम्पादकीय टीम द्वारा लिखित: 33 निःशुल्क उपकरण, 9 महादशा ग्रह मार्गदर्शिकाएँ, 39 राशि एवं नक्षत्र सन्दर्भ, और बहुत कुछ।'
+            : 'Written and maintained by our editorial team: 33 free calculators, 9 Mahadasha planet guides, 39 rashi and nakshatra references, and more.'}
+          href="/tools"
+          label={hi ? 'सभी उपकरण देखें' : 'Browse All Tools'}
+        />
+      </ReadingBody>
     </div>
   );
 }

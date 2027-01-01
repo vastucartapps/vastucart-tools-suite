@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/gemstone-recommender' : `https://www.vastucart.in/${locale}/tools/gemstone-recommender`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/gemstone-recommender/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/gemstone-recommender.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/gemstone-recommender/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/gemstone-recommender.jpg'] },
   };
 }
 
@@ -63,7 +64,7 @@ export default async function GemstoneRecommenderPage({ params }: Props) {
         categoryName={isHi ? 'वैदिक ज्योतिष' : 'Vedic Astrology'}
         categorySlug="astrology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/gemstone-recommender/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/gemstone-recommender.jpg"
       />
 
       <section className="b1-hero">
@@ -145,17 +146,15 @@ export default async function GemstoneRecommenderPage({ params }: Props) {
         considers={isHi ? ['सटीक लग्न स्वामित्व नियम', 'चल रही महादशा व अंतर्दशा', 'राहु काल मुक्त प्रथम होरा'] : ['Single unified lordship verdict', 'Active Mahadasha / Antardasha', 'Lab-report & trial guidance']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। नीलम, गोमेद या लहसुनिया जैसे रत्न सदैव विशेषज्ञ परामर्श और परीक्षण के बाद ही धारण करें।' : 'For educational and informational purposes only — always trial potent stones like Blue Sapphire before setting.'}
-        samplePlate="LAGNA"
-        sampleTiles={[{ ch: '1', val: 1 }, { ch: '5', val: 5 }, { ch: '9', val: 9 }]}
-        sampleCoreNumber="9"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="gemstone-recommender" locale={locale} />
       </div>
 
+      <ToolGuide slug="gemstone-recommender" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'राशि रत्न, उपरत्न, रत्ती वजन और धारण विधि से जुड़े प्रश्न।' : 'Common questions on Vedic gemstones, substitutes & wearing rituals.'}
@@ -194,9 +193,6 @@ export default async function GemstoneRecommenderPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। प्राकृतिक रत्न खरीदते समय प्रमाणित प्रयोगशाला रिपोर्ट अवश्य लें।' : 'For educational and informational purposes only. Always ask for a certified gemological report before purchasing.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

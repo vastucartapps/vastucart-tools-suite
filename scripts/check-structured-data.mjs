@@ -38,6 +38,8 @@ function matches(html, selector) {
   if (/^h[1-6]$/.test(selector)) return new RegExp(`<${selector}[\\s>]`).test(html);
   if (/^#[\w-]+$/.test(selector)) return html.includes(`id="${selector.slice(1)}"`);
   if (selector === 'p[data-speakable]') return /<p\b[^>]*\bdata-speakable/.test(html);
+  const alone = selector.match(/^\.([\w-]+)$/);
+  if (alone) return new RegExp(`class="(?:[^"]* )?${alone[1]}[ "]`).test(html);
   const inside = selector.match(/^\.([\w-]+) (?:> )?(h2|p)(:first-of-type)?$/);
   if (!inside) return null;
   const at = html.search(new RegExp(`class="(?:[^"]* )?${inside[1]}[ "]`));

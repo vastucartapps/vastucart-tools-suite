@@ -183,7 +183,9 @@ export function buildPortalShellConfig(locale: 'en' | 'hi', currentPath: string)
       legalLinks: [
         { label: 'legal.privacy', href: '/privacy' },
         { label: 'legal.terms', href: '/terms' },
+        { label: 'legal.disclaimer', href: '/disclaimer' },
         { label: 'legal.about', href: '/about' },
+        { label: 'legal.contact', href: '/contact' },
       ],
       copyright: 'footer.copyright',
     },

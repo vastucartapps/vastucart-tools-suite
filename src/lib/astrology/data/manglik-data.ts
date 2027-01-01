@@ -3,28 +3,28 @@
 // Affected life areas by house
 export const HOUSE_EFFECTS: Record<number, { en: string; hi: string }> = {
   1: {
-    en: 'Personality and temperament - may cause aggressive behavior and ego clashes with spouse',
-    hi: 'व्यक्तित्व और स्वभाव - आक्रामक व्यवहार और जीवनसाथी के साथ अहंकार टकराव हो सकता है'
+    en: 'Temperament. Read as a strong will that needs patience with a partner.',
+    hi: 'स्वभाव। इसे दृढ़ इच्छाशक्ति माना जाता है, जिसमें साथी के साथ धैर्य चाहिए।'
   },
   2: {
-    en: 'Family and speech - may cause harsh words and family conflicts',
-    hi: 'परिवार और वाणी - कठोर शब्द और पारिवारिक विवाद हो सकते हैं'
+    en: 'Family and speech. Read as plain speaking that is best softened at home.',
+    hi: 'परिवार और वाणी। इसे स्पष्ट बोलना माना जाता है, जिसे घर में नरम रखना अच्छा है।'
   },
   4: {
-    en: 'Domestic peace and property - may cause restlessness at home and property disputes',
-    hi: 'घरेलू शांति और संपत्ति - घर में बेचैनी और संपत्ति विवाद हो सकते हैं'
+    en: 'Home and property. Read as restlessness at home and a wish to change things often.',
+    hi: 'घर और संपत्ति। इसे घर में बेचैनी और बार-बार बदलाव की इच्छा माना जाता है।'
   },
   7: {
-    en: 'Marriage and partnerships - directly affects spouse, may cause delays or conflicts in marriage',
-    hi: 'विवाह और साझेदारी - सीधे जीवनसाथी को प्रभावित करता है, विवाह में देरी या विवाद हो सकते हैं'
+    en: 'Marriage and partnership. Read as energy and argument between two strong people.',
+    hi: 'विवाह और साझेदारी। इसे दो दृढ़ लोगों के बीच ऊर्जा और बहस माना जाता है।'
   },
   8: {
-    en: 'Longevity and inheritance - may cause worry about shared money or inheritance',
-    hi: 'आयु और विरासत - साझे धन या विरासत को लेकर चिंता हो सकती है'
+    en: 'Shared money and inheritance. Read as worry about what belongs to whom.',
+    hi: 'साझा धन और विरासत। इसे इस चिंता से जोड़ा जाता है कि क्या किसका है।'
   },
   12: {
-    en: 'Expenses and bed pleasures - may cause financial strain or intimacy issues in marriage',
-    hi: 'खर्च और शयन सुख - विवाह में वित्तीय तनाव या अंतरंगता समस्या हो सकती है'
+    en: 'Spending, sleep and private life. Read as a need for rest and for talk about money.',
+    hi: 'खर्च, नींद और निजी जीवन। इसे विश्राम और धन पर बातचीत की आवश्यकता माना जाता है।'
   },
 };
 

@@ -1,3 +1,4 @@
+import { getToolArt } from '@/lib/tools/tool-art';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -7,6 +8,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/lagna' : `https://www.vastucart.in/${locale}/tools/lagna`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/lagna/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/lagna.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/lagna/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/lagna.jpg'] },
   };
 }
 
@@ -63,7 +65,7 @@ export default async function LagnaPage({ params }: Props) {
         categoryName={isHi ? 'वैदिक ज्योतिष' : 'Vedic Astrology'}
         categorySlug="astrology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/lagna/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/lagna.jpg"
       />
 
       <section className="b1-hero b1-hero--slate">
@@ -146,17 +148,15 @@ export default async function LagnaPage({ params }: Props) {
         considers={isHi ? ['सटीक अक्षांश व देशांतर', '24-घंटे जन्म समय', 'उत्तर भारतीय लग्न चक्र'] : ['Exact city coordinates', '24-hour local birth time', 'Full Lagna lord placement']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। 15 मिनट का अंतर लग्न बदल सकता है।' : 'For educational and informational purposes only — even 15 minutes of error near a cusp can shift your rising sign.'}
-        samplePlate="LAGNA D-1"
-        sampleTiles={[{ ch: 'H', val: 1 }, { ch: 'S', val: 2 }, { ch: 'D', val: 14 }]}
-        sampleCoreNumber="1"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="lagna" locale={locale} />
       </div>
 
+      <ToolGuide slug="lagna" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'लग्न, चंद्र राशि, सूर्य राशि और जन्म समय से जुड़े सामान्य प्रश्न।' : 'Common questions on ascendant sign vs Moon sign & birth time.'}
@@ -185,7 +185,7 @@ export default async function LagnaPage({ params }: Props) {
           { id: 'kundli', name: isHi ? 'जन्म कुंडली' : 'Free Janam Kundli', description: isHi ? 'संपूर्ण वैदिक चार्ट।' : 'D-1, D-9, D-10 & dashas.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/kundli' : '/tools/kundli', imageSrc: '/images/dynamic/tools/kundali/hero.webp' },
           { id: 'moon-sign', name: isHi ? 'चंद्र राशि' : 'Moon Sign', description: isHi ? 'जन्म चंद्र राशि जानें।' : 'Vedic Rashi & traits.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/moon-sign' : '/tools/moon-sign', imageSrc: '/images/dynamic/tools/moon-sign/hero.webp' },
           { id: 'nakshatra', name: isHi ? 'नक्षत्र' : 'Nakshatra', description: isHi ? 'जन्म नक्षत्र व पाद।' : 'Birth star & deity.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/nakshatra' : '/tools/nakshatra', imageSrc: '/images/dynamic/tools/nakshatra/hero.webp' },
-          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Recommender', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Ascendant gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: '/images/blog/gemstone-recommender/hero.webp' },
+          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Recommender', description: isHi ? 'लग्न अनुसार शुभ रत्न।' : 'Ascendant gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: getToolArt('gemstone-recommender') },
         ]}
         exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'}
         allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'}
@@ -195,9 +195,6 @@ export default async function LagnaPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

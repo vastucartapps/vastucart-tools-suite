@@ -1,0 +1,34 @@
+/* The reading part of a tool page. Heritage colours only. */
+.tg-body { max-width: 860px; margin: 0 auto; color: var(--vc-charcoal); font-size: 17px; line-height: 1.7; }
+.tg-block { margin: 0 0 34px; }
+.tg-block p { margin: 0 0 14px; }
+.tg-block h3 { font-family: var(--vc-font-serif); font-size: clamp(21px, 2.2vw, 26px); line-height: 1.25; color: var(--vc-oxblood); margin: 0 0 12px; text-wrap: balance; }
+.tg-example { background: #fcf5e7; border: 1px solid rgba(176, 141, 87, 0.5); border-radius: 18px; padding: 24px 28px; }
+.tg-example ol { margin: 0; padding: 0 0 0 22px; list-style: decimal; display: grid; gap: 10px; }
+.tg-example li::marker { color: #7a5a2c; font-weight: 700; }
+.tg-table { width: 100%; border-collapse: collapse; background: #fffaf0; border: 1px solid rgba(176, 141, 87, 0.5); font-size: 15.5px; line-height: 1.5; margin: 6px 0 12px; }
+.tg-table th, .tg-table td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(176, 141, 87, 0.3); overflow-wrap: break-word; }
+.tg-table thead th { background: #4e1a1e; color: #f7e7c6; font-weight: 600; border-bottom: 0; }
+.tg-table tbody th { font-weight: 600; color: var(--vc-oxblood); }
+.tg-table tbody tr:last-child > * { border-bottom: 0; }
+.tg a { color: var(--vc-oxblood); text-decoration: underline; text-underline-offset: 3px; }
+.tg-note { font-size: 15px; color: #5b4038; }
+.tg-grid { table-layout: fixed; }
+.tg-grid th, .tg-grid td { text-align: center; padding: 9px 2px; }
+.tg-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tg-links a { font-weight: 600; }
+.tg-more { margin: 0 0 30px; font-weight: 600; }
+.tg-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+@media (max-width: 640px) {
+  .tg-body { font-size: 16.5px; }
+  .tg-example { padding: 20px 18px; }
+  .tg-table { font-size: 15px; }
+  .tg-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tg-cards, .tg-cards tbody, .tg-cards tr, .tg-cards th, .tg-cards td { display: block; }
+  .tg-cards tbody tr { padding: 12px 14px; border-bottom: 1px solid rgba(176, 141, 87, 0.45); }
+  .tg-cards tbody tr:last-child { border-bottom: 0; }
+  .tg-cards tbody th { padding: 0 0 4px; border: 0; font-size: 16px; }
+  .tg-cards tbody td { padding: 2px 0; border: 0; }
+  .tg-cards tbody td::before { content: attr(data-label) ": "; color: #6b4f2a; font-weight: 600; }
+}

@@ -141,7 +141,7 @@ export function NameCorrectionResultView({ locale }: Props) {
               <p className="b1-lux-eye">{isHi ? 'आपकी जन्म तिथि के लिए श्रेष्ठ लक्ष्य अंक' : 'Best Target Numbers for Your Birth Date'}</p>
               <h3 className="b1-lux-title">{isHi ? 'इन अंकों वाला नाम सबसे अधिक सहायक है' : 'Ideal Totals That Harmonise Best With You'}</h3>
             </div>
-            <div style={{ display: 'flex', gap: 10 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               {result.targetNumbers.map((n) => <span key={n} className="b1-seal" style={{ background: 'linear-gradient(180deg, #fae8c0, #d8b26e)', color: '#2b0d10', borderColor: '#fff3d6' }}>{n}</span>)}
             </div>
           </div>
@@ -243,9 +243,6 @@ export function NameCorrectionResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional numerology principles — not legal or professional advice.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

@@ -9,7 +9,7 @@ import '@/components/heritage/batch1-tools.css';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const isHi = locale === 'hi';
-  const title = isHi ? 'नया टूल सुझाएँ | VastuCart' : 'Request a New Tool — VastuCart Roadmap';
+  const title = isHi ? 'नया टूल सुझाएँ' : 'Request a New Tool';
   const description = isHi
     ? 'क्या आपको कोई नया ज्योतिष, अंकशास्त्र या वास्तु कैलकुलेटर चाहिए? अपना सुझाव हमें भेजें।'
     : 'Missing a Vedic astrology, numerology, panchang, or Vastu calculator? Suggest a new free tool for the VastuCart Tools Suite roadmap.';

@@ -1,3 +1,4 @@
+import { getToolArt } from '@/lib/tools/tool-art';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -7,6 +8,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -145,17 +147,15 @@ export default async function CareerPredictorPage({ params }: Props) {
         considers={isHi ? ['सटीक जन्म समय से दशम भाव', 'सूर्य व कर्म ग्रह योग', 'विंशोत्तरी महादशा व अंतर्दशा'] : ['Exact birth-time 10th house', 'Career & Raja Yogas present', 'Upcoming Vimshottari windows']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। यह दिशा व अनुकूल समय दर्शाता है, नौकरी या लाभ की गारंटी नहीं।' : 'For educational and informational purposes only — describes tendencies and timing windows, not guaranteed job offers.'}
-        samplePlate="10TH HOUSE"
-        sampleTiles={[{ ch: 'H', val: 10 }, { ch: 'D', val: 9 }, { ch: 'L', val: 1 }]}
-        sampleCoreNumber="10"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="career-predictor" locale={locale} />
       </div>
 
+      <ToolGuide slug="career-predictor" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'करियर भविष्यवाणी, सरकारी नौकरी योग और दशा समय से जुड़े सामान्य प्रश्न।' : 'Common questions on career astrology, job vs business & dasha timing.'}
@@ -184,7 +184,7 @@ export default async function CareerPredictorPage({ params }: Props) {
           { id: 'bhagyodaya-year', name: isHi ? 'भाग्योदय वर्ष' : 'Bhagyodaya Year', description: isHi ? 'ग्रह परिपक्वता और शुभ उत्कर्ष वर्ष।' : 'Planetary ripening ages & peaks.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: जन्म तिथि' : 'Input: Birth Date', href: isHi ? '/hi/tools/bhagyodaya-year' : '/tools/bhagyodaya-year', imageSrc: '/images/dynamic/tools/bhagyodaya/hero.webp' },
           { id: 'business-name', name: isHi ? 'व्यापार नाम' : 'Business Name', description: isHi ? '15 उद्योगों के लिए शुभ ब्रांड नाम।' : 'Generate or check lucky brand names.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: DOB + उद्योग' : 'Input: DOB + Industry', href: isHi ? '/hi/tools/business-name' : '/tools/business-name', imageSrc: '/images/dynamic/tools/business-name-numerology/hero.webp' },
           { id: 'mahadasha', name: isHi ? 'महादशा कैलकुलेटर' : 'Mahadasha', description: isHi ? 'पूर्ण विंशोत्तरी दशा क्रम।' : 'Full 120-year Vimshottari timeline.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/mahadasha' : '/tools/mahadasha', imageSrc: '/images/dynamic/tools/mahadasha/hero.webp' },
-          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Calculator', description: isHi ? 'कुंडली के अनुसार शुभ रत्न और विधि।' : 'Ascendant-based Vedic gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: '/images/blog/gemstone-recommender/hero.webp' },
+          { id: 'gemstone-recommender', name: isHi ? 'रत्न सलाहकार' : 'Gemstone Calculator', description: isHi ? 'कुंडली के अनुसार शुभ रत्न और विधि।' : 'Ascendant-based Vedic gemstone guide.', categoryLabel: isHi ? 'श्रेणी: ज्योतिष' : 'Category: Astrology', inputLabel: isHi ? 'इनपुट: जन्म विवरण' : 'Input: Birth Details', href: isHi ? '/hi/tools/gemstone-recommender' : '/tools/gemstone-recommender', imageSrc: getToolArt('gemstone-recommender') },
         ]}
         exploreCta={isHi ? 'टूल खोलें' : 'Explore tool'}
         allToolsLabel={isHi ? 'सभी टूल्स देखें' : 'Explore all tools'}
@@ -194,9 +194,6 @@ export default async function CareerPredictorPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। करियर और वित्तीय निर्णय अपनी परिस्थिति के अनुसार लें।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

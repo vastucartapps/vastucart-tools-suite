@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
+import { ReadingBody, ReadingByline, ReadingChips, ReadingCta, ReadingFaq, ReadingHero, ReadingPanel } from '@/components/heritage/Reading';
+import { TOOL_CARD_ART } from '@/lib/tools/tool-art';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Calculator, Heart, Sparkles, Star, TrendingUp, Users } from 'lucide-react';
 
 import { NumberMeaningEntityGraph } from '@/components/seo/entity-graph';
 import { PRIMARY_AUTHOR } from '@/config/authors';
@@ -22,7 +23,7 @@ import {
 import { LastUpdated } from '@/components/seo/last-updated';
 import { pageDates } from '@/lib/seo/page-dates';
 
-const HERO_IMAGE = 'https://www.vastucart.in/images/blog/life-path-number/hero.webp';
+const HERO_IMAGE = 'https://www.vastucart.in/images/share/life-path-number.jpg';
 
 type Props = {
   params: Promise<{ locale: string; number: string }>;
@@ -109,6 +110,7 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
   const n = parseLifePathParam(rawNumber);
   if (n === null) notFound();
 
+  const hi = locale === 'hi';
   const meaning = getMeaning(n);
   const title = pageTitleFor(n, meaning, locale);
   const description = metaDescriptionFor(meaning, locale);
@@ -127,7 +129,7 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
   const careers = meaning.careers.map((c) => c[locale]);
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       <NumberMeaningEntityGraph
         locale={locale}
         parentToolSlug="life-path-number"
@@ -149,327 +151,79 @@ export default async function LifePathNumberMeaningPage({ params }: Props) {
         definedTerm={locale === 'hi' ? `मूलांक ${n}` : `Life Path Number ${n}`}
       />
 
-      {/* Breadcrumb — separators are aria-hidden decoration inside each
-          non-last <li>, so screen readers announce only the crumb names. */}
-      <nav className="container mx-auto px-4 py-4" aria-label="Breadcrumb">
-        <ol className="flex items-center gap-2 text-sm text-gray-600 flex-wrap">
-          <li className="flex items-center gap-2">
-            <Link href={locale === 'en' ? '/' : '/hi'} className="hover:text-deepteal-600">
-              {locale === 'hi' ? 'होम' : 'Home'}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <Link
-              href={locale === 'en' ? '/tools' : '/hi/tools'}
-              className="hover:text-deepteal-600"
-            >
-              {locale === 'hi' ? 'टूल्स' : 'Tools'}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li className="flex items-center gap-2">
-            <Link href={calculatorHref} className="hover:text-deepteal-600">
-              {parentToolName}
-            </Link>
-            <span aria-hidden="true" className="text-gray-400">/</span>
-          </li>
-          <li aria-current="page" className="text-deepteal-700 font-medium">
-            {numberLabel}
-          </li>
-        </ol>
-      </nav>
+      <ReadingHero
+        image={TOOL_CARD_ART['life-path-number']}
+        crumbs={[{ label: hi ? 'होम' : 'Home', href: '/' }, { label: hi ? 'टूल्स' : 'Tools', href: '/tools' }, { label: parentToolName, href: calculatorHref }, { label: numberLabel }]}
+        eyebrow={isMasterNumber(n) ? (hi ? 'मास्टर नंबर' : 'Master Number') : hi ? 'अंकशास्त्र' : 'Numerology'}
+        title={heading}
+        lead={hi
+          ? 'इस अंक का अर्थ, इसके गुण, उपयुक्त काम, संबंध और सावधानियाँ।'
+          : 'What this number stands for, its strengths, the work and relationships it suits, and where to be careful.'}
+      >
+        <LastUpdated locale={locale} path={`/tools/life-path-number/${n}`} className="" />
+      </ReadingHero>
 
-      <div className="container mx-auto px-4 pb-16 max-w-4xl">
-        {/* Hero */}
-        <header className="mb-10 text-center">
-          {isMasterNumber(n) && (
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 bg-gradient-to-r from-warmaccent-100 to-amber-100 border border-warmaccent-300 rounded-full text-warmaccent-800 text-sm font-semibold">
-              <Sparkles className="w-4 h-4" />
-              {locale === 'hi' ? 'मास्टर नंबर' : 'Master Number'}
-            </div>
-          )}
-          <div className="inline-flex items-center justify-center w-32 h-32 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-deepteal-600 to-deepteal-800 shadow-xl">
-            <span className="text-7xl font-bold text-white">{n}</span>
-          </div>
-          <h1
-            data-speakable
-            className="text-3xl md:text-5xl font-bold text-deepteal-900 leading-tight mb-3"
-          >
-            {heading}
-          </h1>
-          <p data-speakable className="text-lg text-gray-600 max-w-2xl mx-auto">
-            {locale === 'hi'
-              ? 'अंकशास्त्र के प्राचीन शास्त्रों पर आधारित — VastuCart सम्पादकीय टीम द्वारा समीक्षित।'
-              : 'Grounded in classical numerology and reviewed by the VastuCart editorial team.'}
-          </p>
-          <LastUpdated locale={locale} path={`/tools/life-path-number/${n}`} className="mt-4 text-sm text-gray-600" />
-        </header>
+      <ReadingBody>
+        <ReadingByline
+          locale={locale}
+          note={hi
+            ? 'ये अंकशास्त्र के पारंपरिक अर्थ हैं। यह एक मान्यता है, विज्ञान नहीं।'
+            : 'These are the traditional meanings used in numerology. It is a belief system, not a science.'}
+        />
 
-        {/* Editorial byline — team review (Person entity at /authors/vastucart-editorial) */}
-        <div className="flex items-start gap-4 mb-10 p-4 bg-white border border-deepteal-100 rounded-xl shadow-sm">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-deepteal-100 to-cream-50 border border-deepteal-200 flex items-center justify-center flex-shrink-0">
-            <Users className="w-6 h-6 text-deepteal-700" aria-hidden="true" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-xs uppercase tracking-wide text-gray-500 mb-0.5">
-              {locale === 'hi' ? 'समीक्षित' : 'Reviewed by'}
-            </div>
-            <Link
-              href="/authors/vastucart-editorial"
-              rel="author"
-              className="text-deepteal-800 font-bold hover:text-warmaccent-700 inline-flex items-center gap-1"
-            >
-              {locale === 'hi' ? 'VastuCart सम्पादकीय टीम' : 'VastuCart Editorial Team'}
-            </Link>
-            <div className="text-sm text-gray-600 mt-0.5">
-              {locale === 'hi'
-                ? 'फलदीपिका, अष्टक संख्या-शास्त्र, शास्त्रीय अंक-व्याख्या के विरुद्ध तथ्य-जाँचित'
-                : 'Fact-checked against Phaladeepika, Vedic Mulank/Bhagyank canon, and classical numerology references'}
-            </div>
-          </div>
+        <ReadingPanel title={hi ? 'अवलोकन' : 'Overview'}><p>{meaning.overview[locale]}</p></ReadingPanel>
+
+        <div className="rd-two rd-two--panels">
+          <ReadingPanel title={hi ? 'सकारात्मक गुण' : 'Positive Traits'}><ul className="rd-list">{positives.map((t) => <li key={t}>{t}</li>)}</ul></ReadingPanel>
+          <ReadingPanel title={hi ? 'सावधानी योग्य प्रवृत्तियाँ' : 'Shadow Tendencies'}><ul className="rd-list">{negatives.map((t) => <li key={t}>{t}</li>)}</ul></ReadingPanel>
         </div>
 
-        <div className="prose prose-lg max-w-none">
-          {/* Overview */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4 not-prose">
-              {locale === 'hi' ? 'अवलोकन' : 'Overview'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed">{meaning.overview[locale]}</p>
-          </section>
+        <ReadingPanel title={hi ? 'उपयुक्त करियर' : 'Career Paths'}><ReadingChips items={careers} /></ReadingPanel>
+        {meaning.loveRelationships && <ReadingPanel title={hi ? 'प्रेम और रिश्ते' : 'Love & Relationships'}><p>{meaning.loveRelationships[locale]}</p></ReadingPanel>}
+        {meaning.moneyWork && <ReadingPanel title={hi ? 'करियर और धन' : 'Career & Money'}><p>{meaning.moneyWork[locale]}</p></ReadingPanel>}
 
-          {/* Positive + Negative traits */}
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 not-prose">
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-green-200">
-              <h3 className="text-xl font-bold text-green-800 mb-4 flex items-center gap-2">
-                <Star className="w-5 h-5" />
-                {locale === 'hi' ? 'सकारात्मक गुण' : 'Positive Traits'}
-              </h3>
-              <ul className="space-y-2">
-                {positives.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-gray-700">
-                    <span className="text-green-500 mt-1">•</span>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-amber-200">
-              <h3 className="text-xl font-bold text-amber-800 mb-4 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5" />
-                {locale === 'hi' ? 'सावधानी योग्य प्रवृत्तियाँ' : 'Shadow Tendencies'}
-              </h3>
-              <ul className="space-y-2">
-                {negatives.map((t) => (
-                  <li key={t} className="flex items-start gap-2 text-gray-700">
-                    <span className="text-amber-500 mt-1">•</span>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+        {meaning.lifePhases && (
+          <ReadingPanel title={hi ? 'जीवन के चरण' : 'Life Phases Timeline'}>
+            <h3>{hi ? 'युवावस्था (0–28 वर्ष)' : 'Youth (0–28 years)'}</h3>
+            <p>{meaning.lifePhases.youth[locale]}</p>
+            <h3>{hi ? 'प्रमुख वर्ष (29–56)' : 'Prime Years (29–56)'}</h3>
+            <p>{meaning.lifePhases.adult[locale]}</p>
+            <h3>{hi ? 'ज्ञान वर्ष (57+)' : 'Wisdom Years (57+)'}</h3>
+            <p>{meaning.lifePhases.mature[locale]}</p>
+          </ReadingPanel>
+        )}
 
-          {/* Careers */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-              {locale === 'hi' ? 'उपयुक्त करियर' : 'Career Paths'}
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {careers.map((c) => (
-                <span
-                  key={c}
-                  className="px-4 py-2 bg-deepteal-50 text-deepteal-800 rounded-full font-medium border border-deepteal-200"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-          </section>
+        {meaning.celebrities.length > 0 && (
+          <ReadingPanel title={hi ? `मूलांक ${n} वाली प्रसिद्ध हस्तियाँ` : `Famous People with Life Path ${n}`}>
+            <ul className="rd-list">{meaning.celebrities.map((c) => <li key={c.name}><span><strong>{c.name}</strong>, {c.profession}</span></li>)}</ul>
+            <p className="rd-small">{hi ? 'सार्वजनिक जन्म तिथियों से, इसी साइट के कैलकुलेटर से निकाला गया।' : 'Worked out from public birth dates with the calculator on this site.'}</p>
+          </ReadingPanel>
+        )}
 
-          {/* Love + Money */}
-          {meaning.loveRelationships && (
-            <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-              <h2 className="text-2xl font-bold text-deepteal-800 mb-4 not-prose flex items-center gap-2">
-                <Heart className="w-6 h-6 text-warmaccent-500" />
-                {locale === 'hi' ? 'प्रेम और रिश्ते' : 'Love & Relationships'}
-              </h2>
-              <p className="text-gray-700 leading-relaxed">
-                {meaning.loveRelationships[locale]}
-              </p>
-            </section>
-          )}
+        <ReadingPanel title={hi ? `मूलांक ${n} के लिए संगत संख्याएँ` : `Compatible Numbers for Life Path ${n}`}>
+          <p>{hi ? 'इन मूलांकों के साथ स्वाभाविक सामंजस्य है। अधिक जानने के लिए क्लिक करें।' : 'These Life Paths share natural harmony. Click through to explore each one in depth.'}</p>
+          <ul className="rd-links">
+            {meaning.compatibleNumbers.map((c) => <li key={c}><Link href={`/tools/life-path-number/${c}`}><strong>{hi ? 'मूलांक' : 'Life Path'} {c}</strong><span>{getMeaning(c as typeof n).title[locale]}</span></Link></li>)}
+          </ul>
+        </ReadingPanel>
 
-          {meaning.moneyWork && (
-            <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8">
-              <h2 className="text-2xl font-bold text-deepteal-800 mb-4 not-prose">
-                {locale === 'hi' ? 'करियर और धन' : 'Career & Money'}
-              </h2>
-              <p className="text-gray-700 leading-relaxed">{meaning.moneyWork[locale]}</p>
-            </section>
-          )}
+        <ReadingCta
+          title={hi ? 'अपना स्वयं का मूलांक ज्ञात करें' : 'Calculate Your Own Life Path Number'}
+          text={hi
+            ? 'अपनी जन्म तिथि से अपना मूलांक पता करें और अपनी जीवन यात्रा की पूरी तस्वीर देखें।'
+            : 'Use our free calculator to discover your own Life Path Number from your date of birth and see what it reveals about your journey.'}
+          href={calculatorHref}
+          label={hi ? 'कैलकुलेटर खोलें' : 'Open the Calculator'}
+        />
 
-          {/* Life phases */}
-          {meaning.lifePhases && (
-            <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-              <h2 className="text-2xl font-bold text-deepteal-800 mb-6">
-                {locale === 'hi' ? 'जीवन के चरण' : 'Life Phases Timeline'}
-              </h2>
-              <div className="space-y-6">
-                <div className="border-l-4 border-green-400 pl-4">
-                  <h3 className="font-bold text-green-700 mb-1">
-                    {locale === 'hi' ? 'युवावस्था (0–28 वर्ष)' : 'Youth (0–28 years)'}
-                  </h3>
-                  <p className="text-gray-600 text-sm">{meaning.lifePhases.youth[locale]}</p>
-                </div>
-                <div className="border-l-4 border-deepteal-400 pl-4">
-                  <h3 className="font-bold text-deepteal-700 mb-1">
-                    {locale === 'hi' ? 'प्रमुख वर्ष (29–56)' : 'Prime Years (29–56)'}
-                  </h3>
-                  <p className="text-gray-600 text-sm">{meaning.lifePhases.adult[locale]}</p>
-                </div>
-                <div className="border-l-4 border-amber-400 pl-4">
-                  <h3 className="font-bold text-amber-700 mb-1">
-                    {locale === 'hi' ? 'ज्ञान वर्ष (57+)' : 'Wisdom Years (57+)'}
-                  </h3>
-                  <p className="text-gray-600 text-sm">{meaning.lifePhases.mature[locale]}</p>
-                </div>
-              </div>
-            </section>
-          )}
+        <ReadingPanel title={hi ? 'हर मूलांक के बारे में जानें' : 'Explore Every Life Path Number'}>
+          <ul className="rd-links rd-links--small">
+            {LIFE_PATH_NUMBERS.map((num) => <li key={num}><Link href={`/tools/life-path-number/${num}`} aria-current={num === n ? 'page' : undefined}><strong>{num}</strong></Link></li>)}
+          </ul>
+        </ReadingPanel>
 
-          {/* Famous people */}
-          {meaning.celebrities.length > 0 && (
-            <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-              <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-                {locale === 'hi'
-                  ? `मूलांक ${n} वाली प्रसिद्ध हस्तियाँ`
-                  : `Famous People with Life Path ${n}`}
-              </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {meaning.celebrities.map((c) => (
-                  <li
-                    key={c.name}
-                    className="flex items-start gap-3 p-3 bg-cream-50 rounded-xl border border-deepteal-100"
-                  >
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-deepteal-200 to-deepteal-400 flex items-center justify-center text-white font-bold flex-shrink-0">
-                      {c.name.charAt(0)}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="font-semibold text-deepteal-800 truncate">{c.name}</div>
-                      <div className="text-sm text-gray-600 truncate">{c.profession}</div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* Compatible numbers — internal link fan-out */}
-          <section className="bg-gradient-to-br from-deepteal-50 to-cream-50 rounded-2xl p-6 md:p-8 border border-deepteal-200 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-              {locale === 'hi'
-                ? `मूलांक ${n} के लिए संगत संख्याएँ`
-                : `Compatible Numbers for Life Path ${n}`}
-            </h2>
-            <p className="text-gray-600 mb-6">
-              {locale === 'hi'
-                ? 'इन मूलांकों के साथ स्वाभाविक सामंजस्य है। अधिक जानने के लिए क्लिक करें।'
-                : 'These Life Paths share natural harmony. Click through to explore each one in depth.'}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {meaning.compatibleNumbers.map((c) => (
-                <Link
-                  key={c}
-                  href={
-                    `/tools/life-path-number/${c}`
-                  }
-                  className="group flex items-center gap-2 px-5 py-3 bg-white rounded-xl border-2 border-deepteal-200 hover:border-warmaccent-400 hover:shadow-md transition-all"
-                >
-                  <span className="text-2xl font-bold text-deepteal-700 group-hover:text-warmaccent-600">
-                    {c}
-                  </span>
-                  <span className="text-sm text-gray-600 group-hover:text-deepteal-700">
-                    {locale === 'hi' ? 'मूलांक' : 'Life Path'} {c}
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-warmaccent-600 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA back to calculator */}
-          <section className="bg-gradient-to-br from-deepteal-600 to-deepteal-800 rounded-2xl p-8 md:p-10 text-white text-center shadow-xl mb-8 not-prose">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-              {locale === 'hi'
-                ? 'अपना स्वयं का मूलांक ज्ञात करें'
-                : 'Calculate Your Own Life Path Number'}
-            </h2>
-            <p className="text-deepteal-100 mb-6 max-w-xl mx-auto">
-              {locale === 'hi'
-                ? 'अपनी जन्म तिथि से अपना मूलांक पता करें और अपनी जीवन यात्रा की पूरी तस्वीर देखें।'
-                : 'Use our free calculator to discover your own Life Path Number from your date of birth and see what it reveals about your journey.'}
-            </p>
-            <Link
-              href={calculatorHref}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-deepteal-800 font-bold rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-            >
-              <Calculator className="w-5 h-5" />
-              {locale === 'hi' ? 'कैलकुलेटर खोलें' : 'Open the Calculator'}
-            </Link>
-          </section>
-
-          {/* Explore every number */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-4">
-              {locale === 'hi' ? 'हर मूलांक के बारे में जानें' : 'Explore Every Life Path Number'}
-            </h2>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
-              {LIFE_PATH_NUMBERS.map((num) => {
-                const isCurrent = num === n;
-                return (
-                  <Link
-                    key={num}
-                    href={
-                      `/tools/life-path-number/${num}`
-                    }
-                    aria-current={isCurrent ? 'page' : undefined}
-                    className={`aspect-square flex items-center justify-center rounded-xl font-bold text-xl transition-all ${
-                      isCurrent
-                        ? 'bg-gradient-to-br from-deepteal-600 to-deepteal-800 text-white shadow-lg'
-                        : 'bg-cream-50 text-deepteal-700 border border-deepteal-200 hover:border-warmaccent-400 hover:text-warmaccent-700'
-                    }`}
-                  >
-                    {num}
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-deepteal-100 mb-8 not-prose">
-            <h2 className="text-2xl font-bold text-deepteal-800 mb-6">
-              {locale === 'hi' ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
-            </h2>
-            <div className="space-y-4">
-              {faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group border-b border-deepteal-100 pb-4 last:border-0 last:pb-0"
-                >
-                  <summary className="cursor-pointer font-semibold text-deepteal-800 py-2 list-none flex items-center justify-between">
-                    {faq.question}
-                    <ArrowRight className="w-4 h-4 text-deepteal-400 transition-transform group-open:rotate-90" />
-                  </summary>
-                  <p className="text-gray-700 leading-relaxed mt-3">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
+        <ReadingFaq locale={locale} faqs={faqs} />
+      </ReadingBody>
     </div>
   );
 }

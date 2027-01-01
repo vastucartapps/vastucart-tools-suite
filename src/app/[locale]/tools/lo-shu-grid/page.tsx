@@ -20,6 +20,7 @@ import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { ToolSources } from '@/components/tools/tool-sources';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   ContinueExploration,
   HowWeCalculate,
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'VastuCart',
       images: [
         {
-          url: 'https://www.vastucart.in/images/blog/lo-shu-grid/hero.webp',
+          url: 'https://www.vastucart.in/images/share/lo-shu-grid.jpg',
           width: 1200,
           height: 630,
           alt: t('meta.title'),
@@ -85,7 +86,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       creator: '@vastucart',
       title: t('meta.title'),
       description: t('meta.description'),
-      images: ['https://www.vastucart.in/images/blog/lo-shu-grid/hero.webp'],
+      images: ['https://www.vastucart.in/images/share/lo-shu-grid.jpg'],
     },
   };
 }
@@ -166,7 +167,7 @@ export default async function LoShuGridPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/lo-shu-grid/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/lo-shu-grid.jpg"
       />
 
       {/* Full-Bleed Hero w/ Sculpted Golden 4-9-2 / 3-5-7 / 8-1-6 Plaque (1:1 V2!) */}
@@ -204,7 +205,6 @@ export default async function LoShuGridPage({ params }: Props) {
               </div>
             </div>
           </div>
-          <ToolSources slug="lo-shu-grid" locale={locale} />
         </div>
       </div>
 
@@ -251,7 +251,7 @@ export default async function LoShuGridPage({ params }: Props) {
             <div className="lsh-what-photo">
               <img
                 src="/images/dynamic/tools/loshu/what-is.webp"
-                alt={isHi ? 'प्राचीन लो शू ग्रिड स्क्रॉल और एस्ट्रोलेब' : 'Ancient Lo Shu Grid scroll and brass armillary'}
+                alt={isHi ? 'काग़ज़ पर लो शू ग्रिड और पीतल का एस्ट्रोलेब' : 'Lo Shu Grid on a paper scroll beside a brass armillary'}
                 loading="lazy"
               />
             </div>
@@ -261,7 +261,7 @@ export default async function LoShuGridPage({ params }: Props) {
               </h2>
               <p>
                 {isHi
-                  ? 'लो शू ग्रिड प्राचीन चीनी अंकशास्त्र की 3×3 जादुई वर्ग प्रणाली है, जो आपकी जन्म तिथि के प्रत्येक अंक को एक निश्चित स्थान (4-9-2 / 3-5-7 / 8-1-6) पर रखती है। इससे आपकी स्वाभाविक शक्तियाँ, दोहराए गए अंक, कमी वाले क्षेत्र, आठ तीर और तीन जीवन तल स्पष्ट रूप से दिखते हैं।'
+                  ? 'लो शू ग्रिड 3×3 जादुई वर्ग पर आधारित अंक पद्धति है, जो आपकी जन्म तिथि के प्रत्येक अंक को एक निश्चित स्थान (4-9-2 / 3-5-7 / 8-1-6) पर रखती है। इससे आपकी स्वाभाविक शक्तियाँ, दोहराए गए अंक, कमी वाले क्षेत्र, आठ तीर और तीन जीवन तल स्पष्ट रूप से दिखते हैं।'
                   : 'The Lo Shu Grid is a traditional 3×3 magic-square numerology system that places each non-zero digit from your birth date into a fixed grid position (4-9-2 / 3-5-7 / 8-1-6). It maps your natural strengths, repeating energies, missing numbers, formed arrows, and three life planes.'}
               </p>
             </div>
@@ -396,8 +396,8 @@ export default async function LoShuGridPage({ params }: Props) {
             </span>
             <span>
               {isHi
-                ? 'प्राचीन लो शू (3×3 जादुई वर्ग) परंपरा पर आधारित, जो सदियों से जीवन के संतुलन को समझने हेतु प्रयुक्त होती रही है।'
-                : 'Based on the ancient Lo Shu (Magic Square) system used for centuries to reflect on natural balance across life areas.'}
+                ? 'यह वर्ग चीन का पुराना जादुई वर्ग है। इस पर जन्म तिथि पढ़ना बाद की परंपरा है, जिसका कोई आरंभिक स्रोत हमें नहीं मिला।'
+                : 'The square itself is an old Chinese magic square. Reading a birth date on it is a later custom, and we found no early source for it.'}
             </span>
             <span className="lsh-method-sep" aria-hidden="true" />
             <span className="lsh-method-note">
@@ -455,12 +455,6 @@ export default async function LoShuGridPage({ params }: Props) {
             ? 'लो शू ग्रिड एक पारंपरिक व्याख्यात्मक प्रणाली है; यह व्यावहारिक निर्णय या पेशेवर सलाह का स्थान नहीं लेती।'
             : 'The Lo Shu Grid is a traditional interpretive system; it does not replace practical judgement or professional advice.'
         }
-        samplePlate="14 MAY 1992"
-        sampleTiles={[
-          { ch: '1', val: 1 }, { ch: '4', val: 4 }, { ch: '5', val: 5 },
-          { ch: '1', val: 1 }, { ch: '9', val: 9 }, { ch: '9', val: 9 }, { ch: '2', val: 2 },
-        ]}
-        sampleCoreNumber="4"
       />
 
       {/* SEO BLUF / Takeaway */}
@@ -470,9 +464,14 @@ export default async function LoShuGridPage({ params }: Props) {
         </div>
       </section>
 
+      <ToolGuide slug="lo-shu-grid" locale={locale} />
+
+      <div className="ts-wrap" style={{ paddingBottom: 34 }}>
+        <ToolSources slug="lo-shu-grid" locale={locale} />
+      </div>
+
       {/* Component 03: Heritage FAQ */}
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={
@@ -561,7 +560,7 @@ export default async function LoShuGridPage({ params }: Props) {
           {
             id: 'chaldean-numerology',
             name: isHi ? 'कैल्डियन नाम अंक' : 'Chaldean Name Number',
-            description: isHi ? 'अपने नाम का प्राचीन कैल्डियन मान और जीवन पर प्रभाव जानें।' : 'Explore the traditional Chaldean vibration of your name.',
+            description: isHi ? 'अपने नाम का कैल्डियन मान और जीवन पर प्रभाव जानें।' : 'Explore the traditional Chaldean vibration of your name.',
             categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology',
             inputLabel: isHi ? 'इनपुट: पूरा नाम' : 'Input: Full Name',
             imageSrc: '/images/dynamic/tools/chaldean-name-number/hero.webp',
@@ -577,13 +576,6 @@ export default async function LoShuGridPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस पठन के बारे में एक नोट' : 'A Note on This Reading'}
-        body={
-          isHi
-            ? 'यह जानकारी केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ प्राचीन परंपराओं पर आधारित हैं और पेशेवर सलाह का स्थान नहीं लेतीं। महत्वपूर्ण निर्णय योग्य विशेषज्ञ की सलाह से लें।'
-            : 'For educational and informational purposes only. These calculations are based on ancient traditions and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
-        linkLabel={isHi ? 'हमारा पूरा अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

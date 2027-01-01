@@ -624,11 +624,6 @@ export default function VehicleResultView({ locale }: { locale: 'en' | 'hi' }) {
       <LegalDisclaimerBanner
         heading={isHi ? 'इस विश्लेषण पर एक टिप्पणी' : 'A Note on This Reading'}
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
-        body={
-          isHi
-            ? 'केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए। ये गणनाएँ प्राचीन वैदिक परंपराओं पर आधारित हैं और पेशेवर सलाह का विकल्प नहीं हैं। महत्वपूर्ण जीवन निर्णयों के लिए योग्य विशेषज्ञों से परामर्श लें।'
-            : 'For educational and informational purposes only. These calculations are based on ancient Vedic traditions and should not replace professional advice. Consult qualified experts for important life decisions.'
-        }
       />
     </>
   );

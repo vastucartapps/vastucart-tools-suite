@@ -291,7 +291,7 @@ export default async function HomePage({ params }: Props) {
             <p>
               {isHi
                 ? 'प्रत्येक कैलकुलेटर पारंपरिक लाहिड़ी निरयण अयनांश, मानक खगोलीय सारणियों और संतुलित दोष-भंग नियमों का पालन करता है — बिना किसी भय या छिपे शुल्क के।'
-                : 'Every tool runs verified sidereal ephemeris math, classical BPHS rules, and balanced cancellation checks—written calmly in both English and Hindi.'}
+                : 'Planet positions are calculated, the rules follow named texts, and every score shows its reasons, in English and in Hindi.'}
             </p>
           </div>
           <div className="hn-cta-acts">

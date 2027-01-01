@@ -52,3 +52,17 @@ export const CATEGORY_HERO_ART: Record<string, string> = {
   vastu: '/images/dynamic/tools/home-vastu-score/hero-wide.webp',
   muhurat: '/images/dynamic/tools/muhurat-finder/hero-wide.webp',
 };
+
+/** Articles that share a tool still get a picture of their own. Keyed by the article's picture name. */
+const ARTICLE_ART: Record<string, string> = {
+  'guru-chandal': '/images/dynamic/tools/gochar-transits/hero-wide.webp',
+  'neecha-bhanga': '/images/dynamic/tools/shadbala/hero-wide.webp',
+  'angarak-yoga': '/images/dynamic/tools/all-dosha-check/hero-wide.webp',
+  'parivartan-yoga': '/images/dynamic/tools/yoga-calculator/hero-wide.webp',
+  'ashlesha-nakshatra': '/images/dynamic/tools/naam-rashi/hero-wide.webp',
+};
+/** `share` is the article's share picture, such as /images/share/guru-chandal.jpg. */
+export function getArticleArt(share: string): string {
+  const name = share.replace(/^.*\/|\.jpg$/g, '');
+  return ARTICLE_ART[name] ?? getToolArt(name);
+}

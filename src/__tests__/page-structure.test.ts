@@ -71,7 +71,7 @@ describe("each page shows its questions once", () => {
 
   it("the FAQ entry in a post's table of contents has somewhere to go", () => {
     expect(blogPosts.some((p) => p.tableOfContents.some((i) => i.id === "faqs"))).toBe(true)
-    expect(read(join(SRC, "components/blog/blog-content.tsx"))).toMatch(/<section id="faqs"/)
+    expect(read(join(SRC, "components/blog/blog-content.tsx"))).toMatch(/<ReadingFaq id="faqs"/)
   })
 })
 

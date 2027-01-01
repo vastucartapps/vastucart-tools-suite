@@ -152,8 +152,8 @@ export function KundliResultView({ locale }: Props) {
       <section className="b1-band">
         <div className="b1-in">
           <div className="b1-sec-head"><span className="ln" /><h2>{isHi ? 'ग्रह स्थिति सारणी' : 'Planetary Positions'}</h2><span className="ln r" /></div>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620, fontSize: 14 }}>
+          <div>
+            <table className="b1-planets">
               <thead>
                 <tr style={{ background: 'linear-gradient(100deg, #2b0f13, #4a181e)', color: '#f8e5ba' }}>
                   {[isHi ? 'ग्रह' : 'Planet', isHi ? 'राशि' : 'Sign', isHi ? 'अंश' : 'Degree', isHi ? 'नक्षत्र' : 'Nakshatra', isHi ? 'पाद' : 'Pada', isHi ? 'भाव' : 'House'].map((h) => (
@@ -168,11 +168,11 @@ export function KundliResultView({ locale }: Props) {
                       <img src={planetImage(pid)} alt="" style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover', border: '1px solid #dfbe83' }} />
                       <span>{PLANET_FULL_NAMES[pid]?.[locale] ?? pid}{p.retrograde ? ' (R)' : ''}</span>
                     </td>
-                    <td style={{ padding: '10px 14px' }}>{RASHI_NAMES[p.sign.index]?.[locale]}</td>
-                    <td style={{ padding: '10px 14px' }}>{formatDegree(p.longitude % 30)}</td>
-                    <td style={{ padding: '10px 14px' }}>{NAKSHATRA_NAMES[p.nakshatra.index]?.[locale]}</td>
-                    <td style={{ padding: '10px 14px' }}>{p.pada}</td>
-                    <td style={{ padding: '10px 14px', fontWeight: 700 }}>{p.house}</td>
+                    <td data-label={isHi ? 'राशि' : 'Sign'} style={{ padding: '10px 14px' }}>{RASHI_NAMES[p.sign.index]?.[locale]}</td>
+                    <td data-label={isHi ? 'अंश' : 'Degree'} style={{ padding: '10px 14px' }}>{formatDegree(p.longitude % 30)}</td>
+                    <td data-label={isHi ? 'नक्षत्र' : 'Nakshatra'} style={{ padding: '10px 14px' }}>{NAKSHATRA_NAMES[p.nakshatra.index]?.[locale]}</td>
+                    <td data-label={isHi ? 'पाद' : 'Pada'} style={{ padding: '10px 14px' }}>{p.pada}</td>
+                    <td data-label={isHi ? 'भाव' : 'House'} style={{ padding: '10px 14px', fontWeight: 700 }}>{p.house}</td>
                   </tr>
                 ))}
               </tbody>
@@ -284,9 +284,6 @@ export function KundliResultView({ locale }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

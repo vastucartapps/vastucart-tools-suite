@@ -170,6 +170,8 @@ export function PlacePicker({
         <input
           ref={inputRef}
           type="text"
+          aria-label={label || labels.search}
+          autoComplete="off"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

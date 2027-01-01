@@ -1,7 +1,6 @@
-'use client';
-
 import React from 'react';
 import { Link } from '@/i18n/navigation';
+import { ReadingTable } from '@/components/heritage/ReadingTable';
 import {
   Home,
   Calculator,
@@ -32,7 +31,6 @@ import {
   HighlightBox,
   FeatureList,
   SectionDivider,
-  BlogImage,
   StatsCard
 } from '../blog-content';
 
@@ -47,7 +45,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Independent Living',
       vibration: 'Leadership, independence, new beginnings',
       icon: Crown,
-      color: 'amber',
       atmosphere: 'Ambitious, forward-thinking, goal-oriented',
       bestFor: 'Single professionals, entrepreneurs, ambitious families',
       effects: [
@@ -64,7 +61,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Partnership & Peace',
       vibration: 'Cooperation, harmony, partnership',
       icon: Heart,
-      color: 'deepteal',
       atmosphere: 'Peaceful, harmonious, cooperative',
       bestFor: 'Couples, small families, peacemakers',
       effects: [
@@ -81,7 +77,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Creative Joyfulness',
       vibration: 'Creativity, joy, communication',
       icon: Sparkles,
-      color: 'warmaccent',
       atmosphere: 'Cheerful, creative, social',
       bestFor: 'Artistic families, social people, creative professionals',
       effects: [
@@ -98,7 +93,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Stability & Foundation',
       vibration: 'Stability, structure, hard work',
       icon: Shield,
-      color: 'deepteal',
       atmosphere: 'Practical, grounded, organized',
       bestFor: 'Families wanting stability, savers, builders',
       effects: [
@@ -115,7 +109,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Freedom & Change',
       vibration: 'Freedom, change, adventure',
       icon: Compass,
-      color: 'amber',
       atmosphere: 'Dynamic, flexible, adventurous',
       bestFor: 'Adventurous families, travelers, people who move frequently',
       effects: [
@@ -132,7 +125,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Family & Harmony',
       vibration: 'Family, responsibility, nurturing',
       icon: Home,
-      color: 'deepteal',
       atmosphere: 'Warm, welcoming, nurturing',
       bestFor: 'Families with children, caregivers, hospitality',
       effects: [
@@ -150,7 +142,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Spirituality & Wisdom',
       vibration: 'Spirituality, introspection, wisdom',
       icon: Moon,
-      color: 'warmaccent',
       atmosphere: 'Peaceful, introspective, spiritual',
       bestFor: 'Spiritual seekers, researchers, introverts',
       effects: [
@@ -167,7 +158,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Abundance & Power',
       vibration: 'Abundance, power, success',
       icon: TrendingUp,
-      color: 'amber',
       atmosphere: 'Successful, powerful, prosperous',
       bestFor: 'Business owners, ambitious families, wealth-building',
       effects: [
@@ -185,7 +175,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       title: 'Transformation & Completion',
       vibration: 'Completion, transformation, endings',
       icon: Zap,
-      color: 'orange',
       atmosphere: 'Transformational, philosophical, changing',
       bestFor: 'Spiritual seekers, people in transition, wisdom-focused',
       effects: [
@@ -238,27 +227,27 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
   ];
 
   return (
-    <article className="prose prose-lg max-w-none">
+    <article>
       {/* Introduction */}
-      <div className="bg-gradient-to-br from-deepteal-50 to-amber-50 rounded-2xl p-8 mb-12 border border-deepteal-100">
-        <p className="text-xl text-gray-700 leading-relaxed mb-6">
-          <strong className="text-deepteal-800">&quot;Why does this home feel so welcoming while another feels heavy? Is it just decoration?&quot;</strong>
+      <div className="rd-card mb-12">
+        <p>
+          <strong>&quot;Why does this home feel so welcoming while another feels heavy? Is it just decoration?&quot;</strong>
         </p>
-        <p className="text-gray-700 mb-6">
+        <p>
           According to numerology, <strong>your house number carries vibrational energy that directly influences family harmony, health, and happiness.</strong>
         </p>
-        <p className="text-gray-700 mb-4">
-          Your <Link href="/tools/house-number" className="text-warmaccent-600 hover:underline font-semibold">House Number</Link> isn&apos;t random. Every digit vibrates at a frequency that either:
+        <p>
+          Your <Link href="/tools/house-number">House Number</Link> isn&apos;t random. Every digit vibrates at a frequency that either:
         </p>
         <div className="grid md:grid-cols-2 gap-4">
-          <div className="bg-green-50 rounded-xl p-4 border border-green-200">
-            <p className="text-green-800 font-medium flex items-center gap-2">
+          <div className="rd-card rd-card--good">
+            <p className="rd-yes flex items-center gap-2">
               <CheckCircle className="w-5 h-5" />
               Attracts harmony, peace, prosperity, family bonding
             </p>
           </div>
-          <div className="bg-red-50 rounded-xl p-4 border border-red-200">
-            <p className="text-red-800 font-medium flex items-center gap-2">
+          <div className="rd-card rd-card--warn">
+            <p className="rd-no flex items-center gap-2">
               <AlertCircle className="w-5 h-5" />
               Attracts conflict, stress, health issues, separation
             </p>
@@ -266,11 +255,6 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
         </div>
       </div>
 
-      <BlogImage
-        src="/images/blog/house-number/hero.webp"
-        alt="House Number Numerology - Understanding your home's vibrational energy"
-        caption="Your house number influences family harmony, health, and prosperity"
-      />
 
       {/* Stats Card */}
       <StatsCard
@@ -283,59 +267,54 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       />
 
       <HighlightBox type="tip">
-        <p className="font-bold text-deepteal-700 mb-3">Think About It:</p>
-        <ul className="space-y-2 text-gray-700">
+        <p>Think About It:</p>
+        <ul className="space-y-2">
           <li>• Some homes feel instantly warm and welcoming</li>
           <li>• Others feel tense or draining despite beautiful décor</li>
           <li>• Some families thrive in their homes. Others struggle.</li>
           <li>• Guests feel comfortable in some houses, anxious in others</li>
         </ul>
-        <p className="mt-3 font-medium text-deepteal-700">This isn&apos;t coincidence. It&apos;s the home&apos;s numerological vibration.</p>
+        <p className="mt-3">This isn&apos;t coincidence. It&apos;s the home&apos;s numerological vibration.</p>
       </HighlightBox>
 
       <SectionDivider />
 
       {/* Section 1: What is House Number */}
-      <section id="what-is" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="what-is">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Home className="w-5 h-5" />
           </span>
           What is Your House Number?
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Your <strong>House Number</strong> is calculated by reducing your address digits to a single number (1-9). Your home&apos;s address number vibrates at a frequency that influences everyone living in it.
         </p>
 
-        <BlogImage
-          src="/images/blog/house-number/concept.webp"
-          alt="House number numerology concept explained"
-          caption="Understanding the vibrational energy of your home address"
-        />
 
-        <InfoCard title="How It Works" variant="deepteal">
+        <InfoCard title="How It Works">
           <div className="space-y-4">
-            <p className="text-gray-700">Think of your house number like:</p>
+            <p>Think of your house number like:</p>
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-white/60 rounded-lg p-3 text-center">
-                <p className="font-bold text-deepteal-700"> Radio Frequency</p>
-                <p className="text-sm text-gray-600">Your house broadcasts a specific energy</p>
+              <div className="rd-card text-center">
+                <p> Radio Frequency</p>
+                <p className="rd-small">Your house broadcasts a specific energy</p>
               </div>
-              <div className="bg-white/60 rounded-lg p-3 text-center">
-                <p className="font-bold text-deepteal-700"> Magnetic Field</p>
-                <p className="text-sm text-gray-600">People are attracted to or repelled by it</p>
+              <div className="rd-card text-center">
+                <p> Magnetic Field</p>
+                <p className="rd-small">People are attracted to or repelled by it</p>
               </div>
-              <div className="bg-white/60 rounded-lg p-3 text-center">
-                <p className="font-bold text-deepteal-700"> Family Weather</p>
-                <p className="text-sm text-gray-600">The vibe inside the home</p>
+              <div className="rd-card text-center">
+                <p> Family Weather</p>
+                <p className="rd-small">The vibe inside the home</p>
               </div>
             </div>
           </div>
         </InfoCard>
 
-        <InfoCard title="The Logic" variant="warmaccent">
-          <p className="text-gray-700 mb-4">A house isn&apos;t just walls and furniture. It&apos;s an energetic entity with:</p>
+        <InfoCard title="The Logic">
+          <p>A house isn&apos;t just walls and furniture. It&apos;s an energetic entity with:</p>
           <FeatureList
             items={[
               'Personality (based on its number)',
@@ -345,15 +324,15 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
             ]}
             variant="check"
           />
-          <p className="text-warmaccent-700 mt-4 font-medium italic">When you align with your house&apos;s vibration, you thrive. When you resist it, you struggle.</p>
+          <p className="mt-4">When you align with your house&apos;s vibration, you thrive. When you resist it, you struggle.</p>
         </InfoCard>
 
-        <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-6 border border-amber-200 my-8">
-          <h4 className="font-bold text-amber-800 mb-3">Hinglish Reality</h4>
-          <p className="text-gray-700 italic">
+        <div className="rd-card my-8">
+          <h4>Hinglish Reality</h4>
+          <p>
             &quot;House number matlab aapke ghar ki personality. Agar number acha hai toh family khush rehti hai, property value badhti hai, visitors welcome feel karte hain. Agar challenging number hai toh adjustments zaroori hote hain.&quot;
           </p>
-          <p className="text-amber-700 text-sm mt-2">
+          <p className="rd-small mt-2">
             (Translation: House number is your home&apos;s personality. If the number is good, family is happy, property value increases, visitors feel welcome. If challenging, adjustments are necessary.)
           </p>
         </div>
@@ -362,44 +341,44 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Section 2: How to Calculate */}
-      <section id="how-to-calculate" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="how-to-calculate">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Calculator className="w-5 h-5" />
           </span>
           How to Calculate
         </h2>
 
-        <p className="text-gray-700 mb-6">
+        <p>
           Simple formula: <strong>Add all digits in address, reduce to single number (1-9).</strong>
         </p>
 
         <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-gradient-to-br from-deepteal-50 to-deepteal-100 rounded-xl p-5 border border-deepteal-200">
-            <h4 className="font-bold text-deepteal-800 mb-3">Example 1: House #123</h4>
-            <div className="bg-white/70 rounded-lg p-3 font-mono text-center">
-              <p className="text-deepteal-700">1 + 2 + 3 = <span className="text-2xl font-bold">6</span></p>
+          <div className="rd-card">
+            <h4>Example 1: House #123</h4>
+            <div className="rd-card text-center">
+              <p>1 + 2 + 3 = <span className="rd-big">6</span></p>
             </div>
-            <p className="text-sm text-deepteal-600 mt-2 text-center">Harmony, family, caring</p>
+            <p className="rd-small mt-2 text-center">Harmony, family, caring</p>
           </div>
-          <div className="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-5 border border-amber-200">
-            <h4 className="font-bold text-amber-800 mb-3">Example 2: House #5678</h4>
-            <div className="bg-white/70 rounded-lg p-3 font-mono text-center">
-              <p className="text-amber-700">5+6+7+8 = 26 → 2+6 = <span className="text-2xl font-bold">8</span></p>
+          <div className="rd-card">
+            <h4>Example 2: House #5678</h4>
+            <div className="rd-card text-center">
+              <p>5+6+7+8 = 26 → 2+6 = <span className="rd-big">8</span></p>
             </div>
-            <p className="text-sm text-amber-600 mt-2 text-center">Power, abundance, strength</p>
+            <p className="rd-small mt-2 text-center">Power, abundance, strength</p>
           </div>
-          <div className="bg-gradient-to-br from-warmaccent-50 to-warmaccent-100 rounded-xl p-5 border border-warmaccent-200">
-            <h4 className="font-bold text-warmaccent-800 mb-3">Example 3: House #999</h4>
-            <div className="bg-white/70 rounded-lg p-3 font-mono text-center">
-              <p className="text-warmaccent-700">9+9+9 = 27 → 2+7 = <span className="text-2xl font-bold">9</span></p>
+          <div className="rd-card">
+            <h4>Example 3: House #999</h4>
+            <div className="rd-card text-center">
+              <p>9+9+9 = 27 → 2+7 = <span className="rd-big">9</span></p>
             </div>
-            <p className="text-sm text-warmaccent-600 mt-2 text-center">Completion, wisdom, transformation</p>
+            <p className="rd-small mt-2 text-center">Completion, wisdom, transformation</p>
           </div>
         </div>
 
         <HighlightBox type="important">
-          <p className="font-bold text-amber-700 mb-3">What to Include:</p>
+          <p>What to Include:</p>
           <div className="space-y-2">
             <p><strong>Include:</strong> Street address numbers only (not apartment number)</p>
             <p><strong>Example:</strong> House #42 → 4 + 2 = 6</p>
@@ -411,112 +390,72 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Section 3: The 9 House Numbers */}
-      <section id="nine-houses" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="nine-houses">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Star className="w-5 h-5" />
           </span>
           The 9 House Numbers Explained
         </h2>
 
-        <p className="text-gray-700 mb-8">
+        <p>
           Each house number creates a unique family environment. Understanding your home&apos;s vibration helps you thrive.
         </p>
 
-        <BlogImage
-          src="/images/blog/house-number/matrix.webp"
-          alt="House Number Matrix - All 9 house numbers explained"
-          caption="Complete guide to all 9 house number vibrations"
-        />
 
         <div className="space-y-6 mt-8">
           {houseNumbers.map((house) => {
             const IconComponent = house.icon;
-            const colorClasses = {
-              deepteal: {
-                bg: 'from-deepteal-50 to-deepteal-100',
-                border: 'border-deepteal-200',
-                icon: 'from-deepteal-500 to-deepteal-600',
-                text: 'text-deepteal-800',
-                light: 'text-deepteal-600',
-                badge: 'bg-deepteal-100 text-deepteal-700'
-              },
-              amber: {
-                bg: 'from-amber-50 to-amber-100',
-                border: 'border-amber-200',
-                icon: 'from-amber-500 to-amber-600',
-                text: 'text-amber-800',
-                light: 'text-amber-600',
-                badge: 'bg-amber-100 text-amber-700'
-              },
-              warmaccent: {
-                bg: 'from-warmaccent-50 to-warmaccent-100',
-                border: 'border-warmaccent-200',
-                icon: 'from-warmaccent-500 to-warmaccent-600',
-                text: 'text-warmaccent-800',
-                light: 'text-warmaccent-600',
-                badge: 'bg-warmaccent-100 text-warmaccent-700'
-              },
-              orange: {
-                bg: 'from-orange-50 to-orange-100',
-                border: 'border-orange-200',
-                icon: 'from-orange-500 to-orange-600',
-                text: 'text-orange-800',
-                light: 'text-orange-600',
-                badge: 'bg-orange-100 text-orange-700'
-              }
-            };
-            const colors = colorClasses[house.color as keyof typeof colorClasses];
 
             return (
-              <div key={house.number} className={`bg-gradient-to-br ${colors.bg} rounded-2xl p-6 border ${colors.border} shadow-sm hover:shadow-md transition-shadow`}>
+              <div key={house.number} className="rd-card">
                 <div className="flex items-start gap-4">
-                  <div className={`w-14 h-14 flex items-center justify-center rounded-xl bg-gradient-to-br ${colors.icon} text-white flex-shrink-0 shadow-md`}>
-                    <span className="text-2xl font-bold">{house.number}</span>
+                  <div className="rd-seal rd-seal--l">
+                    <span className="rd-big">{house.number}</span>
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <h3 className={`font-bold ${colors.text} text-lg`}>
+                      <h3>
                         House Number {house.number}: {house.title}
                       </h3>
                       {house.status === 'best' && (
-                        <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">
+                        <span className="rd-chip">
                            {house.highlight || 'TOP CHOICE'}
                         </span>
                       )}
                       {house.status === 'challenging' && (
-                        <span className="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded-full font-medium">
+                        <span className="rd-chip">
                            Needs Enhancement
                         </span>
                       )}
                     </div>
-                    <p className={`${colors.light} text-sm mb-3 flex items-center gap-2`}>
+                    <p className="rd-small flex items-center gap-2">
                       <IconComponent className="w-4 h-4" />
                       {house.vibration}
                     </p>
-                    <div className="bg-white/80 backdrop-blur rounded-xl p-4 space-y-3 border border-white/50">
+                    <div className="rd-card space-y-3">
                       <div>
-                        <p className="text-sm font-medium text-gray-600 mb-1">Family Effect:</p>
+                        <p className="rd-small">Family Effect:</p>
                         <div className="flex flex-wrap gap-2">
                           {house.effects.map((effect, idx) => (
-                            <span key={idx} className={`${colors.badge} text-xs px-2 py-1 rounded-full`}>
+                            <span key={idx} className="rd-chip">
                                {effect}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <div className="grid md:grid-cols-2 gap-3 text-sm">
+                      <div className="rd-small grid md:grid-cols-2 gap-3">
                         <div>
-                          <p className="font-medium text-gray-600">Atmosphere:</p>
-                          <p className="text-gray-700">{house.atmosphere}</p>
+                          <p>Atmosphere:</p>
+                          <p>{house.atmosphere}</p>
                         </div>
                         <div>
-                          <p className="font-medium text-gray-600">Best For:</p>
-                          <p className="text-gray-700">{house.bestFor}</p>
+                          <p>Best For:</p>
+                          <p>{house.bestFor}</p>
                         </div>
                       </div>
-                      <div className="bg-orange-50 rounded-lg p-2">
-                        <p className="text-sm text-orange-700">
+                      <div className="rd-card">
+                        <p className="rd-small">
                           <strong>Challenges:</strong> {house.challenges}
                         </p>
                       </div>
@@ -532,36 +471,31 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Section 4: Family Impact */}
-      <section id="family-impact" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="family-impact">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Users className="w-5 h-5" />
           </span>
           House Energy & Family Impact
         </h2>
 
-        <p className="text-gray-700 mb-8">
+        <p>
           Your house number influences residents&apos; lives in specific ways across relationships, parenting, and health.
         </p>
 
-        <BlogImage
-          src="/images/blog/house-number/reference.webp"
-          alt="House number impact on family life"
-          caption="How your house number affects marriage, children, and health"
-        />
 
         {/* Marriage & Relationships Table */}
         <div className="mb-8">
-          <h3 className="text-xl font-bold text-deepteal-700 mb-4 flex items-center gap-2">
-            <Heart className="w-5 h-5 text-warmaccent-500" />
+          <h3 className="flex items-center gap-2">
+            <Heart className="w-5 h-5" />
             Marriage & Relationships
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white rounded-xl overflow-hidden shadow-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="bg-gradient-to-r from-deepteal-500 to-deepteal-600 text-white">
-                  <th className="px-4 py-3 text-left">House #</th>
-                  <th className="px-4 py-3 text-left">Relationship Impact</th>
+                <tr>
+                  <th>House #</th>
+                  <th>Relationship Impact</th>
                 </tr>
               </thead>
               <tbody>
@@ -576,28 +510,28 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
                   { num: 8, impact: 'Supportive (ambitious together)' },
                   { num: 9, impact: 'Transforming (growing together)' }
                 ].map((row, idx) => (
-                  <tr key={row.num} className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                    <td className="px-4 py-3 font-bold text-deepteal-700">{row.num}</td>
-                    <td className="px-4 py-3 text-gray-700">{row.impact}</td>
+                  <tr key={row.num}>
+                    <td>{row.num}</td>
+                    <td>{row.impact}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
 
         {/* Children & Parenting Table */}
         <div className="mb-8">
-          <h3 className="text-xl font-bold text-deepteal-700 mb-4 flex items-center gap-2">
-            <Baby className="w-5 h-5 text-warmaccent-500" />
+          <h3 className="flex items-center gap-2">
+            <Baby className="w-5 h-5" />
             Children & Parenting
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white rounded-xl overflow-hidden shadow-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="bg-gradient-to-r from-amber-500 to-amber-600 text-white">
-                  <th className="px-4 py-3 text-left">House #</th>
-                  <th className="px-4 py-3 text-left">Children Thrive In</th>
+                <tr>
+                  <th>House #</th>
+                  <th>Children Thrive In</th>
                 </tr>
               </thead>
               <tbody>
@@ -612,28 +546,28 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
                   { num: 8, trait: 'Ambitious, successful' },
                   { num: 9, trait: 'Wisdom, transformation' }
                 ].map((row, idx) => (
-                  <tr key={row.num} className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                    <td className="px-4 py-3 font-bold text-amber-700">{row.num}</td>
-                    <td className="px-4 py-3 text-gray-700">{row.trait}</td>
+                  <tr key={row.num}>
+                    <td>{row.num}</td>
+                    <td>{row.trait}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
 
         {/* Health & Wellness Table */}
         <div className="mb-8">
-          <h3 className="text-xl font-bold text-deepteal-700 mb-4 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-warmaccent-500" />
+          <h3 className="flex items-center gap-2">
+            <Activity className="w-5 h-5" />
             Health & Wellness
           </h3>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white rounded-xl overflow-hidden shadow-sm">
+          <div>
+            <ReadingTable>
               <thead>
-                <tr className="bg-gradient-to-r from-warmaccent-500 to-warmaccent-600 text-white">
-                  <th className="px-4 py-3 text-left">House #</th>
-                  <th className="px-4 py-3 text-left">Health Pattern</th>
+                <tr>
+                  <th>House #</th>
+                  <th>Health Pattern</th>
                 </tr>
               </thead>
               <tbody>
@@ -648,13 +582,13 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
                   { num: 8, pattern: 'Vitality & strength' },
                   { num: 9, pattern: 'Transformation healing' }
                 ].map((row, idx) => (
-                  <tr key={row.num} className={idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                    <td className="px-4 py-3 font-bold text-warmaccent-700">{row.num}</td>
-                    <td className="px-4 py-3 text-gray-700">{row.pattern}</td>
+                  <tr key={row.num}>
+                    <td>{row.num}</td>
+                    <td>{row.pattern}</td>
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </ReadingTable>
           </div>
         </div>
       </section>
@@ -662,45 +596,45 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Section 5: Best & Worst */}
-      <section id="best-worst" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="best-worst">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <TrendingUp className="w-5 h-5" />
           </span>
           Best & Worst House Numbers
         </h2>
 
         {/* Best Numbers */}
-        <h3 className="text-xl font-bold text-green-700 mb-4"> BEST House Numbers</h3>
+        <h3> BEST House Numbers</h3>
         <div className="grid md:grid-cols-3 gap-4 mb-8">
-          <div className="bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl p-5 border-2 border-green-300 shadow-sm">
+          <div className="rd-card rd-card--good">
             <div className="flex items-center gap-2 mb-3">
-              <span className="bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</span>
-              <h4 className="font-bold text-green-800">House #6</h4>
+              <span className="rd-seal">1</span>
+              <h4>House #6</h4>
             </div>
-            <p className="text-sm text-green-700 font-medium mb-2">Family Harmony</p>
+            <p className="rd-small rd-yes">Family Harmony</p>
             <FeatureList
               items={['Perfect for families', 'Nurturing energy', 'Strong bonds', 'Hospitality flow']}
               variant="check"
             />
           </div>
-          <div className="bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl p-5 border border-green-200 shadow-sm">
+          <div className="rd-card rd-card--good">
             <div className="flex items-center gap-2 mb-3">
-              <span className="bg-green-400 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</span>
-              <h4 className="font-bold text-green-800">House #8</h4>
+              <span className="rd-seal">2</span>
+              <h4>House #8</h4>
             </div>
-            <p className="text-sm text-green-700 font-medium mb-2">Abundance</p>
+            <p className="rd-small rd-yes">Abundance</p>
             <FeatureList
               items={['Prosperity attraction', 'Success energy', 'Financial growth', 'Material comfort']}
               variant="check"
             />
           </div>
-          <div className="bg-gradient-to-br from-green-50 to-emerald-100 rounded-xl p-5 border border-green-200 shadow-sm">
+          <div className="rd-card rd-card--good">
             <div className="flex items-center gap-2 mb-3">
-              <span className="bg-green-300 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</span>
-              <h4 className="font-bold text-green-800">House #4</h4>
+              <span className="rd-seal">3</span>
+              <h4>House #4</h4>
             </div>
-            <p className="text-sm text-green-700 font-medium mb-2">Stability</p>
+            <p className="rd-small rd-yes">Stability</p>
             <FeatureList
               items={['Solid foundation', 'Security feeling', 'Long-term living', 'Strong bonds']}
               variant="check"
@@ -709,36 +643,36 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
         </div>
 
         {/* Challenging Numbers */}
-        <h3 className="text-xl font-bold text-orange-700 mb-4"> CHALLENGING House Numbers</h3>
+        <h3> CHALLENGING House Numbers</h3>
         <div className="grid md:grid-cols-3 gap-4 mb-8">
-          <div className="bg-gradient-to-br from-orange-50 to-amber-100 rounded-xl p-5 border border-orange-200">
-            <h4 className="font-bold text-orange-800 mb-2">House #3</h4>
-            <p className="text-sm text-orange-700">Scattered energy, entertainment focused (May overspend)</p>
+          <div className="rd-card">
+            <h4>House #3</h4>
+            <p className="rd-small">Scattered energy, entertainment focused (May overspend)</p>
           </div>
-          <div className="bg-gradient-to-br from-orange-50 to-amber-100 rounded-xl p-5 border border-orange-200">
-            <h4 className="font-bold text-orange-800 mb-2">House #5</h4>
-            <p className="text-sm text-orange-700">Unstable, change-focused (May move frequently)</p>
+          <div className="rd-card">
+            <h4>House #5</h4>
+            <p className="rd-small">Unstable, change-focused (May move frequently)</p>
           </div>
-          <div className="bg-gradient-to-br from-orange-50 to-amber-100 rounded-xl p-5 border border-orange-200">
-            <h4 className="font-bold text-orange-800 mb-2">House #9</h4>
-            <p className="text-sm text-orange-700">Endings energy, incompleteness (May feel transient)</p>
+          <div className="rd-card">
+            <h4>House #9</h4>
+            <p className="rd-small">Endings energy, incompleteness (May feel transient)</p>
           </div>
         </div>
 
         {/* Neutral Numbers */}
-        <h3 className="text-xl font-bold text-gray-700 mb-4"> NEUTRAL House Numbers</h3>
+        <h3> NEUTRAL House Numbers</h3>
         <div className="grid md:grid-cols-3 gap-4">
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-5 border border-gray-200">
-            <h4 className="font-bold text-gray-800 mb-2">House #1</h4>
-            <p className="text-sm text-gray-700">Independence-focused but workable</p>
+          <div className="rd-card">
+            <h4>House #1</h4>
+            <p className="rd-small">Independence-focused but workable</p>
           </div>
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-5 border border-gray-200">
-            <h4 className="font-bold text-gray-800 mb-2">House #2</h4>
-            <p className="text-sm text-gray-700">Peace-focused but needs boundaries</p>
+          <div className="rd-card">
+            <h4>House #2</h4>
+            <p className="rd-small">Peace-focused but needs boundaries</p>
           </div>
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-5 border border-gray-200">
-            <h4 className="font-bold text-gray-800 mb-2">House #7</h4>
-            <p className="text-sm text-gray-700">Introspective but can isolate</p>
+          <div className="rd-card">
+            <h4>House #7</h4>
+            <p className="rd-small">Introspective but can isolate</p>
           </div>
         </div>
       </section>
@@ -746,48 +680,43 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Section 6: Enhancement & Remedies */}
-      <section id="enhancement" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="enhancement">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Gift className="w-5 h-5" />
           </span>
           Enhancement & Remedies
         </h2>
 
-        <p className="text-gray-700 mb-8">
+        <p>
           If your house number is challenging, enhance its energy with these common remedies.
         </p>
 
-        <BlogImage
-          src="/images/blog/house-number/remedy.webp"
-          alt="House number enhancement remedies"
-          caption="5 powerful remedies to enhance your home's energy"
-        />
 
         <div className="space-y-6 mt-8">
           {remedies.map((remedy, index) => {
             const IconComponent = remedy.icon;
             return (
-              <div key={index} className="bg-gradient-to-br from-deepteal-50 to-amber-50 rounded-2xl p-6 border border-deepteal-200 shadow-sm hover:shadow-md transition-shadow">
+              <div key={index} className="rd-card">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-gradient-to-br from-warmaccent-500 to-amber-600 text-white flex-shrink-0 shadow-md">
+                  <div className="rd-seal rd-seal--l">
                     <IconComponent className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-bold text-deepteal-800 text-lg mb-2">
+                    <h3>
                       Remedy {index + 1}: {remedy.title}
                     </h3>
-                    <p className="text-gray-700 mb-3">{remedy.description}</p>
-                    <div className="bg-white/80 backdrop-blur rounded-xl p-4 border border-deepteal-100">
+                    <p>{remedy.description}</p>
+                    <div className="rd-card">
                       <div className="flex flex-wrap gap-2 mb-3">
                         {remedy.examples.map((example, idx) => (
-                          <span key={idx} className="bg-deepteal-100 text-deepteal-700 text-xs px-2 py-1 rounded-full">
+                          <span key={idx} className="rd-chip">
                             {example}
                           </span>
                         ))}
                       </div>
-                      <div className="flex gap-4 text-sm">
-                        <span className="text-amber-700 font-medium">Cost: {remedy.cost}</span>
+                      <div className="rd-small flex gap-4">
+                        <span>Cost: {remedy.cost}</span>
                       </div>
                     </div>
                   </div>
@@ -798,8 +727,8 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
         </div>
 
         <HighlightBox type="tip">
-          <p className="font-bold text-deepteal-700 mb-2">Most Powerful Remedy:</p>
-          <p className="text-gray-700">
+          <p>Most Powerful Remedy:</p>
+          <p>
             <strong>Conscious Living</strong> costs nothing, and it is the one most people can start today.
             Set clear intentions for your home, treat it with respect, invite positive people, and practice gratitude regularly.
           </p>
@@ -809,20 +738,20 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
       <SectionDivider />
 
       {/* Conclusion */}
-      <section id="conclusion" className="scroll-mt-24">
-        <h2 className="text-2xl md:text-3xl font-bold text-deepteal-800 mb-6 flex items-center gap-3">
-          <span className="w-10 h-10 flex items-center justify-center rounded-full bg-warmaccent-100 text-warmaccent-600">
+      <section id="conclusion">
+        <h2 className="flex items-center gap-3">
+          <span className="rd-seal">
             <Sun className="w-5 h-5" />
           </span>
           Conclusion: Sacred Home
         </h2>
 
-        <div className="bg-gradient-to-br from-deepteal-50 via-amber-50 to-warmaccent-50 rounded-2xl p-8 border border-deepteal-200">
-          <p className="text-xl text-deepteal-800 font-semibold mb-6">
+        <div className="rd-card">
+          <p>
             Your house number is your home&apos;s personality.
           </p>
 
-          <p className="text-gray-700 mb-4">It influences:</p>
+          <p>It influences:</p>
           <FeatureList
             items={[
               'Family harmony',
@@ -834,13 +763,13 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
             variant="check"
           />
 
-          <p className="text-gray-700 my-6">
+          <p>
             Some numbers are naturally harmonious (#6 for families, #8 for wealth). Others require awareness and enhancement (#3 needs focus, #9 needs grounding).
           </p>
 
-          <div className="bg-white/80 rounded-xl p-6 border border-deepteal-100">
-            <p className="text-gray-700 mb-4">Once you understand your home&apos;s vibration, you can:</p>
-            <ol className="space-y-2 text-gray-700">
+          <div className="rd-card">
+            <p>Once you understand your home&apos;s vibration, you can:</p>
+            <ol className="space-y-2">
               <li><strong>1.</strong> Accept its natural gifts</li>
               <li><strong>2.</strong> Address its challenges</li>
               <li><strong>3.</strong> Enhance its energy</li>
@@ -848,52 +777,51 @@ export default function HouseNumberPost({ locale }: HouseNumberPostProps) {
             </ol>
           </div>
 
-          <p className="text-lg text-warmaccent-700 font-medium mt-6 text-center italic">
+          <p className="mt-6 text-center">
             Your home is more than a shelter. It&apos;s a living entity with wisdom to offer.
           </p>
         </div>
       </section>
 
       {/* CTA */}
-      <div className="mt-12 bg-gradient-to-r from-deepteal-600 to-amber-600 rounded-2xl p-8 text-center text-white">
-        <h3 className="text-2xl font-bold mb-4"> Discover Your House Number Meaning</h3>
-        <p className="text-deepteal-100 mb-6">Calculate your home&apos;s vibration and enhance family harmony</p>
+      <div className="rd-card rd-card--dark mt-12 text-center">
+        <h3> Discover Your House Number Meaning</h3>
+        <p>Calculate your home&apos;s vibration and enhance family harmony</p>
         <Link
           href="/tools/house-number"
-          className="inline-block bg-white text-deepteal-700 font-bold py-3 px-8 rounded-xl hover:bg-deepteal-50 transition-colors shadow-lg"
-        >
+          className="rd-btn">
           Calculate Your House Number →
         </Link>
       </div>
 
       {/* Related Tools */}
-      <div className="mt-12 bg-gradient-to-br from-cream-50 to-deepteal-50 rounded-2xl p-8 border border-deepteal-100">
-        <h3 className="text-xl font-bold text-deepteal-800 mb-6">Related Numerology Tools</h3>
+      <div className="rd-card mt-12">
+        <h3>Related Numerology Tools</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link href="/tools/room-advisor" className="bg-white rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow group">
-            <h4 className="font-bold text-deepteal-700 group-hover:text-warmaccent-600 transition-colors">Vastu Room Advisor</h4>
-            <p className="text-sm text-gray-600">Room-by-room optimization</p>
+          <Link href="/tools/room-advisor" className="rd-card">
+            <h4>Vastu Room Advisor</h4>
+            <p className="rd-small">Room-by-room optimization</p>
           </Link>
-          <Link href="/tools/lucky-color" className="bg-white rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow group">
-            <h4 className="font-bold text-deepteal-700 group-hover:text-warmaccent-600 transition-colors">Lucky Color</h4>
-            <p className="text-sm text-gray-600">Home color enhancement</p>
+          <Link href="/tools/lucky-color" className="rd-card">
+            <h4>Lucky Color</h4>
+            <p className="rd-small">Home color enhancement</p>
           </Link>
-          <Link href="/tools/life-path-number" className="bg-white rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow group">
-            <h4 className="font-bold text-deepteal-700 group-hover:text-warmaccent-600 transition-colors">Life Path Number</h4>
-            <p className="text-sm text-gray-600">Personal alignment</p>
+          <Link href="/tools/life-path-number" className="rd-card">
+            <h4>Life Path Number</h4>
+            <p className="rd-small">Personal alignment</p>
           </Link>
-          <Link href="/tools/lo-shu-grid" className="bg-white rounded-xl p-4 border border-deepteal-200 hover:shadow-md transition-shadow group">
-            <h4 className="font-bold text-deepteal-700 group-hover:text-warmaccent-600 transition-colors">Lo Shu Grid</h4>
-            <p className="text-sm text-gray-600">9 life areas</p>
+          <Link href="/tools/lo-shu-grid" className="rd-card">
+            <h4>Lo Shu Grid</h4>
+            <p className="rd-small">9 life areas</p>
           </Link>
         </div>
       </div>
 
-      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #101824 0%, #1d2c3d 100%)', border: '1.5px solid #d0b880', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(16,24,36,0.22)' }}>
-        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Vastu Numerology Tool</p>
-        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Your House or Flat Number Free</h3>
-        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e5e9ef' }}>Include block letters, score compatibility against your birth date, compare two homes, and view practical Vastu remedies.</p>
-        <Link href="/tools/house-number" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#101824', border: '1px solid #fff3d6' }}>
+      <div className="rd-card rd-card--dark my-10 text-center">
+        <p className="rd-eye">Free Vastu Numerology Tool</p>
+        <h3>Check Your House or Flat Number Free</h3>
+        <p className="rd-small max-w-xl mx-auto">Include block letters, score compatibility against your birth date, compare two homes, and view practical Vastu remedies.</p>
+        <Link href="/tools/house-number" className="rd-btn">
           Open House Number Calculator →
         </Link>
       </div>

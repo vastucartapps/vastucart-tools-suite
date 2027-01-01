@@ -37,21 +37,21 @@ export function ToolLayout({
   const locale = useLocale();
 
   const categoryColors = {
-    numerology: 'from-deepteal-500 to-deepteal-600',
+    numerology: 'from-[#6b2227] to-[#3d1417]',
     astrology: 'from-warmaccent-500 to-warmaccent-600',
     vastu: 'from-warmaccent-600 to-deepteal-600',
     muhurat: 'from-amber-500 to-amber-600',
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac">
+    <div className="min-h-screen bg-[#f6e9cf] pattern-zodiac">
       {/* Breadcrumbs */}
       <nav className="max-w-4xl mx-auto px-4 pt-6">
-        <ol className="flex items-center gap-2 text-sm text-gray-500">
+        <ol className="flex items-center gap-2 text-sm text-[#4a332a]">
           <li>
             <Link
               href="/"
-              className="flex items-center gap-1 hover:text-deepteal-600 transition-colors"
+              className="flex items-center gap-1 hover:text-[#6d181c] transition-colors"
             >
               <Home className="w-4 h-4" />
               <span className="sr-only">{locale === 'hi' ? 'होम' : 'Home'}</span>
@@ -61,7 +61,7 @@ export function ToolLayout({
           <li>
             <Link
               href="/tools"
-              className="hover:text-deepteal-600 transition-colors"
+              className="hover:text-[#6d181c] transition-colors"
             >
               {locale === 'hi' ? 'टूल्स' : 'Tools'}
             </Link>
@@ -70,13 +70,13 @@ export function ToolLayout({
           <li>
             <Link
               href={toolCategoryPath(category)}
-              className="hover:text-deepteal-600 transition-colors"
+              className="hover:text-[#6d181c] transition-colors"
             >
               {categoryLabel}
             </Link>
           </li>
           <ChevronRight className="w-4 h-4" />
-          <li className="text-gray-900 font-medium truncate">{title}</li>
+          <li className="text-[#2b1a16] font-medium truncate">{title}</li>
         </ol>
       </nav>
 
@@ -122,7 +122,7 @@ export function ToolLayout({
 
         {/* Title */}
         <div className="flex items-center justify-center gap-3 mb-4">
-          <h1 className="text-heading-1 md:text-display-2 font-bold text-gray-900 tracking-tight">
+          <h1 className="text-heading-1 md:text-display-2 font-bold text-[#2b1a16] tracking-tight">
             {title}
           </h1>
           {isPremium && (
@@ -131,7 +131,7 @@ export function ToolLayout({
         </div>
 
         {/* Description */}
-        <p className="text-body-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-body-lg text-[#4a332a] max-w-2xl mx-auto leading-relaxed">
           {description}
         </p>
       </header>

@@ -12,7 +12,6 @@ export interface BlogPost {
   featured: boolean;
   images: {
     hero: string;
-    content: string[]; // Array of content images
   };
   tableOfContents: {
     id: string;
@@ -87,17 +86,14 @@ export const BLOG_CATEGORIES = {
   numerology: {
     label: 'Numerology',
     description: 'Discover the power of numbers in your life',
-    color: 'deepteal',
   },
   astrology: {
     label: 'Astrology',
     description: 'Explore Vedic astrology and planetary influences',
-    color: 'warmaccent',
   },
   vastu: {
     label: 'Vastu',
     description: 'Learn about Vastu Shastra for harmonious living',
-    color: 'amber',
   },
   general: {
     label: 'General',
@@ -119,13 +115,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 12,
     featured: true,
     images: {
-      hero: '/images/blog/kundli/hero.webp',
-      content: [
-        '/images/blog/kundli/section-1.webp',
-        '/images/blog/kundli/section-2.webp',
-        '/images/blog/kundli/section-3.webp',
-        '/images/blog/kundli/conclusion.webp',
-      ],
+      hero: '/images/share/kundli.jpg',
     },
     tableOfContents: [
       { id: 'what-is-kundli', title: 'What is a Kundli?', level: 2 },
@@ -178,14 +168,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: true,
     images: {
-      hero: '/images/blog/nakshatra/hero.webp',
-      content: [
-        '/images/blog/nakshatra/section-1.webp',
-        '/images/blog/nakshatra/section-2.webp',
-        '/images/blog/nakshatra/section-3.webp',
-        '/images/blog/nakshatra/section-4.webp',
-        '/images/blog/nakshatra/conclusion.webp',
-      ],
+      hero: '/images/share/nakshatra.jpg',
     },
     tableOfContents: [
       { id: 'what-is-nakshatra', title: 'What is a Nakshatra?', level: 2 },
@@ -239,16 +222,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: true,
     images: {
-      hero: '/images/blog/moon-sign/hero.webp',
-      content: [
-        '/images/blog/moon-sign/section-1.webp',
-        '/images/blog/moon-sign/section-2.webp',
-        '/images/blog/moon-sign/section-3.webp',
-        '/images/blog/moon-sign/section-4.webp',
-        '/images/blog/moon-sign/section-5.webp',
-        '/images/blog/moon-sign/section-6.webp',
-        '/images/blog/moon-sign/conclusion.webp',
-      ],
+      hero: '/images/share/moon-sign.jpg',
     },
     tableOfContents: [
       { id: 'what-is-moon-sign', title: 'What Is a Moon Sign (Rashi)?', level: 2 },
@@ -302,13 +276,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: true,
     images: {
-      hero: '/images/blog/lagna/hero.webp',
-      content: [
-        '/images/blog/lagna/concept.webp',
-        '/images/blog/lagna/matrix.webp',
-        '/images/blog/lagna/reference.webp',
-        '/images/blog/lagna/remedy.webp',
-      ],
+      hero: '/images/share/lagna.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lagna', title: 'What Is Lagna (Ascendant)?', level: 2 },
@@ -362,13 +330,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 18,
     featured: true,
     images: {
-      hero: '/images/blog/mahadasha/hero.webp',
-      content: [
-        '/images/blog/mahadasha/chart.webp',
-        '/images/blog/mahadasha/process.webp',
-        '/images/blog/mahadasha/reference.webp',
-        '/images/blog/mahadasha/remedy.webp',
-      ],
+      hero: '/images/share/mahadasha.jpg',
     },
     tableOfContents: [
       { id: 'what-is-mahadasha', title: 'What Is Mahadasha?', level: 2 },
@@ -422,13 +384,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: true,
     images: {
-      hero: '/images/blog/manglik/hero.webp',
-      content: [
-        '/images/blog/manglik/concept.webp',
-        '/images/blog/manglik/comparison.webp',
-        '/images/blog/manglik/guide.webp',
-        '/images/blog/manglik/remedy.webp',
-      ],
+      hero: '/images/share/manglik.jpg',
     },
     tableOfContents: [
       { id: 'what-is-manglik', title: 'What Is Manglik Dosha?', level: 2 },
@@ -482,13 +438,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 17,
     featured: true,
     images: {
-      hero: '/images/blog/sade-sati/hero.webp',
-      content: [
-        '/images/blog/sade-sati/guide.webp',
-        '/images/blog/sade-sati/timeline.webp',
-        '/images/blog/sade-sati/impact.webp',
-        '/images/blog/sade-sati/remedy.webp',
-      ],
+      hero: '/images/share/sade-sati.jpg',
     },
     tableOfContents: [
       { id: 'what-is-sade-sati', title: 'What Is Sade Sati?', level: 2 },
@@ -542,13 +492,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 17,
     featured: true,
     images: {
-      hero: '/images/blog/pitra-dosha/hero.webp',
-      content: [
-        '/images/blog/pitra-dosha/concept.webp',
-        '/images/blog/pitra-dosha/impact.webp',
-        '/images/blog/pitra-dosha/timeline.webp',
-        '/images/blog/pitra-dosha/ritual.webp',
-      ],
+      hero: '/images/share/pitra-dosha.jpg',
     },
     tableOfContents: [
       { id: 'what-is-pitra', title: 'What Is Pitra Dosha?', level: 2 },
@@ -602,13 +546,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 18,
     featured: true,
     images: {
-      hero: '/images/blog/kalsarp-dosha/hero.webp',
-      content: [
-        '/images/blog/kalsarp-dosha/concept.webp',
-        '/images/blog/kalsarp-dosha/comparison.webp',
-        '/images/blog/kalsarp-dosha/reference.webp',
-        '/images/blog/kalsarp-dosha/remedy.webp',
-      ],
+      hero: '/images/share/kalsarp-dosha.jpg',
     },
     tableOfContents: [
       { id: 'what-is-kalsarp', title: 'What Is Kalsarp Dosha?', level: 2 },
@@ -662,13 +600,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: true,
     images: {
-      hero: '/images/blog/life-path-number/hero.webp',
-      content: [
-        '/images/blog/life-path-number/concept.webp',
-        '/images/blog/life-path-number/guide.webp',
-        '/images/blog/life-path-number/reference.webp',
-        '/images/blog/life-path-number/matrix.webp',
-      ],
+      hero: '/images/share/life-path-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lifepath', title: 'What is Life Path Number?', level: 2 },
@@ -720,13 +652,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: true,
     images: {
-      hero: '/images/blog/destiny-number/hero.webp',
-      content: [
-        '/images/blog/destiny-number/concept.webp',
-        '/images/blog/destiny-number/process.webp',
-        '/images/blog/destiny-number/reference.webp',
-        '/images/blog/destiny-number/matrix.webp',
-      ],
+      hero: '/images/share/destiny-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-destiny', title: 'What Is Destiny Number?', level: 2 },
@@ -778,13 +704,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: true,
     images: {
-      hero: '/images/blog/lucky-number/hero.webp',
-      content: [
-        '/images/blog/lucky-number/guide.webp',
-        '/images/blog/lucky-number/timeline.webp',
-        '/images/blog/lucky-number/comparison.webp',
-        '/images/blog/lucky-number/reference.webp',
-      ],
+      hero: '/images/share/lucky-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lucky', title: 'What Are Lucky Numbers?', level: 2 },
@@ -837,13 +757,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: true,
     images: {
-      hero: '/images/blog/chaldean-numerology/hero.webp',
-      content: [
-        '/images/blog/chaldean-numerology/guide.webp',
-        '/images/blog/chaldean-numerology/concept.webp',
-        '/images/blog/chaldean-numerology/reference.webp',
-        '/images/blog/chaldean-numerology/history.webp',
-      ],
+      hero: '/images/share/chaldean-numerology.jpg',
     },
     tableOfContents: [
       { id: 'quick-comparison', title: 'Quick Comparison', level: 2 },
@@ -897,13 +811,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: true,
     images: {
-      hero: '/images/blog/lo-shu-grid/hero.webp',
-      content: [
-        '/images/blog/lo-shu-grid/concept.webp',
-        '/images/blog/lo-shu-grid/analysis.webp',
-        '/images/blog/lo-shu-grid/reference.webp',
-        '/images/blog/lo-shu-grid/remedy.webp',
-      ],
+      hero: '/images/share/lo-shu-grid.jpg',
     },
     tableOfContents: [
       { id: 'what-is-loshu', title: 'What is the Lo Shu Grid?', level: 2 },
@@ -956,13 +864,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: true,
     images: {
-      hero: '/images/blog/bhagyodaya-year/hero.webp',
-      content: [
-        '/images/blog/bhagyodaya-year/process.webp',
-        '/images/blog/bhagyodaya-year/timeline.webp',
-        '/images/blog/bhagyodaya-year/reference.webp',
-        '/images/blog/bhagyodaya-year/guide.webp',
-      ],
+      hero: '/images/share/bhagyodaya-year.jpg',
     },
     tableOfContents: [
       { id: 'what-is-bhagyodaya', title: 'What is Bhagyodaya Year?', level: 2 },
@@ -1015,13 +917,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: true,
     images: {
-      hero: '/images/blog/lucky-color/hero.webp',
-      content: [
-        '/images/blog/lucky-color/concept.webp',
-        '/images/blog/lucky-color/reference.webp',
-        '/images/blog/lucky-color/guide.webp',
-        '/images/blog/lucky-color/lifestyle.webp',
-      ],
+      hero: '/images/share/lucky-color.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lucky-color', title: 'What is Your Lucky Color?', level: 2 },
@@ -1074,13 +970,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 13,
     featured: true,
     images: {
-      hero: '/images/blog/lucky-mobile-number/hero.webp',
-      content: [
-        '/images/blog/lucky-mobile-number/concept.webp',
-        '/images/blog/lucky-mobile-number/process.webp',
-        '/images/blog/lucky-mobile-number/reference.webp',
-        '/images/blog/lucky-mobile-number/guide.webp',
-      ],
+      hero: '/images/share/lucky-mobile-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lucky', title: 'What is a Lucky Mobile Number?', level: 2 },
@@ -1133,13 +1023,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: true,
     images: {
-      hero: '/images/blog/lucky-vehicle-number/hero.webp',
-      content: [
-        '/images/blog/lucky-vehicle-number/process.webp',
-        '/images/blog/lucky-vehicle-number/reference.webp',
-        '/images/blog/lucky-vehicle-number/warning.webp',
-        '/images/blog/lucky-vehicle-number/remedy.webp',
-      ],
+      hero: '/images/share/lucky-vehicle-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-lucky', title: 'What is a Lucky Vehicle Number?', level: 2 },
@@ -1192,13 +1076,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: false,
     images: {
-      hero: '/images/blog/lucky-bank-account-number/hero.webp',
-      content: [
-        '/images/blog/lucky-bank-account-number/process.webp',
-        '/images/blog/lucky-bank-account-number/reference.webp',
-        '/images/blog/lucky-bank-account-number/remedy.webp',
-        '/images/blog/lucky-bank-account-number/warning.webp',
-      ],
+      hero: '/images/share/lucky-bank-account-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is-account-numerology', title: 'What is a Lucky Bank Account Number?', level: 2 },
@@ -1255,13 +1133,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 12,
     featured: false,
     images: {
-      hero: '/images/blog/business-name/hero.webp',
-      content: [
-        '/images/blog/business-name/process.webp',
-        '/images/blog/business-name/reference.webp',
-        '/images/blog/business-name/case-study.webp',
-        '/images/blog/business-name/guide.webp',
-      ],
+      hero: '/images/share/business-name.jpg',
     },
     tableOfContents: [
       { id: 'what-is-business', title: 'What is Business Name Numerology?', level: 2 },
@@ -1316,13 +1188,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: false,
     images: {
-      hero: '/images/blog/name-correction/hero.webp',
-      content: [
-        '/images/blog/name-correction/diagnosis.webp',
-        '/images/blog/name-correction/comparison.webp',
-        '/images/blog/name-correction/guide.webp',
-        '/images/blog/name-correction/timeline.webp',
-      ],
+      hero: '/images/share/name-correction.jpg',
     },
     tableOfContents: [
       { id: 'need-correction', title: 'Do You Need Name Correction?', level: 2 },
@@ -1377,13 +1243,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 12,
     featured: false,
     images: {
-      hero: '/images/blog/child-name/hero.webp',
-      content: [
-        '/images/blog/child-name/concept.webp',
-        '/images/blog/child-name/process.webp',
-        '/images/blog/child-name/reference.webp',
-        '/images/blog/child-name/ritual.webp',
-      ],
+      hero: '/images/share/child-name.jpg',
     },
     tableOfContents: [
       { id: 'why-matter', title: 'Why Baby Names Matter', level: 2 },
@@ -1438,13 +1298,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: false,
     images: {
-      hero: '/images/blog/love-compatibility-numerology/hero.webp',
-      content: [
-        '/images/blog/love-compatibility-numerology/concept.webp',
-        '/images/blog/love-compatibility-numerology/matrix.webp',
-        '/images/blog/love-compatibility-numerology/analysis.webp',
-        '/images/blog/love-compatibility-numerology/remedy.webp',
-      ],
+      hero: '/images/share/love-compatibility-numerology.jpg',
     },
     tableOfContents: [
       { id: 'what-is-compatibility', title: 'What is Love Compatibility?', level: 2 },
@@ -1515,13 +1369,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: false,
     images: {
-      hero: '/images/blog/house-number/hero.webp',
-      content: [
-        '/images/blog/house-number/concept.webp',
-        '/images/blog/house-number/matrix.webp',
-        '/images/blog/house-number/reference.webp',
-        '/images/blog/house-number/remedy.webp',
-      ],
+      hero: '/images/share/house-number.jpg',
     },
     tableOfContents: [
       { id: 'what-is', title: 'What is Your House Number?', level: 2 },
@@ -1576,13 +1424,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: false,
     images: {
-      hero: '/images/blog/room-advisor/hero.webp',
-      content: [
-        '/images/blog/room-advisor/guide.webp',
-        '/images/blog/room-advisor/map.webp',
-        '/images/blog/room-advisor/warning.webp',
-        '/images/blog/room-advisor/remedy.webp',
-      ],
+      hero: '/images/share/room-advisor.jpg',
     },
     tableOfContents: [
       { id: 'what-is-vastu', title: 'What is Vastu for Rooms?', level: 2 },
@@ -1637,13 +1479,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 18,
     featured: true,
     images: {
-      hero: '/images/blog/raj-yoga/hero.webp',
-      content: [
-        '/images/blog/raj-yoga/benefits.webp',
-        '/images/blog/raj-yoga/process.webp',
-        '/images/blog/raj-yoga/reference.webp',
-        '/images/blog/raj-yoga/guide.webp',
-      ],
+      hero: '/images/share/raj-yoga.jpg',
     },
     tableOfContents: [
       { id: 'what-is-raj-yoga', title: 'What Is Raj Yoga?', level: 2 },
@@ -1698,13 +1534,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 16,
     featured: true,
     images: {
-      hero: '/images/blog/wealth-money-predictor/hero.webp',
-      content: [
-        '/images/blog/wealth-money-predictor/concept.webp',
-        '/images/blog/wealth-money-predictor/analysis.webp',
-        '/images/blog/wealth-money-predictor/timeline.webp',
-        '/images/blog/wealth-money-predictor/remedy.webp',
-      ],
+      hero: '/images/share/wealth-money-predictor.jpg',
     },
     tableOfContents: [
       { id: 'what-is-wealth', title: 'What is Financial Destiny?', level: 2 },
@@ -1759,13 +1589,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: false,
     images: {
-      hero: '/images/blog/guru-chandal/hero.webp',
-      content: [
-        '/images/blog/guru-chandal/concept.webp',
-        '/images/blog/guru-chandal/analysis.webp',
-        '/images/blog/guru-chandal/remedy.webp',
-        '/images/blog/guru-chandal/reference.webp',
-      ],
+      hero: '/images/share/guru-chandal.jpg',
     },
     tableOfContents: [
       { id: 'what-is-guru-chandal', title: 'What Is Guru Chandal Yoga?', level: 2 },
@@ -1819,13 +1643,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: false,
     images: {
-      hero: '/images/blog/neecha-bhanga/hero.webp',
-      content: [
-        '/images/blog/neecha-bhanga/concept.webp',
-        '/images/blog/neecha-bhanga/analysis.webp',
-        '/images/blog/neecha-bhanga/remedy.webp',
-        '/images/blog/neecha-bhanga/reference.webp',
-      ],
+      hero: '/images/share/neecha-bhanga.jpg',
     },
     tableOfContents: [
       { id: 'what-is-neecha-bhanga', title: 'What Is Neecha Bhanga Yoga?', level: 2 },
@@ -1879,13 +1697,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 6,
     featured: false,
     images: {
-      hero: '/images/blog/angarak-yoga/hero.webp',
-      content: [
-        '/images/blog/angarak-yoga/concept.webp',
-        '/images/blog/angarak-yoga/analysis.webp',
-        '/images/blog/angarak-yoga/remedy.webp',
-        '/images/blog/angarak-yoga/warning.webp',
-      ],
+      hero: '/images/share/angarak-yoga.jpg',
     },
     tableOfContents: [
       { id: 'what-is-angarak', title: 'What Is Angarak Yoga?', level: 2 },
@@ -1943,13 +1755,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 14,
     featured: false,
     images: {
-      hero: '/images/blog/parivartan-yoga/hero.webp',
-      content: [
-        '/images/blog/parivartan-yoga/concept.webp',
-        '/images/blog/parivartan-yoga/analysis.webp',
-        '/images/blog/parivartan-yoga/remedy.webp',
-        '/images/blog/parivartan-yoga/reference.webp',
-      ],
+      hero: '/images/share/parivartan-yoga.jpg',
     },
     tableOfContents: [
       { id: 'what-is-parivarthan', title: 'What Is Parivarthan Yoga?', level: 2 },
@@ -2001,13 +1807,7 @@ export const blogPosts: BlogPost[] = [
     readingTime: 15,
     featured: false,
     images: {
-      hero: '/images/blog/ashlesha-nakshatra/hero.webp',
-      content: [
-        '/images/blog/ashlesha-nakshatra/concept.webp',
-        '/images/blog/ashlesha-nakshatra/analysis.webp',
-        '/images/blog/ashlesha-nakshatra/remedy.webp',
-        '/images/blog/ashlesha-nakshatra/reference.webp',
-      ],
+      hero: '/images/share/ashlesha-nakshatra.jpg',
     },
     tableOfContents: [
       { id: 'what-is-ashlesha', title: 'What Is Ashlesha Nakshatra?', level: 2 },

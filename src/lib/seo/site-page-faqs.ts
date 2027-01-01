@@ -73,7 +73,65 @@ export function getToolsIndexFaqs(locale: Locale): FaqItem[] {
       ];
 }
 
-export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem[] {
+/** Questions these pages have answered since they were published. They stay, with their facts checked. */
+const KEPT: Record<ToolCategory, Record<Locale, FaqItem[]>> = {
+  astrology: {
+    en: [
+      { question: 'What does the Kundli (birth chart) actually show?', answer: 'The Kundli shows the sky as it appeared from your place of birth at the moment of birth: the sign rising on the eastern horizon (the lagna), the nine grahas in the twelve houses, and the nakshatra and pada of the Moon. From this chart Jyotish reads character, relationships, career, timing and remedies.' },
+      { question: 'How is the Mahadasha used?', answer: 'The Vimshottari Mahadasha is a 120-year cycle of nine planetary periods. The Moon’s nakshatra at birth decides where you start. Each period is divided into antardashas and smaller parts. A reader first sees what the chart promises, then uses the running period to judge when that theme is likely to come up.' },
+      { question: 'Are Mangal Dosha and Sade Sati only marriage issues?', answer: 'No. Mangal Dosha is best known from marriage matching, but tradition also reads the same placement for temper and conflict. Sade Sati is Saturn’s passage of about seven and a half years over the three signs around the natal Moon, and it is read for work and family too.' },
+      { question: 'Do the calculations use classical Indian methods?', answer: 'Yes. Planet positions are calculated from astronomy with the Lahiri ayanamsa. The rules for dashas, yogas and doshas follow the Parashari tradition, and a tool says so when it uses a later custom.' },
+    ],
+    hi: [
+      { question: 'जन्म-कुंडली वास्तव में क्या दर्शाती है?', answer: 'कुंडली जन्म के क्षण पर जन्म स्थान से दिखने वाला आकाश दर्शाती है: पूर्वी क्षितिज पर उदित राशि (लग्न), बारह भावों में नौ ग्रह, और चंद्र का नक्षत्र तथा पाद। इसी से ज्योतिष स्वभाव, संबंध, व्यवसाय, समय और उपाय पढ़ता है।' },
+      { question: 'महादशा का उपयोग कैसे किया जाता है?', answer: 'विंशोत्तरी महादशा नौ ग्रहों के कालखंडों का 120 वर्ष का चक्र है। जन्म के समय का चंद्र नक्षत्र तय करता है कि आरंभ कहाँ से होगा। हर कालखंड अंतर्दशाओं और छोटे भागों में बँटता है। पहले कुंडली की संभावना देखी जाती है, फिर चल रही दशा से उसका समय।' },
+      { question: 'क्या मंगल दोष और साढ़े साती केवल विवाह के विषय हैं?', answer: 'नहीं। मंगल दोष विवाह मिलान के लिए प्रसिद्ध है, पर परंपरा इसी स्थिति से स्वभाव और मतभेद भी पढ़ती है। साढ़े साती जन्म चंद्र के आस-पास की तीन राशियों पर शनि का लगभग साढ़े सात वर्ष का गोचर है और इसे काम तथा परिवार के लिए भी देखा जाता है।' },
+      { question: 'क्या गणनाएँ शास्त्रीय भारतीय पद्धति पर आधारित हैं?', answer: 'हाँ। ग्रहों की स्थिति खगोल गणना और लाहिरी अयनांश से निकाली जाती है। दशा, योग और दोष के नियम पाराशरी परंपरा के अनुसार हैं, और जहाँ कोई टूल बाद की प्रथा अपनाता है, वह यह बताता है।' },
+    ],
+  },
+  numerology: {
+    en: [
+      { question: 'How is Vedic numerology different from Western numerology?', answer: 'Vedic numerology links each digit from 1 to 9 with one of the nine grahas and begins with the birth date (Mulank and Bhagyank). Chaldean and Pythagorean numerology give values to letters from two different tables and put more weight on the name. In India the birth numbers are usually read first and the name number supports them.' },
+      { question: 'Which number matters more, Mulank or Bhagyank?', answer: 'Mulank comes from the birth day alone and describes natural habits. Bhagyank, which the West calls the Life Path, comes from the full date of birth and describes the longer direction of life. They are read together, and neither replaces the other.' },
+      { question: 'Do I need a Lo Shu Grid as well as my root number?', answer: 'The Lo Shu Grid answers a different question. It shows which digits from 1 to 9 are present in your date of birth, which repeat and which are missing. It is read beside the root number. It does not predict events.' },
+      { question: 'Are these calculators free?', answer: 'Yes. Every calculator on this page is free. You do not need an account, and there is no limit on how many times you use it.' },
+    ],
+    hi: [
+      { question: 'वैदिक अंकशास्त्र और पश्चिमी अंकशास्त्र में क्या अंतर है?', answer: 'वैदिक अंकशास्त्र 1 से 9 तक हर अंक को नौ ग्रहों में से एक से जोड़ता है और जन्म तिथि (मूलांक और भाग्यांक) से शुरू करता है। काल्डियन और पाइथागोरियन प्रणालियाँ दो अलग तालिकाओं से अक्षरों को मान देती हैं और नाम पर अधिक ध्यान देती हैं। भारत में प्रायः जन्म के अंक पहले पढ़े जाते हैं और नामांक उनका साथ देता है।' },
+      { question: 'मूलांक और भाग्यांक में कौन अधिक महत्वपूर्ण है?', answer: 'मूलांक केवल जन्म के दिन से बनता है और स्वभाव बताता है। भाग्यांक पूरी जन्म तिथि से बनता है और जीवन की लंबी दिशा बताता है। दोनों साथ पढ़े जाते हैं और कोई दूसरे का स्थान नहीं लेता।' },
+      { question: 'क्या मूलांक के साथ लो शू ग्रिड भी देखना चाहिए?', answer: 'लो शू ग्रिड अलग प्रश्न का उत्तर देता है। वह दिखाता है कि जन्म तिथि में 1 से 9 तक कौन से अंक हैं, कौन से दोहराए गए हैं और कौन से नहीं हैं। इसे मूलांक के साथ पढ़ा जाता है। यह घटनाओं की भविष्यवाणी नहीं करता।' },
+      { question: 'क्या ये कैलकुलेटर निःशुल्क हैं?', answer: 'हाँ। इस पेज का हर कैलकुलेटर निःशुल्क है। खाता बनाने की ज़रूरत नहीं और उपयोग की कोई सीमा नहीं।' },
+    ],
+  },
+  vastu: {
+    en: [
+      { question: 'Do Vastu rules still apply in a modern apartment?', answer: 'They can be adapted. The old texts describe separate houses, but the main ideas, such as keeping the centre open, placing heavy things to the south and west, and keeping fire and water apart, can be used in a flat too. The Room Advisor works room by room for this reason.' },
+      { question: 'Can a house number really affect the home?', answer: 'This is a belief of numerology and has no scientific proof. The number is reduced to a single digit, linked with a graha, and compared with the birth numbers of the people who live there. Safety, light, air and cost should come first when you choose a home.' },
+      { question: 'What is the Brahmasthana and why does it matter?', answer: 'The Brahmasthana is the centre of the Vastu Purusha Mandala, the 8 × 8 or 9 × 9 grid used to plan a building. The tradition keeps it open and clear. Heavy furniture, columns and plumbing are placed elsewhere where possible.' },
+    ],
+    hi: [
+      { question: 'क्या आधुनिक फ्लैट में भी वास्तु नियम लागू होते हैं?', answer: 'उन्हें फ्लैट के अनुसार ढाला जा सकता है। पुराने ग्रंथ स्वतंत्र घरों की बात करते हैं, पर मुख्य बातें फ्लैट में भी काम आती हैं: बीच का भाग खुला रखना, भारी वस्तुएँ दक्षिण और पश्चिम में रखना, अग्नि और जल को अलग रखना। इसीलिए रूम एडवाइज़र एक-एक कमरे पर काम करता है।' },
+      { question: 'क्या घर का नंबर घर को प्रभावित कर सकता है?', answer: 'यह अंकशास्त्र की मान्यता है और इसका वैज्ञानिक प्रमाण नहीं है। नंबर को एक अंक तक घटाकर उसके ग्रह से जोड़ा जाता है और घर में रहने वालों के जन्म अंकों से मिलाया जाता है। घर चुनते समय सुरक्षा, रोशनी, हवा और खर्च पहले देखें।' },
+      { question: 'ब्रह्मस्थान क्या है और यह क्यों महत्वपूर्ण है?', answer: 'ब्रह्मस्थान वास्तु पुरुष मंडल का केंद्र है, यानी भवन की योजना में काम आने वाले 8 × 8 या 9 × 9 खानों के चित्र का बीच का भाग। परंपरा इसे खुला और साफ़ रखती है। भारी फर्नीचर, खंभे और पानी की पाइपें जहाँ हो सके दूसरी जगह रखी जाती हैं।' },
+    ],
+  },
+  muhurat: {
+    en: [
+      { question: 'What is the difference between a muhurat and a shubh tithi?', answer: 'A shubh tithi is a good lunar day, and the tithi is only one of the five parts of the panchang. A full muhurat looks at all five: tithi, weekday, nakshatra, yoga and karana. So a good tithi alone does not give a good muhurat.' },
+      { question: 'Are Rahu Kaal and Yamaganda the same thing?', answer: 'No. Both are parts of the day that tradition avoids for new work, but they fall at different times. Each is one eighth of the time between sunrise and sunset, about 90 minutes, and its place depends on the weekday. Gulika Kaal is a third such period.' },
+      { question: 'Can I pick any date my panchang app marks as auspicious?', answer: 'Look at what the app checked. Many lists look at the tithi alone. For a marriage, a housewarming or a new business, families usually check all five parts of the panchang and ask their own priest before fixing the date.' },
+    ],
+    hi: [
+      { question: 'मुहूर्त और शुभ तिथि में क्या अंतर है?', answer: 'शुभ तिथि एक अच्छा चंद्र दिन है, और तिथि पंचांग के पाँच अंगों में से केवल एक है। पूरा मुहूर्त पाँचों को देखता है: तिथि, वार, नक्षत्र, योग और करण। इसलिए केवल अच्छी तिथि से अच्छा मुहूर्त नहीं बनता।' },
+      { question: 'क्या राहु काल और यमगंड एक ही हैं?', answer: 'नहीं। परंपरा नए काम के लिए दोनों से बचती है, पर इनका समय अलग होता है। हर एक सूर्योदय से सूर्यास्त के समय का आठवाँ भाग है, यानी लगभग 90 मिनट, और उसका स्थान वार पर निर्भर है। गुलिक काल ऐसा तीसरा समय है।' },
+      { question: 'क्या पंचांग ऐप जिस दिन को शुभ बताए, वही चुन लें?', answer: 'पहले देखें कि ऐप ने क्या जाँचा है। कई सूचियाँ केवल तिथि देखती हैं। विवाह, गृह प्रवेश या नए व्यवसाय के लिए परिवार प्रायः पंचांग के पाँचों अंग देखते हैं और तारीख तय करने से पहले अपने पंडित जी से पूछते हैं।' },
+    ],
+  },
+};
+
+export const getCategoryFaqs = (category: ToolCategory, locale: Locale): FaqItem[] => [...newFaqs(category, locale), ...KEPT[category][locale]];
+
+function newFaqs(category: ToolCategory, locale: Locale): FaqItem[] {
   const isHi = locale === 'hi';
   if (category === 'astrology') {
     return isHi
@@ -106,7 +164,7 @@ export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem
           },
           {
             question: 'Do Manglik, Kaal Sarp, or Sade Sati checks include cancellation rules?',
-            answer: 'Yes. Classical texts like Brihat Parashara Hora Shastra define numerous cancellation and mitigation rules. Our checkers display those alongside any active condition so readings stay balanced and fear-free.',
+            answer: 'The Manglik check shows every traditional condition that cancels or softens it, and says which ones apply to you. The Kaal Sarp check shows whether Jupiter eases it. Sade Sati is a period of time, so it has no cancellation: the tool shows its dates and its three parts.',
           },
           {
             question: 'Can I calculate charts for births outside India?',
@@ -118,7 +176,7 @@ export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem
     return isHi
       ? [
           {
-            question: 'मूलांक (Life Path / Driver) और भाग्यांक (Destiny / Conductor) में क्या अंतर है?',
+            question: 'मूलांक (Driver) और भाग्यांक (Life Path / Conductor) में क्या अंतर है?',
             answer: 'मूलांक केवल जन्म दिन की संख्या (जैसे 14 → 1+4 = 5) से निकलता है और स्वभाव दिखाता है, जबकि भाग्यांक पूरी जन्म तिथि के अंकों का योग होता है जो जीवन की दीर्घ दिशा दर्शाता है।',
           },
           {
@@ -136,7 +194,7 @@ export function getCategoryFaqs(category: ToolCategory, locale: Locale): FaqItem
         ]
       : [
           {
-            question: 'What is the difference between Life Path (Mulank) and Destiny (Bhagyank)?',
+            question: 'What is the difference between Life Path (Bhagyank) and Mulank?',
             answer: 'Life Path reduces your full birth date (day + month + year) to describe your overarching direction, while Mulank reduces only the calendar day (1–31) to reflect day-to-day temperament and instincts.',
           },
           {

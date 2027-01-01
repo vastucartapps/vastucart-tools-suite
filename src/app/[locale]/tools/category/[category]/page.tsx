@@ -1,3 +1,7 @@
+import { DirectoryGuideBlock } from '@/components/tools/tool-guide';
+import { categoryGuide } from '@/content/tool-guides/directory';
+import { loadConcept, conceptPath } from '@/lib/concepts';
+import { getPostBySlug } from '@/content/blog/posts';
 import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -92,6 +96,9 @@ export default async function ToolsCategoryPage({ params }: Props) {
   }
 
   const faqs = getCategoryFaqs(category, locale);
+  // A term or an article that is not published is left out, so the list never leads to a missing page.
+  const concepts = seo.relatedConceptSlugs.flatMap((slug) => { const c = loadConcept(slug); return c ? [{ text: c.ascii || c.name, href: conceptPath(c), note: c.description }] : []; });
+  const articles = seo.relatedBlogSlugs.flatMap((slug) => { const post = getPostBySlug(slug); return post ? [{ text: post.title, href: `/blog/${post.slug}` }] : []; });
 
   return (
     <div className="b1-stage">
@@ -156,6 +163,11 @@ export default async function ToolsCategoryPage({ params }: Props) {
           </Suspense>
         </section>
       </div>
+
+      <DirectoryGuideBlock
+        guide={categoryGuide(category, locale)}
+        links={[{ heading: isHi ? 'इस विषय के शब्द (अंग्रेज़ी में)' : 'Terms worth knowing', items: concepts }, { heading: isHi ? 'आगे पढ़ें (अंग्रेज़ी में)' : 'Further reading', items: articles }]}
+      />
 
       <ToolFaqGuide
         eyebrow={isHi ? `${CATEGORY_NAMES[category][locale]} प्रश्नोत्तरी` : `${CATEGORY_NAMES[category][locale]} FAQ`}

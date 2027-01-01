@@ -3,32 +3,22 @@ import { LotusFlourish } from './HeritageOrnaments';
 
 export interface LegalDisclaimerBannerProps {
   heading: string;
-  body: string;
-  linkLabel?: string;
-  linkHref?: string;
   imageSrc?: string;
 }
 
 /**
  * Locked Component 09 (`09-legal-disclaimer.html`):
  * Approved copy uses "educational and informational purposes only" (NEVER "entertainment").
- * Automatically enriches ultra-short one-liners into an authoritative E-E-A-T multi-sentence note
- * with clear privacy reassurance and a constructive "next step" prompt to consult a qualified professional.
+ * Says once, in plain words, what the reading is and is not. The page gives the heading and the link.
  */
 export function LegalDisclaimerBanner({
   heading,
-  body,
-  linkLabel,
-  linkHref,
   imageSrc = '/images/dynamic/reusable/art/legal-scales.webp',
 }: LegalDisclaimerBannerProps) {
-  const isHi = /[\u0900-\u097F]/.test(heading) || /[\u0900-\u097F]/.test(body) || Boolean(linkHref?.startsWith('/hi'));
-  const richBody =
-    body.trim().length >= 135
-      ? body
-      : isHi
-        ? `${body.trim()} यह गणना पारंपरिक वैदिक ज्योतिष, अंकशास्त्र और वास्तु सिद्धांतों पर आधारित है और आपके ब्राउज़र में पूर्णतः निजी रूप से तैयार होती है। यह किसी चिकित्सकीय, विधिक, वित्तीय या मनोवैज्ञानिक सलाह का विकल्प नहीं है — जीवन के किसी भी महत्वपूर्ण निर्णय से पहले कृपया किसी योग्य विशेषज्ञ या अनुभवी परामर्शदाता से व्यक्तिगत मार्गदर्शन अवश्य लें।`
-        : `${body.trim()} This reading applies traditional Vedic astrology, numerology, or Vastu frameworks deterministically in your browser, keeping your personal details strictly private. It does not replace qualified medical, legal, financial, or psychological counsel—for major life, property, or family decisions, we recommend consulting a certified professional alongside your personal judgment.`;
+  const isHi = /[\u0900-\u097F]/.test(heading);
+  const note = isHi
+    ? 'यह परंपरा पर आधारित पठन है और केवल शिक्षा तथा जानकारी के लिए है। यह भविष्य की गारंटी नहीं देता। स्वास्थ्य, धन, कानून या परिवार के बड़े निर्णय से पहले किसी योग्य पेशेवर से बात करें और अपनी समझ पर भरोसा रखें।'
+    : 'This is a reading from tradition, for educational and informational purposes only. It does not promise any outcome. Before a big decision about health, money, law or family, speak to a qualified professional and trust your own judgement.';
 
   return (
     <section className="vcleg-band" aria-label={heading}>
@@ -55,16 +45,11 @@ export function LegalDisclaimerBanner({
             <h2 className="vcleg-title">{heading}</h2>
             <div className="vcleg-body-row">
               <span className="vcleg-info-ring" aria-hidden="true">i</span>
-              <p className="vcleg-copy">{richBody}</p>
+              <p className="vcleg-copy">{note}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 22px', marginTop: 6 }}>
-              {linkLabel && linkHref && (
-                <a href={linkHref} className="vcleg-link">
-                  {linkLabel} <span aria-hidden="true">→</span>
-                </a>
-              )}
               <a href={isHi ? '/hi/disclaimer' : '/disclaimer'} className="vcleg-link" style={{ fontSize: 13.5, opacity: 0.9 }}>
-                {isHi ? 'परामर्श एवं सटीकता नीति' : 'Methodology & Accuracy'} <span aria-hidden="true">→</span>
+                {isHi ? 'हमारा पूरा अस्वीकरण' : 'Our full disclaimer'} <span aria-hidden="true">→</span>
               </a>
               <a href={isHi ? '/hi/report-error' : '/report-error'} className="vcleg-link" style={{ fontSize: 13.5, opacity: 0.9 }}>
                 {isHi ? 'त्रुटि रिपोर्ट करें' : 'Report an Error'} <span aria-hidden="true">→</span>

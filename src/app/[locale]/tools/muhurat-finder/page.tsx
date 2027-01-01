@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/muhurat-finder' : `https://www.vastucart.in/${locale}/tools/muhurat-finder`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/muhurat-finder/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/muhurat-finder.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/muhurat-finder/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/muhurat-finder.jpg'] },
   };
 }
 
@@ -63,7 +64,7 @@ export default async function MuhuratFinderPage({ params }: Props) {
         categoryName={isHi ? 'शुभ मुहूर्त' : 'Muhurat'}
         categorySlug="muhurat"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/muhurat-finder/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/muhurat-finder.jpg"
       />
 
       <section className="b1-hero">
@@ -132,17 +133,15 @@ export default async function MuhuratFinderPage({ params }: Props) {
         considers={isHi ? ['शहर के सूर्योदय व सूर्यास्त', 'अभिजीत मुहूर्त संकेत', 'उत्तम / शुभ / सामान्य ग्रेडिंग'] : ['City sunrise & sunset basis', 'Abhijit Muhurat overlap tags', 'Graded Excellent / Good / Acceptable']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। विवाह जैसे बड़े संस्कारों में स्थानीय पुरोहित से व्यक्तिगत कुंडली भी मिलवाएँ।' : 'For educational and informational purposes only — consult a family priest for birth-chart-specific wedding muhurats.'}
-        samplePlate="5 LIMBS"
-        sampleTiles={[{ ch: 'T', val: 1 }, { ch: 'N', val: 2 }, { ch: 'Y', val: 3 }, { ch: 'K', val: 4 }]}
-        sampleCoreNumber="5"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="muhurat-finder" locale={locale} />
       </div>
 
+      <ToolGuide slug="muhurat-finder" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'गृह प्रवेश, विवाह मुहूर्त, राहु काल और अभिजीत समय से जुड़े प्रश्न।' : 'Common questions about shubh muhurat, Abhijit & closed seasons.'}
@@ -181,9 +180,6 @@ export default async function MuhuratFinderPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। गणनाएँ पारंपरिक पंचांग नियमों पर आधारित हैं।' : 'For educational and informational purposes only. Timings follow traditional panchang electional rules.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

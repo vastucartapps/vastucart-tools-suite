@@ -8,6 +8,7 @@ import { planetImage } from '@/lib/astrology/dynamic-art';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -51,9 +52,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/kundli' : `https://www.vastucart.in/${locale}/tools/kundli`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/kundli/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/kundli.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/kundli/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/kundli.jpg'] },
   };
 }
 
@@ -76,7 +77,7 @@ export default async function KundliPage({ params }: Props) {
         categoryName={isHi ? 'वैदिक ज्योतिष' : 'Vedic Astrology'}
         categorySlug="astrology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/kundli/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/kundli.jpg"
       />
 
       <section className="b1-hero">
@@ -181,17 +182,15 @@ export default async function KundliPage({ params }: Props) {
         considers={isHi ? ['उत्तर व दक्षिण भारतीय चार्ट', 'नवमांश (D-9) व दशमांश (D-10)', 'योग, दोष, करियर व विवाह संकेत'] : ['North & South Indian chart styles', 'D-9 Navamsha & D-10 Dashamsha', 'Yogas, doshas, career & marriage']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। जन्म समय में कुछ मिनट का अंतर लग्न व D-9 बदल सकता है।' : 'For educational and informational purposes only — even a few minutes of birth-time error can shift Lagna & D-9.'}
-        samplePlate="D-1 · D-9"
-        sampleTiles={[{ ch: 'L', val: 1 }, { ch: 'N', val: 9 }, { ch: 'D', val: 10 }]}
-        sampleCoreNumber="12"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="kundli" locale={locale} />
       </div>
 
+      <ToolGuide slug="kundli" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'जन्म कुंडली, नवमांश, लाहिरी अयनांश और जन्म समय से जुड़े प्रश्न।' : 'Common questions about Vedic birth charts, D-9, yogas & birth time.'}
@@ -230,9 +229,6 @@ export default async function KundliPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये गणनाएँ पारंपरिक वैदिक ज्योतिष सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vedic astrology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

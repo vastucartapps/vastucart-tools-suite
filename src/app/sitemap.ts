@@ -21,12 +21,12 @@ function verifiedAsset(relPath: string | undefined): string | undefined {
 function toolSitemapImage(slug: string): string | undefined {
   return (
     verifiedAsset(getToolArt(slug)) ??
-    verifiedAsset(`/images/blog/${slug}/hero.webp`)
+    verifiedAsset(`/images/share/${slug}.jpg`)
   );
 }
 
 function blogOrConceptImage(slug: string): string | undefined {
-  return verifiedAsset(`/images/blog/${slug}/hero.webp`);
+  return verifiedAsset(`/images/share/${slug}.jpg`);
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

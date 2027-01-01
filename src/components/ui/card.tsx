@@ -24,10 +24,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     const variants = {
       default: 'bg-white shadow-elevation-2',
       elevated: 'bg-white shadow-elevation-4',
-      bordered: 'bg-white border-2 border-gray-200',
+      bordered: 'bg-white border-2 border-[#b08d57]/50',
       gradient: 'bg-gradient-to-br from-white to-cream-100 shadow-elevation-2',
-      interactive: 'bg-white shadow-elevation-2 border border-transparent transition-all duration-200 hover:shadow-elevation-3 hover:-translate-y-0.5 hover:border-deepteal-200 cursor-pointer',
-      highlight: 'bg-gradient-to-br from-white to-deepteal-50/30 border border-deepteal-100 shadow-elevation-2',
+      interactive: 'bg-white shadow-elevation-2 border border-transparent transition-all duration-200 hover:shadow-elevation-3 hover:-translate-y-0.5 hover:border-[#b08d57]/50 cursor-pointer',
+      highlight: 'bg-gradient-to-br from-white to-deepteal-50/30 border border-[#b08d57]/50 shadow-elevation-2',
       glass: 'bg-white/80 backdrop-blur-sm border border-white/50 shadow-elevation-2',
     };
 
@@ -84,7 +84,7 @@ const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
     return (
       <Component
         ref={ref}
-        className={cn('text-xl font-semibold text-gray-900', className)}
+        className={cn('text-xl font-semibold text-[#2b1a16]', className)}
         {...props}
       >
         {children}
@@ -104,7 +104,7 @@ const CardDescription = forwardRef<HTMLParagraphElement, CardDescriptionProps>(
     return (
       <p
         ref={ref}
-        className={cn('text-gray-600 mt-1', className)}
+        className={cn('text-[#4a332a] mt-1', className)}
         {...props}
       >
         {children}
@@ -138,7 +138,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
     return (
       <div
         ref={ref}
-        className={cn('mt-4 pt-4 border-t border-gray-100', className)}
+        className={cn('mt-4 pt-4 border-t border-[#b08d57]/50', className)}
         {...props}
       >
         {children}

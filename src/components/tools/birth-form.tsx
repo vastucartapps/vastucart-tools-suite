@@ -58,12 +58,12 @@ export function BirthFields({ form, locale, timeOptional }: BirthFieldsProps) {
           required
         />}
         {timeOptional && (
-          <label className="mt-3 flex items-center gap-2 text-sm font-medium text-gray-800">
-            <input type="checkbox" checked={!!entry.timeUnknown} onChange={(e) => set({ timeUnknown: e.target.checked })} className="w-4 h-4 accent-deepteal-700" />
+          <label className="mt-3 flex items-center gap-2 text-sm font-medium text-[#2b1a16]">
+            <input type="checkbox" checked={!!entry.timeUnknown} onChange={(e) => set({ timeUnknown: e.target.checked })} className="w-4 h-4 accent-[#6d181c]" />
             {hi ? 'जन्म समय पता नहीं है' : 'I do not know the birth time'}
           </label>
         )}
-        {!timeOptional && <p className="mt-2 text-sm text-gray-700">
+        {!timeOptional && <p className="mt-2 text-sm text-[#4a332a]">
           {hi
             ? 'जन्म प्रमाणपत्र या परिवार से पता किया हुआ समय भरें। लग्न लगभग हर दो घंटे में बदलता है, इसलिए अंदाज़े का समय परिणाम बदल सकता है।'
             : 'Use the time on the birth certificate or the one your family remembers. The rising sign changes about every two hours, so a guessed time can change the result.'}
@@ -79,7 +79,7 @@ export function UnknownTimeNote({ birth, reads, locale }: { birth: BirthDetails;
   const options = moonThroughDay(birth)[reads].map((item) => item.name[locale]);
   const what = reads === 'signs' ? { en: 'Moon sign', hi: 'चंद्र राशि' } : { en: 'birth star', hi: 'जन्म नक्षत्र' };
   return (
-    <p className="p-4 rounded-lg border border-warmaccent-300 bg-warmaccent-50 text-gray-900">
+    <p className="p-4 rounded-lg border border-[#b08d57]/50 bg-[#fcf5e7] text-[#2b1a16]">
       {options.length === 1
         ? (locale === 'hi'
           ? `उस पूरे दिन ${what.hi} ${options[0]} ${reads === 'signs' ? 'ही थी' : 'ही था'}, इसलिए जन्म समय के बिना भी यह परिणाम सही है।`

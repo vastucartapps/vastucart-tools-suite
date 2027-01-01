@@ -1,3 +1,4 @@
+import { getToolArt } from '@/lib/tools/tool-art';
 import React from 'react';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -9,6 +10,7 @@ import { buildSocialMetadata, pageUrl, pickTitle, clampDescription } from '@/lib
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -63,7 +65,7 @@ export default async function HouseNumberPage({ params }: Props) {
         categoryName={isHi ? 'वास्तु शास्त्र' : 'Vastu Shastra'}
         categorySlug="vastu"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/house-number/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/house-number.jpg"
       />
 
       <section className="b1-hero b1-hero--slate">
@@ -107,7 +109,7 @@ export default async function HouseNumberPage({ params }: Props) {
 
       <section className="b1-band b1-band--bleed">
         <div className="b1-why">
-          <img src="/images/blog/house-number/concept.webp" alt="" loading="lazy" />
+          <img src="/images/dynamic/tools/house-number/hero-wide.webp" alt="" loading="lazy" />
           <div className="b1-why-body">
             <h2 style={{ fontFamily: 'var(--vc-font-serif)', fontSize: 'clamp(26px, 2.7vw, 36px)', fontWeight: 700, color: 'var(--vc-oxblood)', margin: 0 }}>
               {isHi ? 'फ्लैट नंबर बदलना ज़रूरी नहीं — संतुलन मायने रखता है' : 'You Never Need to Change Your Flat Number'}
@@ -172,8 +174,9 @@ export default async function HouseNumberPage({ params }: Props) {
         <ToolTakeaway slug="house-number" locale={locale} />
       </div>
 
+      <ToolGuide slug="house-number" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'फ्लैट नंबर, वास्तु उपाय, नेमप्लेट सुधार और घर खरीदने से जुड़े प्रश्न।' : 'Common questions about flat number numerology, remedies & home buying.'}
@@ -199,7 +202,7 @@ export default async function HouseNumberPage({ params }: Props) {
         subtitle={isHi ? 'रूम वास्तु सलाहकार, शुभ वाहन संख्या, लो शु ग्रिड और शुभ नंबर भी देखें।' : 'Explore Room Advisor, Lucky Vehicle Number, Lo Shu Grid & Lucky Number.'}
         variant="four-up"
         items={[
-          { id: 'room-advisor', name: isHi ? 'रूम वास्तु सलाहकार' : 'Vastu Room Advisor', description: isHi ? 'प्रत्येक कमरे की आदर्श दिशा और रंग जानें।' : 'Ideal placement & colours for every room.', categoryLabel: isHi ? 'श्रेणी: वास्तु' : 'Category: Vastu', inputLabel: isHi ? 'इनपुट: कमरा + दिशा' : 'Input: Room + Facing', href: isHi ? '/hi/tools/room-advisor' : '/tools/room-advisor', imageSrc: '/images/blog/house-number/remedy.webp' },
+          { id: 'room-advisor', name: isHi ? 'रूम वास्तु सलाहकार' : 'Vastu Room Advisor', description: isHi ? 'प्रत्येक कमरे की आदर्श दिशा और रंग जानें।' : 'Ideal placement & colours for every room.', categoryLabel: isHi ? 'श्रेणी: वास्तु' : 'Category: Vastu', inputLabel: isHi ? 'इनपुट: कमरा + दिशा' : 'Input: Room + Facing', href: isHi ? '/hi/tools/room-advisor' : '/tools/room-advisor', imageSrc: getToolArt('room-advisor') },
           { id: 'lucky-vehicle-number', name: isHi ? 'शुभ वाहन संख्या' : 'Lucky Vehicle Number', description: isHi ? 'अपनी गाड़ी के नंबर की अनुकूलता जाँचें।' : 'Score your car or bike registration plate.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: वाहन + DOB' : 'Input: Plate + DOB', href: isHi ? '/hi/tools/lucky-vehicle-number' : '/tools/lucky-vehicle-number', imageSrc: '/images/dynamic/tools/vehicle/hero.webp' },
           { id: 'lo-shu-grid', name: isHi ? 'लो शु ग्रिड' : 'Lo Shu Grid', description: isHi ? 'जन्म तिथि के अनुपस्थित अंक व उपाय।' : 'Explore your 3×3 birth matrix & remedies.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: जन्म तिथि' : 'Input: Birth Date', href: isHi ? '/hi/tools/lo-shu-grid' : '/tools/lo-shu-grid', imageSrc: '/images/dynamic/tools/loshu/hero-board.webp' },
           { id: 'lucky-number', name: isHi ? 'शुभ अंक कैलकुलेटर' : 'Lucky Number', description: isHi ? 'मूलांक, भाग्यांक और शुभ तिथियाँ जानें।' : 'Find your personal lucky numbers & dates.', categoryLabel: isHi ? 'श्रेणी: अंकशास्त्र' : 'Category: Numerology', inputLabel: isHi ? 'इनपुट: जन्म तिथि' : 'Input: Birth Date', href: isHi ? '/hi/tools/lucky-number' : '/tools/lucky-number', imageSrc: '/images/dynamic/tools/lucky-number/hero.webp' },
@@ -212,9 +215,6 @@ export default async function HouseNumberPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये सुझाव पारंपरिक वास्तु व अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional Vastu & numerology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

@@ -230,7 +230,7 @@ function calculateDigitSum(values: number[]): { sum: number; steps: number[] } {
 }
 
 /** The plate as it is added up: capitals and digits only, with Hindi digits read as the digits they are. */
-const plainPlate = (text: string) =>
+export const plainPlate = (text: string) =>
   text.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 /**

@@ -15,8 +15,7 @@
  * grahaṇa-doṣa) the component renders nothing — never render a broken
  * or irrelevant CTA.
  */
-import { Link } from '@/i18n/navigation';
-import { Calculator, ArrowRight } from 'lucide-react';
+import { ReadingCta } from '@/components/heritage/Reading';
 import type { Concept, ConceptCategory } from '@/lib/concepts';
 
 interface ToolMatch {
@@ -94,41 +93,13 @@ export function ConceptToolCTA({
   const match = resolveToolForConcept(concept.slug, concept.category);
   if (!match) return null;
 
-  const label = locale === 'hi' ? match.labelHi : match.labelEn;
-  const leadIn =
-    locale === 'hi'
-      ? 'अपनी व्यक्तिगत गणना के लिए:'
-      : 'Run your own calculation:';
-  const cta = locale === 'hi' ? 'अभी आज़माएँ' : 'Open the calculator';
-
+  const hi = locale === 'hi';
   return (
-    <aside className="mb-8 rounded-2xl border border-deepteal-200 bg-gradient-to-br from-deepteal-50 to-cream-50 p-5 md:p-6 shadow-elevation-1">
-      <div className="flex items-start gap-4">
-        <div className="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center shadow-sm">
-          <Calculator className="w-5 h-5 text-white" />
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-xs font-medium tracking-wide uppercase text-deepteal-700 mb-1">
-            {leadIn}
-          </p>
-          <Link
-            href={`/tools/${match.slug}`}
-            className="group inline-flex items-center gap-1.5 font-semibold text-deepteal-900 hover:text-deepteal-700 text-lg"
-          >
-            {label}
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <p className="mt-1 text-sm text-gray-600">
-            {cta}
-            <span className="mx-1.5 text-gray-300">·</span>
-            <span>
-              {locale === 'hi' ? 'निःशुल्क' : 'Free'}
-              <span className="mx-1.5 text-gray-300">·</span>
-              {locale === 'hi' ? 'कोई लॉगिन नहीं' : 'No signup'}
-            </span>
-          </p>
-        </div>
-      </div>
-    </aside>
+    <ReadingCta
+      title={hi ? match.labelHi : match.labelEn}
+      text={hi ? 'अपनी व्यक्तिगत गणना करें। निःशुल्क, बिना लॉगिन।' : 'Run your own calculation. Free, no signup.'}
+      href={`/tools/${match.slug}`}
+      label={hi ? 'अभी आज़माएँ' : 'Open the calculator'}
+    />
   );
 }

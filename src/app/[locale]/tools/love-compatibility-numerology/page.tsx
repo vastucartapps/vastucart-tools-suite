@@ -7,6 +7,7 @@ import { validateLocale } from '@/lib/utils/translations';
 import { ToolPageEntityGraph } from '@/components/seo/entity-graph';
 import { ToolTakeaway } from '@/components/tools/tool-takeaway';
 import { FAQSection } from '@/components/tools/faq-section';
+import { ToolGuide } from '@/components/tools/tool-guide';
 import {
   HowWeCalculate,
   ShareToolOrResult,
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: locale === 'hi' ? 'hi_IN' : 'en_US',
       url: locale === 'en' ? 'https://www.vastucart.in/tools/love-compatibility-numerology' : `https://www.vastucart.in/${locale}/tools/love-compatibility-numerology`,
       siteName: 'VastuCart',
-      images: [{ url: 'https://www.vastucart.in/images/blog/love-compatibility-numerology/hero.webp', width: 1200, height: 630, alt: t('meta.title') }],
+      images: [{ url: 'https://www.vastucart.in/images/share/love-compatibility-numerology.jpg', width: 1200, height: 630, alt: t('meta.title') }],
     },
-    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/blog/love-compatibility-numerology/hero.webp'] },
+    twitter: { card: 'summary_large_image', title: t('meta.title'), description: t('meta.description'), images: ['https://www.vastucart.in/images/share/love-compatibility-numerology.jpg'] },
   };
 }
 
@@ -63,7 +64,7 @@ export default async function LoveCompatibilityPage({ params }: Props) {
         categoryName={isHi ? 'अंकशास्त्र' : 'Numerology'}
         categorySlug="numerology"
         faqs={faqs}
-        heroImageUrl="https://www.vastucart.in/images/blog/love-compatibility-numerology/hero.webp"
+        heroImageUrl="https://www.vastucart.in/images/share/love-compatibility-numerology.jpg"
       />
 
       <section className="b1-hero b1-hero--rose">
@@ -152,17 +153,15 @@ export default async function LoveCompatibilityPage({ params }: Props) {
         considers={isHi ? ['दोनों के भाग्यांक और मूलांक', 'अंग्रेजी नाम के अक्षर व स्वर', 'संयुक्त संबंध अंक (1–9)'] : ['Both Life Path & Birth Day numbers', 'Name Destiny & Soul Urge vowels', 'Combined relationship number']}
         limitationsLabel={isHi ? 'विधि की सीमाएँ' : 'Method limitations'}
         limitationsText={isHi ? 'यह शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। विवाह मिलान (अष्टकूट 36 गुण) के लिए कुंडली मिलान कैलकुलेटर देखें।' : 'For educational and informational purposes only. For 36-guna Vedic Ashtakoot matching, use our Marriage Matching tool.'}
-        samplePlate="3 + 6"
-        sampleTiles={[{ ch: 'L', val: 3 }, { ch: 'O', val: 6 }, { ch: 'V', val: 4 }, { ch: 'E', val: 5 }]}
-        sampleCoreNumber="9"
       />
 
       <div style={{ width: 'min(var(--vc-panel-max-w, 1520px), calc(100% - 48px))', margin: '0 auto' }}>
         <ToolTakeaway slug="love-compatibility-numerology" locale={locale} />
       </div>
 
+      <ToolGuide slug="love-compatibility-numerology" locale={locale} />
+
       <FAQSection
-        variant="heritage"
         eyebrow={isHi ? 'सहायता और मार्गदर्शन' : 'Help & Guidance'}
         title={isHi ? 'आपके प्रश्नों के स्पष्ट उत्तर' : 'Questions, clearly answered'}
         intro={isHi ? 'अंकशास्त्र प्रेम मिलान, भाग्यांक जोड़ी और विवाह मिलान से जुड़े प्रश्न।' : 'Common questions about numerology compatibility & relationship scores.'}
@@ -201,9 +200,6 @@ export default async function LoveCompatibilityPage({ params }: Props) {
       <LegalDisclaimerBanner
         imageSrc="/images/dynamic/reusable/art/legal-scales.webp"
         heading={isHi ? 'इस गणना के बारे में एक नोट' : 'A Note on This Reading'}
-        body={isHi ? 'यह केवल शैक्षिक और सूचनात्मक उद्देश्यों के लिए है। ये सुझाव पारंपरिक अंकशास्त्र सिद्धांतों पर आधारित हैं।' : 'For educational and informational purposes only. Based on traditional numerology principles.'}
-        linkLabel={isHi ? 'हमारा पूर्ण अस्वीकरण पढ़ें' : 'Read our full disclaimer'}
-        linkHref={isHi ? '/hi/terms' : '/terms'}
       />
     </div>
   );

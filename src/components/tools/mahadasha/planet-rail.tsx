@@ -56,7 +56,7 @@ export function PlanetRail({ locale }: Props) {
                   {p.periodYears} {locale === 'hi' ? 'वर्ष' : 'yrs'}
                 </span>
               </div>
-              <p className="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-3">
+              <p className="text-sm text-gray-600 leading-relaxed mb-3">
                 {teaser}
               </p>
               <div className="text-sm text-warmaccent-700 font-semibold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
