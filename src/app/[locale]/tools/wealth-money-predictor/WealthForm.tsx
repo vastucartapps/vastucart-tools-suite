@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { saveToolInputs } from '@/lib/tools/result-session';
 
@@ -9,10 +10,9 @@ interface Props { locale: 'en' | 'hi'; }
 
 export function WealthForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('wealth-money-predictor');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,13 +21,12 @@ export function WealthForm({ locale }: Props) {
       return;
     }
     setError(null);
-    setBusy(true);
     saveToolInputs('wealth-money-predictor', {
       year: birthDate.getFullYear(),
       month: birthDate.getMonth() + 1,
       day: birthDate.getDate(),
     });
-    router.push('/tools/wealth-money-predictor/result');
+    open();
   };
 
   return (
@@ -44,9 +43,9 @@ export function WealthForm({ locale }: Props) {
           />
         </div>
         {error && <p className="b1-error" role="alert">{error}</p>}
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? (isHi ? 'धन योग विश्लेषण हो रहा है…' : 'Analyzing wealth blueprint…') : (isHi ? 'मेरी धन भविष्यवाणी देखें →' : 'Reveal My Wealth Blueprint →')}</span>
-        </button>
+        </CalculateButton>
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <rect x="4" y="11" width="16" height="10" rx="2" />

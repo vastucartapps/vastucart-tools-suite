@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { digitsOf, reduce, toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { loadSharedBirthDate, saveSharedBirthDate, saveToolInputs } from '@/lib/tools/result-session';
@@ -12,12 +13,11 @@ interface Props {
 
 export function MobileToolForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('lucky-mobile-number');
   const [mobile, setMobile] = useState('');
   const [checkDob, setCheckDob] = useState(false);
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const savedIso = loadSharedBirthDate();
@@ -59,12 +59,11 @@ export function MobileToolForm({ locale }: Props) {
     const dobIso = checkDob && birthDate ? toDateText(birthDate) : undefined;
     if (dobIso) saveSharedBirthDate(dobIso);
     setError(null);
-    setBusy(true);
     saveToolInputs('lucky-mobile-number', {
       mobileNumber: digits.slice(-10),
       dateOfBirth: dobIso,
     });
-    router.push('/tools/lucky-mobile-number/result');
+    open();
   };
 
   return (
@@ -159,13 +158,13 @@ export function MobileToolForm({ locale }: Props) {
 
         {error && <p className="lm-error" role="alert">{error}</p>}
 
-        <button type="submit" className="lm-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="lm-cta vc-cta-btn" busy={busy} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           <span>
             {busy
               ? (isHi ? 'जाँच हो रही है…' : 'Checking number…')
               : (isHi ? 'मेरा नंबर जाँचें →' : 'Check My Number →')}
           </span>
-        </button>
+        </CalculateButton>
 
         <span className="lm-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

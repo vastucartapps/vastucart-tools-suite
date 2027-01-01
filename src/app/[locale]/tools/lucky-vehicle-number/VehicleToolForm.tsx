@@ -2,7 +2,8 @@
 
 import { plainPlate } from '@/lib/numerology/lucky-vehicle';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { CHALDEAN, digitsOf, lettersOf, reduce, toDateText } from '@/lib/numerology/core';
 import { loadSharedBirthDate, loadToolInputs, saveSharedBirthDate, saveToolInputs } from '@/lib/tools/result-session';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
@@ -18,7 +19,7 @@ export interface VehicleToolStoredInputs {
 const TOOL_SLUG = 'lucky-vehicle-number';
 
 export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
-  const router = useRouter();
+  const { open, opening: submitting, warm } = useResultPage('lucky-vehicle-number');
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [vehicleNumber, setVehicleNumber] = useState('');
@@ -26,7 +27,6 @@ export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
   const [includeBirthDate, setIncludeBirthDate] = useState(false);
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
 
   // Restore saved inputs when returning via Back / Edit details
   useEffect(() => {
@@ -94,7 +94,6 @@ export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
       return;
     }
 
-    setSubmitting(true);
     const birthDateIso = includeBirthDate && birthDate ? toDateText(birthDate) : null;
     if (birthDateIso) saveSharedBirthDate(birthDateIso);
 
@@ -105,7 +104,7 @@ export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
       fullName: fullName.trim(),
     });
 
-    router.push('/tools/lucky-vehicle-number/result');
+    open();
   };
 
   const handleClear = () => {
@@ -260,14 +259,14 @@ export default function VehicleToolForm({ locale }: { locale: 'en' | 'hi' }) {
       )}
 
       <div className="veh-actions-row">
-        <button type="submit" className="veh-cta-btn" disabled={submitting}>
+        <CalculateButton className="veh-cta-btn" busy={submitting} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           <span>
             {submitting
               ? (isHi ? 'गणना हो रही है…' : 'Calculating…')
               : (isHi ? 'मेरा अंक जाँचें' : 'Check My Number')}
           </span>
           <span aria-hidden="true">→</span>
-        </button>
+        </CalculateButton>
         {(vehicleNumber || includeBirthDate) && (
           <button type="button" className="veh-clear-btn" onClick={handleClear}>
             {isHi ? 'साफ़ करें' : 'Clear'}

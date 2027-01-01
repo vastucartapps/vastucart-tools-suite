@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { saveToolInputs } from '@/lib/tools/result-session';
 
@@ -28,10 +29,9 @@ export function BirthAstroForm({
   timeOptional = false,
   crestFrame = false,
 }: Props) {
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage(slug);
   const form = useBirthForm(locale);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,9 +41,8 @@ export function BirthAstroForm({
       return;
     }
     setError(null);
-    setBusy(true);
     saveToolInputs(slug, { ...birth, __timeUnknown: !!form.entry.timeUnknown });
-    router.push(`/tools/${slug}/result`);
+    open();
   };
 
   const formEl = (
@@ -55,9 +54,9 @@ export function BirthAstroForm({
           <BirthFields form={form} locale={locale} timeOptional={timeOptional} />
         </div>
         {error && <p className="b1-error" role="alert">{error}</p>}
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? busyLabel : ctaLabel}</span>
-        </button>
+        </CalculateButton>
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <rect x="4" y="11" width="16" height="10" rx="2" />

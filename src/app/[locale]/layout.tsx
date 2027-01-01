@@ -17,6 +17,7 @@ import '@/components/heritage/heritage-sections.css';
 import '@/components/heritage/heritage-approved.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { clientText } from '@/i18n/client-text';
 import { NavigationProgress } from '@/components/layout/navigation-progress';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { SameAsLinks } from '@/components/seo/json-ld';
@@ -112,8 +113,9 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // Get messages for the current locale
-  const messages = await getMessages();
+  // The server reads the whole text file. The browser is sent only the parts its own components read: sending all of it
+  // added 180 to 320 KB to every page and to every result a visitor waited for.
+  const messages = clientText(await getMessages());
 
   return (
     <html

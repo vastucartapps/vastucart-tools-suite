@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { toDateText } from '@/lib/numerology/core';
 import { getDateDigits } from '@/lib/utils/numbers';
 import {
@@ -33,10 +34,9 @@ const REFERENCE_CELLS = [
 
 export default function LoShuToolForm({ locale }: { locale: 'en' | 'hi' }) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: submitting, warm } = useResultPage('lo-shu-grid');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const saved = loadToolInputs<LoShuStoredInputs>(TOOL_SLUG);
@@ -63,11 +63,10 @@ export default function LoShuToolForm({ locale }: { locale: 'en' | 'hi' }) {
       );
       return;
     }
-    setSubmitting(true);
     const iso = toDateText(birthDate);
     saveSharedBirthDate(iso);
     saveToolInputs<LoShuStoredInputs>(TOOL_SLUG, { birthDateIso: iso });
-    router.push('/tools/lo-shu-grid/result');
+    open();
   };
 
   return (
@@ -156,14 +155,14 @@ export default function LoShuToolForm({ locale }: { locale: 'en' | 'hi' }) {
             </div>
           )}
 
-          <button type="submit" className="lsh-cta-btn" disabled={submitting}>
+          <CalculateButton className="lsh-cta-btn" busy={submitting} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
             <span>
               {submitting
                 ? (isHi ? 'गणना हो रही है…' : 'Calculating…')
                 : (isHi ? 'मेरा लो शू ग्रिड बनाएँ' : 'Calculate My Lo Shu Grid')}
             </span>
             <span aria-hidden="true">→</span>
-          </button>
+          </CalculateButton>
 
           <p className="lsh-privacy">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">

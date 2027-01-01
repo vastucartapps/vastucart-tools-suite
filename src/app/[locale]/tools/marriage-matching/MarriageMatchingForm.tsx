@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { BirthFields, useBirthForm } from '@/components/tools/birth-form';
 import { STARS } from '@/lib/astrology/engine/stars';
 import { saveToolInputs } from '@/lib/tools/result-session';
@@ -31,14 +32,13 @@ function BrideCrest() {
 
 export function MarriageMatchingForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('marriage-matching');
   const groom = useBirthForm(locale, 'groom');
   const bride = useBirthForm(locale, 'bride');
   const [mode, setMode] = useState<'birth' | 'name'>('birth');
   const [groomSound, setGroomSound] = useState('');
   const [brideSound, setBrideSound] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   const soundOptions = STARS.flatMap((star, i) =>
     star.sounds.map((sound, quarter) => ({
@@ -57,9 +57,8 @@ export function MarriageMatchingForm({ locale }: Props) {
         setError(isHi ? 'कृपया वर और वधू दोनों के नाम का पहला अक्षर चुनें।' : 'Please choose the first sound for both groom and bride.');
         return;
       }
-      setBusy(true);
       saveToolInputs('marriage-matching', { mode: 'name', groomSound: Number(groomSound), brideSound: Number(brideSound) });
-      router.push('/tools/marriage-matching/result');
+      open();
       return;
     }
     const gRead = groom.read();
@@ -68,9 +67,8 @@ export function MarriageMatchingForm({ locale }: Props) {
       setError(gRead.error ?? bRead.error ?? (isHi ? 'कृपया दोनों का पूर्ण जन्म विवरण भरें।' : 'Please complete birth details for both partners.'));
       return;
     }
-    setBusy(true);
     saveToolInputs('marriage-matching', { mode: 'birth', groom: gRead.birth, bride: bRead.birth });
-    router.push('/tools/marriage-matching/result');
+    open();
   };
 
   return (
@@ -191,9 +189,9 @@ export function MarriageMatchingForm({ locale }: Props) {
       {error && <p className="b1-error" role="alert" style={{ marginTop: 16, textAlign: 'center' }}>{error}</p>}
 
       <div className="b1-match-footer">
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy} style={{ width: '100%', maxWidth: 420, minHeight: 54 }}>
+        <CalculateButton className="b1-cta vc-cta-btn" style={{ width: '100%', maxWidth: 420, minHeight: 54 }} busy={busy} warm={warm}>
           <span>{busy ? (isHi ? '36 गुण मिलान हो रहा है…' : 'Calculating 36 Gunas…') : (isHi ? 'कुंडली मिलान करें (36 गुण) →' : 'Match Kundli (36 Gunas) →')}</span>
-        </button>
+        </CalculateButton>
         <span className="b1-privacy-note" style={{ justifyContent: 'center' }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <rect x="4" y="11" width="16" height="10" rx="2" />

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import '@/components/tools/calculate-button.css';
 
 export function NavigationProgress() {
   const pathname = usePathname();
@@ -11,6 +12,7 @@ export function NavigationProgress() {
 
   useEffect(() => {
     // Reset progress when navigation completes
+    document.querySelectorAll('a[data-opening]').forEach((a) => a.removeAttribute('data-opening'));
     setIsNavigating(false);
     setProgress(100);
 
@@ -33,6 +35,9 @@ export function NavigationProgress() {
 
         // Only show progress for internal navigation
         if (url.origin === currentUrl.origin && url.pathname !== currentUrl.pathname) {
+          // A link opened in a new tab leaves this page as it is.
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          link.setAttribute('data-opening', '');
           setIsNavigating(true);
           setProgress(30);
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { loadSharedBirthDate, saveSharedBirthDate, saveToolInputs } from '@/lib/tools/result-session';
@@ -12,11 +13,10 @@ interface Props {
 
 export function NameCorrectionForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('name-correction');
   const [fullName, setFullName] = useState('');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const savedIso = loadSharedBirthDate();
@@ -48,10 +48,9 @@ export function NameCorrectionForm({ locale }: Props) {
     }
     const iso = toDateText(birthDate);
     setError(null);
-    setBusy(true);
     saveSharedBirthDate(iso);
     saveToolInputs('name-correction', { fullName: clean, dateOfBirth: iso });
-    router.push('/tools/name-correction/result');
+    open();
   };
 
   return (
@@ -88,9 +87,9 @@ export function NameCorrectionForm({ locale }: Props) {
 
         {error && <p className="b1-error" role="alert">{error}</p>}
 
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? (isHi ? 'विश्लेषण हो रहा है…' : 'Analyzing…') : (isHi ? 'मेरे नाम का विश्लेषण करें →' : 'Analyze My Name →')}</span>
-        </button>
+        </CalculateButton>
 
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { MUHURAT_RULES, type MuhuratType } from '@/lib/astrology/data/muhurat-rules';
 import { INDIAN_CITIES as CITIES } from '@/lib/data/indian-cities';
 import { saveToolInputs } from '@/lib/tools/result-session';
@@ -11,18 +12,16 @@ interface Props { locale: 'en' | 'hi'; }
 
 export function MuhuratForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('muhurat-finder');
   const [mode, setMode] = useState<'specific' | 'today'>('specific');
   const [muhuratType, setMuhuratType] = useState<MuhuratType>('marriage');
   const [cityId, setCityId] = useState('delhi');
   const [days, setDays] = useState(90);
-  const [busy, setBusy] = useState(false);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setBusy(true);
     saveToolInputs('muhurat-finder', { mode, muhuratType, cityId, days });
-    router.push('/tools/muhurat-finder/result');
+    open();
   };
 
   return (
@@ -70,9 +69,9 @@ export function MuhuratForm({ locale }: Props) {
           </div>
         )}
 
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? (isHi ? 'पंचांग गणना हो रही है…' : 'Searching panchang…') : (isHi ? 'शुभ मुहूर्त खोजें →' : 'Find Shubh Muhurat →')}</span>
-        </button>
+        </CalculateButton>
 
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>

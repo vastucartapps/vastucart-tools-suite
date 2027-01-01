@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
 import { toDateText } from '@/lib/numerology/core';
 import { loadSharedBirthDate, saveSharedBirthDate, saveToolInputs } from '@/lib/tools/result-session';
@@ -12,11 +13,10 @@ interface Props {
 
 export function LuckyColorToolForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('lucky-color');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const savedIso = loadSharedBirthDate();
@@ -44,10 +44,9 @@ export function LuckyColorToolForm({ locale }: Props) {
     }
     const isoDob = toDateText(birthDate);
     setError(null);
-    setBusy(true);
     saveSharedBirthDate(isoDob);
     saveToolInputs('lucky-color', { dateOfBirth: isoDob, fullName: cleanName });
-    router.push('/tools/lucky-color/result');
+    open();
   };
 
   return (
@@ -126,13 +125,13 @@ export function LuckyColorToolForm({ locale }: Props) {
 
         {error && <p className="lc-error" role="alert">{error}</p>}
 
-        <button type="submit" className="lc-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="lc-cta vc-cta-btn" busy={busy} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           <span>
             {busy
               ? (isHi ? 'रंग निकाले जा रहे हैं…' : 'Calculating palette…')
               : (isHi ? 'मेरे शुभ रंग जानें →' : 'Find My Lucky Colours →')}
           </span>
-        </button>
+        </CalculateButton>
 
         <span className="lc-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

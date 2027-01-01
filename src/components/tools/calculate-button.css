@@ -1,0 +1,13 @@
+/* The bar runs quickly at first and then slower, and never claims to be finished: the result opening is the end. */
+.calc-btn { position: relative; overflow: hidden; }
+.calc-btn:active { transform: scale(0.985); }
+button.calc-btn.calc-btn:disabled { opacity: 1; cursor: progress; }
+.calc-bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; background: #f2d594; transform-origin: left; animation: calc-fill 6s cubic-bezier(0.08, 0.75, 0.2, 1) both; }
+/* Links that look like buttons answer a press the same way. */
+a:is(.b1-cta, .b1-act-btn, .vc-cta-btn)[data-opening] { position: relative; overflow: hidden; }
+a:is(.b1-cta, .b1-act-btn, .vc-cta-btn)[data-opening]::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: #c9a15a; transform-origin: left; animation: calc-fill 6s cubic-bezier(0.08, 0.75, 0.2, 1) both; }
+@keyframes calc-fill { from { transform: scaleX(0.06); } to { transform: scaleX(0.94); } }
+@media (prefers-reduced-motion: reduce) {
+  .calc-btn:active { transform: none; }
+  .calc-bar, a[data-opening]::after { animation: none !important; transform: scaleX(0.6); }
+}

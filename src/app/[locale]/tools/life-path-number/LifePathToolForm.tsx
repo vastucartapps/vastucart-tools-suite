@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { toDateText } from '@/lib/numerology/core';
 import {
   loadSharedBirthDate,
@@ -19,10 +20,9 @@ const TOOL_SLUG = 'life-path-number';
 
 export default function LifePathToolForm({ locale }: { locale: 'en' | 'hi' }) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: submitting, warm } = useResultPage('life-path-number');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const saved = loadToolInputs<LifePathStoredInputs>(TOOL_SLUG);
@@ -45,11 +45,10 @@ export default function LifePathToolForm({ locale }: { locale: 'en' | 'hi' }) {
       return;
     }
 
-    setSubmitting(true);
     const iso = toDateText(birthDate);
     saveSharedBirthDate(iso);
     saveToolInputs<LifePathStoredInputs>(TOOL_SLUG, { birthDateIso: iso });
-    router.push('/tools/life-path-number/result');
+    open();
   };
 
   return (
@@ -94,9 +93,9 @@ export default function LifePathToolForm({ locale }: { locale: 'en' | 'hi' }) {
             ? 'अपनी जन्म तिथि चुनें (1900 – वर्तमान वर्ष)।'
             : 'Choose your date of birth (1900 – current year).'}
         </p>
-        <button className="lp-cta" type="submit" disabled={submitting}>
+        <CalculateButton className="lp-cta" busy={submitting} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           {isHi ? 'मेरा भाग्यांक जानें →' : 'Calculate My Life Path →'}
-        </button>
+        </CalculateButton>
       </div>
     </form>
   );

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { calculateDestiny } from '@/lib/numerology/destiny';
 import { toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
@@ -21,11 +22,10 @@ const TOOL_SLUG = 'destiny-number';
 
 export default function DestinyToolForm({ locale }: { locale: 'en' | 'hi' }) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: submitting, warm } = useResultPage('destiny-number');
   const [fullName, setFullName] = useState('');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const saved = loadToolInputs<DestinyStoredInputs>(TOOL_SLUG);
@@ -58,9 +58,8 @@ export default function DestinyToolForm({ locale }: { locale: 'en' | 'hi' }) {
 
     const dobIso = birthDate ? toDateText(birthDate) : undefined;
     if (dobIso) saveSharedBirthDate(dobIso);
-    setSubmitting(true);
     saveToolInputs<DestinyStoredInputs>(TOOL_SLUG, { fullName: cleaned, dateOfBirth: dobIso });
-    router.push('/tools/destiny-number/result');
+    open();
   };
 
   return (
@@ -135,9 +134,9 @@ export default function DestinyToolForm({ locale }: { locale: 'en' | 'hi' }) {
           </p>
         </div>
 
-        <button className="dn-cta" type="submit" disabled={submitting}>
+        <CalculateButton className="dn-cta" busy={submitting} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           {isHi ? 'मेरा डेस्टिनी नंबर जानें →' : 'Calculate My Destiny Number →'}
-        </button>
+        </CalculateButton>
 
         <div>
           <span className="dn-privacy-note">

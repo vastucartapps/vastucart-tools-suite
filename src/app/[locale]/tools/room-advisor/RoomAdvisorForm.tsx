@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { getAllDirections, getAllRoomTypes, type Direction, type RoomType } from '@/lib/vastu/room-advisor';
 import { saveToolInputs } from '@/lib/tools/result-session';
 
@@ -9,18 +10,16 @@ interface Props { locale: 'en' | 'hi'; }
 
 export function RoomAdvisorForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('room-advisor');
   const rooms = getAllRoomTypes();
   const directions = getAllDirections();
   const [roomType, setRoomType] = useState<RoomType>('bedroom');
   const [currentDirection, setCurrentDirection] = useState<Direction>('south-west');
-  const [busy, setBusy] = useState(false);
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setBusy(true);
     saveToolInputs('room-advisor', { roomType, currentDirection });
-    router.push('/tools/room-advisor/result');
+    open();
   };
 
   return (
@@ -46,9 +45,9 @@ export function RoomAdvisorForm({ locale }: Props) {
           </div>
         </div>
 
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? (isHi ? 'जाँच हो रही है…' : 'Analyzing…') : (isHi ? 'वास्तु सलाह देखें →' : 'Get Room Vastu Advice →')}</span>
-        </button>
+        </CalculateButton>
 
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>

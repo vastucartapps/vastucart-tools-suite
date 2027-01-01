@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { calculateChaldean, CHALDEAN_VALUES } from '@/lib/numerology/chaldean';
 import { toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
@@ -18,11 +19,10 @@ interface Props {
 
 export function ChaldeanToolForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('chaldean-numerology');
   const [name, setName] = useState('Prashant Kumar');
   const [birthDate, setBirthDate] = useState<Date | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     const saved = loadToolInputs<{ name?: string; dateOfBirth?: string }>('chaldean-numerology');
@@ -65,9 +65,8 @@ export function ChaldeanToolForm({ locale }: Props) {
     const dobIso = birthDate ? toDateText(birthDate) : undefined;
     if (dobIso) saveSharedBirthDate(dobIso);
     setError(null);
-    setBusy(true);
     saveToolInputs('chaldean-numerology', { name: clean, dateOfBirth: dobIso });
-    router.push('/tools/chaldean-numerology/result');
+    open();
   };
 
   return (
@@ -178,13 +177,13 @@ export function ChaldeanToolForm({ locale }: Props) {
 
         {error && <p className="ch-error" role="alert">{error}</p>}
 
-        <button type="submit" className="ch-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="ch-cta vc-cta-btn" busy={busy} warm={warm} busyLabel={isHi ? 'गणना हो रही है…' : 'Calculating…'}>
           <span>
             {busy
               ? (isHi ? 'गणना हो रही है…' : 'Calculating…')
               : (isHi ? 'मेरा नेम नंबर निकालें →' : 'Calculate My Name Number →')}
           </span>
-        </button>
+        </CalculateButton>
 
         <span className="ch-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

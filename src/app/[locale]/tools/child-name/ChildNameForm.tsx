@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { CalculateButton } from '@/components/tools/calculate-button';
+import { useResultPage } from '@/components/tools/use-result-page';
 import { AVAILABLE_QUALITIES } from '@/lib/numerology/childName';
 import { toDateText } from '@/lib/numerology/core';
 import { BirthDatePicker } from '@/components/ui/birth-date-picker';
@@ -13,14 +14,13 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 export function ChildNameForm({ locale }: Props) {
   const isHi = locale === 'hi';
-  const router = useRouter();
+  const { open, opening: busy, warm } = useResultPage('child-name');
   const [fatherDate, setFatherDate] = useState<Date | null>(null);
   const [motherDate, setMotherDate] = useState<Date | null>(null);
   const [childGender, setChildGender] = useState<'male' | 'female' | 'any'>('any');
   const [qualities, setQualities] = useState<string[]>(['wisdom', 'harmony']);
   const [startingLetter, setStartingLetter] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
 
   const toggleQuality = (val: string) => {
     setQualities((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
@@ -37,7 +37,6 @@ export function ChildNameForm({ locale }: Props) {
       return;
     }
     setError(null);
-    setBusy(true);
     saveToolInputs('child-name', {
       fatherDob: toDateText(fatherDate),
       motherDob: toDateText(motherDate),
@@ -45,7 +44,7 @@ export function ChildNameForm({ locale }: Props) {
       desiredQualities: qualities,
       preferredStartingLetter: startingLetter || undefined,
     });
-    router.push('/tools/child-name/result');
+    open();
   };
 
   return (
@@ -135,9 +134,9 @@ export function ChildNameForm({ locale }: Props) {
 
         {error && <p className="b1-error" role="alert">{error}</p>}
 
-        <button type="submit" className="b1-cta vc-cta-btn" disabled={busy}>
+        <CalculateButton className="b1-cta vc-cta-btn" busy={busy} warm={warm}>
           <span>{busy ? (isHi ? 'शुभ नाम खोजे जा रहे हैं…' : 'Finding names…') : (isHi ? 'शुभ शिशु नाम खोजें →' : 'Find Lucky Baby Names →')}</span>
-        </button>
+        </CalculateButton>
 
         <span className="b1-privacy-note">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
