@@ -784,6 +784,15 @@ export default function RoomAdvisorPost({ locale }: RoomAdvisorPostProps) {
           </Link>
         </div>
       </div>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #102a21 0%, #173b2f 100%)', border: '1.5px solid #d4bd87', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(14,34,27,0.22)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Vastu Tool</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Your Room Direction, Colours &amp; Remedies</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6eee9' }}>Get instant room-by-room placement tips, paint palettes &amp; practical non-structural remedies across 9 rooms and 9 directions.</p>
+        <Link href="/tools/room-advisor" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#102a21', border: '1px solid #fff3d6' }}>
+          Open Room Vastu Advisor →
+        </Link>
+      </div>
     </article>
   );
 }

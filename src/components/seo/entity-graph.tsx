@@ -43,6 +43,7 @@ const LOGO_ID = `${BRAND_CONFIG.url}/#logo`;
  * with real per-post dates (blog posts, number-meaning pages) override.
  */
 const SITE_FAQ_DATE_PUBLISHED = `${BRAND_CONFIG.foundingDate}-01-01`;
+const SITE_LAST_UPDATED = '2027-01-01';
 
 /** Recursively strip `undefined` values so JSON output is tight. */
 function prune<T>(input: T): T {
@@ -91,11 +92,13 @@ export function buildOrganizationNode(): JsonNode {
       '@id': LOGO_ID,
       url: BRAND_CONFIG.logo,
       contentUrl: BRAND_CONFIG.logo,
-      width: 600,
-      height: 60,
+      width: 240,
+      height: 240,
       caption: BRAND_CONFIG.name,
     },
     image: { '@id': LOGO_ID },
+    publishingPrinciples: `${BRAND_CONFIG.url}/authors/vastucart-editorial`,
+    correctionsPolicy: `${BRAND_CONFIG.url}/report-error`,
     description: BRAND_CONFIG.description,
     slogan: BRAND_CONFIG.slogan,
     foundingDate: BRAND_CONFIG.foundingDate,
@@ -176,7 +179,7 @@ export function buildWebPageNode(params: {
   name: string;
   description: string;
   locale: string;
-  pageType?: 'WebPage' | 'CollectionPage' | 'ItemPage' | 'AboutPage';
+  pageType?: 'WebPage' | 'CollectionPage' | 'ItemPage' | 'AboutPage' | 'ContactPage';
   primaryImageId?: string;
   breadcrumbId?: string;
   speakableId?: string;
@@ -711,6 +714,8 @@ export function ToolPageEntityGraph(props: {
       speakableId,
       mainEntityId: applicationId,
       hasPartIds: takeaway ? [tldrId] : undefined,
+      datePublished: SITE_FAQ_DATE_PUBLISHED,
+      dateModified: SITE_LAST_UPDATED,
     }),
     buildBreadcrumbListNode({
       id: breadcrumbId,
@@ -1099,31 +1104,18 @@ export function HomePageEntityGraph(props: {
   locale: string;
   title: string;
   description: string;
-  /**
-   * All active tools, used to emit an ItemList of SoftwareApplication
-   * entities. Each item shares its `@id` with the per-tool detail page
-   * (`${toolUrl}#application`) so Google merges the home-page reference
-   * with the canonical tool entity. Crawler then understands the home
-   * page's *purpose* — a directory of free Vedic tools — rather than
-   * treating it as an opaque landing page.
-   */
+  heroImageUrl?: string;
   tools?: Array<{
     name: string;
     slug: string;
     description?: string;
     applicationSubCategory?: string;
   }>;
-  /**
-   * Brand-level FAQs answering questions a first-time visitor would type
-   * ("Is VastuCart free?", "Are these calculations accurate?", etc.).
-   * Both visible UI and JSON-LD; FAQPage rich result is gated by Google
-   * to authoritative sites in 2024+ but the schema still feeds AI search
-   * (SGE, ChatGPT, Perplexity) and entity understanding.
-   */
   faqs?: Array<{ question: string; answer: string }>;
 }) {
   const pageUrl = localeUrl(props.locale);
-  const primaryImageId = `${BRAND_CONFIG.url}/logo-heritage.png#home-primary`;
+  const primaryImageUrl = props.heroImageUrl ?? BRAND_CONFIG.logo;
+  const primaryImageId = `${primaryImageUrl}#home-primary`;
   const speakableId = `${pageUrl}#speakable`;
   const itemListId = `${pageUrl}#tools-itemlist`;
 
@@ -1137,16 +1129,16 @@ export function HomePageEntityGraph(props: {
       locale: props.locale,
       primaryImageId,
       speakableId,
-      // mainEntity points at the tool catalog ItemList when tools are
-      // supplied — declares the page's primary purpose as a directory.
       mainEntityId: props.tools && props.tools.length > 0 ? itemListId : undefined,
+      datePublished: SITE_FAQ_DATE_PUBLISHED,
+      dateModified: SITE_LAST_UPDATED,
     }),
     buildImageObjectNode({
       id: primaryImageId,
-      url: BRAND_CONFIG.logo,
-      width: 600,
-      height: 60,
-      caption: BRAND_CONFIG.name,
+      url: primaryImageUrl,
+      width: props.heroImageUrl ? 1344 : 240,
+      height: props.heroImageUrl ? 756 : 240,
+      caption: props.title,
       representativeOfPage: true,
     }),
     props.tools && props.tools.length > 0
@@ -1161,7 +1153,7 @@ export function HomePageEntityGraph(props: {
           })),
         })
       : null,
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1178,12 +1170,15 @@ export function ToolsIndexEntityGraph(props: {
   locale: string;
   title: string;
   description: string;
+  heroImageUrl?: string;
+  faqs?: Array<{ question: string; answer: string }>;
   tools: Array<{ name: string; slug: string; description?: string }>;
 }) {
   const pageUrl = localeUrl(props.locale, '/tools');
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const itemListId = `${pageUrl}#itemlist`;
   const speakableId = `${pageUrl}#speakable`;
+  const primaryImageId = props.heroImageUrl ? `${props.heroImageUrl}#primary` : undefined;
 
   const nodes: Array<JsonNode | null> = [
     buildOrganizationNode(),
@@ -1193,10 +1188,24 @@ export function ToolsIndexEntityGraph(props: {
       name: props.title,
       description: props.description,
       locale: props.locale,
+      pageType: 'CollectionPage',
+      primaryImageId,
       breadcrumbId,
       speakableId,
       mainEntityId: itemListId,
+      datePublished: SITE_FAQ_DATE_PUBLISHED,
+      dateModified: SITE_LAST_UPDATED,
     }),
+    props.heroImageUrl && primaryImageId
+      ? buildImageObjectNode({
+          id: primaryImageId,
+          url: props.heroImageUrl,
+          width: 1344,
+          height: 756,
+          caption: props.title,
+          representativeOfPage: true,
+        })
+      : null,
     buildBreadcrumbListNode({
       id: breadcrumbId,
       items: [
@@ -1212,6 +1221,7 @@ export function ToolsIndexEntityGraph(props: {
         description: t.description,
       })),
     }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1241,6 +1251,7 @@ export function ToolsCategoryEntityGraph(props: {
   categoryName: string;
   title: string;
   description: string;
+  heroImageUrl?: string;
   tools: Array<{
     name: string;
     slug: string;
@@ -1253,6 +1264,7 @@ export function ToolsCategoryEntityGraph(props: {
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const itemListId = `${pageUrl}#itemlist`;
   const speakableId = `${pageUrl}#speakable`;
+  const primaryImageId = props.heroImageUrl ? `${props.heroImageUrl}#primary` : undefined;
 
   const nodes: Array<JsonNode | null> = [
     buildOrganizationNode(),
@@ -1263,10 +1275,23 @@ export function ToolsCategoryEntityGraph(props: {
       description: props.description,
       locale: props.locale,
       pageType: 'CollectionPage',
+      primaryImageId,
       breadcrumbId,
       speakableId,
       mainEntityId: itemListId,
+      datePublished: SITE_FAQ_DATE_PUBLISHED,
+      dateModified: SITE_LAST_UPDATED,
     }),
+    props.heroImageUrl && primaryImageId
+      ? buildImageObjectNode({
+          id: primaryImageId,
+          url: props.heroImageUrl,
+          width: 1344,
+          height: 756,
+          caption: props.categoryName,
+          representativeOfPage: true,
+        })
+      : null,
     buildBreadcrumbListNode({
       id: breadcrumbId,
       items: [
@@ -1285,7 +1310,7 @@ export function ToolsCategoryEntityGraph(props: {
         applicationSubCategory: t.applicationSubCategory,
       })),
     }),
-    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [] }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],
@@ -1307,12 +1332,15 @@ export function StaticPageEntityGraph(props: {
   pagePath: string;
   title: string;
   description: string;
-  pageType?: 'WebPage' | 'AboutPage';
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage';
+  heroImageUrl?: string;
+  faqs?: Array<{ question: string; answer: string }>;
   breadcrumb: Array<{ name: string; url: string }>;
 }) {
   const pageUrl = localeUrl(props.locale, props.pagePath);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const speakableId = `${pageUrl}#speakable`;
+  const primaryImageId = props.heroImageUrl ? `${props.heroImageUrl}#primary` : undefined;
 
   const nodes: Array<JsonNode | null> = [
     buildOrganizationNode(),
@@ -1323,13 +1351,27 @@ export function StaticPageEntityGraph(props: {
       description: props.description,
       locale: props.locale,
       pageType: props.pageType ?? 'WebPage',
+      primaryImageId,
       breadcrumbId,
       speakableId,
+      datePublished: SITE_FAQ_DATE_PUBLISHED,
+      dateModified: SITE_LAST_UPDATED,
     }),
+    props.heroImageUrl && primaryImageId
+      ? buildImageObjectNode({
+          id: primaryImageId,
+          url: props.heroImageUrl,
+          width: 1344,
+          height: 756,
+          caption: props.title,
+          representativeOfPage: true,
+        })
+      : null,
     buildBreadcrumbListNode({
       id: breadcrumbId,
       items: props.breadcrumb,
     }),
+    buildFaqPageNode({ pageUrl, faqs: props.faqs ?? [], dateModified: SITE_LAST_UPDATED }),
     buildSpeakableNode({
       id: speakableId,
       cssSelectors: ['h1', 'h2'],

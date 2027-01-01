@@ -3,20 +3,40 @@ import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Noto_Sans, Noto_Sans_Devanagari } from 'next/font/google';
+import { Cormorant_Garamond, Inter, Noto_Sans, Noto_Sans_Devanagari } from 'next/font/google';
 import { locales, type Locale } from '@/i18n/request';
 // Direct JSON imports — intentionally NOT via getTranslations. See
 // generateMetadata below for the root-cause explanation.
 import enMessages from '@/i18n/messages/en.json';
 import hiMessages from '@/i18n/messages/hi.json';
-import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/layout/footer';
+import '@/common/header-footer/tokens.css';
+import '@/common/header-footer/header.css';
+import '@/common/header-footer/footer.css';
+import '@/components/heritage/heritage-sections.css';
+import '@/components/heritage/heritage-approved.css';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SiteFooter } from '@/components/layout/SiteFooter';
 import { NavigationProgress } from '@/components/layout/navigation-progress';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { SameAsLinks } from '@/components/seo/json-ld';
 import { cn } from '@/lib/utils/cn';
 
-// Font configuration
+// Font configuration — Heritage Noir 2027 serif + sans + Devanagari
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
 const notoSans = Noto_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
@@ -121,7 +141,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={cn(notoSans.variable, notoSansDevanagari.variable)}
+      className={cn(cormorantGaramond.variable, inter.variable, notoSans.variable, notoSansDevanagari.variable)}
       suppressHydrationWarning
     >
       {/* No explicit <head> — Next.js generates one and injects metadata
@@ -156,21 +176,13 @@ export default async function LocaleLayout({
             <NavigationProgress />
           </Suspense>
 
-          {/* Skip to main content for accessibility */}
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-deepteal-600 focus:text-white focus:rounded-lg"
-          >
-            Skip to main content
-          </a>
-
-          <Header />
+          <SiteHeader />
 
           <main id="main-content" className="flex-1">
             {children}
           </main>
 
-          <Footer />
+          <SiteFooter />
 
           {/* Cross-domain authority links for SEO */}
           <SameAsLinks />

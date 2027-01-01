@@ -52,6 +52,27 @@ export default function LuckyNumberPost({ locale }: LuckyNumberPostProps) {
         ]}
       />
 
+      {/* Prominent CTA to Free Lucky Number Calculator */}
+      <div className="not-prose rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style={{ background: 'linear-gradient(120deg, #3a1619 0%, #240c0f 100%)', border: '1.5px solid #dfbe83' }}>
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: '#f0d7a0' }}>
+            {locale === 'hi' ? 'निशुल्क वैदिक टूल' : 'Free Vedic Calculator'}
+          </p>
+          <p className="text-lg font-bold m-0" style={{ color: '#fdf6e8', fontFamily: 'Georgia, serif' }}>
+            {locale === 'hi'
+              ? 'अपनी जन्म तिथि से शुभ अंक, कैलेंडर और PNG कार्ड पाएँ'
+              : 'Find Your Lucky Number by Date of Birth & 1–31 Calendar'}
+          </p>
+        </div>
+        <Link
+          href="/tools/lucky-number"
+          className="inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-sm shrink-0 no-underline"
+          style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#2b0d10', border: '1px solid #fff3d6' }}
+        >
+          {locale === 'hi' ? 'शुभ अंक निकालें →' : 'Find My Lucky Numbers →'}
+        </Link>
+      </div>
+
       <SectionDivider />
 
       {/* Section 1: What Are Lucky Numbers */}

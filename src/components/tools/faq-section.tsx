@@ -3,6 +3,7 @@
 import { useState, useId } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { ToolFaqGuide } from '@/components/heritage';
 
 interface FAQ {
   question: string;
@@ -12,11 +13,33 @@ interface FAQ {
 interface FAQSectionProps {
   faqs: FAQ[];
   title: string;
+  variant?: 'default' | 'heritage';
+  eyebrow?: string;
+  intro?: string;
+  helpCard?: {
+    title: string;
+    description: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
 }
 
-export function FAQSection({ faqs, title }: FAQSectionProps) {
+export function FAQSection({ faqs, title, variant = 'default', eyebrow, intro, helpCard }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const faqId = useId();
+
+  if (variant === 'heritage') {
+    return (
+      <ToolFaqGuide
+        eyebrow={eyebrow ?? 'Help & Guidance'}
+        heading={title}
+        intro={intro ?? ''}
+        items={faqs}
+        helpCard={helpCard}
+        defaultOpenIndex={0}
+      />
+    );
+  }
 
   // Note: FAQPage JSON-LD is now emitted by <ToolPageEntityGraph> in the
   // server page component — this UI is purely presentational.

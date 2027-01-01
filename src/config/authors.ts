@@ -38,9 +38,9 @@ export const VASTUCART_EDITORIAL: Author = {
   slug: 'vastucart-editorial',
   name: 'VastuCart Editorial Team',
   jobTitle: 'Editorial Team — Vedic Astrology, Numerology, and Vāstu',
-  bio: 'The VastuCart editorial team curates, reviews, and updates all on-site content against classical sources (Brihat Parashara Hora Shastra, Saravali, Phaladeepika, Brihat Samhita, Vedic numerology and vāstu canon). Reader corrections are welcome at editorial@vastucart.in.',
+  bio: 'The VastuCart editorial team curates, reviews, and updates all on-site content against classical sources (Brihat Parashara Hora Shastra, Saravali, Phaladeepika, Brihat Samhita, Vedic numerology and vāstu canon). Reader corrections are welcome at support@vastucart.in.',
   profileUrl: 'https://www.vastucart.in/authors/vastucart-editorial',
-  image: 'https://www.vastucart.in/og-default-heritage.png',
+  image: 'https://www.vastucart.in/logo-heritage.png',
   knowsAbout: [
     'Vedic Astrology',
     'Parasari Jyotish',

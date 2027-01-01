@@ -786,6 +786,15 @@ export default function KalsarpDoshaPost({ locale }: KalsarpDoshaPostProps) {
           href="/tools/lagna"
         />
       </div>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #141d26 0%, #233443 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(14,22,30,0.24)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Degree-Exact Rahu–Ketu Axis</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Kaal Sarp Dosha &amp; All 12 Types</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6ebf0' }}>Verify exact longitudes along the Rahu–Ketu axis, see any outside planets that break the hem, and inspect Jupiter mitigation.</p>
+        <Link href="/tools/kalsarp-dosha" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#1b1d20', border: '1px solid #fff3d6' }}>
+          Open Kaal Sarp Dosha Checker →
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,1362 @@
+/* ============================================================================
+   VastuCart Tools Suite — Heritage Noir 2027 Reusable Sections (1:1 PNG Fidelity)
+   Prefix: .ts-* (zero collision with .vc-* shell or Tailwind 3)
+   Palette tokens: imported from src/common/header-footer/tokens.css
+   Hard rules: No blue/teal/green/purple, no pure white/translucent cards,
+               champagne #B08D57 decoration only (use --vc-gold-aa for text).
+   ============================================================================ */
+
+.ts-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--vc-panel-max-w, 1520px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.ts-wrap *,
+.ts-wrap *::before,
+.ts-wrap *::after {
+  box-sizing: border-box;
+}
+
+.ts-section {
+  position: relative;
+  padding: 56px 0;
+  background: var(--vc-ivory);
+  color: var(--vc-charcoal);
+  font-family: var(--vc-font-sans);
+  overflow: hidden;
+}
+
+.ts-section--tight {
+  padding: 36px 0;
+}
+
+/* --- Subtle atmospheric temple / foliage / mandala layers (matches approved PNGs!) --- */
+.ts-atmos-pavilion {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(360px, 34vw);
+  height: 240px;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse at 85% 22%, #000 18%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 85% 22%, #000 18%, transparent 74%);
+}
+
+.ts-atmos-mandala-l,
+.ts-atmos-mandala-r {
+  position: absolute;
+  width: 180px;
+  height: auto;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ts-atmos-mandala-l {
+  left: -36px;
+  top: 26%;
+}
+
+.ts-atmos-mandala-r {
+  right: -36px;
+  bottom: 12%;
+}
+
+.ts-atmos-leaves-l {
+  position: absolute;
+  top: -8px;
+  left: -10px;
+  width: 210px;
+  height: auto;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+  transform: scaleX(-1);
+}
+
+.ts-atmos-pillar-l {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: 130px;
+  object-fit: cover;
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 100%);
+}
+
+/* --- Typography --- */
+.ts-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--vc-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--vc-gold-aa);
+  margin: 0 0 8px;
+}
+
+.ts-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.58);
+  font-family: var(--vc-font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vc-oxblood);
+  margin: 0 auto 10px;
+}
+
+.ts-h2 {
+  font-family: var(--vc-font-serif);
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--vc-oxblood);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.ts-h3 {
+  font-family: var(--vc-font-serif);
+  font-size: clamp(20px, 1.9vw, 23px);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--vc-oxblood);
+  margin: 0;
+}
+
+.ts-lead {
+  font-family: var(--vc-font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.4;
+  color: var(--vc-charcoal);
+  margin: 8px auto 0;
+  max-width: 680px;
+}
+
+.ts-head-center {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ts-orn-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px auto;
+  color: var(--vc-champagne);
+}
+
+.ts-orn-line {
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--vc-champagne));
+}
+
+.ts-orn-line--r {
+  background: linear-gradient(90deg, var(--vc-champagne), transparent);
+}
+
+/* --- Ornate Scalloped-Corner Frame (Rating, Share, Editorial, Disclaimer) --- */
+.ts-ornate-frame {
+  position: relative;
+  background: var(--vc-cream);
+  border: 1.25px solid rgba(176, 141, 87, 0.72);
+  border-radius: 18px;
+  padding: 28px 34px;
+  box-shadow:
+    inset 0 0 0 4px rgba(248, 243, 234, 0.9),
+    inset 0 0 0 5px rgba(176, 141, 87, 0.25),
+    0 8px 26px rgba(32, 24, 23, 0.06);
+}
+
+.ts-frame-title-break {
+  position: relative;
+  text-align: center;
+  margin-bottom: -18px;
+  z-index: 3;
+}
+
+.ts-frame-title-break h2 {
+  display: inline-block;
+  padding: 0 22px;
+  background: var(--vc-ivory);
+}
+
+.ts-frame-foot-break {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: -18px;
+  z-index: 3;
+}
+
+.ts-frame-foot-pill {
+  padding: 6px 26px;
+  border-radius: 999px;
+  background: var(--vc-pure-cream);
+  border: 1px solid rgba(176, 141, 87, 0.65);
+  font-family: var(--vc-font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--vc-oxblood);
+  box-shadow: 0 3px 10px rgba(32, 24, 23, 0.06);
+}
+
+/* --- Scalloped Gold Token Badge (FAQ 01..05, Rating Icons, Share Mode Icons) --- */
+.ts-scallop-badge {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vc-oxblood);
+  font-family: var(--vc-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ts-scallop-badge svg.ts-scallop-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ts-scallop-badge > span,
+.ts-scallop-badge > svg:not(.ts-scallop-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+.ts-scallop-badge--sm {
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+}
+
+/* --- Ogee Dark Oxblood Seal (Rating & Step 03 Core Number) --- */
+.ts-ogee-seal-wrap {
+  position: relative;
+  width: 214px;
+  height: 186px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--vc-cream);
+  filter: drop-shadow(0 12px 24px rgba(32, 24, 23, 0.28));
+}
+
+.ts-ogee-seal-wrap svg.ts-ogee-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ts-ogee-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 18px;
+}
+
+.ts-ogee-level {
+  font-family: var(--vc-font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--vc-cream);
+  margin: 4px 0 10px;
+}
+
+.ts-ogee-points-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 18px;
+  border-radius: 999px;
+  background: var(--vc-bg-gold-btn);
+  border: 1px solid rgba(255, 246, 224, 0.8);
+  color: var(--vc-espresso);
+  font-family: var(--vc-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Vertical Gold Hairline with Center Diamond --- */
+.ts-vdiv-diamond {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, rgba(176, 141, 87, 0.55) 20%, rgba(176, 141, 87, 0.55) 80%, transparent);
+}
+
+.ts-vdiv-diamond::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--vc-cream);
+  border: 1px solid var(--vc-champagne);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* --- Buttons (Double-Gold-Rim Oxblood & Beveled Gold) --- */
+.ts-btn-oxblood {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--vc-antique-gold);
+  background: linear-gradient(180deg, #5e272c 0%, var(--vc-oxblood) 58%, var(--vc-espresso) 100%);
+  color: var(--vc-cream);
+  font-family: var(--vc-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(215, 189, 145, 0.35), 0 6px 16px rgba(32, 24, 23, 0.24);
+  transition: transform 160ms var(--vc-ease), filter 160ms var(--vc-ease);
+  white-space: nowrap;
+}
+
+.ts-btn-oxblood:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+}
+
+.ts-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 93, 47, 0.65);
+  background: var(--vc-bg-gold-btn);
+  color: var(--vc-espresso);
+  font-family: var(--vc-font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 12px rgba(32, 24, 23, 0.16);
+  transition: transform 160ms var(--vc-ease), filter 160ms var(--vc-ease);
+  white-space: nowrap;
+}
+
+.ts-btn-gold:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.ts-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 141, 87, 0.6);
+  background: var(--vc-pure-cream);
+  color: var(--vc-oxblood);
+  font-family: var(--vc-font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ts-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vc-oxblood);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--vc-oxblood);
+  padding-bottom: 2px;
+  transition: color 150ms ease, gap 150ms ease;
+}
+
+.ts-link-arrow:hover {
+  color: var(--vc-cordovan);
+  gap: 9px;
+}
+
+/* --- BLUF / TL;DR Strip (A8 #3, AEO/GEO) --- */
+.ts-bluf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.52);
+  border-left: 4px solid var(--vc-oxblood);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.ts-bluf-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--vc-charcoal);
+  margin: 4px 0 0;
+}
+
+.ts-bluf-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ts-bluf-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--vc-charcoal);
+  background: var(--vc-pure-cream);
+  border: 1px solid var(--vc-limestone);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ts-bluf-dot {
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  background: var(--vc-oxblood);
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+
+/* --- Component 01: Share Component (Exact 2-Mode Layout + Icons) --- */
+.ts-share-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 185px) 1px minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.ts-share-mode-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ts-share-mode-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--vc-gold-soft);
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  color: var(--vc-oxblood);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ts-share-card-art {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 186px;
+  background: linear-gradient(135deg, #4b1d22 0%, var(--vc-oxblood) 56%, var(--vc-espresso) 100%);
+  border: 1.5px solid var(--vc-antique-gold);
+  box-shadow: 0 10px 24px rgba(32, 24, 23, 0.22);
+  display: flex;
+  align-items: stretch;
+}
+
+.ts-share-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
+}
+
+.ts-share-card-copy {
+  position: relative;
+  z-index: 2;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 72%;
+  color: var(--vc-cream);
+}
+
+.ts-share-url-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--vc-pure-cream);
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  border-radius: 999px;
+  padding: 4px 6px 4px 14px;
+  margin: 12px 0 14px;
+}
+
+.ts-share-url-pill span {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--vc-charcoal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-share-copy-btn {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  background: var(--vc-gold-soft);
+  color: var(--vc-oxblood);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-share-btns-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-share-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  height: 60px;
+  border-radius: 10px;
+  background: var(--vc-pure-cream);
+  border: 1px solid rgba(176, 141, 87, 0.42);
+  color: var(--vc-oxblood);
+  text-decoration: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.ts-share-tile:hover {
+  background: var(--vc-gold-soft);
+  transform: translateY(-1px);
+}
+
+.ts-share-divider-lotus {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: var(--vc-champagne);
+}
+
+.ts-share-divider-lotus::before,
+.ts-share-divider-lotus::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(176, 141, 87, 0.42);
+}
+
+/* --- Component 02: How We Calculate (Exact Open 3-Column Layout!) --- */
+.ts-calc-open-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.ts-calc-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ts-calc-num-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #5e272c 0%, var(--vc-oxblood) 65%, var(--vc-espresso) 100%);
+  color: var(--vc-antique-gold);
+  border: 1.5px solid var(--vc-champagne);
+  font-family: var(--vc-font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ts-calc-plate-visual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+
+.ts-calc-plate-visual img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  flex: 0 0 auto;
+}
+
+.ts-calc-plate-mini {
+  flex: 1;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #fcfaf4 0%, #ede3cf 100%);
+  border: 2px solid var(--vc-espresso);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--vc-espresso);
+  box-shadow: 0 5px 14px rgba(32, 24, 23, 0.14);
+}
+
+.ts-calc-arrow-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ts-calc-arrow-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--vc-font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vc-oxblood);
+}
+
+.ts-calc-arrow-col .box {
+  width: 100%;
+  min-width: 24px;
+  padding: 3px 0;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--vc-pure-cream);
+  border: 1px solid var(--vc-limestone);
+}
+
+.ts-calc-arrow-col .box--val {
+  background: var(--vc-gold-soft);
+  border-color: rgba(176, 141, 87, 0.48);
+  color: var(--vc-espresso);
+}
+
+.ts-calc-stack-eq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.ts-calc-eq-pill {
+  padding: 6px 18px;
+  border-radius: 10px;
+  background: var(--vc-gold-soft);
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  color: var(--vc-espresso);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(32, 24, 23, 0.06);
+}
+
+.ts-calc-eq-pill--final {
+  padding: 8px 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5e272c 0%, var(--vc-oxblood) 60%, var(--vc-espresso) 100%);
+  border: 1.5px solid var(--vc-antique-gold);
+  color: var(--vc-cream);
+  font-family: var(--vc-font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(32, 24, 23, 0.24);
+}
+
+.ts-calc-considers {
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 12% 50%, rgba(176, 141, 87, 0.14) 0%, transparent 55%),
+    linear-gradient(90deg, #38181b 0%, var(--vc-oxblood) 50%, #38181b 100%);
+  border: 1px solid rgba(215, 189, 145, 0.52);
+  border-radius: 14px;
+  padding: 18px 26px;
+  color: var(--vc-cream);
+  margin-bottom: 12px;
+}
+
+.ts-calc-considers-title {
+  font-family: var(--vc-font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--vc-cream);
+  margin: 0;
+}
+
+.ts-calc-considers-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--vc-cream);
+  padding-left: 16px;
+  border-left: 1px solid rgba(215, 189, 145, 0.35);
+}
+
+.ts-calc-limit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 13.5px;
+  color: var(--vc-charcoal);
+}
+
+/* --- Component 03: FAQ Guide (Exact Tall Left Art + Unified Framed Accordion) --- */
+.ts-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.ts-faq-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ts-faq-rail-art {
+  position: relative;
+  margin-top: 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  background: var(--vc-oxblood);
+  box-shadow: 0 12px 28px rgba(32, 24, 23, 0.16);
+}
+
+.ts-faq-rail-art img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-faq-help-ogee {
+  position: relative;
+  margin: -34px 16px 16px;
+  padding: 18px 18px 16px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #562429 0%, var(--vc-oxblood) 58%, var(--vc-espresso) 100%);
+  border: 1.5px solid var(--vc-antique-gold);
+  box-shadow:
+    inset 0 0 0 3px rgba(32, 24, 23, 0.42),
+    0 10px 24px rgba(32, 24, 23, 0.34);
+  color: var(--vc-cream);
+}
+
+.ts-faq-panel {
+  background: var(--vc-cream);
+  border: 1.25px solid rgba(176, 141, 87, 0.65);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow:
+    inset 0 0 0 4px rgba(248, 243, 234, 0.85),
+    inset 0 0 0 5px rgba(176, 141, 87, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.ts-faq-item {
+  border-bottom: 1px solid rgba(176, 141, 87, 0.36);
+}
+
+.ts-faq-item:last-of-type {
+  border-bottom: 0;
+}
+
+.ts-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 15px 16px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--vc-oxblood);
+  font-family: var(--vc-font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ts-faq-item.is-open .ts-faq-trigger {
+  background: linear-gradient(90deg, #4b1d22 0%, var(--vc-oxblood) 60%, #371518 100%);
+  color: var(--vc-cream);
+  border-radius: 12px 12px 0 0;
+}
+
+.ts-faq-item.is-open .ts-faq-trigger .ts-scallop-badge {
+  color: var(--vc-espresso);
+}
+
+.ts-faq-vsep {
+  width: 1px;
+  height: 28px;
+  background: rgba(176, 141, 87, 0.55);
+  flex: 0 0 auto;
+}
+
+.ts-faq-sign {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 1.25px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vc-font-sans);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ts-faq-body {
+  padding: 16px 20px 20px;
+  background: var(--vc-pure-cream);
+  border: 1px solid rgba(176, 141, 87, 0.35);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--vc-charcoal);
+  margin-bottom: 10px;
+}
+
+/* --- Component 04: Compatibility Rating Panel --- */
+.ts-rating-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ts-rating-art-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  padding: 12px;
+}
+
+.ts-rating-diya-bg {
+  position: absolute;
+  left: -20px;
+  bottom: -24px;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+  opacity: 0.92;
+  -webkit-mask-image: radial-gradient(ellipse at 35% 70%, #000 38%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 35% 70%, #000 38%, transparent 78%);
+  pointer-events: none;
+}
+
+.ts-rating-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ts-rating-rows li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.32);
+  font-family: var(--vc-font-serif);
+  font-size: 19.5px;
+  font-weight: 600;
+  color: var(--vc-espresso);
+}
+
+.ts-rating-rows li:last-child {
+  border-bottom: 0;
+}
+
+/* --- Component 05: Curated Storefront --- */
+.ts-prod-grid {
+  display: grid;
+  gap: 18px;
+}
+.ts-prod-grid--1 { grid-template-columns: minmax(0, 1fr); }
+.ts-prod-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ts-prod-grid--3,
+.ts-prod-grid--6,
+.ts-prod-grid--9 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ts-prod-grid--4,
+.ts-prod-grid--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.ts-prod-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.48);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(32, 24, 23, 0.08);
+  transition: transform 180ms var(--vc-ease), box-shadow 180ms var(--vc-ease);
+}
+
+.ts-prod-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(32, 24, 23, 0.14);
+}
+
+.ts-prod-card--single {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+}
+
+.ts-prod-media {
+  aspect-ratio: 4 / 3;
+  background: var(--vc-limestone);
+  overflow: hidden;
+}
+
+.ts-prod-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-prod-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: center;
+}
+
+.ts-prod-card--single .ts-prod-body {
+  text-align: left;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ts-prod-name {
+  font-family: var(--vc-font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--vc-oxblood);
+  margin: 0 0 6px;
+}
+
+.ts-prod-desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--vc-stone-muted);
+  margin: 0 0 8px;
+}
+
+.ts-prod-lotus {
+  color: var(--vc-champagne);
+  margin: 4px auto;
+}
+
+.ts-prod-price {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--vc-espresso);
+  margin: 2px 0 12px;
+}
+
+/* --- Component 06: Talk to an Expert (Strictly Stacked Rows) --- */
+.ts-consult-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 270px) 1px minmax(0, 1fr) 1px minmax(170px, 210px);
+  gap: 22px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+.ts-consult-row:last-child {
+  border-bottom: 0;
+}
+
+.ts-consult-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  box-shadow: 0 6px 16px rgba(32, 24, 23, 0.14);
+}
+
+.ts-consult-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-consult-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vc-oxblood);
+}
+
+.ts-consult-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-consult-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ts-consult-price {
+  font-family: var(--vc-font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--vc-oxblood);
+  line-height: 1;
+}
+
+/* --- Component 08: Continue Your Exploration (4-Up + Horizontal Feature) --- */
+.ts-rel-four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.ts-rel-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  border-radius: 16px;
+  padding: 12px 12px 18px;
+  text-decoration: none;
+  color: var(--vc-charcoal);
+  box-shadow: 0 6px 18px rgba(32, 24, 23, 0.06);
+  transition: transform 180ms var(--vc-ease), box-shadow 180ms var(--vc-ease);
+}
+
+.ts-rel-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(32, 24, 23, 0.14);
+}
+
+.ts-rel-card--featured {
+  background: linear-gradient(155deg, #562429 0%, var(--vc-oxblood) 56%, var(--vc-espresso) 100%);
+  border: 2px solid var(--vc-antique-gold);
+  color: var(--vc-cream);
+  box-shadow:
+    inset 0 0 0 3px rgba(32, 24, 23, 0.45),
+    0 14px 30px rgba(32, 24, 23, 0.28);
+}
+
+.ts-rel-card--featured .ts-h3 {
+  color: var(--vc-cream);
+  font-size: 25px;
+}
+
+.ts-rel-card--featured .ts-rel-desc {
+  color: var(--vc-gold-soft);
+}
+
+.ts-rel-card--featured .ts-rel-meta {
+  color: var(--vc-antique-gold);
+}
+
+.ts-rel-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--vc-limestone);
+  margin-bottom: 12px;
+}
+
+.ts-rel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ts-rel-desc {
+  font-size: 13px;
+  line-height: 1.48;
+  margin: 6px 0 12px;
+  color: var(--vc-stone-muted);
+}
+
+.ts-rel-meta {
+  margin-top: auto;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vc-charcoal);
+  margin-bottom: 14px;
+}
+
+.ts-rel-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-rel-horiz-top {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(32, 24, 23, 0.08);
+}
+
+.ts-rel-horiz-sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ts-rel-horiz-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  background: var(--vc-cream);
+  border: 1px solid rgba(176, 141, 87, 0.48);
+  border-radius: 16px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--vc-charcoal);
+}
+
+/* --- Component 10: Written & Checked By --- */
+.ts-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.ts-editorial-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.ts-editorial-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.ts-editorial-col {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(176, 141, 87, 0.38);
+}
+
+/* --- Component 09: A Note on This Reading --- */
+.ts-legal-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, 180px) 1px minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.ts-legal-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023.98px) {
+  .ts-bluf,
+  .ts-share-row,
+  .ts-calc-open-grid,
+  .ts-faq-layout,
+  .ts-rating-layout,
+  .ts-consult-row,
+  .ts-rel-horiz-top,
+  .ts-editorial-grid,
+  .ts-legal-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ts-vdiv-diamond {
+    display: none;
+  }
+  .ts-calc-considers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-calc-considers-item {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(215, 189, 145, 0.3);
+    padding-top: 10px;
+  }
+  .ts-rel-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ts-rel-horiz-sub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ts-prod-grid--4,
+  .ts-prod-grid--8,
+  .ts-prod-grid--3,
+  .ts-prod-grid--6,
+  .ts-prod-grid--9 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  .ts-wrap { padding: 0 16px; }
+  .ts-section { padding: 40px 0; }
+  .ts-ornate-frame { padding: 20px 16px; }
+  .ts-calc-considers { grid-template-columns: minmax(0, 1fr); }
+  .ts-rel-four,
+  .ts-prod-grid--4,
+  .ts-prod-grid--8,
+  .ts-prod-grid--6,
+  .ts-prod-grid--2,
+  .ts-prod-grid--3,
+  .ts-prod-grid--9,
+  .ts-rel-horiz-card,
+  .ts-editorial-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ts-editorial-col {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid rgba(176, 141, 87, 0.32);
+    padding-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-btn-oxblood,
+  .ts-btn-gold,
+  .ts-share-tile,
+  .ts-prod-card,
+  .ts-rel-card {
+    transition: none !important;
+  }
+}

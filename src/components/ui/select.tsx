@@ -20,31 +20,15 @@ export interface SelectProps
 }
 
 const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  (
-    {
-      className,
-      label,
-      error,
-      hint,
-      options,
-      placeholder,
-      onChange,
-      id,
-      ...props
-    },
-    ref
-  ) => {
+  ({ className, label, error, hint, options, placeholder, onChange, id, ...props }, ref) => {
     const selectId = id || label?.toLowerCase().replace(/\s+/g, '-');
 
     return (
-      <div className="w-full">
+      <div className="vcbp-root">
         {label && (
-          <label
-            htmlFor={selectId}
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {label}
-            {props.required && <span className="text-red-500 ml-1">*</span>}
+          <label htmlFor={selectId} className="vcbp-label">
+            <span>{label}</span>
+            {props.required && <span className="vcbp-req" aria-hidden="true">*</span>}
           </label>
         )}
 
@@ -52,21 +36,10 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <select
             ref={ref}
             id={selectId}
-            className={cn(
-              'w-full px-4 py-3 bg-white border-2 rounded-xl appearance-none cursor-pointer',
-              'transition-all duration-200',
-              'focus:outline-none focus:ring-2 focus:ring-deepteal-200',
-              error
-                ? 'border-red-300 focus:border-red-500 focus:ring-red-200'
-                : 'border-gray-200 focus:border-deepteal-500',
-              !props.value && 'text-gray-500',
-              className
-            )}
+            className={cn('vcbp-trigger vcsel-native', !props.value && 'is-empty', error && 'is-error', className)}
             onChange={(e) => onChange?.(e.target.value)}
             aria-invalid={error ? 'true' : 'false'}
-            aria-describedby={
-              error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined
-            }
+            aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
             {...props}
           >
             {placeholder && (
@@ -81,26 +54,16 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ))}
           </select>
 
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
-            <ChevronDown className="w-5 h-5 text-gray-500" />
-          </div>
+          <ChevronDown className="vcbp-chevron vcsel-native-chev" aria-hidden="true" />
         </div>
 
         {error && (
-          <p
-            id={`${selectId}-error`}
-            className="mt-1.5 text-sm text-red-600"
-            role="alert"
-          >
+          <p id={`${selectId}-error`} className="vcbp-error" role="alert">
             {error}
           </p>
         )}
 
-        {hint && !error && (
-          <p id={`${selectId}-hint`} className="mt-1.5 text-sm text-gray-500">
-            {hint}
-          </p>
-        )}
+        {hint && !error && <p className="mt-1.5 text-xs text-[#7b6b5f]">{hint}</p>}
       </div>
     );
   }

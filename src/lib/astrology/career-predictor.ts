@@ -117,7 +117,8 @@ function explain(period: ActivePeriod, ties: Ties, matter: CareerMatter): Biling
     return `${name(planet)[lang]} ${joinReasons(list, lang)}`;
   };
   const planets = [...new Set([period.antardasha, period.mahadasha])];
-  const [en, hi] = [planets.map((p) => say(p, 'en')).join('. '), planets.map((p) => say(p, 'hi')).join('। ')];
+  const stripEnd = (s: string) => s.replace(/[.।]+$/, '').trim();
+  const [en, hi] = [planets.map((p) => stripEnd(say(p, 'en'))).join('. '), planets.map((p) => stripEnd(say(p, 'hi'))).join('। ')];
   return period.peak
     ? { en: `${en}. Jupiter and Saturn both support ${HOUSE_NAME[matter].en} in these months.`, hi: `${hi}। इन महीनों में गुरु और शनि दोनों ${HOUSE_NAME[matter].hi} का साथ देते हैं।` }
     : { en: `${en}. Jupiter and Saturn do not both support ${HOUSE_NAME[matter].en} here, so this period is weaker.`, hi: `${hi}। यहाँ गुरु और शनि दोनों एक साथ ${HOUSE_NAME[matter].hi} का साथ नहीं देते, इसलिए यह अवधि कमज़ोर है।` };

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback, useMemo, useLayoutEffect } from 'react';
+import { useState, useRef, useEffect, useCallback, useMemo, useLayoutEffect, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils/cn';
-import { ChevronDown, Calendar } from 'lucide-react';
+import { ChevronDown, Calendar, Search, X } from 'lucide-react';
 
 // Use useLayoutEffect on client, useEffect on server
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -34,26 +35,30 @@ interface DropdownSelectProps {
   items: Array<{ value: number | string; label: string }>;
   selectedValue: number | string | null;
   onSelect: (value: number | string) => void;
-  placeholder: string;
+  fieldLabel: string;
+  emptyHint: string;
   displayValue: string;
   searchPlaceholder: string;
   locale: 'en' | 'hi';
+  kind: 'day' | 'month' | 'year';
 }
 
-// Dropdown select component - opens ONLY when clicked, uses absolute positioning
 function DropdownSelect({
   items,
   selectedValue,
   onSelect,
-  placeholder,
+  fieldLabel,
+  emptyHint,
   displayValue,
   searchPlaceholder,
   locale,
+  kind,
 }: DropdownSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [dropdownPosition, setDropdownPosition] = useState<'below' | 'above'>('below');
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
+  const [mounted, setMounted] = useState(false);
+  const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -61,34 +66,41 @@ function DropdownSelect({
   const listRef = useRef<HTMLDivElement>(null);
   const selectedRef = useRef<HTMLButtonElement>(null);
 
-  // Filter items based on search query
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const filteredItems = useMemo(() => {
     if (!searchQuery.trim()) return items;
     const query = searchQuery.toLowerCase();
-    return items.filter((item) =>
-      item.label.toLowerCase().includes(query) ||
-      item.value.toString().includes(query)
+    return items.filter(
+      (item) =>
+        item.label.toLowerCase().includes(query) ||
+        item.value.toString().includes(query)
     );
   }, [items, searchQuery]);
 
-  // Calculate fixed position relative to viewport
+  // Calculate fixed portal position clamped strictly inside viewport (zero cropping!)
   const calculatePosition = useCallback(() => {
     if (!triggerRef.current) return;
 
     const rect = triggerRef.current.getBoundingClientRect();
-    const dropdownHeight = 280;
-    const dropdownWidth = Math.max(180, rect.width);
     const viewportHeight = window.innerHeight;
     const viewportWidth = window.innerWidth;
-    const padding = 16;
+    const padding = 12;
+    const gap = 6;
+    const desiredHeight = Math.min(286, viewportHeight - padding * 2);
+    const minWidth = viewportWidth < 460 ? 200 : 196;
+    const dropdownWidth = Math.min(
+      Math.max(minWidth, rect.width),
+      viewportWidth - padding * 2
+    );
 
-    const spaceBelow = viewportHeight - rect.bottom - padding;
-    const spaceAbove = rect.top - padding;
+    const spaceBelow = viewportHeight - rect.bottom - padding - gap;
+    const spaceAbove = rect.top - padding - gap;
+    const openBelow = spaceBelow >= 210 || spaceBelow >= spaceAbove;
+    const availHeight = Math.max(150, Math.min(desiredHeight, openBelow ? spaceBelow : spaceAbove));
 
-    const isBelow = spaceBelow >= dropdownHeight || spaceBelow >= spaceAbove;
-    setDropdownPosition(isBelow ? 'below' : 'above');
-
-    // Clamp left so dropdown doesn't overflow viewport
     let left = rect.left;
     if (left + dropdownWidth > viewportWidth - padding) {
       left = viewportWidth - dropdownWidth - padding;
@@ -96,34 +108,36 @@ function DropdownSelect({
     if (left < padding) left = padding;
 
     setDropdownStyle({
-      position: 'fixed' as const,
-      top: isBelow ? rect.bottom + 4 : undefined,
-      bottom: !isBelow ? viewportHeight - rect.top + 4 : undefined,
+      position: 'fixed',
+      top: openBelow ? rect.bottom + gap : undefined,
+      bottom: !openBelow ? viewportHeight - rect.top + gap : undefined,
       left,
       width: dropdownWidth,
       maxWidth: viewportWidth - padding * 2,
+      maxHeight: availHeight,
     });
   }, []);
 
-  // Update dropdown position when opened and on resize
   useIsomorphicLayoutEffect(() => {
     if (!isOpen) return;
-
     calculatePosition();
 
-    const handleResize = () => {
+    const handleReposition = () => {
       requestAnimationFrame(calculatePosition);
     };
 
-    window.addEventListener('resize', handleResize);
-
+    window.addEventListener('resize', handleReposition);
+    window.addEventListener('scroll', handleReposition, true);
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', handleReposition);
+      window.removeEventListener('scroll', handleReposition, true);
     };
   }, [isOpen, calculatePosition]);
 
-  // Close on click outside
+  // Close on outside click or Escape key
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
       if (
@@ -135,28 +149,35 @@ function DropdownSelect({
       }
     };
 
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        setSearchQuery('');
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen]);
 
-  // Focus search input when dropdown opens
+  // Auto-focus search on desktop only so mobile keyboards don't slam open unexpectedly
   useEffect(() => {
-    if (isOpen && inputRef.current) {
+    if (isOpen && inputRef.current && typeof window !== 'undefined' && window.innerWidth >= 768) {
       inputRef.current.focus({ preventScroll: true });
     }
   }, [isOpen]);
 
-  // Scroll to selected item when dropdown opens
+  // Scroll selected item into view
   useEffect(() => {
     if (isOpen && selectedRef.current && listRef.current) {
       const container = listRef.current;
       const selected = selectedRef.current;
-      const containerHeight = container.clientHeight;
-      const selectedTop = selected.offsetTop;
-      const selectedHeight = selected.clientHeight;
-      container.scrollTop = selectedTop - (containerHeight / 2) + (selectedHeight / 2);
+      container.scrollTop = selected.offsetTop - container.clientHeight / 2 + selected.clientHeight / 2;
     }
   }, [isOpen, selectedValue]);
 
@@ -164,108 +185,87 @@ function DropdownSelect({
     onSelect(value);
     setIsOpen(false);
     setSearchQuery('');
+    triggerRef.current?.focus();
   };
 
-  // Dropdown content with fixed positioning - escapes overflow containers
-  const dropdownContent = isOpen ? (
-    <div
-      ref={dropdownRef}
-      className={cn(
-        'fixed z-[9999]',
-        'bg-white rounded-xl shadow-xl border-2 border-gray-100',
-        'animate-in fade-in-0 zoom-in-95 duration-150'
-      )}
-      style={dropdownStyle}
-    >
-      {/* Search input */}
-      <div className="p-2 border-b border-gray-100">
-        <input
-          ref={inputRef}
-          type="text"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={searchPlaceholder}
-          className={cn(
-            'w-full px-3 py-2 text-sm rounded-lg',
-            'border border-gray-200 bg-gray-50',
-            'focus:outline-none focus:ring-2 focus:ring-deepteal-200 focus:border-deepteal-400',
-            'placeholder:text-gray-400'
-          )}
-        />
-      </div>
+  const dropdownContent =
+    isOpen && mounted
+      ? createPortal(
+          <div
+            ref={dropdownRef}
+            className={cn('vcbp-popover', `vcbp-popover--${kind}`)}
+            style={dropdownStyle}
+            role="dialog"
+            aria-label={fieldLabel}
+          >
+            <div className="vcbp-search-wrap">
+              <Search className="vcbp-search-icon" aria-hidden="true" />
+              <input
+                ref={inputRef}
+                type="text"
+                inputMode={kind === 'month' ? 'text' : 'numeric'}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="vcbp-search-input"
+              />
+            </div>
 
-      {/* Options list */}
-      <div
-        ref={listRef}
-        className="max-h-[200px] overflow-y-auto py-1"
-        style={{ scrollbarWidth: 'thin' }}
-      >
-        {filteredItems.length === 0 ? (
-          <div className="px-3 py-4 text-center text-gray-400 text-sm">
-            {locale === 'en' ? 'No matches' : 'कोई मिलान नहीं'}
-          </div>
-        ) : (
-          filteredItems.map((item) => {
-            const isSelected = selectedValue === item.value;
-            return (
-              <button
-                key={item.value}
-                ref={isSelected ? selectedRef : null}
-                type="button"
-                onClick={() => handleSelect(item.value)}
-                className={cn(
-                  'w-full px-3 py-2.5 text-sm font-medium transition-all duration-150',
-                  'text-left cursor-pointer',
-                  'hover:bg-deepteal-50 hover:text-deepteal-700',
-                  isSelected
-                    ? 'bg-deepteal-500 text-white hover:bg-deepteal-600 hover:text-white'
-                    : 'text-gray-700'
-                )}
-              >
-                {item.label}
-              </button>
-            );
-          })
-        )}
-      </div>
-    </div>
-  ) : null;
+            <div
+              ref={listRef}
+              id={listboxId}
+              role="listbox"
+              aria-label={fieldLabel}
+              className="vcbp-list"
+            >
+              {filteredItems.length === 0 ? (
+                <div className="vcbp-empty">
+                  {locale === 'en' ? 'No matches' : 'कोई मिलान नहीं'}
+                </div>
+              ) : (
+                filteredItems.map((item) => {
+                  const isSelected = selectedValue === item.value;
+                  return (
+                    <button
+                      key={item.value}
+                      ref={isSelected ? selectedRef : null}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => handleSelect(item.value)}
+                      className={cn('vcbp-option', isSelected && 'is-selected')}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
-    <div ref={containerRef} className="relative flex-1">
-      {/* Trigger button - compact, shows selected value */}
+    <div ref={containerRef} className={cn('vcbp-field', `vcbp-field--${kind}`)}>
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className={cn(
-          'w-full px-3 py-3 text-left bg-white border-2 rounded-xl',
-          'flex items-center justify-between gap-2',
-          'transition-all duration-200',
-          'hover:border-deepteal-400 hover:bg-deepteal-50',
-          isOpen
-            ? 'border-deepteal-500 ring-2 ring-deepteal-200'
-            : 'border-gray-200'
-        )}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? listboxId : undefined}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={cn('vcbp-trigger', isOpen && 'is-open', selectedValue !== null && 'has-value')}
       >
-        <div className="flex flex-col">
-          <span className="text-[10px] font-semibold text-deepteal-600 uppercase tracking-wide">
-            {placeholder}
+        <span className="vcbp-trigger-copy">
+          <span className="vcbp-trigger-kicker">{fieldLabel}</span>
+          <span className={cn('vcbp-trigger-val', selectedValue === null && 'is-empty')}>
+            {displayValue || emptyHint}
           </span>
-          <span className={cn(
-            'text-sm font-medium',
-            selectedValue !== null ? 'text-gray-800' : 'text-gray-400'
-          )}>
-            {displayValue || '—'}
-          </span>
-        </div>
-        <ChevronDown className={cn(
-          'w-4 h-4 text-gray-400 transition-transform duration-200',
-          isOpen && 'rotate-180 text-deepteal-500'
-        )} />
+        </span>
+        <ChevronDown className={cn('vcbp-chevron', isOpen && 'is-open')} aria-hidden="true" />
       </button>
 
-      {/* Dropdown with absolute positioning */}
       {dropdownContent}
     </div>
   );
@@ -282,23 +282,21 @@ export function BirthDatePicker({
   error,
   className,
 }: BirthDatePickerProps) {
-  // Extract day, month, year from value
   const selectedDay = value ? value.getDate() : null;
   const selectedMonth = value ? value.getMonth() : null;
   const selectedYear = value ? value.getFullYear() : null;
 
-  // Generate days (1-31)
   const days = useMemo(() => {
-    const daysInMonth = selectedMonth !== null && selectedYear !== null
-      ? new Date(selectedYear, selectedMonth + 1, 0).getDate()
-      : 31;
+    const daysInMonth =
+      selectedMonth !== null && selectedYear !== null
+        ? new Date(selectedYear, selectedMonth + 1, 0).getDate()
+        : 31;
     return Array.from({ length: daysInMonth }, (_, i) => ({
       value: i + 1,
       label: (i + 1).toString().padStart(2, '0'),
     }));
   }, [selectedMonth, selectedYear]);
 
-  // Generate months
   const months = useMemo(() => {
     return MONTH_NAMES[locale].map((name, index) => ({
       value: index,
@@ -306,7 +304,6 @@ export function BirthDatePicker({
     }));
   }, [locale]);
 
-  // Generate years (newest first)
   const years = useMemo(() => {
     const yearList: Array<{ value: number; label: string }> = [];
     for (let year = maxYear; year >= minYear; year--) {
@@ -315,106 +312,128 @@ export function BirthDatePicker({
     return yearList;
   }, [minYear, maxYear]);
 
-  // Handle selection changes
-  const handleDaySelect = useCallback((day: number | string) => {
-    const newDay = typeof day === 'string' ? parseInt(day) : day;
-    const currentMonth = selectedMonth ?? 0;
-    const currentYear = selectedYear ?? 2000;
-    const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
-    const validDay = Math.min(newDay, maxDay);
-    onChange(new Date(currentYear, currentMonth, validDay));
-  }, [selectedMonth, selectedYear, onChange]);
+  const handleDaySelect = useCallback(
+    (day: number | string) => {
+      const newDay = typeof day === 'string' ? parseInt(day, 10) : day;
+      const currentMonth = selectedMonth ?? 0;
+      const currentYear = selectedYear ?? 2000;
+      const maxDay = new Date(currentYear, currentMonth + 1, 0).getDate();
+      onChange(new Date(currentYear, currentMonth, Math.min(newDay, maxDay)));
+    },
+    [selectedMonth, selectedYear, onChange]
+  );
 
-  const handleMonthSelect = useCallback((month: number | string) => {
-    const newMonth = typeof month === 'string' ? parseInt(month) : month;
-    const currentDay = selectedDay ?? 1;
-    const currentYear = selectedYear ?? 2000;
-    const maxDay = new Date(currentYear, newMonth + 1, 0).getDate();
-    const validDay = Math.min(currentDay, maxDay);
-    onChange(new Date(currentYear, newMonth, validDay));
-  }, [selectedDay, selectedYear, onChange]);
+  const handleMonthSelect = useCallback(
+    (month: number | string) => {
+      const newMonth = typeof month === 'string' ? parseInt(month, 10) : month;
+      const currentDay = selectedDay ?? 1;
+      const currentYear = selectedYear ?? 2000;
+      const maxDay = new Date(currentYear, newMonth + 1, 0).getDate();
+      onChange(new Date(currentYear, newMonth, Math.min(currentDay, maxDay)));
+    },
+    [selectedDay, selectedYear, onChange]
+  );
 
-  const handleYearSelect = useCallback((year: number | string) => {
-    const newYear = typeof year === 'string' ? parseInt(year) : year;
-    const currentDay = selectedDay ?? 1;
-    const currentMonth = selectedMonth ?? 0;
-    const maxDay = new Date(newYear, currentMonth + 1, 0).getDate();
-    const validDay = Math.min(currentDay, maxDay);
-    onChange(new Date(newYear, currentMonth, validDay));
-  }, [selectedDay, selectedMonth, onChange]);
+  const handleYearSelect = useCallback(
+    (year: number | string) => {
+      const newYear = typeof year === 'string' ? parseInt(year, 10) : year;
+      const currentDay = selectedDay ?? 1;
+      const currentMonth = selectedMonth ?? 0;
+      const maxDay = new Date(newYear, currentMonth + 1, 0).getDate();
+      onChange(new Date(newYear, currentMonth, Math.min(currentDay, maxDay)));
+    },
+    [selectedDay, selectedMonth, onChange]
+  );
 
   const labels = {
     day: locale === 'en' ? 'Day' : 'दिन',
     month: locale === 'en' ? 'Month' : 'महीना',
     year: locale === 'en' ? 'Year' : 'वर्ष',
-    searchDay: locale === 'en' ? 'Type day...' : 'दिन टाइप करें...',
-    searchMonth: locale === 'en' ? 'Type month...' : 'महीना टाइप करें...',
-    searchYear: locale === 'en' ? 'Type year...' : 'वर्ष टाइप करें...',
+    emptyDay: locale === 'en' ? 'DD' : 'दिन',
+    emptyMonth: locale === 'en' ? 'MMM' : 'माह',
+    emptyYear: locale === 'en' ? 'YYYY' : 'वर्ष',
+    searchDay: locale === 'en' ? 'Type day…' : 'दिन लिखें…',
+    searchMonth: locale === 'en' ? 'Type month…' : 'महीना लिखें…',
+    searchYear: locale === 'en' ? 'Type year…' : 'वर्ष लिखें…',
+    clearDate: locale === 'en' ? 'Clear birth date' : 'जन्म तिथि हटाएं',
   };
 
-  // Display values
   const dayDisplay = selectedDay !== null ? selectedDay.toString().padStart(2, '0') : '';
   const monthDisplay = selectedMonth !== null ? MONTH_NAMES_SHORT[locale][selectedMonth] : '';
   const yearDisplay = selectedYear !== null ? selectedYear.toString() : '';
 
   return (
-    <div className={cn('w-full', className)}>
-      {/* Label */}
+    <div className={cn('vcbp-root', className)}>
       {label && (
-        <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
-          <Calendar className="w-4 h-4 text-deepteal-500" />
-          {label}
-          {required && <span className="text-red-500">*</span>}
-        </label>
+        <div className="vcbp-label">
+          <Calendar className="vcbp-label-icon" aria-hidden="true" />
+          <span>{label}</span>
+          {required && <span className="vcbp-req" aria-hidden="true">*</span>}
+        </div>
       )}
 
-      {/* Three dropdown triggers in a row */}
-      <div className="flex gap-2">
+      <div className="vcbp-row">
         <DropdownSelect
+          kind="day"
           items={days}
           selectedValue={selectedDay}
           onSelect={handleDaySelect}
-          placeholder={labels.day}
+          fieldLabel={labels.day}
+          emptyHint={labels.emptyDay}
           displayValue={dayDisplay}
           searchPlaceholder={labels.searchDay}
           locale={locale}
         />
 
         <DropdownSelect
+          kind="month"
           items={months}
           selectedValue={selectedMonth}
           onSelect={handleMonthSelect}
-          placeholder={labels.month}
+          fieldLabel={labels.month}
+          emptyHint={labels.emptyMonth}
           displayValue={monthDisplay}
           searchPlaceholder={labels.searchMonth}
           locale={locale}
         />
 
         <DropdownSelect
+          kind="year"
           items={years}
           selectedValue={selectedYear}
           onSelect={handleYearSelect}
-          placeholder={labels.year}
+          fieldLabel={labels.year}
+          emptyHint={labels.emptyYear}
           displayValue={yearDisplay}
           searchPlaceholder={labels.searchYear}
           locale={locale}
         />
       </div>
 
-      {/* Selected date display */}
       {value && (
-        <div className="mt-3 px-4 py-2 bg-deepteal-50 rounded-lg border border-deepteal-200 flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-deepteal-600" />
-          <span className="text-sm font-medium text-deepteal-700">
-            {locale === 'en' ? 'Selected: ' : 'चयनित: '}
-            {value.getDate()} {MONTH_NAMES_SHORT[locale][value.getMonth()]} {value.getFullYear()}
+        <div className="vcbp-selected-chip">
+          <span className="vcbp-selected-copy">
+            <Calendar className="vcbp-selected-icon" aria-hidden="true" />
+            <span>
+              {locale === 'en' ? 'Selected: ' : 'चयनित: '}
+              <strong>
+                {value.getDate()} {MONTH_NAMES_SHORT[locale][value.getMonth()]} {value.getFullYear()}
+              </strong>
+            </span>
           </span>
+          <button
+            type="button"
+            className="vcbp-selected-clear"
+            aria-label={labels.clearDate}
+            onClick={() => onChange(null)}
+          >
+            <X className="vcbp-selected-x" aria-hidden="true" />
+          </button>
         </div>
       )}
 
-      {/* Error message */}
       {error && (
-        <p className="mt-2 text-sm text-red-600" role="alert">
+        <p className="vcbp-error" role="alert">
           {error}
         </p>
       )}

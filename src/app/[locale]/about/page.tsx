@@ -1,374 +1,212 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
+import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { Heart, Target, Users, Sparkles, BookOpen, Shield, Globe, Award } from 'lucide-react';
 import { buildSocialMetadata, pickTitle, clampDescription } from '@/lib/seo/social-metadata';
 import { StaticPageEntityGraph } from '@/components/seo/entity-graph';
+import { ToolFaqGuide } from '@/components/heritage';
+import { getAboutFaqs } from '@/lib/seo/site-page-faqs';
+import { HnBreadcrumbs, HnLotusMark, HnRibbon } from '@/components/heritage/StotraPrimitives';
+import '@/components/heritage/batch1-tools.css';
+import '@/components/heritage/heritage-pages.css';
 
-// ISR: about copy changes rarely; cache for a day.
 export const revalidate = 86400;
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
+interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-
-  const rawTitles = {
-    en: 'About VastuCart — Free Indian Vedic Astrology Platform',
-    hi: 'वास्तुकार्ट के बारे में — मुफ्त वैदिक ज्योतिष प्लेटफॉर्म',
-  };
-  const tightTitles = {
-    en: 'About VastuCart',
-    hi: 'वास्तुकार्ट के बारे में',
-  };
-  const rawDescriptions = {
-    en: "About VastuCart — India's free Vedic astrology, numerology and vastu platform. Classically grounded calculators in Hindi & English.",
-    hi: 'वास्तुकार्ट — भारत का मुफ्त वैदिक ज्योतिष, अंक ज्योतिष और वास्तु प्लेटफॉर्म। शास्त्रीय आधारित कैलकुलेटर हिंदी एवं अंग्रेज़ी में।',
-  };
-  const localeKey2 = (locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
-  const title = pickTitle([rawTitles[localeKey2], tightTitles[localeKey2]]);
-  const description = clampDescription(rawDescriptions[localeKey2], 160);
-
+  const { locale: raw } = await params;
+  const locale = raw === 'hi' ? 'hi' : 'en';
+  const title = pickTitle(
+    locale === 'hi'
+      ? ['वास्तुकार्ट के बारे में — मुफ्त वैदिक ज्योतिष प्लेटफॉर्म', 'वास्तुकार्ट के बारे में']
+      : ['About VastuCart — Free Vedic Astrology & Vastu Platform', 'About VastuCart'],
+  );
+  const description = clampDescription(
+    locale === 'hi'
+      ? 'वास्तुकार्ट की कहानी, गणना सटीकता, निजता सिद्धांत और हमारा संपूर्ण वैदिक ब्रांड इकोसिस्टम।'
+      : 'Our mission, story, Lahiri astronomical accuracy, privacy-by-architecture commitment, and the full VastuCart ecosystem of Vedic sites.',
+    160,
+  );
   return {
     title: { absolute: title },
     description,
     alternates: {
       canonical: locale === 'en' ? '/about' : `/${locale}/about`,
-      languages: {
-        en: '/about',
-        hi: '/hi/about',
-        'x-default': '/about',
-      },
+      languages: { en: '/about', hi: '/hi/about', 'x-default': '/about' },
     },
-    ...buildSocialMetadata({
-      title,
-      description,
-      url: locale === 'en' ? `https://www.vastucart.in/about` : `https://www.vastucart.in/${locale}/about`,
-      locale,
-    }),
+    ...buildSocialMetadata({ title, description, url: locale === 'en' ? 'https://www.vastucart.in/about' : 'https://www.vastucart.in/hi/about', locale }),
   };
 }
 
+const ECOSYSTEM_SITES = [
+  { domain: 'www.vastucart.in', href: 'https://www.vastucart.in', enTitle: 'VastuCart Tools Suite', hiTitle: 'वास्तुकार्ट टूल्स सूट', enDesc: 'Free, privacy-first Vedic astrology, numerology, panchang & Vastu calculators.', hiDesc: 'निशुल्क व निजी वैदिक ज्योतिष, अंकशास्त्र, पंचांग एवं वास्तु कैलकुलेटर।' },
+  { domain: 'store.vastucart.in', href: 'https://store.vastucart.in', enTitle: 'VastuCart Store', hiTitle: 'वास्तुकार्ट स्टोर', enDesc: 'Lab-certified Rudraksha, handcrafted brass diyas, idols & puja essentials.', hiDesc: 'प्रमाणित रुद्राक्ष, हस्तनिर्मित पीतल दीपक, प्रतिमाएँ व पूजा सामग्री।' },
+  { domain: 'consultations.vastucart.in', href: 'https://consultations.vastucart.in', enTitle: '1-on-1 Consultations', hiTitle: 'व्यक्तिगत परामर्श', enDesc: 'Private sessions with experienced Vedic astrologers & Vastu specialists.', hiDesc: 'अनुभवी वैदिक ज्योतिषी व वास्तु विशेषज्ञ से व्यक्तिगत गोपनीय सत्र।' },
+  { domain: 'horoscope.vastucart.in', href: 'https://horoscope.vastucart.in', enTitle: 'Daily Horoscope', hiTitle: 'दैनिक राशिफल', enDesc: 'Calm, practical daily & periodic readings across all 12 Rashis.', hiDesc: 'सभी 12 राशियों के लिए शांत एवं संतुलित दैनिक राशिफल।' },
+  { domain: 'stotra.vastucart.in', href: 'https://stotra.vastucart.in', enTitle: 'Sacred Stotras & Mantras', hiTitle: 'स्तोत्र व मंत्र संग्रह', enDesc: 'Devotional hymns, meanings & serene daily reading editions.', hiDesc: 'पवित्र स्तोत्र, अर्थ व सरल दैनिक पाठ संस्करण।' },
+  { domain: 'muhurta.vastucart.in', href: 'https://muhurta.vastucart.in', enTitle: 'Shubh Muhurat & Panchang', hiTitle: 'शुभ मुहूर्त व पंचांग', enDesc: 'Daily tithi, nakshatra, Rahu Kaal & auspicious timing guides.', hiDesc: 'दैनिक तिथि, नक्षत्र, राहुकाल और शुभ समय मार्गदर्शन।' },
+  { domain: 'kundali.vastucart.in', href: 'https://kundali.vastucart.in', enTitle: 'Kundali Hub', hiTitle: 'कुंडली केंद्र', enDesc: 'Focused birth chart reading guides, yogas & planetary knowledge.', hiDesc: 'जन्म कुंडली अध्ययन, योग व ग्रह मार्गदर्शन केंद्र।' },
+  { domain: 'wedding.vastucart.in', href: 'https://wedding.vastucart.in', enTitle: 'Wedding Traditions', hiTitle: 'विवाह परंपरा व मिलान', enDesc: 'Marriage alignment, traditional customs & family timing resources.', hiDesc: 'विवाह अनुकूलता, पारंपरिक रीतियाँ व शुभ तिथियाँ।' },
+  { domain: 'blog.vastucart.in', href: 'https://blog.vastucart.in', enTitle: 'VastuCart Editorial', hiTitle: 'वास्तुकार्ट लेखमाला', enDesc: 'In-depth educational articles on Vedic astrology, numerology & home harmony.', hiDesc: 'वैदिक ज्योतिष, अंकशास्त्र एवं गृह वास्तु पर विस्तृत शैक्षिक लेख।' },
+];
+
 export default async function AboutPage({ params }: Props) {
-  const { locale } = await params;
+  const { locale: raw } = await params;
+  const locale = raw === 'hi' ? 'hi' : 'en';
+  setRequestLocale(locale);
+  const isHi = locale === 'hi';
 
-  const content = {
-    en: {
-      hero: {
-        title: 'About VastuCart',
-        subtitle: 'Where Ancient Vedic Wisdom Meets Modern Technology',
-        description: 'We are on a mission to make the profound knowledge of Vedic sciences accessible to everyone, anywhere in the world.',
-      },
-      mission: {
-        title: 'Our Mission',
-        description: 'At VastuCart, we believe that the timeless wisdom of our ancestors should not be confined to ancient texts or available only to those who can afford expensive consultations. Our mission is to democratize access to Vedic knowledge through technology, making it free, accurate, and easy to understand for everyone.',
-      },
-      story: {
-        title: 'Our Story',
-        paragraphs: [
-          'VastuCart was born from a simple observation: millions of people seek guidance from numerology, astrology, and vastu shastra, yet finding accurate, trustworthy calculators online was surprisingly difficult. Many existing tools were either inaccurate, hidden behind paywalls, or failed to explain the ancient wisdom behind their calculations.',
-          'We set out to change this. Our tools show the reason behind each result, so you can learn from it and check it against your own chart.',
-          'Today, VastuCart offers 32 free calculators across numerology, Vedic astrology, vastu shastra, and muhurat (auspicious timing) — paired with 39 long-form classical references on rashis and nakshatras, 9 in-depth Mahadasha planet guides, and 12 life-path number guides. Every page is fully bilingual in English and Hindi, honoring the linguistic heritage of these ancient sciences while making them accessible globally.',
-        ],
-      },
-      values: {
-        title: 'What We Stand For',
-        items: [
-          {
-            icon: Target,
-            title: 'Accuracy',
-            description: 'Planet positions are calculated from astronomy and tested against a standard reference. Interpretations follow the traditional rules, and where traditions differ we say so.',
-          },
-          {
-            icon: BookOpen,
-            title: 'Transparency',
-            description: 'We show you how every result is calculated. You see the houses, planets or numbers it rests on.',
-          },
-          {
-            icon: Heart,
-            title: 'Accessibility',
-            description: 'Core tools are free forever. We believe spiritual guidance should not be a privilege of the wealthy.',
-          },
-          {
-            icon: Shield,
-            title: 'Privacy',
-            description: 'Your data stays in your browser. We do not store your personal information on our servers.',
-          },
-          {
-            icon: Globe,
-            title: 'Inclusivity',
-            description: 'Full support in Hindi and English, with plans to add more languages to serve our global community.',
-          },
-          {
-            icon: Sparkles,
-            title: 'Authenticity',
-            description: 'We respect the traditions while making them relevant for modern life. No shortcuts, no dilution.',
-          },
-        ],
-      },
-      tools: {
-        title: 'What We Offer',
-        description: 'VastuCart provides a comprehensive suite of Vedic calculators:',
-        categories: [
-          {
-            title: 'Numerology Tools',
-            items: ['Life Path Number Calculator', 'Chaldean Name Numerology', 'Lo Shu Grid Analysis', 'Lucky Number Finder', 'Business Name Numerology', 'And many more...'],
-          },
-          {
-            title: 'Astrology Tools',
-            items: ['Kundli (Birth Chart) Generator', 'Moon Sign Calculator', 'Nakshatra Finder', 'Manglik Dosha Check', 'Marriage Matching (Kundli Milan)', 'Mahadasha Calculator'],
-          },
-          {
-            title: 'Vastu Tools',
-            items: ['Room Direction Advisor', 'House Number Analysis', 'Vastu Score Calculator', 'Placement Recommendations'],
-          },
-        ],
-      },
-      connection: {
-        title: 'VastuCart Store',
-        description: 'Beyond our free tools, VastuCart is also your trusted source for authentic Vastu products, yantras, gemstones, and spiritual items. While our calculators provide guidance and analysis, our store offers quality products to implement the recommendations.',
-        cta: 'Visit VastuCart Store',
-      },
-      closing: {
-        title: 'Join Our Journey',
-        description: 'Whether you are taking your first steps into the world of Vedic sciences or are a seasoned practitioner, VastuCart is here to support your journey. Explore our tools, learn from our educational content, and discover the wisdom that has guided millions for thousands of years.',
-        tagline: 'May the divine light guide your path.',
-      },
-    },
-    hi: {
-      hero: {
-        title: 'वास्तुकार्ट के बारे में',
-        subtitle: 'जहां प्राचीन वैदिक ज्ञान आधुनिक तकनीक से मिलता है',
-        description: 'हम वैदिक विज्ञान के गहन ज्ञान को दुनिया में हर जगह, हर किसी के लिए सुलभ बनाने के मिशन पर हैं।',
-      },
-      mission: {
-        title: 'हमारा मिशन',
-        description: 'वास्तुकार्ट में, हम मानते हैं कि हमारे पूर्वजों का कालातीत ज्ञान प्राचीन ग्रंथों तक सीमित नहीं रहना चाहिए या केवल उनके लिए उपलब्ध नहीं होना चाहिए जो महंगे परामर्श का खर्च उठा सकते हैं। हमारा मिशन तकनीक के माध्यम से वैदिक ज्ञान तक पहुंच को लोकतांत्रिक बनाना है, इसे सभी के लिए मुफ्त, सटीक और समझने में आसान बनाना है।',
-      },
-      story: {
-        title: 'हमारी कहानी',
-        paragraphs: [
-          'वास्तुकार्ट एक साधारण अवलोकन से पैदा हुआ: लाखों लोग अंकशास्त्र, ज्योतिष और वास्तु शास्त्र से मार्गदर्शन चाहते हैं, फिर भी ऑनलाइन सटीक, भरोसेमंद कैलकुलेटर खोजना आश्चर्यजनक रूप से कठिन था।',
-          'हमने इसे बदलने का फैसला किया। हमारे टूल हर परिणाम का कारण दिखाते हैं, ताकि आप उससे सीख सकें और अपनी कुंडली से मिला सकें।',
-          'आज, वास्तुकार्ट अंकशास्त्र, वैदिक ज्योतिष, वास्तु शास्त्र और मुहूर्त को कवर करने वाले 32 निःशुल्क कैलकुलेटर प्रदान करता है — साथ ही राशियों एवं नक्षत्रों पर 39 दीर्घ शास्त्रीय सन्दर्भ, 9 गहन महादशा ग्रह मार्गदर्शिकाएँ, और 12 मूलांक मार्गदर्शिकाएँ। प्रत्येक पृष्ठ अंग्रेज़ी एवं हिन्दी दोनों में पूर्णतः द्विभाषी है, इन प्राचीन विद्याओं की भाषाई धरोहर का सम्मान करते हुए उन्हें वैश्विक रूप से सुलभ बनाता है।',
-        ],
-      },
-      values: {
-        title: 'हम किसके लिए खड़े हैं',
-        items: [
-          {
-            icon: Target,
-            title: 'सटीकता',
-            description: 'ग्रहों की स्थिति खगोल गणना से निकाली जाती है और मानक संदर्भ से जाँची गई है। अर्थ पारंपरिक नियमों से दिए जाते हैं और जहाँ परंपराएँ अलग हैं, वहाँ हम बताते हैं।',
-          },
-          {
-            icon: BookOpen,
-            title: 'पारदर्शिता',
-            description: 'हम आपको दिखाते हैं कि हर परिणाम की गणना कैसे की जाती है। आप वे भाव, ग्रह या अंक देखते हैं जिन पर वह आधारित है।',
-          },
-          {
-            icon: Heart,
-            title: 'सुलभता',
-            description: 'मुख्य उपकरण हमेशा मुफ्त हैं। हम मानते हैं कि आध्यात्मिक मार्गदर्शन अमीरों का विशेषाधिकार नहीं होना चाहिए।',
-          },
-          {
-            icon: Shield,
-            title: 'गोपनीयता',
-            description: 'आपका डेटा आपके ब्राउज़र में रहता है। हम आपकी व्यक्तिगत जानकारी अपने सर्वर पर संग्रहीत नहीं करते।',
-          },
-          {
-            icon: Globe,
-            title: 'समावेशिता',
-            description: 'हिंदी और अंग्रेजी में पूर्ण समर्थन, हमारे वैश्विक समुदाय की सेवा के लिए और भाषाएं जोड़ने की योजना के साथ।',
-          },
-          {
-            icon: Sparkles,
-            title: 'प्रामाणिकता',
-            description: 'हम परंपराओं का सम्मान करते हुए उन्हें आधुनिक जीवन के लिए प्रासंगिक बनाते हैं। कोई शॉर्टकट नहीं।',
-          },
-        ],
-      },
-      tools: {
-        title: 'हम क्या प्रदान करते हैं',
-        description: 'वास्तुकार्ट वैदिक कैलकुलेटर का एक व्यापक सूट प्रदान करता है:',
-        categories: [
-          {
-            title: 'अंकशास्त्र उपकरण',
-            items: ['मूलांक कैलकुलेटर', 'कैल्डियन नाम अंकशास्त्र', 'लो शू ग्रिड विश्लेषण', 'लकी नंबर फाइंडर', 'व्यापार नाम अंकशास्त्र', 'और बहुत कुछ...'],
-          },
-          {
-            title: 'ज्योतिष उपकरण',
-            items: ['कुंडली जनरेटर', 'राशि कैलकुलेटर', 'नक्षत्र खोजक', 'मांगलिक दोष जांच', 'कुंडली मिलान', 'महादशा कैलकुलेटर'],
-          },
-          {
-            title: 'वास्तु उपकरण',
-            items: ['कमरा दिशा सलाहकार', 'घर नंबर विश्लेषण', 'वास्तु स्कोर कैलकुलेटर', 'प्लेसमेंट अनुशंसाएं'],
-          },
-        ],
-      },
-      connection: {
-        title: 'वास्तुकार्ट स्टोर',
-        description: 'हमारे मुफ्त टूल्स के अलावा, वास्तुकार्ट प्रामाणिक वास्तु उत्पादों, यंत्रों, रत्नों और आध्यात्मिक वस्तुओं का आपका विश्वसनीय स्रोत भी है।',
-        cta: 'वास्तुकार्ट स्टोर देखें',
-      },
-      closing: {
-        title: 'हमारी यात्रा में शामिल हों',
-        description: 'चाहे आप वैदिक विज्ञान की दुनिया में अपने पहले कदम उठा रहे हों या एक अनुभवी अभ्यासकर्ता हों, वास्तुकार्ट आपकी यात्रा का समर्थन करने के लिए यहां है। हमारे उपकरणों का अन्वेषण करें, हमारी शैक्षिक सामग्री से सीखें।',
-        tagline: 'दिव्य प्रकाश आपके मार्ग को रोशन करे।',
-      },
-    },
-  };
+  const pillars = isHi
+    ? [
+        { num: '01', title: 'प्रमाणित सूत्र व पारदर्शिता', body: 'सभी निरयण गणनाएँ लाहिड़ी (चित्रापक्ष) अयनांश, मानक खगोलीय शृंखलाओं, NOAA सूर्योदय और BPHS सारणियों से जाँची जाती हैं। जहाँ विभिन्न परंपराएँ अलग मत रखती हैं, हम उसे स्पष्ट रूप से बताते हैं।' },
+        { num: '02', title: 'आपकी जानकारी आपकी ही रहती है', body: 'बिना लॉगिन और बिना ईमेल के हर कैलकुलेटर कार्य करता है। आपके जन्म विवरण, नाम व घर के नक्शे सर्वर पर सहेजे नहीं जाते।' },
+        { num: '03', title: 'भय-मुक्त व सम्मानजनक मार्गदर्शन', body: 'दोष भंग के नियमों को संतुलन के साथ प्रस्तुत किया जाता है। हम स्वास्थ्य निदान, सट्टा या प्रसव-पूर्व लिंग पहचान जैसे अनुचित दावे कभी नहीं करते।' },
+        { num: '04', title: 'सदैव निशुल्क मूल टूल्स', body: 'वैदिक विज्ञान केवल महँगे परामर्श तक सीमित नहीं रहना चाहिए। मूल कैलकुलेटर निशुल्क रहते हैं और किसी भी उत्पाद की खरीद सदैव वैकल्पिक है।' },
+      ]
+    : [
+        { num: '01', title: 'Verified Formulas & Open Limits', body: 'Sidereal positions rely on Lahiri (Chitrapaksha) ayanamsa, standard ephemeris series, NOAA sunrise/sunset, and classical BPHS tables. Where schools differ, we state both transparently.' },
+        { num: '02', title: 'Your Birth Data Stays With You', body: 'Every calculator works immediately with zero sign-up. Personal birth details, names, phone digits, and room plans remain locally inside your browser tab.' },
+        { num: '03', title: 'Calm, Fear-Free Guidance', body: 'Cancellation rules always appear alongside doshas. We never make medical, gambling, lifespan, or prenatal sex-indication claims—ever.' },
+        { num: '04', title: 'Accessible Vedic Education', body: 'Classical tools should never sit behind paywalls. Our core suite remains free permanently; store items and consultations are strictly optional next steps.' },
+      ];
 
-  const t = content[locale as 'en' | 'hi'] || content.en;
-  const aboutTitles = {
-    en: 'About VastuCart — Free Indian Vedic Astrology Platform',
-    hi: 'वास्तुकार्ट के बारे में — मुफ्त भारतीय वैदिक ज्योतिष प्लेटफॉर्म',
-  };
-  const aboutDescriptions = {
-    en: "About VastuCart — India's free Vedic astrology, numerology and vastu platform.",
-    hi: 'वास्तुकार्ट के बारे में — भारत का मुफ्त वैदिक ज्योतिष, अंक ज्योतिष और वास्तु प्लेटफॉर्म।',
-  };
-  const localeKey = (locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
+  const faqs = getAboutFaqs(locale);
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       <StaticPageEntityGraph
-        locale={localeKey}
+        locale={locale}
         pagePath="/about"
-        title={aboutTitles[localeKey]}
-        description={aboutDescriptions[localeKey]}
         pageType="AboutPage"
+        heroImageUrl="https://www.vastucart.in/images/dynamic/tools/ishta-devata/hero-wide.webp"
+        faqs={faqs.map((f) => ({ question: f.question, answer: f.answer }))}
+        title={isHi ? 'वास्तुकार्ट के बारे में | VastuCart' : 'About VastuCart | VastuCart'}
+        description={isHi ? 'वास्तुकार्ट का परिचय, गणना सटीकता और ब्रांड इकोसिस्टम।' : 'About VastuCart, our classical methodology, privacy standards, and brand ecosystem.'}
         breadcrumb={[
-          { name: localeKey === 'hi' ? 'होम' : 'Home', url: localeKey === 'hi' ? 'https://www.vastucart.in/hi' : 'https://www.vastucart.in' },
-          { name: localeKey === 'hi' ? 'हमारे बारे में' : 'About', url: localeKey === 'hi' ? 'https://www.vastucart.in/hi/about' : 'https://www.vastucart.in/about' },
+          { name: isHi ? 'होम' : 'Home', url: isHi ? 'https://www.vastucart.in/hi' : 'https://www.vastucart.in' },
+          { name: isHi ? 'हमारे बारे में' : 'About', url: isHi ? 'https://www.vastucart.in/hi/about' : 'https://www.vastucart.in/about' },
         ]}
       />
-      {/* Hero Section */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-b from-deepteal-600 to-deepteal-700 text-white overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-10">
-          <div className="absolute top-10 left-10 w-64 h-64 rounded-full bg-white blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-64 h-64 rounded-full bg-warmaccent-400 blur-3xl" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white/10 backdrop-blur-sm rounded-3xl mb-6">
-            <Image src="/logo-heritage.png" alt="VastuCart" width={56} height={56} className="rounded-xl" />
+
+      <section className="hn-hero hn-hero--inner">
+        <img className="hn-hero-bg" src="/images/dynamic/tools/ishta-devata/hero-wide.webp" alt="" aria-hidden="true" fetchPriority="high" />
+        <div className="hn-hero-scrim" aria-hidden="true" />
+        <div className="hn-hero-in">
+          <div className="hn-hero-copy">
+            <HnBreadcrumbs items={[{ label: isHi ? 'होम' : 'Home', href: '/' }, { label: isHi ? 'हमारे बारे में' : 'About VastuCart' }]} />
+            <p className="hn-pill-eye">{isHi ? 'हमारी कहानी · सटीकता · इकोसिस्टम' : 'Our Story · Rigor · Ecosystem'}</p>
+            <h1 className="hn-hero-h1">{isHi ? 'वास्तुकार्ट के बारे में' : 'Where Classical Vedic Wisdom Meets Modern Clarity'}</h1>
+            <p className="hn-hero-sub">{isHi ? 'हमारा लक्ष्य प्राचीन भारतीय ज्योतिष, अंकशास्त्र और वास्तु ज्ञान को शांत, सटीक, द्विभाषी और पूर्णतः निजी रूप में हर किसी तक पहुँचाना है।' : 'We build transparent, bilingual, privacy-first Vedic calculators and educational guides—free from paywalls, clutter, or fear-based claims.'}</p>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">{t.hero.title}</h1>
-          <p className="text-xl text-deepteal-100 mb-4">{t.hero.subtitle}</p>
-          <p className="text-lg text-white/90 max-w-2xl mx-auto">{t.hero.description}</p>
         </div>
       </section>
 
-      <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        {/* Mission Section */}
-        <section className="mb-16">
-          <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-12">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-deepteal-500 to-deepteal-600 flex items-center justify-center">
-                <Target className="w-6 h-6 text-white" />
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">{t.mission.title}</h2>
+      <HnRibbon
+        ariaLabel={isHi ? 'वास्तुकार्ट परिचय आँकड़े' : 'VastuCart key metrics'}
+        stats={[
+          { value: '33', label: isHi ? 'निशुल्क टूल्स' : 'Live Tools', href: '/tools', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 12h8M8 16h5" /></svg> },
+          { value: '100%', label: isHi ? 'निजी गणना' : 'Private Math', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg> },
+          { value: '9', label: isHi ? 'ब्रांड साइट्स' : 'Brand Sites', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg> },
+          { value: 'EN·HI', label: isHi ? 'द्विभाषी संदर्भ' : 'Bilingual Depth', icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" /></svg> },
+        ]}
+      />
+
+      <div className="hn-wrap hn-wrap--end">
+        <section className="hn-intro" aria-labelledby="about-story-h">
+          <div className="hn-intro-l">
+            <h2 id="about-story-h">{isHi ? 'हमने वास्तुकार्ट क्यों बनाया' : 'Why We Built VastuCart'}</h2>
+            <div className="hn-intro-orn" aria-hidden="true">
+              <span className="ln" />
+              <HnLotusMark size={20} />
+              <span className="ln r" />
             </div>
-            <p className="text-lg text-gray-600 leading-relaxed">{t.mission.description}</p>
+          </div>
+          <div>
+            <p>
+              {isHi
+                ? 'करोड़ों लोग ज्योतिष, अंकशास्त्र और वास्तु से मार्गदर्शन चाहते हैं, पर ऑनलाइन अधिकतर वेबसाइटें या तो सटीक गणना नहीं दिखातीं, या भय पैदा करती हैं, या परिणामों को शुल्क के पीछे छिपाती हैं।'
+                : 'Millions seek thoughtful guidance through Vedic astrology, numerology, and Vastu Shastra, yet most online calculators hide their math behind black boxes, frighten readers with severe labels, or lock basic results behind paywalls.'}
+            </p>
+            <p>
+              {isHi
+                ? 'हमने इसे बदला। हर कैलकुलेटर वे भाव, ग्रह अंश, दशा या अंक नियम स्पष्ट करता है जिनसे उत्तर बना है — हिंदी और अंग्रेज़ी दोनों भाषाओं में।'
+                : 'We built an alternative rooted in craft and transparency: deterministic calculations, honest method notes, full English and Hindi parity, and a serene editorial experience that respects both tradition and modern intelligence.'}
+            </p>
           </div>
         </section>
 
-        {/* Story Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">{t.story.title}</h2>
-          <div className="space-y-6">
-            {t.story.paragraphs.map((paragraph, index) => (
-              <p key={index} className="text-gray-600 leading-relaxed text-lg">
-                {paragraph}
-              </p>
+        <section className="hn-panel" aria-labelledby="about-pillars-h">
+          <div className="hn-panel-h">
+            <h2 id="about-pillars-h">
+              <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
+              <span>{isHi ? 'हमारे चार सिद्धांत' : 'Our Four Core Standards'}</span>
+            </h2>
+          </div>
+          <div className="hn-pillars-grid">
+            {pillars.map((p) => (
+              <div key={p.num} className="hn-pillar">
+                <span className="hn-pillar-ico" aria-hidden="true">{p.num}</span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* Values Section */}
-        <section className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">{t.values.title}</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {t.values.items.map((value, index) => {
-              const IconComponent = value.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 hover:shadow-xl transition-shadow"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-deepteal-100 to-warmaccent-100 flex items-center justify-center mb-4">
-                    <IconComponent className="w-6 h-6 text-deepteal-600" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{value.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{value.description}</p>
-                </div>
-              );
-            })}
+        <section className="hn-panel" aria-labelledby="about-eco-h">
+          <div className="hn-panel-h">
+            <h2 id="about-eco-h">
+              <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
+              <span>{isHi ? 'वास्तुकार्ट ब्रांड इकोसिस्टम' : 'The VastuCart Brand Ecosystem'}</span>
+            </h2>
+          </div>
+          <p className="hn-panel-sub">
+            {isHi
+              ? 'कैलकुलेटर, दैनिक राशिफल, पवित्र स्तोत्र, शुभ मुहूर्त, व्यक्तिगत परामर्श और प्रामाणिक पूजा सामग्री — एक समग्र परिवार।'
+              : 'One unified family spanning free calculators, daily horoscopes, sacred texts, auspicious timing, personal consultations, and authentic store essentials.'}
+          </p>
+          <div className="hn-eco-grid">
+            {ECOSYSTEM_SITES.map((s) => (
+              <a key={s.domain} href={s.href} target="_blank" rel="noopener noreferrer" className="hn-eco-card">
+                <span className="hn-eco-logo">
+                  <img src="/logo-heritage.png" alt={`${isHi ? s.hiTitle : s.enTitle} logo`} width={40} height={40} loading="lazy" />
+                </span>
+                <span className="hn-eco-body">
+                  <span className="hn-eco-domain">{s.domain}</span>
+                  <h3 className="hn-eco-title">{isHi ? s.hiTitle : s.enTitle}</h3>
+                  <p className="hn-eco-desc">{isHi ? s.hiDesc : s.enDesc}</p>
+                </span>
+              </a>
+            ))}
           </div>
         </section>
 
-        {/* Tools Section */}
-        <section className="mb-16">
-          <div className="bg-gradient-to-br from-cream-100 to-cream-200 rounded-3xl p-8 md:p-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{t.tools.title}</h2>
-            <p className="text-gray-600 mb-8">{t.tools.description}</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {t.tools.categories.map((category, index) => (
-                <div key={index} className="bg-white rounded-2xl p-6 shadow-md">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">{category.title}</h3>
-                  <ul className="space-y-2">
-                    {category.items.map((item, idx) => (
-                      <li key={idx} className="text-gray-600 text-sm flex items-start gap-2">
-                        <span className="text-deepteal-500 mt-1">•</span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+        <section className="hn-cta-band" aria-labelledby="about-cta-h">
+          <div>
+            <h2 id="about-cta-h">{isHi ? 'कोई प्रश्न या सुझाव साझा करना चाहते हैं?' : 'Questions, Corrections or Ideas?'}</h2>
+            <p>{isHi ? 'हमारी संपादकीय व तकनीकी टीम सामान्य पूछताछ, साझेदारी और नए टूल सुझावों का स्वागत करती है।' : 'Reach our team directly for general enquiries, partnerships, bug reports, or new calculator requests.'}</p>
           </div>
-        </section>
-
-        {/* VastuCart Connection */}
-        <section className="mb-16">
-          <div className="bg-gradient-to-r from-warmaccent-500 to-warmaccent-600 rounded-3xl p-8 md:p-12 text-white">
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-                <Award className="w-6 h-6 text-white" />
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold">{t.connection.title}</h2>
-            </div>
-            <p className="text-warmaccent-100 text-lg mb-6">{t.connection.description}</p>
-            <a
-              href="https://store.vastucart.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-warmaccent-600 font-semibold rounded-xl hover:bg-warmaccent-50 transition-colors"
-            >
-              {t.connection.cta}
-            </a>
-          </div>
-        </section>
-
-        {/* Closing Section */}
-        <section className="text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{t.closing.title}</h2>
-          <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">{t.closing.description}</p>
-          <p className="text-xl font-medium text-deepteal-600 italic">{t.closing.tagline}</p>
-
-          <div className="mt-10">
-            <Link
-              href="/tools"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-deepteal-600 text-white font-semibold rounded-xl hover:bg-deepteal-700 transition-colors shadow-lg"
-            >
-              {locale === 'en' ? 'Explore Our Tools' : 'हमारे टूल्स देखें'}
-            </Link>
+          <div className="hn-cta-acts">
+            <Link href="/contact" className="hn-btn-gold">{isHi ? 'संपर्क करें →' : 'Contact Us →'}</Link>
+            <Link href="/disclaimer" className="hn-btn-ghost">{isHi ? 'पद्धति व अस्वीकरण' : 'Methodology & Terms'}</Link>
           </div>
         </section>
       </div>
+
+      <ToolFaqGuide
+        eyebrow={isHi ? 'वास्तुकार्ट प्रश्नोत्तरी' : 'About VastuCart FAQ'}
+        heading={isHi ? 'हमारी कार्यप्रणाली व सिद्धांत' : 'Our Mission, Rigor & Ecosystem'}
+        intro={isHi ? 'हमारी स्थापना, गणना सत्यापन, गोपनीयता नीति और 9-साइट ब्रांड परिवार से जुड़े उत्तर।' : 'Clear answers on how we verify calculations, protect privacy, and operate our free core suite.'}
+        items={faqs}
+        helpCard={{
+          title: isHi ? 'संपादकीय टीम से जुड़ें' : 'Read Editorial Policy',
+          description: isHi ? 'हमारे शास्त्रीय स्रोतों और त्रैमासिक समीक्षा मानकों को विस्तार से देखें।' : 'Inspect the classical texts and review cycle behind our interpretations.',
+          ctaLabel: isHi ? 'संपादकीय पृष्ठ' : 'Editorial Standards',
+          ctaHref: isHi ? '/hi/authors/vastucart-editorial' : '/authors/vastucart-editorial',
+        }}
+      />
     </div>
   );
 }

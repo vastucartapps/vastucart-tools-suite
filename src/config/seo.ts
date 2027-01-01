@@ -17,7 +17,7 @@ export const BRAND_CONFIG = {
 
   // Canonical emails (shared contract §1). Only these three exist.
   emails: {
-    support: 'hi@vastucart.in',
+    support: 'support@vastucart.in',
     business: 'business@vastucart.in',
     careers: 'careers@vastucart.in',
   },
@@ -83,6 +83,7 @@ export const BRAND_CONFIG = {
   sisterSubdomains: [
     { name: 'Kundali Decoded', id: 'https://kundali.vastucart.in/#website', url: 'https://kundali.vastucart.in' },
     { name: 'VastuCart Store', id: 'https://store.vastucart.in/#store', url: 'https://store.vastucart.in' },
+    { name: 'VastuCart Consultations', id: 'https://consultations.vastucart.in/#website', url: 'https://consultations.vastucart.in' },
     { name: 'VastuCart Blog', id: 'https://blog.vastucart.in/#blog', url: 'https://blog.vastucart.in' },
     { name: 'Stotra', id: 'https://stotra.vastucart.in/#website', url: 'https://stotra.vastucart.in' },
     { name: 'Divine Path (Horoscope)', id: 'https://horoscope.vastucart.in/#website', url: 'https://horoscope.vastucart.in' },
@@ -91,13 +92,13 @@ export const BRAND_CONFIG = {
     { name: 'Tarot by VastuCart', id: 'https://tarot.vastucart.in/#website', url: 'https://tarot.vastucart.in' },
   ],
 
-  // Tool catalog summary
+  // Tool catalog summary (32 in config/tools.ts + live yoga-calculator)
   toolCatalog: {
     numerology: 15,
-    astrology: 14,
+    astrology: 15,
     vastu: 2,
     muhurat: 1,
-    total: 32,
+    total: 33,
   },
 };
 

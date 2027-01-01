@@ -738,6 +738,15 @@ export default function RajYogaPost({ locale }: RajYogaPostProps) {
           </Link>
         </div>
       </div>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #2b0f13 0%, #4a181e 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(32,10,12,0.2)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Classical Yoga Check</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check All Raj Yogas &amp; Strength in Your Kundli</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#f2e4ca' }}>Find Kendra–Trikona, Gaja Kesari, Panch Mahapurusha, Dhana &amp; Neecha Bhanga yogas with your Yogakaraka planet and active dasha window.</p>
+        <Link href="/tools/raj-yoga" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#2b0d10', border: '1px solid #fff3d6' }}>
+          Open Free Raj Yoga Tool →
+        </Link>
+      </div>
     </article>
   );
 }

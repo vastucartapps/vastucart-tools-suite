@@ -36,6 +36,12 @@
   body {
     @apply bg-cream-50 text-gray-900 antialiased;
     font-family: var(--font-noto-sans);
+    background: var(--vc-ivory, #f5f0e7) url('/assets/header-footer/quatrefoil-linen-bg.webp') repeat 0 0 / 420px 420px;
+  }
+
+  /* Guarantee crisp heading weights (Tailwind preflight resets headings to inherit/400) */
+  h1, h2, h3, h4, h5, h6, b, strong {
+    font-weight: 700;
   }
 
   /* Hindi language specific styling */
@@ -53,6 +59,12 @@
   ::selection {
     @apply bg-deepteal-200 text-deepteal-900;
   }
+}
+
+/* Suppress Chromium customizable-select shadow disclosure triangle globally */
+select::picker-icon {
+  display: none !important;
+  content: none !important;
 }
 
 /* Component styles */

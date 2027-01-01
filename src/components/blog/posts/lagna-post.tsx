@@ -855,6 +855,15 @@ export default function LagnaPost({ locale }: LagnaPostProps) {
           </div>
         </div>
       </section>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #101824 0%, #1d2c3d 100%)', border: '1.5px solid #d0b880', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(16,24,36,0.22)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Ascendant Tool</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Discover Your Exact Lagna (Ascendant) &amp; Chart</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e5e9ef' }}>Find your rising sign, exact degree, Sandhi cusp check, Lagna lord placement, career strengths &amp; lucky factors.</p>
+        <Link href="/tools/lagna" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#101824', border: '1px solid #fff3d6' }}>
+          Open Lagna Calculator →
+        </Link>
+      </div>
     </div>
   );
 }

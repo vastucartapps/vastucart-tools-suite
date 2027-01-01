@@ -1,28 +1,23 @@
+import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { getTranslations } from 'next-intl/server';
-import { Calculator, Star, Home, Calendar, ArrowRight, Lock } from 'lucide-react';
-import { ToolIcon } from '@/components/ui/tool-icon';
-import {
-  TOOL_CATEGORIES,
-  CATEGORY_NAMES,
-  CATEGORY_DESCRIPTIONS,
-  getActiveTools,
-} from '@/config/tools';
-import {
-  getToolTranslation,
-  formatSlugToTitle,
-  validateLocale,
-} from '@/lib/utils/translations';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { TOOL_CATEGORIES, CATEGORY_NAMES } from '@/config/tools';
+import { toolCategoryPath } from '@/config/routes';
+import { getToolTranslation, formatSlugToTitle, validateLocale } from '@/lib/utils/translations';
 import { ToolsIndexEntityGraph } from '@/components/seo/entity-graph';
 import { buildSocialMetadata } from '@/lib/seo/social-metadata';
+import { getToolArt } from '@/lib/tools/tool-art';
+import { ToolsDirectoryGrid, type DirectoryToolItem } from '@/components/heritage/ToolsDirectoryGrid';
+import { ToolFaqGuide } from '@/components/heritage';
+import { getToolsIndexFaqs } from '@/lib/seo/site-page-faqs';
+import { HnBreadcrumbs, HnLotusMark, HnRibbon } from '@/components/heritage/StotraPrimitives';
+import '@/components/heritage/batch1-tools.css';
+import '@/components/heritage/heritage-pages.css';
 
-// ISR: tool catalog changes only when we ship new tools; cache for an hour.
 export const revalidate = 3600;
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
+interface Props { params: Promise<{ locale: string }>; }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale } = await params;
@@ -40,11 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: {
       canonical: locale === 'en' ? '/tools' : `/${locale}/tools`,
-      languages: {
-        en: '/tools',
-        hi: '/hi/tools',
-        'x-default': '/tools',
-      },
+      languages: { en: '/tools', hi: '/hi/tools', 'x-default': '/tools' },
     },
     ...buildSocialMetadata({
       title,
@@ -55,226 +46,133 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Icon mapping for categories
-const CATEGORY_ICONS = {
-  numerology: Calculator,
-  astrology: Star,
-  vastu: Home,
-  muhurat: Calendar,
-} as const;
-
 export default async function ToolsPage({ params }: Props) {
   const { locale: rawLocale } = await params;
   const locale = validateLocale(rawLocale) as 'en' | 'hi';
+  setRequestLocale(locale);
+  const isHi = locale === 'hi';
   const tTools = await getTranslations({ locale, namespace: 'tools' });
 
-  // /tools is the combined index. Category-filtered views live at their
-  // own static routes (/tools/category/{category}) — see the filter-pill
-  // links below. We always render all categories here.
-  const categories = TOOL_CATEGORIES;
+  const directoryItems: DirectoryToolItem[] = TOOL_CATEGORIES.flatMap((cat) =>
+    cat.tools
+      .filter((t) => t.isActive)
+      .map((t) => ({
+        slug: t.slug,
+        category: cat.id,
+        categoryLabel: CATEGORY_NAMES[cat.id][locale],
+        title: getToolTranslation(tTools, cat.translationKey, t.translationKey, 'shortTitle', formatSlugToTitle(t.slug)),
+        description: getToolTranslation(tTools, cat.translationKey, t.translationKey, 'description', ''),
+        inputLabel: cat.id === 'numerology' ? (isHi ? 'नाम / जन्म तिथि' : 'Name / DOB') : cat.id === 'vastu' ? (isHi ? 'दिशा / अंक' : 'Room / Door') : cat.id === 'muhurat' ? (isHi ? 'शहर व प्रकार' : 'Event & City') : (isHi ? 'जन्म विवरण' : 'Birth Details'),
+        imageSrc: getToolArt(t.slug),
+        featured: t.slug === 'kundli' || t.slug === 'marriage-matching',
+      })),
+  );
 
-  // ItemList for the tools index @graph — canonical (unfiltered) list.
-  const activeTools = getActiveTools();
-  const itemListTools = activeTools.map((tool) => {
-    const category = TOOL_CATEGORIES.find((c) => c.id === tool.category)!;
-    const name = getToolTranslation(
-      tTools,
-      category.translationKey,
-      tool.translationKey,
-      'shortTitle',
-      formatSlugToTitle(tool.slug),
-    );
-    const description = getToolTranslation(
-      tTools,
-      category.translationKey,
-      tool.translationKey,
-      'description',
-      '',
-    );
-    return { name, slug: tool.slug, description };
-  });
+  if (!directoryItems.some((d) => d.slug === 'yoga-calculator')) {
+    directoryItems.push({
+      slug: 'yoga-calculator',
+      category: 'astrology',
+      categoryLabel: CATEGORY_NAMES.astrology[locale],
+      title: isHi ? 'संपूर्ण योग कैलकुलेटर' : 'All Yogas Calculator',
+      description: isHi ? 'राजयोग, धनयोग, गजकेसरी, बुधादित्य व पंच महापुरुष योगों की संपूर्ण जाँच।' : 'Detect Raj, Dhana, Gaja Kesari, Budhaditya, Pancha Mahapurusha & other classical yogas.',
+      inputLabel: isHi ? 'जन्म विवरण' : 'Birth Details',
+      imageSrc: getToolArt('yoga-calculator'),
+    });
+  }
 
-  const pageTitle =
-    locale === 'en' ? 'All Tools — VastuCart' : 'सभी टूल्स — VastuCart';
-  const pageDescription =
-    locale === 'en'
-      ? 'Complete collection of free Numerology, Astrology, and Vastu Shastra calculators.'
-      : 'मुफ्त अंकशास्त्र, ज्योतिष और वास्तु शास्त्र कैलकुलेटर का पूरा संग्रह।';
+  const faqs = getToolsIndexFaqs(locale);
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac">
+    <div className="b1-stage">
       <ToolsIndexEntityGraph
         locale={locale}
-        title={pageTitle}
-        description={pageDescription}
-        tools={itemListTools}
+        title={isHi ? 'सभी टूल्स — VastuCart' : 'All Tools — VastuCart'}
+        description={isHi ? 'वैदिक ज्योतिष, अंकशास्त्र, वास्तु व मुहूर्त कैलकुलेटर।' : 'Free Vedic astrology, numerology, Vastu & Muhurat calculators.'}
+        heroImageUrl="https://www.vastucart.in/images/dynamic/tools/ashtakavarga/hero-wide.webp"
+        faqs={faqs.map((f) => ({ question: f.question, answer: f.answer }))}
+        tools={directoryItems.map((d) => ({ name: d.title, slug: d.slug, description: d.description }))}
       />
-      {/* Header */}
-      <header className="py-16 text-center relative">
-        {/* Background decoration */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-1/4 w-48 h-48 rounded-full bg-deepteal-200 opacity-10 blur-3xl" />
-          <div className="absolute bottom-10 right-1/4 w-48 h-48 rounded-full bg-warmaccent-200 opacity-10 blur-3xl" />
-        </div>
 
-        <div className="relative max-w-4xl mx-auto px-4">
-          <h1 className="text-display-2 font-bold text-gray-900 mb-4 tracking-tight">
-            {locale === 'en' ? 'All Tools' : 'सभी टूल्स'}
-          </h1>
-          <p className="text-body-lg text-gray-600 leading-relaxed">
-            {locale === 'en'
-              ? 'Explore our complete collection of spiritual calculators and tools'
-              : 'हमारे आध्यात्मिक कैलकुलेटर और टूल्स का पूरा संग्रह देखें'}
-          </p>
-        </div>
-      </header>
-
-      {/* Category Filters */}
-      <div className="max-w-7xl mx-auto px-4 mb-10">
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link
-            href="/tools"
-            className="px-6 py-2.5 rounded-full font-medium transition-all duration-200 bg-gradient-to-r from-deepteal-600 to-deepteal-700 text-white shadow-lg scale-105"
-          >
-            {locale === 'en' ? 'All' : 'सभी'}
-          </Link>
-          {TOOL_CATEGORIES.map((category) => {
-            const CategoryIcon = CATEGORY_ICONS[category.id];
-            return (
-              <Link
-                key={category.id}
-                href={`/tools/category/${category.id}`}
-                className="px-6 py-2.5 rounded-full font-medium transition-all duration-200 flex items-center gap-2 bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 hover:border-gray-300 hover:shadow-sm"
-              >
-                <CategoryIcon className="w-4 h-4" />
-                {CATEGORY_NAMES[category.id][locale]}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Tools Grid */}
-      <div className="max-w-7xl mx-auto px-4 pb-16">
-        {categories.map((category) => {
-          const CategoryIcon = CATEGORY_ICONS[category.id];
-          return (
-            <section key={category.id} className="mb-12 last:mb-0">
-              {/* Category Header */}
-              <div className="flex items-center gap-4 mb-6">
-                <div
-                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center shadow-lg`}
-                >
-                  <CategoryIcon className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900">
-                    {CATEGORY_NAMES[category.id][locale]}
-                  </h2>
-                  <p className="text-gray-600">
-                    {CATEGORY_DESCRIPTIONS[category.id][locale]}
-                  </p>
-                </div>
-              </div>
-
-              {/* Tools Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {category.tools.map((tool) => {
-                  const fallbackTitle = formatSlugToTitle(tool.slug);
-                  const title = getToolTranslation(
-                    tTools,
-                    category.translationKey,
-                    tool.translationKey,
-                    'shortTitle',
-                    fallbackTitle
-                  );
-                  const description = getToolTranslation(
-                    tTools,
-                    category.translationKey,
-                    tool.translationKey,
-                    'description',
-                    ''
-                  );
-
-                  // Category border colors (static for Tailwind purging)
-                  const borderColors = {
-                    numerology: 'border-l-deepteal-400',
-                    astrology: 'border-l-warmaccent-400',
-                    vastu: 'border-l-amber-400',
-                    muhurat: 'border-l-amber-500',
-                  };
-
-                  return (
-                    <Link
-                      key={tool.slug}
-                      href={`/tools/${tool.slug}`}
-                      className={`group relative bg-white rounded-2xl p-5 shadow-elevation-2 transition-all duration-200 hover:shadow-elevation-3 hover:-translate-y-0.5 border-l-4 ${
-                        tool.isPremium
-                          ? 'border-l-warmaccent-400 ring-1 ring-warmaccent-100'
-                          : borderColors[category.id]
-                      }`}
-                    >
-                      {tool.isPremium && (
-                        <span className="absolute top-3 right-3 px-2 py-0.5 bg-gradient-to-r from-warmaccent-500 to-warmaccent-600 text-white text-xs font-medium rounded-full flex items-center gap-1 shadow-sm">
-                          <Lock className="w-3 h-3" />
-                          PRO
-                        </span>
-                      )}
-
-                      <div className="flex items-start gap-4">
-                        <span className="text-3xl transition-transform duration-200 group-hover:scale-110">
-                          <ToolIcon name={tool.icon} className="w-7 h-7 text-deepteal-600" />
-                        </span>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-gray-900 group-hover:text-deepteal-600 transition-colors mb-1">
-                            {title}
-                          </h3>
-                          {description && (
-                            <p className="text-sm text-gray-500 line-clamp-2">
-                              {description}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mt-4 flex items-center justify-between">
-                        <span
-                          className={`text-xs font-medium px-2.5 py-1 rounded-full ${category.bgColor} ${category.textColor}`}
-                        >
-                          {CATEGORY_NAMES[category.id][locale]}
-                        </span>
-                        <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-deepteal-600 group-hover:translate-x-1 transition-all" />
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      {/* CTA Section */}
-      <section className="bg-gradient-to-r from-deepteal-600 to-deepteal-700 py-12">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">
-            {locale === 'en'
-              ? "Can't find what you're looking for?"
-              : 'जो आप खोज रहे हैं वह नहीं मिला?'}
-          </h2>
-          <p className="text-deepteal-100 mb-6">
-            {locale === 'en'
-              ? "We're constantly adding new tools. Let us know what you'd like to see!"
-              : 'हम लगातार नए टूल्स जोड़ रहे हैं। हमें बताएं कि आप क्या देखना चाहेंगे!'}
-          </p>
-          <a
-            href="mailto:hi@vastucart.in"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-deepteal-700 font-semibold rounded-xl hover:bg-deepteal-50 transition-colors"
-          >
-            {locale === 'en' ? 'Request a Tool' : 'टूल का अनुरोध करें'}
-          </a>
+      <section className="hn-hero hn-hero--inner">
+        <img className="hn-hero-bg" src="/images/dynamic/tools/ashtakavarga/hero-wide.webp" alt="" aria-hidden="true" fetchPriority="high" />
+        <div className="hn-hero-scrim" aria-hidden="true" />
+        <div className="hn-hero-in">
+          <div className="hn-hero-copy">
+            <HnBreadcrumbs items={[{ label: isHi ? 'होम' : 'Home', href: '/' }, { label: isHi ? 'सभी टूल्स' : 'All Tools' }]} />
+            <p className="hn-pill-eye">{isHi ? `${directoryItems.length} सक्रिय निशुल्क कैलकुलेटर` : `${directoryItems.length} Live Free Calculators`}</p>
+            <h1 className="hn-hero-h1">{isHi ? 'सभी वैदिक, अंकशास्त्र व वास्तु टूल्स' : 'All Astrology, Numerology & Vastu Tools'}</h1>
+            <p className="hn-hero-sub">{isHi ? 'तुरंत खोजें, श्रेणी चुनें और बिना लॉगिन के किसी भी कैलकुलेटर का निजी रूप से उपयोग करें।' : 'Search by name, filter by discipline, and launch any calculator instantly—private, bilingual, and free forever.'}</p>
+          </div>
         </div>
       </section>
+
+      <HnRibbon
+        ariaLabel={isHi ? 'श्रेणी अनुसार टूल्स' : 'Tools by category'}
+        stats={[
+          {
+            value: String(directoryItems.length),
+            label: isHi ? 'सभी टूल्स' : 'All Tools',
+            active: true,
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>,
+          },
+          {
+            value: String(directoryItems.filter((x) => x.category === 'astrology').length),
+            label: isHi ? 'ज्योतिष' : 'Astrology',
+            href: toolCategoryPath('astrology'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16" /></svg>,
+          },
+          {
+            value: String(directoryItems.filter((x) => x.category === 'numerology').length),
+            label: isHi ? 'अंकशास्त्र' : 'Numerology',
+            href: toolCategoryPath('numerology'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" /></svg>,
+          },
+          {
+            value: String(directoryItems.filter((x) => x.category === 'vastu').length + directoryItems.filter((x) => x.category === 'muhurat').length),
+            label: isHi ? 'वास्तु व मुहूर्त' : 'Vastu & Muhurat',
+            href: toolCategoryPath('vastu'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5Z" /></svg>,
+          },
+        ]}
+      />
+
+      <div className="hn-wrap hn-wrap--end">
+        <section className="hn-panel" aria-labelledby="tools-dir-h">
+          <div className="hn-panel-h">
+            <h2 id="tools-dir-h">
+              <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
+              <span>{isHi ? 'खोजें और फ़िल्टर करें' : 'Browse All Live Calculators'}</span>
+            </h2>
+          </div>
+          <Suspense fallback={null}>
+            <ToolsDirectoryGrid locale={locale} tools={directoryItems} />
+          </Suspense>
+        </section>
+
+        <section className="hn-cta-band" aria-labelledby="tools-cta-h">
+          <div>
+            <h2 id="tools-cta-h">{isHi ? 'क्या आपको कोई विशिष्ट कैलकुलेटर चाहिए?' : 'Need a Specific Calculator?'}</h2>
+            <p>{isHi ? 'हमारे रोडमैप के लिए नया टूल सुझाएँ या किसी मौजूदा टूल की त्रुटि रिपोर्ट करें।' : 'Suggest a classical calculator or checker for our roadmap, or flag an issue on any existing tool.'}</p>
+          </div>
+          <div className="hn-cta-acts">
+            <Link href="/request-tool" className="hn-btn-gold">{isHi ? 'नया टूल सुझाएँ →' : 'Request a New Tool →'}</Link>
+            <Link href="/report-error" className="hn-btn-ghost">{isHi ? 'त्रुटि रिपोर्ट करें' : 'Report an Issue'}</Link>
+          </div>
+        </section>
+      </div>
+
+      <ToolFaqGuide
+        eyebrow={isHi ? 'सहायता व प्रश्नोत्तरी' : 'Calculator Directory FAQ'}
+        heading={isHi ? 'सही कैलकुलेटर चुनने से पहले' : 'Choosing & Using VastuCart Tools'}
+        intro={isHi ? 'बिना लॉगिन, बिना जन्म समय वाले टूल्स, लाहिड़ी अयनांश और निजता नीति पर प्रमुख प्रश्न।' : 'Key answers on starting points, birth-time requirements, Lahiri ayanamsa, and browser-only privacy.'}
+        items={faqs}
+        helpCard={{
+          title: isHi ? 'कोई टूल नहीं मिला?' : 'Missing a Calculator?',
+          description: isHi ? 'हमारे रोडमैप के लिए नया ज्योतिष, अंकशास्त्र या वास्तु कैलकुलेटर सुझाएँ।' : 'Tell us which Vedic calculator or checker we should build next.',
+          ctaLabel: isHi ? 'नया टूल सुझाएँ' : 'Request a Tool',
+          ctaHref: isHi ? '/hi/request-tool' : '/request-tool',
+        }}
+      />
     </div>
   );
 }

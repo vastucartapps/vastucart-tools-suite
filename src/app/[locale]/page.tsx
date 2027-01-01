@@ -1,11 +1,8 @@
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { getTranslations } from 'next-intl/server';
-// Sync JSON import used by generateMetadata only — see comment there for why.
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import enMessages from '@/i18n/messages/en.json';
 import hiMessages from '@/i18n/messages/hi.json';
-import { ArrowRight, Sparkles, Eye, Languages, Gift, Calculator, Star, Home, Calendar, Clock, HelpCircle } from 'lucide-react';
-import { ToolIcon } from '@/components/ui/tool-icon';
 import {
   TOOL_CATEGORIES,
   CATEGORY_NAMES,
@@ -13,54 +10,31 @@ import {
   getActiveTools,
 } from '@/config/tools';
 import { toolCategoryPath } from '@/config/routes';
-import {
-  getToolTranslation,
-  formatSlugToTitle,
-  validateLocale,
-} from '@/lib/utils/translations';
-import { NameStoryCTA } from '@/components/home/NameStoryCTA';
+import { getToolTranslation, formatSlugToTitle, validateLocale } from '@/lib/utils/translations';
 import { HomePageEntityGraph } from '@/components/seo/entity-graph';
 import { buildSocialMetadata } from '@/lib/seo/social-metadata';
 import { getHomeFaqs } from '@/lib/seo/home-faqs';
+import { CATEGORY_HERO_ART, getToolArt } from '@/lib/tools/tool-art';
+import { HomeEcosystemShowcase } from '@/components/heritage/HomeEcosystemShowcase';
+import { ToolFaqGuide } from '@/components/heritage';
+import { HnLotusMark, HnRibbon } from '@/components/heritage/StotraPrimitives';
+import '@/components/heritage/batch1-tools.css';
+import '@/components/heritage/heritage-pages.css';
 
-// Icon mapping for categories
-const CATEGORY_ICONS = {
-  numerology: Calculator,
-  astrology: Star,
-  vastu: Home,
-  muhurat: Calendar,
-} as const;
-
-// ISR: regenerate static HTML at most once per hour. Tool catalog and copy
-// change rarely, so a fresh build per hour is plenty. Without this, Vercel
-// SSRs the page cold on every request (TTFB ~3s from India via IAD1).
 export const revalidate = 3600;
 
-interface Props {
-  params: Promise<{ locale: string }>;
-}
+interface Props { params: Promise<{ locale: string }>; }
 
-// Metadata uses a synchronous JSON read rather than awaiting
-// getTranslations — see [locale]/layout.tsx for the full explanation of why.
-// Short version: async metadata fetches make Next flush <head> before the
-// <title>/<meta> arrive, so the tags end up in <body>, invisible to non-JS
-// crawlers.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const locale = validateLocale(rawLocale);
-  const messages = locale === 'hi' ? hiMessages : enMessages;
-  const m = messages.metadata;
-
+  const m = (locale === 'hi' ? hiMessages : enMessages).metadata;
   return {
     title: { absolute: m.title },
     description: m.description,
     alternates: {
       canonical: locale === 'en' ? '/' : `/${locale}`,
-      languages: {
-        en: '/',
-        hi: '/hi',
-        'x-default': '/',
-      },
+      languages: { en: '/', hi: '/hi', 'x-default': '/' },
     },
     ...buildSocialMetadata({
       title: m.title,
@@ -74,350 +48,278 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale: rawLocale } = await params;
   const locale = validateLocale(rawLocale) as 'en' | 'hi';
-  const t = await getTranslations({ locale, namespace: 'home' });
+  setRequestLocale(locale);
+  const isHi = locale === 'hi';
   const tTools = await getTranslations({ locale, namespace: 'tools' });
   const tMeta = await getTranslations({ locale, namespace: 'metadata' });
 
-  const features = [
-    { id: 'accurate', icon: Sparkles },
-    { id: 'transparent', icon: Eye },
-    { id: 'bilingual', icon: Languages },
-    { id: 'free', icon: Gift },
-  ];
-
-  // Tools list for the homepage's ItemList JSON-LD. Sharing @ids with the
-  // per-tool detail pages lets Google merge the home reference with the
-  // canonical tool entity rather than treating it as a duplicate node.
   const allActiveTools = getActiveTools();
+  const totalCount = allActiveTools.length + 1; // + live yoga-calculator
+  const catCount = (id: string) =>
+    (TOOL_CATEGORIES.find((c) => c.id === id)?.tools.filter((t) => t.isActive).length ?? 0) + (id === 'astrology' ? 1 : 0);
+
   const toolsForGraph = allActiveTools.map((tool) => {
     const category = TOOL_CATEGORIES.find((c) => c.id === tool.category)!;
-    const fallbackTitle = formatSlugToTitle(tool.slug);
-    const name = getToolTranslation(
-      tTools,
-      category.translationKey,
-      tool.translationKey,
-      'shortTitle',
-      fallbackTitle
-    );
-    const description = getToolTranslation(
-      tTools,
-      category.translationKey,
-      tool.translationKey,
-      'description',
-      ''
-    );
     return {
-      name,
+      name: getToolTranslation(tTools, category.translationKey, tool.translationKey, 'shortTitle', formatSlugToTitle(tool.slug)),
       slug: tool.slug,
-      description: description || undefined,
-      applicationSubCategory:
-        tool.category === 'numerology' ? 'Numerology Calculator' :
-        tool.category === 'astrology' ? 'Astrology Tool' :
-        tool.category === 'vastu' ? 'Vastu Tool' :
-        'Muhurat Tool',
+      description: getToolTranslation(tTools, category.translationKey, tool.translationKey, 'description', ''),
     };
   });
 
-  // Brand-level FAQ — both UI and FAQPage JSON-LD via HomePageEntityGraph.
-  const homeFaqs = getHomeFaqs(locale);
+  const faqs = getHomeFaqs(locale);
+  const featuredSlugs = ['kundli', 'marriage-matching', 'life-path-number', 'lo-shu-grid', 'career-predictor', 'room-advisor'];
+
+  const featuredCards = featuredSlugs
+    .map((slug) => {
+      const catDef = TOOL_CATEGORIES.find((c) => c.tools.some((t) => t.slug === slug));
+      const toolDef = catDef?.tools.find((t) => t.slug === slug);
+      if (!catDef || !toolDef) return null;
+      return {
+        slug,
+        title: getToolTranslation(tTools, catDef.translationKey, toolDef.translationKey, 'shortTitle', formatSlugToTitle(slug)),
+        description: getToolTranslation(tTools, catDef.translationKey, toolDef.translationKey, 'description', ''),
+        categoryLabel: CATEGORY_NAMES[catDef.id][locale],
+        imageSrc: getToolArt(slug),
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const searchAction = isHi ? '/hi/tools' : '/tools';
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac-subtle">
+    <div className="b1-stage">
       <HomePageEntityGraph
         locale={locale}
         title={tMeta('title')}
         description={tMeta('description')}
+        heroImageUrl="https://www.vastucart.in/images/dynamic/tools/divisional-charts/hero-wide.webp"
         tools={toolsForGraph}
-        faqs={homeFaqs}
+        faqs={faqs}
       />
-      {/* Hero Section with Name Story CTA */}
-      <section className="relative py-12 md:py-24 overflow-hidden bg-gradient-to-br from-cream-50/80 via-deepteal-50/30 to-cream-100/80">
-        {/* Decorative background elements */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Animated gradient orbs - richer colors */}
-          <div className="absolute top-10 md:top-20 left-5 md:left-10 w-48 md:w-72 h-48 md:h-72 rounded-full bg-gradient-to-br from-deepteal-400 to-deepteal-600 opacity-15 blur-3xl animate-float" />
-          <div
-            className="absolute bottom-10 md:bottom-20 right-5 md:right-10 w-48 md:w-72 h-48 md:h-72 rounded-full bg-gradient-to-br from-warmaccent-400 to-warmaccent-600 opacity-15 blur-3xl animate-float"
-            style={{ animationDelay: '3s' }}
-          />
-          {/* Subtle pattern overlay */}
-          <div className="absolute inset-0 pattern-dots opacity-30" />
-        </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-display-2 md:text-display-1 font-bold text-gray-900 mb-6">
-              <span className="bg-gradient-to-r from-deepteal-600 to-warmaccent-500 bg-clip-text text-transparent">
-                {t('hero.title')}
-              </span>
+      {/* 1. Stotra-Grade Hero w/ Live Search Bar + 2 Cream-Gold Quick-Link Cards */}
+      <section className="hn-hero hn-hero--home">
+        <img
+          className="hn-hero-bg"
+          src="/images/dynamic/tools/divisional-charts/hero-wide.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+        />
+        <div className="hn-hero-scrim" aria-hidden="true" />
+        <div className="hn-hero-in">
+          <div className="hn-hero-copy">
+            <p className="hn-pill-eye">{isHi ? 'प्रामाणिक वैदिक ज्योतिष · अंकशास्त्र · वास्तु' : 'Classical Vedic Astrology · Numerology · Vastu'}</p>
+            <h1 className="hn-hero-h1">
+              {isHi ? 'स्पष्टता के साथ वैदिक कैलकुलेटर' : 'Trusted Vedic Tools for Everyday Clarity'}
             </h1>
-            <p className="text-body-lg md:text-xl text-gray-600 mb-10 leading-relaxed">
-              {t('hero.subtitle')}
+            <p className="hn-hero-sub">
+              {isHi
+                ? 'जन्म कुंडली, 36-गुण विवाह मिलान, मूलांक-भाग्यांक और घर का वास्तु जांचें — बिना लॉगिन, पूर्णतः निजी और सदैव निशुल्क।'
+                : 'Generate your Janam Kundli, 36-Guna Match, Life Path, Lo Shu Grid, and room Vastu checks instantly—deterministic, private, and free forever.'}
             </p>
 
-            {/* Name Story CTA - integrated into hero */}
-            <NameStoryCTA locale={locale} />
-          </div>
-        </div>
-      </section>
+            <form className="hn-hero-search" action={searchAction} method="get">
+              <input
+                name="q"
+                type="search"
+                placeholder={isHi ? 'कुंडली, विवाह मिलान, मूलांक या वास्तु खोजें…' : 'Search Kundli, Marriage Match, Life Path, Vastu…'}
+                aria-label={isHi ? 'कैलकुलेटर खोजें' : 'Search calculators'}
+              />
+              <button type="submit">{isHi ? 'खोजें' : 'Search'}</button>
+            </form>
 
-      {/* Separator between Hero and Tools */}
-      <div className="section-separator-lotus">
-        <span className="lotus-icon"></span>
-      </div>
-
-      {/* Tool Categories */}
-      <section className="pt-8 pb-16 bg-cream-50/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {TOOL_CATEGORIES.map((category) => {
-            const CategoryIcon = CATEGORY_ICONS[category.id];
-
-            return (
-              <div key={category.id} className="mb-16 last:mb-0">
-                {/* Category Header - Responsive */}
-                <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
-                  <div
-                    className={`w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center shadow-lg flex-shrink-0`}
-                  >
-                    <CategoryIcon className="w-5 h-5 md:w-7 md:h-7 text-white" />
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="text-lg md:text-2xl font-bold text-gray-900">
-                      {CATEGORY_NAMES[category.id][locale]}
-                    </h2>
-                    <p className="text-sm md:text-base text-gray-600 line-clamp-1 md:line-clamp-none">
-                      {CATEGORY_DESCRIPTIONS[category.id][locale]}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Tools Grid - 2 cols on mobile */}
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-                  {category.tools.map((tool) => {
-                    const fallbackTitle = formatSlugToTitle(tool.slug);
-                    const title = getToolTranslation(
-                      tTools,
-                      category.translationKey,
-                      tool.translationKey,
-                      'shortTitle',
-                      fallbackTitle
-                    );
-                    const description = getToolTranslation(
-                      tTools,
-                      category.translationKey,
-                      tool.translationKey,
-                      'description',
-                      ''
-                    );
-
-                    // For inactive tools, show a non-clickable card with "Coming Soon"
-                    if (!tool.isActive) {
-                      return (
-                        <div
-                          key={tool.slug}
-                          className="relative bg-gray-50 rounded-xl md:rounded-2xl p-3 md:p-5 border border-gray-200 opacity-75"
-                        >
-                          <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-4 text-center md:text-left">
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gray-200 flex items-center justify-center text-lg md:text-2xl flex-shrink-0 grayscale">
-                              <ToolIcon name={tool.icon} className="w-5 h-5 md:w-6 md:h-6 text-deepteal-600" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h3 className="font-semibold text-gray-500 text-sm md:text-base">
-                                {title}
-                              </h3>
-                              <p className="hidden md:block text-sm text-gray-500 line-clamp-2 mt-1">
-                                {description}
-                              </p>
-                            </div>
-                          </div>
-                          <span className="inline-flex items-center gap-1 mt-2 md:mt-3 px-2 py-0.5 bg-gray-200 text-gray-600 text-xs font-medium rounded-full">
-                            <Clock className="w-3 h-3" />
-                            {locale === 'en' ? 'Soon' : 'जल्द'}
-                          </span>
-                        </div>
-                      );
-                    }
-
-                    return (
-                      <Link
-                        key={tool.slug}
-                        href={`/tools/${tool.slug}`}
-                        className="group bg-white rounded-xl md:rounded-2xl p-3 md:p-5 shadow-elevation-2 border border-transparent transition-all duration-200 hover:shadow-elevation-3 hover:-translate-y-0.5 hover:border-deepteal-200"
-                      >
-                        <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-4 text-center md:text-left">
-                          {/* Styled icon container */}
-                          <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-deepteal-50 to-deepteal-100 flex items-center justify-center flex-shrink-0 shadow-sm transition-transform duration-200 group-hover:scale-105">
-                            <ToolIcon name={tool.icon} className="w-5 h-5 md:w-6 md:h-6 text-deepteal-600" />
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-semibold text-gray-900 group-hover:text-deepteal-600 transition-colors text-sm md:text-base">
-                              {title}
-                            </h3>
-                            <p className="hidden md:block text-sm text-gray-500 line-clamp-2 mt-1">
-                              {description}
-                            </p>
-                          </div>
-                          <ArrowRight className="hidden md:block w-5 h-5 text-gray-500 group-hover:text-deepteal-600 group-hover:translate-x-1 transition-all flex-shrink-0" />
-                        </div>
-
-                        {tool.isPremium && (
-                          <span className="inline-block mt-2 md:mt-3 px-2 py-0.5 bg-gradient-to-r from-warmaccent-500 to-warmaccent-600 text-white text-xs font-medium rounded-full shadow-sm">
-                            PRO
-                          </span>
-                        )}
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                {/* View All Link */}
-                <div className="mt-6 text-center">
-                  <Link
-                    href={toolCategoryPath(category.id)}
-                    className="inline-flex items-center gap-2 text-deepteal-600 hover:text-deepteal-700 font-medium transition-colors"
-                  >
-                    {locale === 'en'
-                      ? `View all ${CATEGORY_NAMES[category.id].en} tools`
-                      : `सभी ${CATEGORY_NAMES[category.id].hi} टूल्स देखें`}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Section Divider */}
-      <div className="section-divider-ornate">
-        <span className="text-deepteal-400 text-2xl">&#10022;</span>
-      </div>
-
-      {/* Features Section */}
-      <section className="py-10 md:py-16 bg-cream-100/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl md:text-heading-1 font-bold text-center text-gray-900 mb-8 md:mb-12">
-            {locale === 'en' ? 'Why Choose Us?' : 'हमें क्यों चुनें?'}
-          </h2>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 stagger-children">
-            {features.map((feature) => {
-              const FeatureIcon = feature.icon;
-              return (
-                <div
-                  key={feature.id}
-                  className="bg-white rounded-xl md:rounded-2xl p-4 md:p-6 text-center shadow-elevation-2 border border-transparent transition-all duration-200 hover:shadow-elevation-3 hover:border-deepteal-100"
-                >
-                  <div className="relative w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-5">
-                    {/* Glow effect */}
-                    <div className="absolute inset-0 rounded-xl md:rounded-2xl bg-gradient-to-br from-deepteal-400 to-warmaccent-400 opacity-20 blur-lg" />
-                    <div className="relative w-full h-full rounded-xl md:rounded-2xl bg-gradient-to-br from-deepteal-500 to-warmaccent-500 flex items-center justify-center shadow-lg">
-                      <FeatureIcon className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                    </div>
-                  </div>
-                  <h3 className="font-semibold text-gray-900 mb-1 md:mb-2 text-sm md:text-base">
-                    {t(`features.${feature.id}.title`)}
-                  </h3>
-                  <p className="text-xs md:text-sm text-gray-600 leading-relaxed line-clamp-3 md:line-clamp-none">
-                    {t(`features.${feature.id}.description`)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-deepteal-600 to-deepteal-700">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">{t('cta.title')}</h2>
-          <p className="text-deepteal-100 mb-8">{t('cta.subtitle')}</p>
-          <Link
-            href="/tools/life-path-number"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-deepteal-700 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-shadow"
-          >
-            {t('cta.button')}
-            <ArrowRight className="w-5 h-5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Brand FAQ — emitted as FAQPage JSON-LD by HomePageEntityGraph and
-          rendered visibly here for both users and crawlers. */}
-      <section
-        className="py-12 md:py-16 bg-cream-50/70"
-        aria-labelledby="home-faq-heading"
-      >
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="text-center mb-8 md:mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 bg-deepteal-50 text-deepteal-700 rounded-full text-sm font-medium border border-deepteal-200">
-              <HelpCircle className="w-4 h-4" />
-              {locale === 'hi' ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
+            <div className="hn-qlinks">
+              <Link href="/tools/kundli" className="hn-qlink">
+                <span className="hn-qlink-ico" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18" /></svg>
+                </span>
+                <span className="hn-qlink-txt">
+                  <strong>{isHi ? 'मुफ्त जन्म कुंडली' : 'Create Free Kundli'}</strong>
+                  <span>{isHi ? 'लग्न, ग्रह, दशा व योग' : 'Chart, dashas & yogas'}</span>
+                </span>
+                <span className="hn-qlink-arr" aria-hidden="true">›</span>
+              </Link>
+              <Link href="/tools" className="hn-qlink">
+                <span className="hn-qlink-ico" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+                </span>
+                <span className="hn-qlink-txt">
+                  <strong>{isHi ? `सभी ${totalCount} टूल्स` : `All ${totalCount} Calculators`}</strong>
+                  <span>{isHi ? 'श्रेणी अनुसार खोजें' : 'Browse by discipline'}</span>
+                </span>
+                <span className="hn-qlink-arr" aria-hidden="true">›</span>
+              </Link>
             </div>
-            <h2
-              id="home-faq-heading"
-              className="text-2xl md:text-heading-1 font-bold text-deepteal-900 mb-3"
-            >
-              {locale === 'hi'
-                ? 'VastuCart के बारे में सब कुछ'
-                : 'Everything You Want to Know About VastuCart'}
-            </h2>
-            <p className="text-gray-600 max-w-xl mx-auto">
-              {locale === 'hi'
-                ? 'मुफ़्त उपयोग, सटीकता, गोपनीयता, और आप क्या प्राप्त करते हैं — सब स्पष्ट उत्तर।'
-                : 'Free use, accuracy, privacy, and what you actually get — answered straight.'}
-            </p>
-          </header>
+          </div>
+        </div>
+      </section>
 
-          <div className="bg-white rounded-2xl shadow-card border border-deepteal-100 divide-y divide-deepteal-100">
-            {homeFaqs.map((faq, i) => (
-              <details
-                key={i}
-                className="group p-5 md:p-6"
-                {...(i === 0 ? { open: true } : {})}
+      {/* 2. Embroidered Octagonal Oxblood Ribbon (Exact Stotra .st-stats!) */}
+      <HnRibbon
+        ariaLabel={isHi ? 'प्लेटफॉर्म सारांश' : 'VastuCart tools overview'}
+        stats={[
+          {
+            value: String(totalCount),
+            label: isHi ? 'सक्रिय टूल्स' : 'Calculators',
+            href: '/tools',
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 7h8M8 12h3M13 12h3M8 16h8" /></svg>,
+          },
+          {
+            value: String(catCount('astrology')),
+            label: isHi ? 'ज्योतिष' : 'Astrology',
+            href: toolCategoryPath('astrology'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="8" /><path d="M12 4v16M4 12h16" /></svg>,
+          },
+          {
+            value: String(catCount('numerology')),
+            label: isHi ? 'अंकशास्त्र' : 'Numerology',
+            href: toolCategoryPath('numerology'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" /></svg>,
+          },
+          {
+            value: String(catCount('vastu')),
+            label: isHi ? 'वास्तु' : 'Vastu Shastra',
+            href: toolCategoryPath('vastu'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5Z" /></svg>,
+          },
+          {
+            value: String(catCount('muhurat')),
+            label: isHi ? 'मुहूर्त' : 'Muhurat',
+            href: toolCategoryPath('muhurat'),
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
+          },
+          {
+            value: '₹0',
+            label: isHi ? 'बिना लॉगिन' : 'Free Forever',
+            icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>,
+          },
+        ]}
+      />
+
+      <div className="hn-wrap hn-wrap--end">
+        {/* 3. Open-on-Canvas Brand Intro (Exact Stotra .st-intro) */}
+        <section className="hn-intro" aria-labelledby="home-intro-h">
+          <div className="hn-intro-l">
+            <h2 id="home-intro-h">{isHi ? 'पारदर्शी वैदिक मार्गदर्शन' : 'Classical Math, Modern Clarity'}</h2>
+            <div className="hn-intro-orn" aria-hidden="true">
+              <span className="ln" />
+              <HnLotusMark size={20} />
+              <span className="ln r" />
+            </div>
+          </div>
+          <div>
+            <p>
+              {isHi ? (
+                <><strong>वास्तुकार्ट टूल्स सूट</strong> लाहिड़ी (चित्रापक्ष) अयनांश, मानक खगोलीय सूत्र और पारंपरिक BPHS नियमों पर आधारित है। हर परिणाम के साथ उसका सटीक ज्योतिषीय या अंकशास्त्रीय आधार दिखाया जाता है।</>
+              ) : (
+                <>Every calculator on <strong>VastuCart</strong> runs deterministically on Lahiri (Chitrapaksha) sidereal math, classical BPHS rules, and transparent numerology sums—showing you the exact houses, planets, and numbers behind every answer.</>
+              )}
+            </p>
+            <p>
+              {isHi
+                ? 'आपके जन्म विवरण, नाम और घर के नक्शे कभी सर्वर पर सहेजे नहीं जाते। सभी मुख्य कैलकुलेटर हिंदी और अंग्रेज़ी दोनों में सदैव निशुल्क हैं।'
+                : 'Your birth details, names, and room layouts never leave your browser tab. Zero accounts, zero fear-based claims, and full English & Hindi parity across the suite.'}
+            </p>
+          </div>
+        </section>
+
+        {/* 4. Most-Used Flagship Calculators */}
+        <section className="hn-panel" aria-labelledby="home-feat-h">
+          <div className="hn-panel-h">
+            <h2 id="home-feat-h">
+              <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
+              <span>{isHi ? 'सर्वाधिक लोकप्रिय कैलकुलेटर' : 'Most-Used Flagship Calculators'}</span>
+            </h2>
+            <Link href="/tools" className="hn-panel-more">{isHi ? `सभी ${totalCount} टूल्स देखें →` : `View All ${totalCount} Tools →`}</Link>
+          </div>
+          <div className="hn-tool-grid">
+            {featuredCards.map((c, idx) => (
+              <Link
+                key={c.slug}
+                href={`/tools/${c.slug}`}
+                className={`hn-tool-card${idx === 0 ? ' hn-tool-card--obsidian' : ''}`}
               >
-                <summary className="cursor-pointer font-semibold text-deepteal-900 list-none flex items-start justify-between gap-4">
-                  <span className="text-base md:text-lg">{faq.question}</span>
-                  <ArrowRight
-                    className="w-5 h-5 text-deepteal-400 transition-transform group-open:rotate-90 flex-shrink-0 mt-1"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="text-gray-700 leading-relaxed mt-3">{faq.answer}</p>
-              </details>
+                <div className="hn-tool-media">
+                  <img src={c.imageSrc} alt={c.title} loading={idx < 3 ? 'eager' : 'lazy'} />
+                  <span className="hn-tool-cat-pill">{c.categoryLabel}</span>
+                </div>
+                <div className="hn-tool-body">
+                  <h3 className="hn-tool-title">{c.title}</h3>
+                  <p className="hn-tool-desc">{c.description}</p>
+                  <div className="hn-tool-foot">
+                    <span className="hn-tool-meta">{isHi ? 'निशुल्क · निजी' : 'Instant · Free'}</span>
+                    <span className="hn-tool-cta">{isHi ? 'खोलें →' : 'Open →'}</span>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Store CTA */}
-      <section className="py-12 bg-cream-50/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-warmaccent-50 to-warmaccent-100 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                {locale === 'en'
-                  ? 'Looking for Vastu Products?'
-                  : 'वास्तु उत्पाद खोज रहे हैं?'}
-              </h2>
-              <p className="text-gray-600">
-                {locale === 'en'
-                  ? 'Explore authentic yantras, gemstones, and spiritual items at our store.'
-                  : 'हमारे स्टोर पर प्रामाणिक यंत्र, रत्न और आध्यात्मिक वस्तुएं देखें।'}
-              </p>
-            </div>
-            <a
-              href="https://store.vastucart.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 px-6 py-3 bg-gradient-to-r from-warmaccent-500 to-warmaccent-600 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-shadow"
-            >
-              {locale === 'en' ? 'Visit VastuCart Store' : 'वास्तुकार्ट स्टोर देखें'}
-            </a>
+        {/* 5. Explore by Vedic Discipline */}
+        <section className="hn-panel" aria-labelledby="home-cat-h">
+          <div className="hn-panel-h">
+            <h2 id="home-cat-h">
+              <span style={{ color: '#b08d57', display: 'inline-flex' }}><HnLotusMark size={20} /></span>
+              <span>{isHi ? 'विधा अनुसार अन्वेषण करें' : 'Explore by Vedic Discipline'}</span>
+            </h2>
           </div>
-        </div>
-      </section>
+          <div className="hn-tool-grid hn-tool-grid--4">
+            {TOOL_CATEGORIES.map((cat) => (
+              <Link key={cat.id} href={toolCategoryPath(cat.id)} className="hn-cat-card">
+                <img src={CATEGORY_HERO_ART[cat.id]} alt={CATEGORY_NAMES[cat.id][locale]} loading="lazy" />
+                <div className="hn-cat-card-scrim" aria-hidden="true" />
+                <div className="hn-cat-card-body">
+                  <span className="hn-cat-card-count">{isHi ? `${catCount(cat.id)} टूल्स` : `${catCount(cat.id)} Live ${catCount(cat.id) === 1 ? 'Tool' : 'Tools'}`}</span>
+                  <h3 className="hn-cat-card-title">{CATEGORY_NAMES[cat.id][locale]}</h3>
+                  <p className="hn-cat-card-desc">{CATEGORY_DESCRIPTIONS[cat.id][locale]}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 6. Compact Consultations + Store Shelves (Zero Bloated Banners!) */}
+        <HomeEcosystemShowcase locale={locale} />
+
+        {/* 7. Methodology Band (No Disclaimer on Home!) */}
+        <section className="hn-cta-band" aria-labelledby="home-method-h">
+          <div>
+            <h2 id="home-method-h">{isHi ? 'हमारी गणना पद्धति और पारदर्शिता' : 'Our Classical Methodology & Standards'}</h2>
+            <p>
+              {isHi
+                ? 'प्रत्येक कैलकुलेटर पारंपरिक लाहिड़ी निरयण अयनांश, मानक खगोलीय सारणियों और संतुलित दोष-भंग नियमों का पालन करता है — बिना किसी भय या छिपे शुल्क के।'
+                : 'Every tool runs verified sidereal ephemeris math, classical BPHS rules, and balanced cancellation checks—written calmly in both English and Hindi.'}
+            </p>
+          </div>
+          <div className="hn-cta-acts">
+            <Link href="/about" className="hn-btn-gold">{isHi ? 'हमारे बारे में पढ़ें →' : 'About Our Standards →'}</Link>
+            <Link href="/authors/vastucart-editorial" className="hn-btn-ghost">{isHi ? 'संपादकीय प्रक्रिया' : 'Editorial Process'}</Link>
+          </div>
+        </section>
+      </div>
+
+      {/* 8. Unified Tool-Grade Heritage Noir FAQ Section (Matching FAQPage JSON-LD!) */}
+      <ToolFaqGuide
+        eyebrow={isHi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
+        heading={isHi ? 'वास्तुकार्ट के बारे में सामान्य प्रश्न' : 'Questions About VastuCart Tools'}
+        intro={
+          isHi
+            ? 'लाहिड़ी अयनांश, निशुल्क उपयोग, डेटा गोपनीयता और हिंदी-अंग्रेज़ी सटीकता से जुड़े प्रमुख प्रश्नों के स्पष्ट उत्तर।'
+            : 'Clear answers on accuracy, privacy, free forever access, classical methods, and Hindi support across every calculator.'
+        }
+        items={faqs.map((f) => ({ question: f.question, answer: f.answer }))}
+        helpCard={{
+          title: isHi ? 'कोई अन्य प्रश्न?' : 'Still Have a Question?',
+          description: isHi
+            ? 'हमारी टीम सामान्य सहायता, सुझाव या त्रुटि रिपोर्ट पर 1–2 कार्य दिवसों में उत्तर देती है।'
+            : 'Our team replies to support enquiries, corrections, and tool ideas within 1–2 business days.',
+          ctaLabel: isHi ? 'संपर्क करें' : 'Contact Support',
+          ctaHref: isHi ? '/hi/contact' : '/contact',
+        }}
+      />
     </div>
   );
 }

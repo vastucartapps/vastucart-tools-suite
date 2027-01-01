@@ -97,8 +97,9 @@ function explain(period: ActivePeriod, ties: Record<string, Tie[]>): BilingualTe
     return `${name(planet)[lang]} ${joinReasons(list, lang)}`;
   };
   const planets = period.mahadasha === period.antardasha ? [period.antardasha] : [period.antardasha, period.mahadasha];
-  const en = planets.map((p) => say(p, 'en')).join('. ');
-  const hi = planets.map((p) => say(p, 'hi')).join('। ');
+  const stripEnd = (s: string) => s.replace(/[.।]+$/, '').trim();
+  const en = planets.map((p) => stripEnd(say(p, 'en'))).join('. ');
+  const hi = planets.map((p) => stripEnd(say(p, 'hi'))).join('। ');
   return period.peak
     ? { en: `${en}. Jupiter and Saturn both support your marriage house in these months.`, hi: `${hi}। इन महीनों में गुरु और शनि दोनों आपके विवाह भाव का साथ देते हैं।` }
     : { en: `${en}. Jupiter and Saturn do not both support your marriage house here, so this period is weaker.`, hi: `${hi}। यहाँ गुरु और शनि दोनों एक साथ आपके विवाह भाव का साथ नहीं देते, इसलिए यह अवधि कमज़ोर है।` };

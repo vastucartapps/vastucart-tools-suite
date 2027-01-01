@@ -847,6 +847,15 @@ export default function BusinessNamePost({ locale }: BusinessNamePostProps) {
           </Link>
         </div>
       </section>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #102a21 0%, #173b2f 100%)', border: '1.5px solid #d4bd87', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(14,34,27,0.22)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Free Brand Numerology Tool</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Generate or Validate Your Business Name</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6eee9' }}>Check any existing brand name or generate up to 150 lucky suggestions tailored to your birth date and 15 industry profiles.</p>
+        <Link href="/tools/business-name" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#102a21', border: '1px solid #fff3d6' }}>
+          Open Business Name Calculator →
+        </Link>
+      </div>
     </article>
   );
 }

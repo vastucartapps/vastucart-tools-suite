@@ -423,7 +423,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     en: {
       lead: 'Your auspicious colours come from the planet that rules your numerology number, since each planet carries a colour in the classical system. The result is a small set of shades worth favouring in what you wear, what you paint and what you brand, and one or two worth using sparingly.',
       facts: [
-        { label: 'You give it', value: 'Your date of birth alone. The reading is numerological, so no birth time is needed.' },
+        { label: 'You give it', value: 'Your date of birth and full name. The reading is numerological, so no birth time is needed.' },
         { label: 'You get back', value: 'Colours that suit you, the ruling planet behind each, and where they help most: clothing, home or branding.' },
         { label: 'Worth knowing', value: 'A colour to use sparingly is not forbidden. It simply does not support you the way the others do.' },
       ],
@@ -431,7 +431,7 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
     hi: {
       lead: 'आपके शुभ रंग उस ग्रह से आते हैं जो आपके अंक का स्वामी है, क्योंकि शास्त्रीय पद्धति में हर ग्रह का अपना रंग है। परिणाम कुछ ऐसे रंग होते हैं जिन्हें वस्त्र, घर और ब्रांड में अपनाना चाहिए, और एक दो ऐसे जिनका प्रयोग कम रखना बेहतर है।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'केवल जन्म तिथि। गणना अंक ज्योतिष से होती है, जन्म समय आवश्यक नहीं।' },
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि और पूरा नाम। गणना अंक ज्योतिष से होती है, जन्म समय आवश्यक नहीं।' },
         { label: 'आपको क्या मिलता है', value: 'आपके अनुकूल रंग, हर रंग का स्वामी ग्रह, और कहां सबसे उपयोगी हैं: वस्त्र, घर या ब्रांड।' },
         { label: 'ध्यान रखें', value: 'कम प्रयोग वाला रंग वर्जित नहीं है। वह बस उतना सहायक नहीं होता जितने बाकी।' },
       ],
@@ -579,19 +579,19 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
 
   'destiny-number': {
     en: {
-      lead: 'Your destiny number, the bhagyank, is made by adding every digit of your full date of birth and reducing the total to one. Where the mulank describes how you go about things, the bhagyank describes where that tends to lead, which is why the two are read together rather than one instead of the other.',
+      lead: 'Your Destiny Number (also called the Expression Number) is calculated from every letter of your full birth name using the Pythagorean 1 to 9 chart, keeping Master Numbers 11, 22, and 33. It reveals your natural talents, expression style, core life goals, and suitable career directions.',
       facts: [
-        { label: 'You give it', value: 'Your full date of birth, day, month and year, since all three go into the total.' },
-        { label: 'You get back', value: 'Your bhagyank, the direction it describes, the work it suits, and how it reads alongside your mulank.' },
-        { label: 'Common mix-up', value: 'In Western numerology the destiny number is calculated from the name instead. The two are not the same thing.' },
+        { label: 'You give it', value: 'Your full legal name given at birth (first, middle, and last in English letters A to Z).' },
+        { label: 'You get back', value: 'Your Pythagorean Destiny Number, letter-by-letter breakdown, talents, challenges, traditional and modern careers.' },
+        { label: 'Common mix-up', value: 'Bhagyank uses your Date of Birth (see Life Path Number). Destiny Number uses your full birth name.' },
       ],
     },
     hi: {
-      lead: 'भाग्यांक आपकी पूरी जन्म तिथि के सभी अंकों को जोड़कर एक अंक पर लाने से बनता है। मूलांक बताता है कि आप कैसे चलते हैं, और भाग्यांक बताता है कि वह चाल प्रायः कहां ले जाती है, इसीलिए दोनों साथ पढ़े जाते हैं, एक के बदले दूसरा नहीं।',
+      lead: 'आपका डेस्टिनी नंबर (एक्सप्रेशन नंबर) आपके पूरे जन्म नाम के प्रत्येक अक्षर को पाइथागोरियन 1 से 9 चार्ट से जोड़कर और मास्टर अंक (11, 22, 33) सुरक्षित रखकर निकाला जाता है। यह आपकी प्राकृतिक प्रतिभाएँ, अभिव्यक्ति शैली, जीवन लक्ष्य और उपयुक्त करियर दिशा दर्शाता है।',
       facts: [
-        { label: 'आप क्या भरते हैं', value: 'पूरी जन्म तिथि, दिन, महीना और वर्ष, क्योंकि तीनों योग में जाते हैं।' },
-        { label: 'आपको क्या मिलता है', value: 'आपका भाग्यांक, उसकी दिशा, अनुकूल कार्य, और मूलांक के साथ उसका मेल।' },
-        { label: 'आम भ्रम', value: 'पाश्चात्य अंक ज्योतिष में यह अंक नाम से निकाला जाता है। दोनों एक नहीं हैं।' },
+        { label: 'आप क्या भरते हैं', value: 'जन्म के समय दिया गया आपका पूरा नाम (प्रथम, मध्य और अंतिम नाम, अंग्रेजी अक्षर A से Z में)।' },
+        { label: 'आपको क्या मिलता है', value: 'आपका पाइथागोरियन डेस्टिनी नंबर, अक्षर-दर-अक्षर गणना, प्रतिभाएँ, चुनौतियाँ, पारंपरिक और आधुनिक करियर।' },
+        { label: 'आम भ्रम', value: 'भाग्यांक पूरी जन्म तिथि से निकलता है (Life Path देखें), जबकि यहाँ डेस्टिनी नंबर आपके पूरे जन्म नाम से बनता है।' },
       ],
     },
   },
@@ -706,6 +706,546 @@ export const TOOL_TAKEAWAYS: Record<string, ToolTakeawayEntry> = {
         { label: 'आप क्या भरते हैं', value: 'जन्म की तारीख, समय और स्थान, ताकि पहले चंद्र राशि तय हो सके।' },
         { label: 'आपको क्या मिलता है', value: 'चल रही है या नहीं, कौन सा चरण, आरंभ और समाप्ति तिथि, उस चरण का फल और उपाय।' },
         { label: 'आम भ्रम', value: 'यह चंद्र राशि से गिनी जाती है, सूर्य राशि से नहीं, इसीलिए कई लोगों को गलत तिथियां बताई जाती हैं।' },
+      ],
+    },
+  },
+  'government-job': {
+    en: {
+      lead: 'This calculator reads the Sun, Saturn, Jupiter, Mars, the 10th house of office, and the 6th house of competitive exams from your sidereal chart. It indicates how strongly public service appears, ranks nine government service tracks, and lists favorable exam timing windows across the next ten years.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth, plus an optional target service track.' },
+        { label: 'You get back', value: 'Strong, some or few signs, ranked service tracks, and upcoming 10-year exam timing windows.' },
+        { label: 'Common mix-up', value: 'A chart shows supportive periods and inclinations, not guaranteed selection. Preparation and eligibility still decide.' },
+      ],
+    },
+    hi: {
+      lead: 'यह कैलकुलेटर आपकी कुंडली में सूर्य, शनि, गुरु, मंगल, दशम भाव और प्रतियोगी परीक्षाओं के छठे भाव का विश्लेषण करता है। यह सरकारी सेवा के संकेतों की शक्ति, नौ प्रमुख विभागों की उपयुक्तता और आगामी दस वर्षों की अनुकूल परीक्षा अवधियाँ दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान, साथ में वैकल्पिक लक्षित परीक्षा क्षेत्र।' },
+        { label: 'आपको क्या मिलता है', value: 'मजबूत, मध्यम या सीमित संकेत, विभाग रैंकिंग और आगामी 10-वर्षीय परीक्षा समय।' },
+        { label: 'आम भ्रम', value: 'कुंडली केवल अनुकूल समय और रुझान बताती है; चयन आपकी तैयारी और पात्रता पर निर्भर करता है।' },
+      ],
+    },
+  },
+  'antardasha-pratyantar-dates': {
+    en: {
+      lead: 'Antardasha and Pratyantar are the second and third layers inside a Vimshottari Mahadasha, narrowing a multi-year planetary chapter down to months and days. This calculator computes exact start and end dates for all three levels on any chosen date, plus your next twelve planetary shifts.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth, plus an optional lookup date (defaults to today).' },
+        { label: 'You get back', value: 'Running Mahadasha, Antardasha and Pratyantar, all nine sub-period rows, and twelve upcoming transitions.' },
+        { label: 'Common mix-up', value: 'Uses 365.25 days per year; other programs can differ by a few days, and birth-time errors shift dates further.' },
+      ],
+    },
+    hi: {
+      lead: 'अंतर्दशा और प्रत्यंतर दशा विंशोत्तरी महादशा के दूसरे और तीसरे स्तर हैं, जो वर्षों के बड़े चक्र को महीनों और दिनों तक सूक्ष्म बनाते हैं। यह कैलकुलेटर किसी भी चुनी गई तिथि पर तीनों स्तरों की सटीक तिथियाँ और अगले बारह परिवर्तन दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान, साथ में वैकल्पिक तिथि (डिफ़ॉल्ट: आज)।' },
+        { label: 'आपको क्या मिलता है', value: 'सक्रिय महादशा, अंतर्दशा व प्रत्यंतर, सभी नौ उप-अवधियाँ और अगले 12 परिवर्तन।' },
+        { label: 'आम भ्रम', value: 'गणना 365.25 दिन प्रति वर्ष पर आधारित है; जन्म समय में अंतर होने पर तिथियाँ बदल सकती हैं।' },
+      ],
+    },
+  },
+  'future-partner': {
+    en: {
+      lead: 'Traditional Vedic astrology reads the 7th house, its lord, Jupiter or Venus, and the D-9 Navamsa to describe partner temperament, likely background, compass direction, and meeting contexts. No face picture is ever shown, because no chart can give a name, a face, or a guaranteed date.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth, plus an optional reading focus (husband, wife, or both).' },
+        { label: 'You get back', value: 'Nature clues, likely work background, compass direction, meeting contexts, and Navamsa cross-check.' },
+        { label: 'Common mix-up', value: 'No chart can produce a real face, name, or fixed date; treat these strictly as traditional indications.' },
+      ],
+    },
+    hi: {
+      lead: 'वैदिक ज्योतिष सप्तम भाव, सप्तमेश, गुरु या शुक्र और नवमांश (D-9) के आधार पर जीवनसाथी के स्वभाव, कार्यक्षेत्र, दिशा और परिचय के संभावित माध्यम बताता है। यहाँ कभी भी कोई काल्पनिक चेहरा नहीं दिखाया जाता, क्योंकि कोई कुंडली नाम, चेहरा या निश्चित तिथि नहीं बता सकती।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान, साथ में वैकल्पिक प्राथमिकता।' },
+        { label: 'आपको क्या मिलता है', value: 'स्वभाव संकेत, संभावित कार्यक्षेत्र, दिशा, परिचय के माध्यम और नवमांश पुष्टि।' },
+        { label: 'आम भ्रम', value: 'कोई भी कुंडली किसी का नाम, चेहरा या पक्की तिथि नहीं दे सकती।' },
+      ],
+    },
+  },
+  'love-or-arranged-marriage': {
+    en: {
+      lead: 'This tool weighs classical chart indications for personal choice against signs of a family-arranged match by comparing the 5th, 7th, 2nd and 4th houses alongside Venus, Jupiter and Rahu. It returns one of four balanced verdicts with upcoming windows for heart and family conversations.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth for a sidereal whole-sign chart.' },
+        { label: 'You get back', value: 'One of four balanced outcomes, side-by-side sign lists, family agreement clues, and talk windows.' },
+        { label: 'Common mix-up', value: 'Chart signs are tendencies rather than orders. You and your family always make the decision.' },
+      ],
+    },
+    hi: {
+      lead: 'यह टूल पंचम, सप्तम, द्वितीय और चतुर्थ भाव तथा शुक्र, गुरु और राहु के आधार पर प्रेम विवाह और पारिवारिक अरेंज्ड विवाह दोनों पक्षों के संकेतों की तुलना करता है। यह चार संतुलित निष्कर्षों में से एक और संवाद के अनुकूल समय दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'चार में से एक संतुलित उत्तर, दोनों पक्षों की सूची, परिवार सहमति संकेत और संवाद समय।' },
+        { label: 'आम भ्रम', value: 'संकेत कोई अंतिम निर्णय नहीं होते; निर्णय सदैव आपका होता है।' },
+      ],
+    },
+  },
+  'mulank-bhagyank-namank': {
+    en: {
+      lead: 'Mulank comes from the day you were born, Bhagyank from your full birth date, and Namank from the letters of your English name using the Chaldean table. Seeing all three side by side makes their difference immediately clear, along with planetary friendship between each pair and your current personal year.',
+      facts: [
+        { label: 'You give it', value: 'Your birth date, plus your English name if you want Namank included.' },
+        { label: 'You get back', value: 'All three core numbers with planets, pair harmony, lucky colors and numbers, and this year’s cycle.' },
+        { label: 'Common mix-up', value: 'People often confuse Mulank (day only) with Bhagyank (full date); this tool separates all three visually.' },
+      ],
+    },
+    hi: {
+      lead: 'मूलांक आपके जन्म दिन से, भाग्यांक पूरी जन्म तिथि से और नामांक आपके अंग्रेज़ी नाम के अक्षरों (कैल्डियन तालिका) से निकलता है। तीनों को एक साथ देखने से उनका अंतर, आपसी ग्रह मैत्री, शुभ रंग और वर्तमान व्यक्तिगत वर्ष तुरंत स्पष्ट हो जाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'आपकी जन्म तिथि, और नामांक जानने के लिए वैकल्पिक अंग्रेज़ी नाम।' },
+        { label: 'आपको क्या मिलता है', value: 'तीनों अंक और ग्रह स्वामी, आपसी मित्रता, शुभ अंक-रंग और इस वर्ष का अंक।' },
+        { label: 'आम भ्रम', value: 'लोग अक्सर मूलांक और भाग्यांक को एक मान लेते हैं; यहाँ तीनों अलग-अलग स्पष्ट दिखते हैं।' },
+      ],
+    },
+  },
+  'personal-year': {
+    en: {
+      lead: 'Your Personal Year number runs from 1 to 9 and describes the main theme of a given calendar year inside your nine-year cycle. This calculator computes your chosen year, all twelve personal months, what to start now, and what to leave for later.',
+      facts: [
+        { label: 'You give it', value: 'Your birth date and the year you want to inspect.' },
+        { label: 'You get back', value: 'Personal Year number, all 12 personal months, Do and Leave-for-Later lists, and your 9-year cycle.' },
+        { label: 'Common mix-up', value: 'We count from 1 January while some traditions count from birthday to birthday, so the birthday month is marked clearly.' },
+      ],
+    },
+    hi: {
+      lead: 'पर्सनल ईयर 1 से 9 के बीच का वह अंक है जो आपके नौ वर्षीय चक्र में किसी वर्ष का मुख्य विषय बताता है। यह कैलकुलेटर चुने हुए वर्ष के सभी बारह व्यक्तिगत महीने, करने योग्य कार्य और नौ वर्षीय क्रम दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'आपकी जन्म तिथि और वह वर्ष जिसे आप देखना चाहते हैं।' },
+        { label: 'आपको क्या मिलता है', value: 'व्यक्तिगत वर्ष अंक, 12 व्यक्तिगत महीने, क्या करें सूची और पूरा 9-वर्षीय चक्र।' },
+        { label: 'आम भ्रम', value: 'हम 1 जनवरी से गिनते हैं और कुछ जन्मदिन से जन्मदिन तक; इसलिए जन्म माह स्पष्ट चिह्नित रहता है।' },
+      ],
+    },
+  },
+  'all-dosha-check': {
+    en: {
+      lead: 'This tool scans six common Vedic doshas in one calm reading: Manglik, Kaal Sarp, Pitra, Sade Sati, Guru Chandal, and Angarak. It separates cancelled from active indicators, avoids fear-based wording, and always highlights the strongest supportive features of your chart.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth for a sidereal whole-sign chart.' },
+        { label: 'You get back', value: 'A calm count out of 6, each indicator status, cancellation note, and up to three chart strengths.' },
+        { label: 'Common mix-up', value: 'Most charts show at least one common indicator. Nadi and Bhakoot doshas need two charts in Kundli Matching.' },
+      ],
+    },
+    hi: {
+      lead: 'यह टूल बिना किसी भय के एक साथ छह प्रमुख वैदिक दोष जाँचता है: मांगलिक, काल सर्प, पितृ, साढ़े साती, गुरु चांडाल और अंगारक। यह शांत और भंग संकेतों को अलग दिखाता है तथा हमेशा आपकी कुंडली की मजबूतियाँ उजागर करता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: '6 में से सक्रिय संख्या, प्रत्येक स्थिति, परिहार नोट और कुंडली के मजबूत पक्ष।' },
+        { label: 'आम भ्रम', value: 'नाड़ी व भकूट दोष के लिए दो कुंडलियाँ चाहिए, इसलिए वे कुंडली मिलान में जाँचे जाते हैं।' },
+      ],
+    },
+  },
+  'navamsa-chart': {
+    en: {
+      lead: 'The Navamsa (D-9) chart divides each zodiac sign into nine equal parts to reveal inner planetary strength and marriage harmony. This tool renders your D-1 Rashi and D-9 Navamsa side by side in North or South Indian style and highlights Vargottama planets.',
+      facts: [
+        { label: 'You give it', value: 'Exact date, time and place of birth, because D-9 rising changes about every 13 minutes.' },
+        { label: 'You get back', value: 'Side-by-side D-1 and D-9 charts, planet-by-planet sign shifts, and Vargottama highlights.' },
+        { label: 'Common mix-up', value: 'Always read the Navamsa together with the D-1 birth chart rather than judging it alone.' },
+      ],
+    },
+    hi: {
+      lead: 'नवमांश (D-9) कुंडली प्रत्येक राशि को नौ समान अंशों में बाँटकर ग्रहों का आंतरिक बल और वैवाहिक सामंजस्य दिखाती है। यह टूल आपकी D-1 और D-9 कुंडली साथ-साथ दिखाता है और वर्गोत्तम ग्रहों को चिह्नित करता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'सटीक जन्म तिथि, समय और स्थान, क्योंकि नवमांश लग्न लगभग हर 13 मिनट में बदलता है।' },
+        { label: 'आपको क्या मिलता है', value: 'D-1 व D-9 चार्ट तुलना, ग्रह परिवर्तन सूची और वर्गोत्तम ग्रह पहचान।' },
+        { label: 'आम भ्रम', value: 'नवमांश को हमेशा जन्म कुंडली (D-1) के साथ पढ़ा जाता है, अकेले नहीं।' },
+      ],
+    },
+  },
+  'ishta-devata': {
+    en: {
+      lead: 'Following the four-step Jaimini Karakamsa method, this tool traces your Atmakaraka into the Navamsa chart and reads the 12th sign from Karakamsa to indicate your traditional Ishta Devata. It presents a mantra, day, offering, and a calm five-minute daily practice.',
+      facts: [
+        { label: 'You give it', value: 'Exact date, time and place of birth to fix your Atmakaraka and Navamsa.' },
+        { label: 'You get back', value: 'The 4-step Karakamsa path, deity guidance, mantra, traditional day, and a simple free daily practice.' },
+        { label: 'Common mix-up', value: 'Kul Devata is a separate family tradition, and your own sincere devotion always comes first.' },
+      ],
+    },
+    hi: {
+      lead: 'चार चरणीय जैमिनी कारकांश विधि से यह टूल आपके आत्मकारक की नवमांश राशि और उससे 12वें भाव को देखकर पारंपरिक इष्ट देवता का संकेत देता है। साथ में मंत्र, पूजन वार, अर्पण और पाँच मिनट की शांत दैनिक साधना दी जाती है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'सटीक जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: '4-चरणीय मार्ग, देवता मार्गदर्शन, मंत्र, शुभ वार और सरल दैनिक साधना।' },
+        { label: 'आम भ्रम', value: 'कुल देवता एक अलग पारिवारिक परंपरा है और आपकी अपनी श्रद्धा सदैव सर्वोपरि रहती है।' },
+      ],
+    },
+  },
+  'atmakaraka-darakaraka': {
+    en: {
+      lead: 'In Jaimini astrology, planets are ranked from highest to lowest degree inside their sign to assign life roles such as Atmakaraka (soul), Amatyakaraka (work), and Darakaraka (spouse). You can switch between the 7-karaka and 8-karaka schools directly on your result page.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth, plus a choice of 7-karaka or 8-karaka school.' },
+        { label: 'You get back', value: 'Every karaka ranked on a 0 to 30 degree scale, Karakamsa sign, and a close-degree warning if under 0.1 degree.' },
+        { label: 'Common mix-up', value: 'In the 8-karaka school Rahu moves backward, so its effective degree is counted as 30 minus its sign degree.' },
+      ],
+    },
+    hi: {
+      lead: 'जैमिनी ज्योतिष में ग्रहों को राशि के भीतर के अंश के आधार पर क्रमबद्ध करके आत्मकारक (आत्मा), अमात्यकारक (कर्म) और दाराकारक (जीवनसाथी) जैसी भूमिकाएँ दी जाती हैं। परिणाम पृष्ठ पर आप 7 और 8 कारक परंपरा तुरंत बदल सकते हैं।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान, साथ में 7 या 8 कारक विकल्प।' },
+        { label: 'आपको क्या मिलता है', value: '0 से 30 अंश पैमाने पर सभी कारक, कारकांश राशि और निकट अंश चेतावनी।' },
+        { label: 'आम भ्रम', value: '8 कारक परंपरा में राहु उल्टा चलता है, इसलिए उसका प्रभावी अंश 30 में से घटाकर गिना जाता है।' },
+      ],
+    },
+  },
+  'foreign-settlement': {
+    en: {
+      lead: 'This calculator reads the 12th house of distant lands, the 9th house of long travel, the 4th house of home roots, and Rahu or Saturn ties to show whether your chart leans toward study, work, business, or longer stays abroad across the next ten years.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth, plus the aim you have in mind.' },
+        { label: 'You get back', value: 'Signs for going vs staying near home, ranked aims, a general compass direction, and 10-year dasha windows.' },
+        { label: 'Common mix-up', value: 'No chart names a country or replaces visa rules, which depend on eligibility and documents.' },
+      ],
+    },
+    hi: {
+      lead: 'यह कैलकुलेटर 12वें विदेश भाव, 9वें लंबी यात्रा भाव, 4थे गृह भाव और राहु व शनि के संबंधों से आगामी दस वर्षों में शिक्षा, नौकरी, व्यापार या प्रवास के संकेत दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय, स्थान और यात्रा का उद्देश्य।' },
+        { label: 'आपको क्या मिलता है', value: 'विदेश बनाम स्वदेश के संकेत, उद्देश्यों का क्रम, सामान्य दिशा और 10-वर्षीय दशा अवधियाँ।' },
+        { label: 'आम भ्रम', value: 'कोई भी कुंडली देश का नाम या वीज़ा की गारंटी नहीं देती, क्योंकि वीज़ा नियमों और दस्तावेज़ों पर निर्भर करता है।' },
+      ],
+    },
+  },
+  'rudraksha-finder': {
+    en: {
+      lead: 'Find the traditional Rudraksha mukhi that aligns with your birth chart lords or with a chosen life intention such as peace of mind, study, career, or devotion. Each reading includes deity details, wearing day, mantra, care steps, and laboratory certificate checks.',
+      facts: [
+        { label: 'You give it', value: 'Either your birth details or one purpose such as focus, courage, peace, or family harmony.' },
+        { label: 'You get back', value: 'Recommended mukhi bead, companion options, mantra in both scripts, care tips, and real-bead checks.' },
+        { label: 'Common mix-up', value: 'Rudraksha belongs to belief and tradition and is never a substitute for medical treatment.' },
+      ],
+    },
+    hi: {
+      lead: 'यह टूल आपकी जन्म कुंडली के प्रमुख ग्रहों या आपके उद्देश्य जैसे शांति, अध्ययन, करियर या साधना के आधार पर उपयुक्त रुद्राक्ष मुखी बताता है। साथ में देवता, मंत्र, धारण विधि, देखभाल और असली की पहचान दी जाती है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म विवरण या शांति, शिक्षा, करियर जैसा कोई एक उद्देश्य।' },
+        { label: 'आपको क्या मिलता है', value: 'सुझावित मुखी, 3 सहायक विकल्प, दोनों लिपियों में मंत्र और लैब प्रमाणपत्र जांच।' },
+        { label: 'आम भ्रम', value: 'रुद्राक्ष आस्था और परंपरा का विषय है, यह किसी बीमारी का इलाज नहीं करता।' },
+      ],
+    },
+  },
+  'children-timing': {
+    en: {
+      lead: 'Reads the 5th house, Jupiter, and the Saptamsa (D-7) chart alongside Vimshottari dasha cycles over the next seven years to highlight gentle supportive periods in respectful language. Adding a partner marks periods that support both charts together.',
+      facts: [
+        { label: 'You give it', value: 'Birth details, plus optional partner birth details to check shared periods.' },
+        { label: 'You get back', value: 'Supportive 7-year periods, a plain 5th-house and Jupiter overview, and a D-7 harmony note.' },
+        { label: 'Common mix-up', value: 'This tool never tells the sex of a baby, health status, or number of children. Always consult a doctor for medical care.' },
+      ],
+    },
+    hi: {
+      lead: 'पंचम भाव, गुरु और सप्तमांश (D-7) के आधार पर यह टूल अगले सात वर्षों के सौम्य व अनुकूल चरण मर्यादित भाषा में दिखाता है। जीवनसाथी का विवरण जोड़ने पर दोनों के लिए साझा समय अलग से चिह्नित होता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म विवरण, और चाहें तो जीवनसाथी का जन्म विवरण।' },
+        { label: 'आपको क्या मिलता है', value: '7-वर्षीय अनुकूल अवधियाँ, पंचम भाव व गुरु परिचय और D-7 सामंजस्य।' },
+        { label: 'आम भ्रम', value: 'यह टूल कभी भी शिशु का लिंग, स्वास्थ्य या संख्या नहीं बताता। चिकित्सीय सलाह हेतु डॉक्टर से मिलें।' },
+      ],
+    },
+  },
+  'own-house-property': {
+    en: {
+      lead: 'Checks your 4th house, its lord, Mars (land significator), and active dasha periods across ages 21 to 80 to outline supportive windows for buying a flat or house, building, purchasing land, or selling property over the next ten years.',
+      facts: [
+        { label: 'You give it', value: 'Birth details and your property goal such as buying, building, land, or selling.' },
+        { label: 'You get back', value: 'Strength outlook, pro vs care lists, funding-route hints, 10-year periods, and links to Vastu checks.' },
+        { label: 'Common mix-up', value: 'Always verify title papers, loans, and pricing with qualified legal and financial advisors.' },
+      ],
+    },
+    hi: {
+      lead: 'चतुर्थ भाव, चतुर्थेश, मंगल और विंशोत्तरी दशा से यह कैलकुलेटर अगले दस वर्षों में फ्लैट या घर खरीदने, निर्माण, भूमि क्रय या बिक्री की अनुकूल अवधियाँ और धन स्रोत का रुझान दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म विवरण और खरीद, निर्माण, भूमि या बिक्री की योजना।' },
+        { label: 'आपको क्या मिलता है', value: 'पक्ष व सावधानी सूचियाँ, ऋण या स्व-प्रयास संकेत और 10-वर्षीय अवधियाँ।' },
+        { label: 'आम भ्रम', value: 'कागजात, ऋण और मूल्य की जांच सदैव योग्य कानूनी व वित्तीय विशेषज्ञों से कराएँ।' },
+      ],
+    },
+  },
+  'gochar-transits': {
+    en: {
+      lead: 'Computes real Lahiri sidereal positions and daily planetary speeds on any date from one year ago to ten years ahead, measuring every planet relative to your natal Moon sign and Lagna alongside upcoming 12-month sign changes and Sade Sati state.',
+      facts: [
+        { label: 'You give it', value: 'Birth details and the transit date you want to inspect.' },
+        { label: 'You get back', value: 'Spotlight on Saturn, Jupiter, Rahu and Ketu, a full 9-planet table with retrograde flags, and coming sign ingresses.' },
+        { label: 'Common mix-up', value: 'Transits work together with your natal Vimshottari dasha rather than overriding the whole birth chart.' },
+      ],
+    },
+    hi: {
+      lead: 'लाहिड़ी अयनांश पर वास्तविक खगोलीय स्थिति और गति निकालकर यह टूल किसी भी तिथि पर सभी नौ ग्रहों का गोचर आपकी चंद्र राशि व लग्न से दिखाता है, साथ में वक्री स्थिति, साढ़ेसाती और आगामी 12 माह के राशि परिवर्तन।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म विवरण और देखने योग्य गोचर तिथि।' },
+        { label: 'आपको क्या मिलता है', value: 'शनि, गुरु, राहु व केतु का विवरण, सभी 9 ग्रह और आगामी राशि परिवर्तन तिथियाँ।' },
+        { label: 'आम भ्रम', value: 'गोचर को जन्म कुंडली की दशा के साथ मिलाकर पढ़ना ही सटीक परंपरा है।' },
+      ],
+    },
+  },
+  'soul-urge-personality': {
+    en: {
+      lead: 'Splits your full birth name under the Pythagorean 1 to 9 system into inner vowels (Soul Urge) and outer consonants (Personality), while showing your Expression total, missing Karmic Lessons, calm Karmic Debt readings (13, 14, 16, 19), and Hidden Passion.',
+      facts: [
+        { label: 'You give it', value: 'Your full birth name in English letters, plus optional birth date for date-based karmic checks.' },
+        { label: 'You get back', value: 'Core triad totals, vowel and consonant letter breakdown, missing digits, and karmic tasks framed calmly.' },
+        { label: 'Common mix-up', value: 'Karmic debt numbers are read in tradition as lessons of patience and balance, never as punishment.' },
+      ],
+    },
+    hi: {
+      lead: 'पाइथागोरियन 1 से 9 सारणी से यह कैलकुलेटर आपके पूरे नाम को स्वर (सोल अर्ज) और व्यंजन (व्यक्तित्व) में बाँटकर एक्सप्रेशन अंक, अनुपस्थित कर्मिक पाठ, कर्मिक ऋण (13, 14, 16, 19) और हिडन पैशन दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'अंग्रेज़ी अक्षरों में पूरा जन्म नाम और वैकल्पिक जन्म तिथि।' },
+        { label: 'आपको क्या मिलता है', value: 'स्वर व व्यंजन विभाजन, मुख्य त्रय अंक, अनुपस्थित अंक और शांत कर्मिक व्याख्या।' },
+        { label: 'आम भ्रम', value: 'कर्मिक ऋण अंक किसी दंड का नहीं बल्कि धैर्य व संतुलन के अभ्यास का संकेत होते हैं।' },
+      ],
+    },
+  },
+  'home-vastu-score': {
+    en: {
+      lead: 'Evaluates your home across eight key rooms plus Brahmasthan openness and North-East clarity, scoring only the rooms you answer fairly so unknown spaces never penalize your total. Swap any room direction directly on the result page to watch your score update live.',
+      facts: [
+        { label: 'You give it', value: 'Home type, main door direction, at least two more rooms, and center or North-East status.' },
+        { label: 'You get back', value: 'Points earned out of answered rooms, top three non-destructive remedies, and live room-by-room recalculation.' },
+        { label: 'Common mix-up', value: 'First-line Vastu improvements focus on light, clutter, and placement rather than breaking walls.' },
+      ],
+    },
+    hi: {
+      lead: 'यह टूल आठ मुख्य कक्षों, केंद्र (ब्रह्मस्थान) के खुलेपन और ईशान कोण की स्वच्छता से पूरे घर का निष्पक्ष वास्तु स्कोर निकालता है। परिणाम पृष्ठ पर दिशा बदलकर तुरंत नया स्कोर देखा जा सकता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'घर का प्रकार, मुख्य द्वार और कम से कम दो अन्य कक्षों की दिशा।' },
+        { label: 'आपको क्या मिलता है', value: 'निष्पक्ष स्कोर, बिना तोड़-फोड़ के 3 सरल उपाय और लाइव दिशा तुलना।' },
+        { label: 'आम भ्रम', value: 'पता नहीं विकल्प स्कोर नहीं गिराता और प्राथमिक सुधार हमेशा सरल व निशुल्क रखे जाते हैं।' },
+      ],
+    },
+  },
+  'vastu-compass': {
+    en: {
+      lead: 'Measures the exact degree direction of a main door, room, plot, bed, or desk using either your phone direction sensor on request or manual degrees from 0 to 359. Toggle between 8 classical directions and 16 divisions, with automatic 3-degree boundary alerts.',
+      facts: [
+        { label: 'You give it', value: 'What you are measuring plus a manual degree, slider position, or optional phone compass reading.' },
+        { label: 'You get back', value: 'Zone name in English and Hindi, deity, planet, element, colors, best uses, and boundary cautions.' },
+        { label: 'Common mix-up', value: 'Metal frames, magnets, and lifts can skew phone sensors by several degrees, so confirm with three readings.' },
+      ],
+    },
+    hi: {
+      lead: 'मुख्य द्वार, कक्ष, प्लॉट, पलंग या मेज़ की सटीक दिशा 0 से 359 डिग्री में फ़ोन सेंसर या हाथ से मापें। 8 और 16 दिशा विभाजन बदलने के साथ यह टूल 3 डिग्री की सीमा संधि पर तुरंत चेतावनी भी देता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'मापन वस्तु और फ़ोन कम्पास या मैनुअल डिग्री।' },
+        { label: 'आपको क्या मिलता है', value: 'दिशा का नाम, स्वामी देव, ग्रह, तत्व, शुभ रंग और सर्वोत्तम उपयोग।' },
+        { label: 'आम भ्रम', value: 'धातु, चुंबक या लिफ़्ट के पास फ़ोन कम्पास भटक सकता है, इसलिए तीन बार रीडिंग लें।' },
+      ],
+    },
+  },
+  'birth-panchang': {
+    en: {
+      lead: 'Builds the Vedic almanac of your exact birth moment using Lahiri sidereal longitudes and NOAA local sunrise equations, listing all five limbs, Moon illumination, Vikram Samvat, Shaka year, and your upcoming five tithi birthdays with calendar download.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth for accurate sunrise and weekday checks.' },
+        { label: 'You get back', value: 'Tithi, Vara, Nakshatra with pada, Yoga, Karana, lunar month, Samvat years and 5 tithi birthday dates.' },
+        { label: 'Common mix-up', value: 'The Vedic weekday changes at local sunrise rather than midnight, so early-morning births follow the prior day.' },
+      ],
+    },
+    hi: {
+      lead: 'लाहिड़ी निरयण अयनांश और स्थानीय सूर्योदय गणना से यह टूल आपके जन्म क्षण के पाँचों पंचांग अंग, चंद्र कला, विक्रम व शक संवत और अगले 5 वर्षों की तिथि वर्षगाँठ तैयार करता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'सटीक सूर्योदय और वैदिक वार जाँच के लिए जन्म तिथि, समय व स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'तिथि, वार, नक्षत्र पद, योग, करण, चंद्र मास, संवत और 5 तिथि जन्मदिन।' },
+        { label: 'आम भ्रम', value: 'वैदिक वार मध्यरात्रि के बजाय स्थानीय सूर्योदय पर बदलता है।' },
+      ],
+    },
+  },
+  'naam-rashi': {
+    en: {
+      lead: 'Maps your first name opening sound across all 108 classical Avakahada syllables when exact birth time is unavailable, displaying your Naam Rashi, Nakshatra, Pada, ruling planet, element, lucky color, and every sibling sound in the same sign.',
+      facts: [
+        { label: 'You give it', value: 'Your first name in English or Hindi letters plus confirmation of the exact opening sound.' },
+        { label: 'You get back', value: 'Naam Rashi, birth star and pada, all 9 sign syllables, element, day, color and lucky number.' },
+        { label: 'Common mix-up', value: 'Naam Rashi applies best when a name was traditionally chosen from the birth star; otherwise use Birth Moon Sign.' },
+      ],
+    },
+    hi: {
+      lead: 'जन्म समय ज्ञात न होने पर यह टूल आपके नाम की प्रथम ध्वनि का मिलान सभी 108 अवकहड़ा अक्षरों से करता है और नाम राशि, नक्षत्र, पद, स्वामी ग्रह, तत्व, शुभ रंग व राशि के अन्य सभी अक्षर दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'हिंदी या अंग्रेज़ी में नाम और उसकी सटीक प्रथम ध्वनि।' },
+        { label: 'आपको क्या मिलता है', value: 'नाम राशि, नक्षत्र व पद, राशि के सभी 9 अक्षर, तत्व, दिन व शुभ अंक।' },
+        { label: 'आम भ्रम', value: 'जन्म विवरण ज्ञात होने पर नाम राशि के स्थान पर जन्म चंद्र राशि ही प्राथमिक मानी जाती है।' },
+      ],
+    },
+  },
+  'divisional-charts': {
+    en: {
+      lead: 'Subdivides each 30-degree sidereal sign under classical Parashara rules to render all sixteen Shodashvarga charts from D1 Rashi and D9 Navamsa through D60 Shastiamsa, highlighting Vargottama stability and offering side-by-side chart comparison.',
+      facts: [
+        { label: 'You give it', value: 'Exact birth date, minute-accurate birth time and place of birth.' },
+        { label: 'You get back', value: 'All 16 divisional sign tables, Vargottama flags, time-sensitivity warning and side-by-side comparison.' },
+        { label: 'Common mix-up', value: 'Higher vargas such as D24 to D60 shift rapidly, so a rounded birth time can change the rising sign.' },
+      ],
+    },
+    hi: {
+      lead: 'पाराशरी नियमों के अनुसार प्रत्येक 30 अंश की राशि को विभाजित कर यह टूल D1 राशि से D60 षष्ट्यंश तक सभी 16 वर्ग कुंडलियाँ, वर्गोत्तम स्थिति और दो वर्गों की तुलना एक साथ दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'मिनट तक सटीक जन्म समय, तिथि और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'सभी 16 वर्ग सारणियाँ, वर्गोत्तम संकेत और तुलनात्मक दृश्य।' },
+        { label: 'आम भ्रम', value: 'D24 से D60 जैसे सूक्ष्म वर्ग कुछ ही मिनटों में बदल जाते हैं।' },
+      ],
+    },
+  },
+  'special-lagnas': {
+    en: {
+      lead: 'Computes the six classical special ascendants (Arudha, Upapada, Hora, Ghati, Bhava and Shree Lagna) from local sunrise and Moon nakshatra progress, alongside all twelve Jaimini Arudha Padas (A1 to A12) using the classical reflection exception.',
+      facts: [
+        { label: 'You give it', value: 'Birth date, time and place for exact sunrise offset calculation.' },
+        { label: 'You get back', value: 'All 6 special lagnas with lords and meanings, plus the complete A1 to A12 pada grid.' },
+        { label: 'Common mix-up', value: 'When an Arudha falls in the 1st or 7th sign from its house, classical Jaimini rules shift it by ten signs.' },
+      ],
+    },
+    hi: {
+      lead: 'स्थानीय सूर्योदय और चंद्र नक्षत्र अंश के आधार पर यह टूल छह विशेष लग्न (आरूढ़, उपपद, होरा, घटी, भाव व श्री लग्न) और जैमिनी अपवाद नियम सहित सभी 12 आरूढ़ पद (A1 से A12) निकालता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'सटीक सूर्योदय अंतर के लिए जन्म तिथि, समय व स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'सभी 6 विशेष लग्न, उनके स्वामी और 12 आरूढ़ पदों की तालिका।' },
+        { label: 'आम भ्रम', value: 'जब आरूढ़ उसी या सातवें भाव में आता है तो शास्त्रीय नियम से दसवाँ स्थान लिया जाता है।' },
+      ],
+    },
+  },
+  ashtakavarga: {
+    en: {
+      lead: 'Applies classical BPHS bindu contribution tables before reductions to generate Sarvashtakavarga points across all twelve signs (always totaling exactly 337) and lets you switch to each of the seven Bhinnashtakavarga planet heat maps.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth.' },
+        { label: 'You get back', value: 'SAV 337-point heat map by house, strongest and weakest house, and all 7 planet BAV tables.' },
+        { label: 'Common mix-up', value: 'Scores of 30 or more show strong natural support, 25 to 29 are steady average, and below 25 calls for patience.' },
+      ],
+    },
+    hi: {
+      lead: 'शास्त्रीय बृहत्पाराशर होराशास्त्र बिंदु सारणियों से यह टूल बारहों भावों का सर्वाष्टकवर्ग (सदैव कुल 337 बिंदु) और सातों ग्रहों का भिन्नाष्टकवर्ग हीटमैप दिखाता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'सर्वाष्टकवर्ग के 337 बिंदु, सबसे प्रबल व कमजोर भाव और 7 ग्रहों की सारणी।' },
+        { label: 'आम भ्रम', value: '30 या अधिक बिंदु प्रबल सहयोग और 25 से कम बिंदु अधिक प्रयास दर्शाते हैं।' },
+      ],
+    },
+  },
+  shadbala: {
+    en: {
+      lead: 'Presents the seven classical planets (Sun through Saturn) alongside their verified sidereal dignities, combustion flags and required BPHS minimum rupa thresholds. Full six-fold rupa sub-component totals are logged transparently for calibration.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth.' },
+        { label: 'You get back', value: 'Live planetary dignity, combustion status, strength band and exact required rupa benchmarks.' },
+        { label: 'Common mix-up', value: 'Rahu and Ketu are not assigned classical Shadbala values in the Parashara tradition.' },
+      ],
+    },
+    hi: {
+      lead: 'सूर्य से शनि तक सातों पारंपरिक ग्रहों की वास्तविक गरिमा, अस्त स्थिति और BPHS न्यूनतम रुप मानकों की तुलना दिखाता है। छह-स्तरीय उप-सूत्र अगली कैलिब्रेशन रिलीज़ हेतु पंजीकृत हैं।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'ग्रहों की गरिमा, अस्त स्थिति, बल वर्ग और मानक रुप आवश्यकता।' },
+        { label: 'आम भ्रम', value: 'पारंपरिक षड्बल में राहु और केतु की गणना नहीं की जाती।' },
+      ],
+    },
+  },
+  varshphal: {
+    en: {
+      lead: 'Tracks your annual Tajika Muntha sign, house from birth Lagna, and governing year lord across past, current, and upcoming birthday years without health forecasts or fear-based claims. Solar-return aspects and Mudda dasha are queued for backend calibration.',
+      facts: [
+        { label: 'You give it', value: 'Birth date, time and place, then toggle any year right on the result page.' },
+        { label: 'You get back', value: 'Muntha sign, house number, year lord and multi-year comparison.' },
+        { label: 'Common mix-up', value: 'Varshphal reads from birthday to birthday rather than January 1 like the Personal Year cycle.' },
+      ],
+    },
+    hi: {
+      lead: 'जन्मदिन से अगले जन्मदिन तक की वार्षिक ताजिक मुंथा राशि, भाव और वर्ष स्वामी ग्रह की गणना दिखाता है। इसमें कोई स्वास्थ्य या भय आधारित भविष्यवाणी नहीं होती।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म विवरण, और परिणाम पृष्ठ पर किसी भी वर्ष की तुलना।' },
+        { label: 'आपको क्या मिलता है', value: 'मुंथा राशि, भाव संख्या, स्वामी ग्रह और बहु-वर्षीय चयन।' },
+        { label: 'आम भ्रम', value: 'वर्षफल 1 जनवरी के बजाय जन्मदिन से जन्मदिन तक गिना जाता है।' },
+      ],
+    },
+  },
+  'kp-chart': {
+    en: {
+      lead: 'Provides a calm Krishnamurti Paddhati study table listing exact sidereal longitudes and Nakshatra Star Lords across all nine planets, with transparent notes marking Placidus cusps and sub-sub lord tables for calibration.',
+      facts: [
+        { label: 'You give it', value: 'Exact birth date, time and place within 66 degrees latitude.' },
+        { label: 'You get back', value: 'Ascendant degree and all 9 planets paired with their sign and star lords.' },
+        { label: 'Common mix-up', value: 'KP uses Placidus house cusps and KP ayanamsa, so placements may naturally differ from your Kundli.' },
+      ],
+    },
+    hi: {
+      lead: 'कृष्णमूर्ति पद्धति के अध्ययन हेतु सभी नौ ग्रहों के अंश और नक्षत्र स्वामी की शांत तालिका दिखाता है। प्लेसीडस भाव कस्प और उप-स्वामी कैलिब्रेशन हेतु दर्ज हैं।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: '66 अंश अक्षांश के भीतर सटीक जन्म तिथि, समय व स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'लग्न अंश व सभी 9 ग्रहों के राशि और नक्षत्र स्वामी।' },
+        { label: 'आम भ्रम', value: 'केपी पद्धति और जन्म कुंडली के भाव अलग दिखना सामान्य है, यह त्रुटि नहीं।' },
+      ],
+    },
+  },
+  prashna: {
+    en: {
+      lead: 'Offers a quiet, ethical moment-chart reading based on the sky when one sincere question is held, requiring zero birth details. Sensitive topics including illness, pregnancy, baby gender, gambling, and legal verdicts are respectfully blocked.',
+      facts: [
+        { label: 'You give it', value: 'A question topic, your current city, and an optional private note kept only in your browser.' },
+        { label: 'You get back', value: 'A calm sky signal (Likely Yes, With Delay, or Not Clear) with planetary references.' },
+        { label: 'Common mix-up', value: 'Tradition advises asking the same question only once rather than repeating until the answer pleases.' },
+      ],
+    },
+    hi: {
+      lead: 'बिना जन्म विवरण के वर्तमान क्षण के आकाश से एक शांत प्रश्न का संतुलित दृष्टिकोण देता है। स्वास्थ्य, गर्भावस्था, शिशु लिंग, सट्टा या न्यायालय के निर्णय से जुड़े प्रश्न सुरक्षित रूप से अस्वीकार किए जाते हैं।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'प्रश्न विषय, वर्तमान शहर और वैकल्पिक निजी नोट।' },
+        { label: 'आपको क्या मिलता है', value: 'शांत क्षणिक संकेत और चंद्र-गुरु-सूर्य की वर्तमान स्थिति।' },
+        { label: 'आम भ्रम', value: 'एक ही प्रश्न को बार-बार न पूछने की परंपरा है।' },
+      ],
+    },
+  },
+  'lal-kitab': {
+    en: {
+      lead: 'Maps your natal planets into the fixed Aries-based house frame of the Red Book tradition and pairs them exclusively with safe, free, everyday practices that never harm people, animals, water, or property.',
+      facts: [
+        { label: 'You give it', value: 'Date, time and place of birth.' },
+        { label: 'You get back', value: 'Fixed 1 to 12 house table for all 9 planets and trackable safe daily habits.' },
+        { label: 'Common mix-up', value: 'Lal Kitab differs structurally from Parashari Kundli, so house interpretations can vary.' },
+      ],
+    },
+    hi: {
+      lead: 'लाल किताब की स्थिर भाव पद्धति में सभी 9 ग्रहों की स्थिति दिखाता है और केवल सुरक्षित, निशुल्क एवं सात्विक दैनिक उपाय सुझाता है जिनसे किसी जीव, जल या संपत्ति को हानि न हो।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'जन्म तिथि, समय और स्थान।' },
+        { label: 'आपको क्या मिलता है', value: 'स्थिर 1 से 12 भाव सारणी और सुरक्षित दैनिक उपाय सूची।' },
+        { label: 'आम भ्रम', value: 'लाल किताब और वैदिक कुंडली के नियम भिन्न होते हैं।' },
+      ],
+    },
+  },
+  'plot-shape-vastu': {
+    en: {
+      lead: 'Scores residential, commercial, and industrial plots across eight traditional shapes, road facing, length-to-width ratio, and corner extensions with a live SVG diagram before purchase or construction begins.',
+      facts: [
+        { label: 'You give it', value: 'Plot shape, facing direction, intended use, and optional dimensions or corner shape.' },
+        { label: 'You get back', value: 'Overall score, live SVG shape drawing, criterion-by-criterion rationale and pre-purchase checklist.' },
+        { label: 'Common mix-up', value: 'Always verify legal title, approvals, road width, and soil testing with qualified professionals first.' },
+      ],
+    },
+    hi: {
+      lead: 'खरीदने या निर्माण से पहले आठ पारंपरिक आकारों, सड़क दिशा, लंबाई:चौड़ाई अनुपात और कोनों के आधार पर प्लॉट का वास्तु स्कोर और लाइव SVG आरेख तैयार करता है।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: 'भूखंड का आकार, दिशा, उपयोग और वैकल्पिक माप।' },
+        { label: 'आपको क्या मिलता है', value: 'कुल प्रतिशत स्कोर, लाइव आरेख और सावधानी बिंदु।' },
+        { label: 'आम भ्रम', value: 'कागजात, नक्शा स्वीकृति व मिट्टी जाँच हमेशा योग्य विशेषज्ञ से कराएँ।' },
+      ],
+    },
+  },
+  'floor-plan-check': {
+    en: {
+      lead: 'Lets you place main door, kitchen, bedroom, pooja, study, living room, and toilet markers directly onto a 9-zone Vastu grid inside your browser, scoring every placed room live through the Room Advisor engine with zero file uploads.',
+      facts: [
+        { label: 'You give it', value: 'Room placements clicked onto the 9-zone NW to SE grid.' },
+        { label: 'You get back', value: 'Overall percentage score, per-room suitability meters and calm placement reasoning.' },
+        { label: 'Common mix-up', value: 'Rooms are placed directly by you without guesswork, and structural changes always deserve an on-site review.' },
+      ],
+    },
+    hi: {
+      lead: 'बिना कोई फ़ाइल अपलोड किए सीधे ब्राउज़र में 9-क्षेत्र वास्तु ग्रिड पर मुख्य द्वार, रसोई, शयनकक्ष, पूजा व शौचालय रखकर तुरंत स्कोर और कक्ष-वार सुझाव प्राप्त करें।',
+      facts: [
+        { label: 'आप क्या भरते हैं', value: '9-दिशा ग्रिड पर कक्षों का स्थान चयन।' },
+        { label: 'आपको क्या मिलता है', value: 'कुल वास्तु स्कोर, प्रत्येक कक्ष की अनुकूलता और सुधार संकेत।' },
+        { label: 'आम भ्रम', value: 'तोड़-फोड़ या बड़े बदलाव से पूर्व विशेषज्ञ से स्थल निरीक्षण कराएँ।' },
       ],
     },
   },

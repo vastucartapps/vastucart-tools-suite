@@ -711,6 +711,15 @@ export default function WealthPredictorPost({ locale }: WealthPredictorPostProps
           </Link>
         </div>
       </div>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #0d2b24 0%, #164438 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(10,32,26,0.22)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Numerology Prosperity Blueprint</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Discover Your Wealth Number &amp; Favorable Years</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#e6f0ec' }}>Calculate your Wealth Number, Money Karma, ideal income paths, upcoming prosperity years, and lucky wealth elements free.</p>
+        <Link href="/tools/wealth-money-predictor" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#102822', border: '1px solid #fff3d6' }}>
+          Open Free Wealth Predictor →
+        </Link>
+      </div>
     </article>
   );
 }

@@ -41,39 +41,34 @@ export function ToolTakeaway({ slug, locale }: { slug: string; locale: 'en' | 'h
     <section
       id="tldr"
       aria-labelledby="tldr-title"
-      className="mt-8 rounded-2xl border border-deepteal-100 bg-gradient-to-br from-white to-cream-50 p-5 shadow-elevation-2 sm:p-8"
+      className="relative mx-auto my-6 rounded-[20px] border border-[#b08d57]/60 bg-gradient-to-b from-[#fcf5e7] to-[#f4e6ce] p-6 shadow-[0_0_0_4px_rgba(249,243,233,0.78),0_0_0_5px_rgba(176,141,87,0.24),0_18px_40px_rgba(42,22,12,0.09)] sm:p-8 lg:px-10 lg:py-9"
     >
-      <h2
-        id="tldr-title"
-        className={labelType}
-      >
-        {strings.heading}
-      </h2>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.08fr)_1px_minmax(0,1fr)] lg:items-center lg:gap-10">
+        <div>
+          <h2
+            id="tldr-title"
+            className={labelType}
+          >
+            {strings.heading}
+          </h2>
+          <p className="mt-3 text-[1.0625rem] font-medium leading-[1.62] text-[#201817] sm:text-[1.1875rem] sm:leading-[1.65]">
+            {takeaway.lead}
+          </p>
+        </div>
 
-      {/*
-        One thing leads. The lead is the answer; the three facts underneath support it and are
-        deliberately quieter, so the eye lands on the sentence first.
-      */}
-      {/*
-        Held to a readable measure rather than the full width of the card. On a wide screen the three
-        facts below run the whole width and the answer does not, which is what stops the block reading
-        as a uniform slab: the eye lands on the sentence first because it is the only thing shaped
-        differently.
-      */}
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem] font-medium leading-[1.6] text-deepteal-900 sm:text-[1.1875rem] sm:leading-[1.65]">
-        {takeaway.lead}
-      </p>
+        <div className="hidden h-full min-h-[116px] w-px bg-gradient-to-b from-transparent via-[#b08d57]/45 to-transparent lg:block" aria-hidden="true" />
 
-      <dl className="mt-5 grid gap-4 border-t border-deepteal-100/70 pt-5 sm:mt-7 sm:gap-6 sm:pt-6 sm:grid-cols-3">
-        {takeaway.facts.map((fact) => (
-          <div key={fact.label}>
-            <dt className={factLabelType}>
-              {fact.label}
-            </dt>
-            <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-earth-700">{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+        <dl className="grid gap-4 border-t border-[#b08d57]/30 pt-5 lg:grid-cols-1 lg:gap-3.5 lg:border-t-0 lg:pt-0">
+          {takeaway.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className={factLabelType}>
+                {fact.label}
+              </dt>
+              <dd className="mt-1 text-[0.9375rem] leading-[1.5] text-[#3a2c27]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

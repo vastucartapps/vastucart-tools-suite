@@ -1,247 +1,92 @@
-import { getTranslations } from 'next-intl/server';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { Shield, Eye, Cookie, Lock, Mail, RefreshCw } from 'lucide-react';
 import { buildSocialMetadata } from '@/lib/seo/social-metadata';
 import { StaticPageEntityGraph } from '@/components/seo/entity-graph';
+import '@/components/heritage/batch1-tools.css';
 
-// ISR: legal pages change rarely; cache for a day.
 export const revalidate = 86400;
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-
-  // Source titles are brand-suffix-free; the layout's `%s | VastuCart`
-  // template appends the brand. Including it here too produced
-  // "... | VastuCart | VastuCart" — 71 chars and visibly duplicate.
-  const titles = {
-    en: 'Privacy Policy — How We Protect Your Birth Data',
-    hi: 'गोपनीयता नीति — आपकी जन्म-तिथि डेटा की सुरक्षा',
-  };
-
-  const descriptions = {
-    en: 'VastuCart privacy policy — how we handle your birth date, time and place data. No third-party sale, no email required for calculators.',
-    hi: 'वास्तुकार्ट गोपनीयता नीति — आपकी जन्म तिथि, समय और स्थान की जानकारी कैसे सुरक्षित रखते हैं। किसी तीसरे पक्ष को बिक्री नहीं।',
-  };
-
-  const title = titles[locale as 'en' | 'hi'] || titles.en;
-  const description = descriptions[locale as 'en' | 'hi'] || descriptions.en;
+  const isHi = locale === 'hi';
+  const title = isHi ? 'गोपनीयता नीति — जन्म डेटा की सुरक्षा' : 'Privacy Policy — How We Protect Your Birth Data';
+  const description = isHi
+    ? 'आपके जन्म विवरण, नाम और स्थान पूरी तरह आपके ब्राउज़र में निजी रूप से प्रोसेस होते हैं। कोई तृतीय-पक्ष बिक्री नहीं।'
+    : 'Your birth date, time, name, and place are calculated locally in your browser and never sold or stored on our servers.';
   return {
     title,
     description,
     alternates: {
-      canonical: locale === 'en' ? '/privacy' : `/${locale}/privacy`,
-      languages: {
-        en: '/privacy',
-        hi: '/hi/privacy',
-        'x-default': '/privacy',
-      },
+      canonical: isHi ? '/hi/privacy' : '/privacy',
+      languages: { en: '/privacy', hi: '/hi/privacy', 'x-default': '/privacy' },
     },
-    ...buildSocialMetadata({
-      title,
-      description,
-      url: locale === 'en' ? 'https://www.vastucart.in/privacy' : `https://www.vastucart.in/${locale}/privacy`,
-      locale,
-    }),
+    ...buildSocialMetadata({ title, description, url: isHi ? 'https://www.vastucart.in/hi/privacy' : 'https://www.vastucart.in/privacy', locale }),
   };
 }
 
-export default async function PrivacyPage({ params }: Props) {
-  const { locale } = await params;
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  const locale = raw === 'hi' ? 'hi' : 'en';
+  setRequestLocale(locale);
+  const isHi = locale === 'hi';
 
-  const content = {
-    en: {
-      title: 'Privacy Policy',
-      lastUpdated: 'Last Updated: December 2024',
-      intro: 'At VastuCart, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website vastucart.in.',
-      sections: [
-        {
-          icon: Eye,
-          title: 'Information We Collect',
-          content: [
-            'Usage Data: We automatically collect certain information when you visit our website, including your IP address, browser type, operating system, referring URLs, and pages viewed.',
-            'Analytics Data: We use Google Analytics to understand how visitors interact with our website. This includes information about your device, location (country/city level), and browsing behavior.',
-            'Calculator Inputs: When you use our numerology, astrology, or vastu calculators, the information you enter (such as names, dates of birth) is processed locally in your browser and is NOT stored on our servers.',
-          ],
-        },
-        {
-          icon: Cookie,
-          title: 'Cookies and Tracking',
-          content: [
-            'We use cookies and similar tracking technologies to track activity on our website and hold certain information.',
-            'Essential Cookies: Required for the website to function properly.',
-            'Analytics Cookies: Help us understand how visitors use our website.',
-            'Preference Cookies: Remember your language preference and other settings.',
-            'You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.',
-          ],
-        },
-        {
-          icon: Lock,
-          title: 'How We Use Your Information',
-          content: [
-            'To provide and maintain our services',
-            'To improve, personalize, and expand our website',
-            'To understand and analyze how you use our website',
-            'To develop new products, services, features, and functionality',
-            'To communicate with you (if you contact us)',
-          ],
-        },
-        {
-          icon: Shield,
-          title: 'Data Security',
-          content: [
-            'We use administrative, technical, and physical security measures to help protect your personal information.',
-            'Your calculator inputs are processed client-side and are not transmitted to or stored on our servers.',
-            'We do not sell, trade, or otherwise transfer your personal information to outside parties.',
-          ],
-        },
-        {
-          icon: RefreshCw,
-          title: 'Third-Party Services',
-          content: [
-            'Google Analytics: We use Google Analytics to analyze website traffic. Google may use the data collected to contextualize and personalize ads. You can opt out using the Google Analytics Opt-out Browser Add-on.',
-            'VastuCart Store: Our website links to vastucart.in, which has its own privacy policy.',
-          ],
-        },
-        {
-          icon: Mail,
-          title: 'Contact Us',
-          content: [
-            'If you have questions about this Privacy Policy, please contact us through our parent website at vastucart.in.',
-          ],
-        },
-      ],
-    },
-    hi: {
-      title: 'गोपनीयता नीति',
-      lastUpdated: 'अंतिम अपडेट: दिसंबर 2024',
-      intro: 'वास्तुकार्ट में, हम आपकी गोपनीयता की रक्षा के लिए प्रतिबद्ध हैं। यह गोपनीयता नीति बताती है कि जब आप हमारी वेबसाइट vastucart.in पर जाते हैं तो हम आपकी जानकारी कैसे एकत्र, उपयोग, प्रकट और सुरक्षित करते हैं।',
-      sections: [
-        {
-          icon: Eye,
-          title: 'हम कौन सी जानकारी एकत्र करते हैं',
-          content: [
-            'उपयोग डेटा: जब आप हमारी वेबसाइट पर जाते हैं तो हम स्वचालित रूप से कुछ जानकारी एकत्र करते हैं, जिसमें आपका IP पता, ब्राउज़र प्रकार, ऑपरेटिंग सिस्टम, रेफरिंग URLs और देखे गए पृष्ठ शामिल हैं।',
-            'एनालिटिक्स डेटा: हम Google Analytics का उपयोग करते हैं यह समझने के लिए कि विज़िटर हमारी वेबसाइट के साथ कैसे इंटरैक्ट करते हैं।',
-            'कैलकुलेटर इनपुट: जब आप हमारे अंकशास्त्र, ज्योतिष या वास्तु कैलकुलेटर का उपयोग करते हैं, तो आपके द्वारा दर्ज की गई जानकारी आपके ब्राउज़र में स्थानीय रूप से प्रोसेस होती है और हमारे सर्वर पर संग्रहीत नहीं होती।',
-          ],
-        },
-        {
-          icon: Cookie,
-          title: 'कुकीज़ और ट्रैकिंग',
-          content: [
-            'हम अपनी वेबसाइट पर गतिविधि को ट्रैक करने और कुछ जानकारी रखने के लिए कुकीज़ और इसी तरह की ट्रैकिंग तकनीकों का उपयोग करते हैं।',
-            'आवश्यक कुकीज़: वेबसाइट के ठीक से काम करने के लिए आवश्यक।',
-            'एनालिटिक्स कुकीज़: हमें यह समझने में मदद करती हैं कि विज़िटर हमारी वेबसाइट का उपयोग कैसे करते हैं।',
-            'प्राथमिकता कुकीज़: आपकी भाषा प्राथमिकता और अन्य सेटिंग्स याद रखती हैं।',
-          ],
-        },
-        {
-          icon: Lock,
-          title: 'हम आपकी जानकारी का उपयोग कैसे करते हैं',
-          content: [
-            'हमारी सेवाएं प्रदान करने और बनाए रखने के लिए',
-            'हमारी वेबसाइट को बेहतर बनाने, वैयक्तिकृत करने और विस्तारित करने के लिए',
-            'यह समझने के लिए कि आप हमारी वेबसाइट का उपयोग कैसे करते हैं',
-            'नए उत्पाद, सेवाएं, सुविधाएं और कार्यक्षमता विकसित करने के लिए',
-          ],
-        },
-        {
-          icon: Shield,
-          title: 'डेटा सुरक्षा',
-          content: [
-            'हम आपकी व्यक्तिगत जानकारी की सुरक्षा में मदद के लिए प्रशासनिक, तकनीकी और भौतिक सुरक्षा उपायों का उपयोग करते हैं।',
-            'आपके कैलकुलेटर इनपुट क्लाइंट-साइड प्रोसेस होते हैं और हमारे सर्वर पर संग्रहीत नहीं होते।',
-            'हम आपकी व्यक्तिगत जानकारी को बाहरी पक्षों को नहीं बेचते, व्यापार करते या अन्यथा स्थानांतरित करते हैं।',
-          ],
-        },
-        {
-          icon: Mail,
-          title: 'संपर्क करें',
-          content: [
-            'यदि आपके पास इस गोपनीयता नीति के बारे में प्रश्न हैं, तो कृपया vastucart.in पर हमसे संपर्क करें।',
-          ],
-        },
-      ],
-    },
-  };
-
-  const t = content[locale as 'en' | 'hi'] || content.en;
-  const localeKey = (locale === 'hi' ? 'hi' : 'en') as 'en' | 'hi';
-  const privacyTitle = localeKey === 'hi'
-    ? 'गोपनीयता नीति | VastuCart'
-    : 'Privacy Policy | VastuCart';
+  const sections = isHi
+    ? [
+        { eye: '01 · स्थानीय गणना', title: 'कैलकुलेटर इनपुट पूर्णतः निजी', items: ['आपके द्वारा दर्ज की गई जन्म तिथि, जन्म समय, स्थान, नाम, वाहन संख्या या घर का नक्शा आपके अपने ब्राउज़र में ही गणना हेतु प्रयुक्त होता है।', 'हम आपका जन्म डेटा अपने सर्वर पर सहेजते नहीं हैं और न ही किसी विज्ञापन नेटवर्क या तृतीय पक्ष को बेचते हैं।', 'परिणाम साझा करने पर भी केवल टूल का लिंक साझा होता है — आपकी व्यक्तिगत प्रविष्टि नहीं।'] },
+        { eye: '02 · आवश्यक एनालिटिक्स', title: 'सामान्य वेबसाइट आँकड़े', items: ['वेबसाइट की गति, भाषा चयन और लोकप्रिय टूल्स समझने के लिए हम गोपनीयता-अनुकूल वेब एनालिटिक्स का उपयोग करते हैं।', 'इकोसिस्टम उत्पाद/परामर्श सुझावों में कोई जन्म तिथि, नाम या निजी पहचान नहीं भेजी जाती।'] },
+        { eye: '03 · कुकीज़', title: 'कुकीज़ व ब्राउज़र स्टोरेज', items: ['भाषा प्राथमिकता (EN / HI) और वर्तमान सत्र का परिणाम सहेजने के लिए सीमित लोकल स्टोरेज का उपयोग होता है।', 'आप अपने ब्राउज़र सेटिंग्स से कभी भी लोकल स्टोरेज या कुकीज़ हटा सकते हैं।'] },
+        { eye: '04 · आपके अधिकार', title: 'डेटा नियंत्रण व संपर्क', items: ['आप बिना खाता बनाए या ईमेल दिए हमारे सभी कैलकुलेटर निशुल्क उपयोग कर सकते हैं।', 'गोपनीयता से जुड़े प्रश्नों हेतु support@vastucart.in पर ईमेल करें।'] },
+      ]
+    : [
+        { eye: '01 · Client-Side Processing', title: 'Your Birth Data Stays on Your Device', items: ['Dates of birth, birth times, places, names, vehicle numbers, bank digits, and floor-plan markers entered into our tools are processed locally in your browser.', 'We do not store your calculator inputs on our servers, and we never sell or rent personal information to any third party.', 'Share buttons share only the public tool URL—never your private chart or calculated values.'] },
+        { eye: '02 · Zero-PII Ecosystem Signals', title: 'How Related Recommendations Work', items: ['When live store items or consultations appear beneath a result page, only anonymous category labels (such as "rashi" or "vastu") are passed to ads.vastucart.in.', 'No date of birth, name, place, phone number, or email is ever sent through the recommendation API.'] },
+        { eye: '03 · Cookies & Storage', title: 'Minimal Cookies & Preferences', items: ['Essential storage remembers your EN/HI language preference and keeps your current calculation alive inside the active browser tab.', 'You may clear cookies or session storage anytime directly in your browser settings.'] },
+        { eye: '04 · Your Control', title: 'No Sign-Up Required & Contact', items: ['Every calculator works immediately with zero account creation or mandatory email address.', 'For privacy questions or removal requests, write to support@vastucart.in.'] },
+      ];
 
   return (
-    <div className="min-h-screen bg-cream-50 pattern-zodiac">
+    <div className="b1-stage">
       <StaticPageEntityGraph
-        locale={localeKey}
+        locale={locale}
         pagePath="/privacy"
-        title={privacyTitle}
-        description={t.intro}
+        title={isHi ? 'गोपनीयता नीति | VastuCart' : 'Privacy Policy | VastuCart'}
+        description={isHi ? 'वास्तुकार्ट गोपनीयता नीति।' : 'VastuCart Privacy Policy.'}
         breadcrumb={[
-          { name: localeKey === 'hi' ? 'होम' : 'Home', url: localeKey === 'hi' ? 'https://www.vastucart.in/hi' : 'https://www.vastucart.in' },
-          { name: localeKey === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy', url: localeKey === 'hi' ? 'https://www.vastucart.in/hi/privacy' : 'https://www.vastucart.in/privacy' },
+          { name: isHi ? 'होम' : 'Home', url: isHi ? 'https://www.vastucart.in/hi' : 'https://www.vastucart.in' },
+          { name: isHi ? 'गोपनीयता नीति' : 'Privacy Policy', url: isHi ? 'https://www.vastucart.in/hi/privacy' : 'https://www.vastucart.in/privacy' },
         ]}
       />
-      <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        {/* Header */}
-        <header className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-deepteal-500 to-deepteal-600 rounded-2xl mb-4 shadow-lg">
-            <Shield className="w-8 h-8 text-white" />
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-            {t.title}
-          </h1>
-          <p className="text-gray-500">{t.lastUpdated}</p>
-        </header>
+      <section className="b1-hero b1-hero--emerald">
+        <img className="b1-hero-bg b1-hero-bg--wide" src="/images/dynamic/tools/ishta-devata/hero-wide.webp" alt="" aria-hidden="true" />
+        <div className="b1-hero-scrim b1-hero-scrim--wide" aria-hidden="true" />
+        <div className="ts-wrap b1-hero-in"><div className="b1-hero-copy">
+          <nav className="vc-crumb" aria-label="Breadcrumb"><Link href="/">{isHi ? 'होम' : 'Home'}</Link><span aria-hidden="true">/</span><span>{isHi ? 'गोपनीयता नीति' : 'Privacy Policy'}</span></nav>
+          <p className="b1-eye">{isHi ? 'अंतिम अद्यतन: जनवरी 2027' : 'Last Updated: January 2027'}</p>
+          <h1 className="b1-h1">{isHi ? 'गोपनीयता नीति' : 'Privacy Policy'}</h1>
+          <p className="b1-sub">{isHi ? 'आपकी जन्म तिथि, नाम और विवरण की सुरक्षा हमारी सर्वोच्च प्राथमिकता है — कोई खाता नहीं, कोई डेटा बिक्री नहीं।' : 'Privacy by architecture: your personal birth inputs stay strictly in your browser, with zero mandatory accounts and zero data sales.'}</p>
+        </div></div>
+      </section>
 
-        {/* Intro */}
-        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 mb-8">
-          <p className="text-gray-600 leading-relaxed">{t.intro}</p>
+      <section className="b1-band"><div className="b1-in">
+        <div className="b1-2col">
+          {sections.map((s) => (
+            <article key={s.eye} className="b1-lux" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <p className="b1-lux-eye" style={{ marginBottom: 0 }}>{s.eye}</p>
+              <h2 className="b1-lux-title" style={{ fontSize: 22, margin: 0 }}>{s.title}</h2>
+              <ul className="b1-wow-list">
+                {s.items.map((it, idx) => <li key={idx}><span>{it}</span></li>)}
+              </ul>
+            </article>
+          ))}
         </div>
 
-        {/* Sections */}
-        <div className="space-y-6">
-          {t.sections.map((section, index) => {
-            const IconComponent = section.icon;
-            return (
-              <div
-                key={index}
-                className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-deepteal-100 flex items-center justify-center">
-                    <IconComponent className="w-5 h-5 text-deepteal-600" />
-                  </div>
-                  <h2 className="text-xl font-semibold text-gray-900">{section.title}</h2>
-                </div>
-                <ul className="space-y-3">
-                  {section.content.map((item, idx) => (
-                    <li key={idx} className="text-gray-600 leading-relaxed pl-4 border-l-2 border-gray-200">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
+        <div className="b1-act-row" style={{ marginTop: 34 }}>
+          <Link href="/terms" className="b1-act-btn">{isHi ? 'सेवा की शर्तें →' : 'Terms of Service →'}</Link>
+          <Link href="/disclaimer" className="b1-act-btn">{isHi ? 'सटीकता व अस्वीकरण →' : 'Disclaimer & Methodology →'}</Link>
+          <Link href="/tools" className="b1-act-btn dark">{isHi ? 'सभी टूल्स देखें →' : 'Explore All Tools →'}</Link>
         </div>
-
-        {/* Back to Home */}
-        <div className="mt-12 text-center">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-deepteal-600 text-white rounded-xl hover:bg-deepteal-700 transition-colors"
-          >
-            {locale === 'en' ? 'Back to Home' : 'होम पर वापस जाएं'}
-          </Link>
-        </div>
-      </div>
+      </div></section>
     </div>
   );
 }

@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Mail,
   ScrollText,
-  Users,
 } from 'lucide-react';
 
 import { VASTUCART_EDITORIAL, type Author } from '@/config/authors';
@@ -122,6 +121,14 @@ export default async function AuthorProfilePage({ params }: Props) {
     name: author.name,
     url: author.profileUrl,
     sameAs: [author.profileUrl],
+    image: {
+      '@type': 'ImageObject',
+      url: 'https://www.vastucart.in/logo-heritage.png',
+      contentUrl: 'https://www.vastucart.in/logo-heritage.png',
+      width: 240,
+      height: 240,
+      caption: author.name,
+    },
     jobTitle: author.jobTitle,
     description: author.bio,
     knowsAbout: author.knowsAbout,
@@ -181,8 +188,8 @@ export default async function AuthorProfilePage({ params }: Props) {
       hi: 'त्रैमासिक समीक्षा — प्रत्येक दीर्घ लेख त्रैमासिक रूप से पुनः समीक्षित होता है। पृष्ठ अपने मेटाडेटा में और लेख के शीर्ष पर "अन्तिम समीक्षा" तिथि प्रदर्शित करते हैं।',
     },
     {
-      en: 'Reader corrections — readers can submit corrections at editorial@vastucart.in. Corrections that change interpretation are credited and dated.',
-      hi: 'पाठक सुधार — पाठक editorial@vastucart.in पर सुधार भेज सकते हैं। ऐसे सुधार जो व्याख्या बदलें — श्रेय एवं तिथि सहित प्रकाशित होते हैं।',
+      en: 'Reader corrections — readers can submit corrections at support@vastucart.in. Corrections that change interpretation are credited and dated.',
+      hi: 'पाठक सुधार — पाठक support@vastucart.in पर सुधार भेज सकते हैं। ऐसे सुधार जो व्याख्या बदलें — श्रेय एवं तिथि सहित प्रकाशित होते हैं।',
     },
     {
       en: 'No undeclared sponsored content — gemstone, remedy, and store recommendations link to the VastuCart store but are not paid placements; they reflect editorial judgment about what is classically appropriate.',
@@ -205,6 +212,8 @@ export default async function AuthorProfilePage({ params }: Props) {
             breadcrumbId,
             speakableId,
             mainEntityId: personId,
+            datePublished: '2022-01-01',
+            dateModified: '2027-01-01',
           }),
           buildBreadcrumbListNode({
             id: breadcrumbId,
@@ -241,8 +250,8 @@ export default async function AuthorProfilePage({ params }: Props) {
 
         {/* Hero */}
         <header className="mb-10 text-center">
-          <div className="inline-flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-deepteal-100 to-cream-50 border-2 border-deepteal-200 shadow-sm">
-            <Users className="w-10 h-10 text-deepteal-700" aria-hidden="true" />
+          <div className="inline-flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-full overflow-hidden border-2 border-[#c9a15a] bg-[#fffaf0] shadow-md">
+            <img src="/logo-heritage.png" alt={author.name} width={80} height={80} className="w-full h-full object-contain" />
           </div>
           <h1
             data-speakable
@@ -260,7 +269,7 @@ export default async function AuthorProfilePage({ params }: Props) {
           </h2>
           <p className="text-gray-700 leading-relaxed mb-4">{author.bio}</p>
           <a
-            href="mailto:editorial@vastucart.in"
+            href="mailto:support@vastucart.in"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-deepteal-600 text-white rounded-lg hover:bg-deepteal-700 transition-colors text-sm font-medium"
           >
             <Mail className="w-4 h-4" />

@@ -1,0 +1,1087 @@
+/* ============================================================================
+   T13 — Lucky Vehicle Number (Heritage Noir 2027 · Exact 1:1 Mockup Craft)
+   Matches Lucky Vehicle Number Numerology Guide.png + Luxury Reading.png
+   Seamless #F5F0E7 ivory canvas — zero abrupt band stripes, zero white boxes!
+   ============================================================================ */
+
+/* --- FULL-BLEED LUXURY SEDAN HERO --- */
+.veh-hero {
+  position: relative;
+  min-height: 338px;
+  display: flex;
+  align-items: center;
+  background: #2f0e12;
+  color: var(--vc-cream);
+  overflow: hidden;
+  border-bottom: 1.5px solid rgba(215, 189, 145, 0.55);
+}
+
+.veh-hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 82%;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.88) 46%, #000 72%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 0.88) 46%, #000 72%);
+}
+
+.veh-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 85% at 0% 50%, rgba(196, 152, 86, 0.24) 0%, rgba(92, 34, 38, 0.14) 48%, transparent 78%),
+    linear-gradient(90deg, rgba(43, 12, 16, 0.96) 0%, rgba(47, 14, 18, 0.9) 34%, rgba(67, 35, 38, 0.42) 64%, rgba(43, 12, 16, 0.16) 100%),
+    linear-gradient(180deg, rgba(32, 12, 14, 0.45) 0%, transparent 28%, rgba(32, 12, 14, 0.55) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Full-height whisper-soft zari mandala (zero top/bottom gaps, subtle elegance!) */
+.veh-hero::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: -18px;
+  bottom: -12px;
+  width: min(320px, 26vw);
+  background: url('/assets/header-footer/footer-left-pillar.webp') left center / cover no-repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 94%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 94%);
+}
+.veh-hero::after {
+  content: "";
+  position: absolute;
+  top: -18%;
+  bottom: -18%;
+  left: -135px;
+  height: 136%;
+  aspect-ratio: 1;
+  background: url('/assets/header-footer/floral-mandala-left.webp') center / contain no-repeat;
+  opacity: 0.1;
+  filter: sepia(0.85) saturate(1.2) brightness(1.3);
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.5) 56%, transparent 96%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.5) 56%, transparent 96%);
+}
+
+.veh-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 610px;
+  padding: 36px 0 42px;
+}
+
+.veh-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(248, 243, 234, 0.78);
+  margin: 0 0 22px;
+}
+
+.veh-breadcrumb a {
+  color: rgba(248, 243, 234, 0.82);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.veh-breadcrumb a:hover {
+  color: var(--vc-antique-gold);
+}
+
+.veh-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vc-antique-gold);
+  margin: 0 0 10px;
+}
+
+.veh-kicker::before,
+.veh-kicker::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(215, 189, 145, 0.75);
+}
+
+.veh-title {
+  font-family: var(--vc-font-serif);
+  font-size: clamp(38px, 4.8vw, 62px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #fcf6ea;
+  margin: 0 0 14px;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+}
+
+.veh-subtitle {
+  font-family: var(--vc-font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.42;
+  color: rgba(248, 243, 234, 0.92);
+  margin: 0;
+  max-width: 500px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+}
+
+/* --- 4-ITEM GOLD TRUST STRIP --- */
+.veh-trust-strip {
+  background: linear-gradient(180deg, #3c1418 0%, #2f0f13 100%);
+  border-bottom: 1px solid rgba(215, 189, 145, 0.45);
+  color: #f6e7c6;
+  padding: 13px 0;
+}
+
+.veh-trust-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 0;
+  align-items: center;
+}
+
+.veh-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 0 14px;
+  border-left: 1px solid rgba(215, 189, 145, 0.32);
+  white-space: nowrap;
+}
+
+.veh-trust-item:first-child {
+  border-left: 0;
+}
+
+.veh-trust-item svg {
+  color: var(--vc-antique-gold);
+  flex: 0 0 auto;
+}
+
+/* --- SEAMLESS IVORY STAGE --- */
+.veh-stage {
+  position: relative;
+  background: var(--vc-ivory);
+  padding: 0 0 10px;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-x: clip;
+}
+
+/* --- OVERLAPPING DOUBLE-BORDERED SCALLOPED FORM CARD --- */
+.veh-form-wrap {
+  position: relative;
+  z-index: 4;
+  padding: 26px 0 36px;
+  background: var(--vc-ivory);
+}
+
+.veh-form-card {
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(180deg, #fcf8f0 0%, #f7efe2 100%);
+  border: 1.6px solid rgba(176, 141, 87, 0.85);
+  border-radius: 22px;
+  padding: 34px 40px 28px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 253, 248, 0.8),
+    0 18px 44px rgba(32, 24, 23, 0.11);
+}
+
+.veh-form-deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.veh-form-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(176, 141, 87, 0.34);
+  border-radius: 15px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.veh-form-lotus {
+  position: absolute;
+  bottom: -10px;
+  width: 148px;
+  height: 98px;
+  color: var(--vc-champagne);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+.veh-form-lotus.bl { left: -12px; transform: rotate(12deg); }
+.veh-form-lotus.br { right: -12px; transform: rotate(-12deg); }
+
+.veh-form-grid {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) 1px minmax(0, 0.92fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.veh-form-vdiv {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, rgba(176, 141, 87, 0.52) 15%, rgba(176, 141, 87, 0.52) 85%, transparent);
+}
+
+.veh-label {
+  display: block;
+  font-family: var(--vc-font-serif);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vc-oxblood);
+  margin: 0 0 6px;
+}
+
+.veh-label .req {
+  color: #a8261c;
+  margin-left: 2px;
+}
+
+.veh-helper {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--vc-espresso);
+  margin: 0 0 14px;
+}
+
+/* Bolted Metallic Cream License Plate Input (Integrated Directly!) */
+.veh-plate-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf9 0%, #efe4d0 100%);
+  border: 2px solid #8a7353;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.78),
+    inset 0 -3px 6px rgba(133, 83, 74, 0.12),
+    0 8px 18px rgba(32, 24, 23, 0.12);
+  padding: 0 20px 0 0;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.veh-plate-input-box:focus-within {
+  border-color: var(--vc-oxblood);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 0 3px rgba(67, 35, 38, 0.16),
+    0 10px 22px rgba(32, 24, 23, 0.14);
+}
+
+.veh-rivet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6cbbd 0%, #7d6d5a 100%);
+  pointer-events: none;
+}
+.veh-rivet.tr { top: 7px; right: 7px; }
+.veh-rivet.br { bottom: 7px; right: 7px; }
+
+.veh-ind-band {
+  width: 48px;
+  align-self: stretch;
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #5c2227 0%, #3b1316 100%);
+  border-radius: 10px 0 0 10px;
+  border-right: 1.4px solid rgba(215, 189, 145, 0.55);
+  color: var(--vc-antique-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.veh-ind-band-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.4px solid var(--vc-antique-gold);
+}
+
+.veh-input-plate {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 58px;
+  border: 0;
+  background: transparent;
+  padding: 0 14px 0 18px;
+  color: var(--vc-espresso);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.veh-input-plate::placeholder {
+  color: var(--vc-stone-muted);
+  opacity: 0.52;
+}
+
+.veh-input-plate:focus {
+  outline: none;
+}
+
+/* Live Character -> Digit Breakdown Tiles */
+.veh-live-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.veh-tile {
+  min-width: 34px;
+  padding: 5px 4px;
+  border-radius: 7px;
+  background: #fcf9f3;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vc-espresso);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.veh-tile span {
+  display: block;
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: 1px solid rgba(176, 141, 87, 0.3);
+  font-size: 11px;
+  color: var(--vc-oxblood);
+}
+
+.veh-tile-total {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5e2227 0%, #432326 62%, #291113 100%);
+  border: 1.3px solid #dfbe83;
+  color: #f6e7c6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+/* Sleek Heritage Pill Toggle Switch (Birth Date Optional!) */
+.veh-dob-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.veh-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  border: 1.4px solid rgba(176, 141, 87, 0.72);
+  background: #e5dbcc;
+  cursor: pointer;
+  padding: 0;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.veh-switch[aria-checked="true"] {
+  background: linear-gradient(180deg, #5e2227 0%, #3d1216 100%);
+  border-color: var(--vc-antique-gold);
+}
+
+.veh-switch-knob {
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fcf8f0;
+  box-shadow: 0 2px 5px rgba(32, 24, 23, 0.25);
+  transition: transform 180ms ease;
+}
+
+.veh-switch[aria-checked="true"] .veh-switch-knob {
+  transform: translateX(23px);
+  background: #f6e7c6;
+}
+
+/* Left Column Stack: Owner Full Name above Vehicle Plate */
+.veh-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.veh-plate-block {
+  min-width: 0;
+}
+
+/* Optional Owner Name + Birth Date Compatibility Stack */
+.veh-compat-fields {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.veh-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.veh-name-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--vc-font-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--vc-oxblood);
+}
+
+.veh-name-label svg {
+  color: var(--vc-gold-aa);
+  flex: 0 0 auto;
+}
+
+.veh-name-opt {
+  font-family: var(--vc-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7b6b5f;
+}
+
+.veh-name-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f3eadb 100%);
+  border: 1.45px solid rgba(176, 141, 87, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 5px rgba(133, 83, 74, 0.08),
+    0 4px 12px rgba(32, 24, 23, 0.06);
+  font-family: var(--vc-font-sans);
+  font-size: 16px; /* Prevents iOS auto-zoom */
+  font-weight: 600;
+  color: var(--vc-oxblood);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.veh-name-input::placeholder {
+  color: #8b7b6e;
+  font-weight: 400;
+}
+
+.veh-name-input:focus {
+  outline: none;
+  border-color: var(--vc-oxblood);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 3px rgba(67, 35, 38, 0.14),
+    0 6px 16px rgba(32, 24, 23, 0.1);
+}
+
+.veh-name-preview {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--vc-espresso);
+}
+
+.veh-name-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5e2227 0%, #432326 65%, #2b1214 100%);
+  border: 1px solid #dfbe83;
+  color: #f6e7c6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.veh-error {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid #a8261c;
+  background: #fdf2f2;
+  color: #a8261c;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.veh-actions-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.veh-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 260px;
+  min-height: 52px;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #622429 0%, #432326 60%, #271012 100%);
+  border: 1.8px solid #dfbe83;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 222, 0.34),
+    0 10px 24px rgba(32, 24, 23, 0.28);
+  color: #fcf6ea;
+  font-family: var(--vc-font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.veh-cta-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.veh-cta-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.veh-clear-btn {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(176, 141, 87, 0.62);
+  color: var(--vc-oxblood);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.veh-clear-btn:hover {
+  background: rgba(176, 141, 87, 0.12);
+}
+
+.veh-privacy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--vc-espresso);
+}
+
+.veh-privacy svg {
+  color: var(--vc-gold-aa);
+  flex: 0 0 auto;
+}
+
+/* --- APPROVED EDITORIAL MAIN AREA (1:1 Lucky Vehicle Number Numerology Guide.png) --- */
+.veh-ed-band {
+  padding: 26px 0;
+  background: var(--vc-ivory);
+}
+
+.veh-split-lead {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.veh-bar-title {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2.5px solid var(--vc-gold-aa);
+  font-family: var(--vc-font-serif);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--vc-oxblood);
+}
+
+.veh-body-p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--vc-charcoal);
+}
+
+/* Warm Sand "How to use the calculator" 4-Step Strip */
+.veh-how-strip {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 26px 32px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f3e8d4 0%, #eddec4 100%);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.65);
+}
+
+.veh-how-left h2 {
+  font-family: var(--vc-font-serif);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--vc-oxblood);
+  margin: 0 0 10px;
+}
+
+.veh-how-orn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vc-gold-aa);
+}
+.veh-how-orn::before,
+.veh-how-orn::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(176, 141, 87, 0.62);
+}
+
+.veh-how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.veh-how-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.veh-how-step:not(:last-child)::after {
+  content: "›";
+  position: absolute;
+  top: 40px;
+  right: -10px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--vc-gold-aa);
+  font-weight: 400;
+}
+
+.veh-step-seal {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #f3e4c3;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 4px 8px rgba(36, 16, 18, 0.24));
+}
+
+.veh-step-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.veh-step-seal span {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+}
+
+.veh-step-ico {
+  color: var(--vc-gold-aa);
+  display: inline-flex;
+  margin-bottom: 2px;
+}
+
+.veh-how-step h3 {
+  font-family: var(--vc-font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vc-oxblood);
+  margin: 0;
+}
+
+.veh-how-step p {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--vc-espresso);
+  margin: 0;
+}
+
+/* Understanding Vehicle Numerology Split w/ Real Framed Photo */
+.veh-understand-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1.15fr) minmax(240px, 340px);
+  gap: 28px;
+  align-items: center;
+}
+
+.veh-understand-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.4px solid rgba(176, 141, 87, 0.58);
+  box-shadow: 0 12px 28px rgba(32, 24, 23, 0.14);
+  background: #2c1e1a;
+}
+
+.veh-understand-photo img {
+  width: 100%;
+  height: 198px;
+  object-fit: cover;
+  display: block;
+}
+
+/* What Your Reading Will Include (3 Cream Cards) */
+.veh-include-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.veh-include-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.veh-inc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fcf8f0 0%, #f5ece0 100%);
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  box-shadow: 0 6px 18px rgba(32, 24, 23, 0.05);
+}
+
+.veh-inc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: var(--vc-gold-aa);
+}
+
+.veh-inc-head h3 {
+  font-family: var(--vc-font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--vc-oxblood);
+  margin: 0;
+}
+
+.veh-inc-card p {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--vc-charcoal);
+  margin: 0 0 14px;
+}
+
+.veh-inc-pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3e4c3 0%, #e7d0a0 100%);
+  border: 1px solid rgba(176, 141, 87, 0.48);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vc-espresso);
+}
+
+/* --- RESULT PAGE STYLES (preserved & refined to match Luxury Numerology Vehicle Reading.png) --- */
+.veh-result-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(180deg, #fcf8f0 0%, #f5ece0 100%);
+  border: 1.5px solid var(--vc-champagne);
+  border-radius: 20px;
+  padding: 26px 28px;
+  box-shadow: 0 12px 30px rgba(32, 24, 23, 0.08);
+}
+
+.veh-medallion-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.veh-medallion-img {
+  width: 152px;
+  height: 152px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid var(--vc-champagne);
+  box-shadow: 0 10px 24px rgba(32, 24, 23, 0.18);
+  display: block;
+}
+
+.veh-planet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--vc-gold-soft);
+  border: 1px solid var(--vc-champagne);
+  color: var(--vc-espresso);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.veh-ind-plate {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 440px;
+  min-height: 68px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #faf4e8 0%, #ede3cf 100%);
+  border: 2.5px solid var(--vc-espresso);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 20px rgba(32, 24, 23, 0.16);
+  overflow: hidden;
+}
+.veh-ind-plate--lg { max-width: 460px; min-height: 76px; }
+.veh-ind-digits {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--vc-espresso);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.veh-verdict-band {
+  background: linear-gradient(125deg, var(--vc-espresso) 0%, var(--vc-oxblood) 60%, #5b2e33 100%);
+  border: 1.5px solid var(--vc-antique-gold);
+  border-radius: 16px;
+  padding: 24px 28px;
+  color: var(--vc-cream);
+  display: grid;
+  grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.veh-three-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.veh-four-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.veh-type-card { background: var(--vc-cream); border: 1px solid rgba(176, 141, 87, 0.42); border-radius: 14px; padding: 20px; text-align: center; }
+.veh-safety-card { background: var(--vc-pure-cream); border: 1px solid var(--vc-limestone); border-radius: 12px; padding: 16px; }
+.veh-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.veh-compare-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.veh-compare-input {
+  flex: 1 1 220px;
+  max-width: 320px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #fffdf9 0%, #f3eadb 100%);
+  border: 1.45px solid rgba(176, 141, 87, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 12px rgba(32, 24, 23, 0.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vc-oxblood);
+  text-transform: uppercase;
+}
+.veh-compare-input::placeholder { color: #8b7b6e; font-weight: 500; }
+.veh-compare-input:focus {
+  outline: none;
+  border-color: var(--vc-oxblood);
+  box-shadow: 0 0 0 3px rgba(67, 35, 38, 0.14);
+}
+.veh-compare-btn {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5e2227 0%, #432326 62%, #291113 100%);
+  border: 1.5px solid #dfbe83;
+  color: #fcf6ea;
+  font-family: var(--vc-font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(32, 24, 23, 0.22);
+}
+.veh-compare-btn:hover { filter: brightness(1.08); }
+.veh-action-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.veh-empty { text-align: center; max-width: 540px; margin: 48px auto; background: var(--vc-cream); border: 1px solid var(--vc-champagne); border-radius: 20px; padding: 36px 28px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1023.98px) {
+  .veh-hero-bg { width: 100%; opacity: 0.72; object-position: 78% 68%; filter: brightness(0.92) saturate(1.06); -webkit-mask-image: none; mask-image: none; }
+  .veh-hero-scrim {
+    background:
+      linear-gradient(108deg, rgba(32, 9, 12, 0.90) 0%, rgba(38, 11, 15, 0.78) 46%, rgba(44, 14, 18, 0.36) 78%, rgba(28, 8, 11, 0.2) 100%),
+      linear-gradient(180deg, rgba(28, 8, 11, 0.14) 0%, transparent 32%, rgba(24, 7, 10, 0.56) 100%);
+  }
+  .veh-hero::after { opacity: 0.07; left: -110px; }
+  .veh-title, .veh-subtitle { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); }
+  .veh-hero-inner { max-width: 100%; padding: 30px 0 34px; }
+  .veh-trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  .veh-trust-item { border-left: 0; justify-content: flex-start; padding: 0 4px; font-size: 13px; }
+  .veh-form-card { padding: 24px 20px 22px; }
+  .veh-form-grid,
+  .veh-split-lead,
+  .veh-how-strip,
+  .veh-understand-grid,
+  .veh-include-grid,
+  .veh-result-summary,
+  .veh-verdict-band {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .veh-form-vdiv { display: none; }
+  .veh-how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .veh-how-step::after { display: none; }
+  .veh-include-cards { grid-template-columns: minmax(0, 1fr); }
+  .veh-four-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .veh-compare-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 639.98px) {
+  .veh-hero { min-height: 0; }
+  .veh-hero-inner { padding: 24px 0 28px; }
+  .veh-breadcrumb { margin-bottom: 14px; font-size: 12px; }
+  .veh-title { font-size: 36px; }
+  .veh-subtitle { font-size: 16.5px; }
+  .veh-trust-strip { padding: 0; }
+  .veh-trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .veh-trust-item {
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    font-size: 11.5px;
+    padding: 10px 8px;
+    border-left: 0;
+    border-top: 1px solid rgba(215, 189, 145, 0.16);
+  }
+  .veh-trust-item:nth-child(-n+2) { border-top: 0; }
+  .veh-trust-item:nth-child(even) { border-left: 1px solid rgba(215, 189, 145, 0.16); }
+  .veh-form-wrap { padding: 18px 0 24px; }
+  .veh-form-card { padding: 20px 14px 20px; border-radius: 16px; }
+  .veh-form-card::before { inset: 5px; border-radius: 11px; }
+  .veh-ind-band { width: 42px; }
+  .veh-input-plate { font-size: 19px; letter-spacing: 0.08em; padding: 0 10px 0 12px; }
+  .veh-dob-head { gap: 10px; }
+  .veh-label { font-size: 20px; }
+  .veh-helper { font-size: 13px; }
+  .veh-live-tiles { gap: 4px; }
+  .veh-tile { min-width: 27px; padding: 4px 2px; font-size: 11.5px; }
+  .veh-tile span { font-size: 10.5px; }
+  .veh-tile-total { font-size: 14px; padding: 6px 14px; margin-top: 4px; }
+  .veh-cta-btn { width: 100%; min-width: 0; font-size: 19px; padding: 12px 22px; }
+  .veh-actions-row { margin-top: 20px; gap: 10px; }
+  .veh-how-strip { padding: 22px 14px; }
+  .veh-how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+  .veh-how-step { padding: 0 2px; }
+  .veh-how-step h3 { font-size: 17px; }
+  .veh-how-step p { font-size: 12px; }
+  .veh-understand-photo img { height: 184px; }
+  .veh-three-grid,
+  .veh-four-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .veh-no-print,
+  .vc-shell-header,
+  .vc-shell-footer { display: none !important; }
+  .veh-hero { background: #fff !important; color: #201817 !important; border-bottom: 1px solid #432326 !important; }
+  .veh-title, .veh-subtitle { color: #201817 !important; text-shadow: none !important; }
+}

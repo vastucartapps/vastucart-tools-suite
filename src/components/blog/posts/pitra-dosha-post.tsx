@@ -522,6 +522,15 @@ export default function PitraDoshaPost({ locale }: PitraDoshaPostProps) {
           href="/tools/mahadasha"
         />
       </div>
+
+      <div className="my-10 rounded-2xl p-6 text-center" style={{ background: 'linear-gradient(135deg, #2b0f13 0%, #4a181e 100%)', border: '1.5px solid #dfbe83', color: '#fdf6e8', boxShadow: '0 14px 30px rgba(32,10,12,0.2)' }}>
+        <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: '#f0d7a0' }}>Calm Ancestral Reading</p>
+        <h3 className="text-2xl font-bold mb-2" style={{ color: '#fdf6e8' }}>Check Pitra Dosha &amp; Shradh Remedies</h3>
+        <p className="text-sm max-w-xl mx-auto mb-5" style={{ color: '#f2e4ca' }}>Review primary and secondary classical chart indicators clearly framed with constructive remembrance practices.</p>
+        <Link href="/tools/pitra-dosha" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm" style={{ background: 'linear-gradient(180deg, #fae8c0 0%, #d8b26e 100%)', color: '#2b0d10', border: '1px solid #fff3d6' }}>
+          Open Free Pitra Dosha Checker →
+        </Link>
+      </div>
     </div>
   );
 }
